@@ -1,7 +1,7 @@
 // Service worker: precaches every file of dist/ so the game runs fully offline once installed.
 // The build replaces VERSION (content hash of all files) and ASSETS (file list); a new hash means a new
 // cache, the old one is dropped on activation.
-const VERSION = 'a1c9b379c1ce';
+const VERSION = 'bb04d490250b';
 const ASSETS = ["./","manifest.webmanifest","fonts/alegreya-sans-latin-400-normal.woff2","fonts/alegreya-sans-latin-500-normal.woff2","fonts/alegreya-sans-latin-700-normal.woff2","fonts/germania-one-latin-400-normal.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg"];
 const CACHE = `schnapsertal-${VERSION}`;
 
@@ -57,7 +57,11 @@ self.addEventListener('fetch', (event) => {
         }
         return (await cache.match('./')) || fetch(request);
       }
-      return (await cache.match(request, { ignoreSearch: true })) || fetch(request);
+      const hit = await cache.match(request, { ignoreSearch: true });
+      if (hit) return hit;
+      const res = await fetch(request);
+      if (res.ok && res.type === 'basic') await cache.put(request, res.clone());
+      return res;
     })(),
   );
 });

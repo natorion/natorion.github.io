@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schnapsertal</title>
 <meta name="description" id="meta-desc" content="Bauernschnapsen mit Landkarte">
-<meta name="theme-color" content="#2d5a47">
+<meta name="theme-color" id="meta-theme" content="#2d5a47">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1523,12 +1523,332 @@ button.link {
     scale: 0.7;
   }
 }
+
+/* ---------- Schnapsrunner skin (cyberpunk dark-first + illustrated WebP cards) ---------- */
+:root[data-skin='schnapsrunner'] {
+  --bg: #070b14;
+  --panel: #101726;
+  --ink: #e4edf8;
+  --muted: #8b9bb4;
+  --line: #233047;
+  --felt: #0d1626;
+  --felt-dark: #070d18;
+  --felt-ink: #e4edf8;
+  --wood: #1d2c44;
+  --paper: #0b1120;
+  --paper-ink: #cdd9ec;
+  --road: #304c70;
+  --water: #155365;
+  --accent: #ff4466;
+  --you: #22e59b;
+  --them: #ff4466;
+  --ok: #22e59b;
+  --warn: #f5c518;
+  --card-bg: #0b0f1a;
+  --card-ink: #eef4ff;
+  --card-back: #111b2e;
+  --herz: #ff4466;
+  --schellen: #f5c518;
+  --eichel: #b078ff;
+  --laub: #22e59b;
+  --display: ui-monospace, 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  color-scheme: dark;
+}
+:root[data-skin='schnapsrunner'] h1 {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 1.7rem;
+  color: #22e59b;
+  text-shadow: 0 0 18px rgba(34, 229, 155, 0.25);
+}
+:root[data-skin='schnapsrunner'] h2 {
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+:root[data-skin='schnapsrunner'] .felt {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(34, 229, 155, 0.09), transparent 58%),
+    radial-gradient(circle at 85% 95%, rgba(255, 68, 102, 0.07), transparent 50%),
+    linear-gradient(180deg, var(--felt) 0%, var(--felt-dark) 100%);
+  border-color: #243652;
+  box-shadow: inset 0 0 0 1px rgba(34, 229, 155, 0.14);
+}
+:root[data-skin='schnapsrunner'] .mapbox {
+  align-self: start;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(34, 229, 155, 0.06), transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(176, 120, 255, 0.07), transparent 45%), var(--paper);
+  border-color: #243652;
+}
+:root[data-skin='schnapsrunner'] .routelbl {
+  font-size: 9.5px;
+  opacity: 0.72;
+}
+:root[data-skin='schnapsrunner'] .loc text {
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+}
+:root[data-skin='schnapsrunner'] .loc circle.base {
+  fill: #0d1526;
+  stroke: #5b7399;
+}
+:root[data-skin='schnapsrunner'] .loc.reach circle.base {
+  stroke: var(--accent);
+}
+:root[data-skin='schnapsrunner'] .loc.sel circle.base {
+  stroke: var(--you);
+}
+:root[data-skin='schnapsrunner'] .loc.beaten circle.base {
+  fill: rgba(34, 229, 155, 0.18);
+  stroke: var(--you);
+}
+:root[data-skin='schnapsrunner'] .route {
+  stroke: #34527a;
+}
+:root[data-skin='schnapsrunner'] .trickslot.us {
+  --lead: #22e59b;
+}
+:root[data-skin='schnapsrunner'] .trickslot.them {
+  --lead: #ff4466;
+}
+:root[data-skin='schnapsrunner'] .center {
+  min-height: 256px;
+}
+:root[data-skin='schnapsrunner'] .spchips span {
+  background: rgba(11, 17, 32, 0.92);
+  color: #fde68a;
+  border-color: #f5c518;
+}
+:root[data-skin='schnapsrunner'] .spchips span.them {
+  border-color: #ff4466;
+  color: #ffd0da;
+}
+:root[data-skin='schnapsrunner'] .meldbanner {
+  background: #0d2620;
+  color: #22e59b;
+  border: 1px solid #22e59b;
+}
+:root[data-skin='schnapsrunner'] .fxbanner {
+  background: #1a1230;
+  border-color: #b078ff;
+}
+:root[data-skin='schnapsrunner'] .bubble {
+  background: #141e33;
+  color: #e4edf8;
+  border-color: #2e4366;
+}
+:root[data-skin='schnapsrunner'] .bubble::before {
+  border-bottom-color: #141e33;
+}
+:root[data-skin='schnapsrunner'] .seat.w .bubble::before,
+:root[data-skin='schnapsrunner'] .seat.e .bubble::before {
+  border-bottom-color: transparent;
+  border-top-color: #141e33;
+}
+:root[data-skin='schnapsrunner'] .backs .cb.has-art {
+  overflow: hidden;
+  position: relative;
+  padding: 0;
+  background: #0b0f1a;
+  border: 1px solid rgba(34, 229, 155, 0.45);
+}
+:root[data-skin='schnapsrunner'] .backs .cb.has-art img.art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Illustrated cards (.card.has-art) */
+.card.has-art {
+  width: 74px;
+  height: 110px;
+  overflow: hidden;
+  background: #0b0f1a;
+  border: 2px solid var(--bus, var(--line));
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
+}
+.card.has-art img.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.card.has-art.tinted img.art {
+  filter: grayscale(1) contrast(1.18) brightness(1.08);
+}
+.card.has-art.tinted .tint {
+  position: absolute;
+  inset: 0;
+  background: var(--bus);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.card.has-art.tinted .rim {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--bus);
+  opacity: 0.45;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.card.has-art .cbadge {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 4px 3px;
+  border-radius: 5px;
+  background: rgba(7, 11, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  line-height: 1;
+  z-index: 2;
+}
+.card.has-art .cbadge .rk {
+  position: static;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--bus, #eef4ff);
+}
+.card.has-art .cbadge svg {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  display: block;
+}
+.card.has-art.back {
+  border: 2px solid rgba(34, 229, 155, 0.5);
+  background: #0b0f1a;
+}
+.card.has-art.spc {
+  border-color: #f5c518;
+  background: #0b0f1a;
+  box-shadow:
+    0 0 0 1px rgba(245, 197, 24, 0.35),
+    0 4px 14px rgba(0, 0, 0, 0.65);
+}
+.card.has-art.spc img.art {
+  object-position: center 24%;
+}
+.card.has-art.spc .star {
+  top: 3px;
+  right: 4px;
+  color: #f5c518;
+  text-shadow: 0 0 6px rgba(245, 197, 24, 0.7);
+  z-index: 2;
+}
+.card.has-art .nm {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 6px 2px 2px;
+  background: linear-gradient(180deg, rgba(7, 11, 20, 0) 0%, rgba(7, 11, 20, 0.9) 38%, rgba(7, 11, 20, 0.98) 100%);
+  color: #fde68a;
+  z-index: 2;
+  font-size: 0.58rem;
+  line-height: 1.05;
+}
+.card.has-art .nm i {
+  color: #cbd5e1;
+  font-size: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card.has-art.spc.idle {
+  border-color: #64748b;
+  box-shadow: none;
+}
+.card.has-art.spc.idle img.art,
+.card.has-art.spc.idle .tint {
+  filter: grayscale(1) opacity(0.42);
+}
+.card.has-art.spc.idle .nm {
+  color: #94a3b8;
+}
+.card.has-art.spc.idle::after {
+  background: rgba(30, 41, 59, 0.92);
+  color: #f8fafc;
+  z-index: 4;
+}
+.card.has-art.trump {
+  box-shadow:
+    0 0 0 2px #f5c518,
+    0 0 12px rgba(245, 197, 24, 0.45);
+}
+.card.has-art.meld {
+  box-shadow:
+    0 0 0 2px #22e59b,
+    0 0 14px rgba(34, 229, 155, 0.55);
+}
+.card.has-art .m {
+  top: 3px;
+  right: 3px;
+  background: #22e59b;
+  color: #06130e;
+  z-index: 3;
+}
+.card.has-art .pr {
+  bottom: 3px;
+  background: rgba(11, 17, 32, 0.92);
+  color: #22e59b;
+  border: 1px solid #22e59b;
+  z-index: 3;
+}
+.card.has-art.small {
+  width: 44px;
+  height: 66px;
+}
+.card.has-art.small .cbadge {
+  top: 2px;
+  left: 2px;
+  padding: 1px 3px 2px;
+}
+.card.has-art.small .cbadge .rk {
+  font-size: 0.65rem;
+}
+.card.has-art.small .cbadge svg {
+  width: 9px;
+  height: 9px;
+}
+.meldbanner .card.has-art.small {
+  width: 34px;
+  height: 50px;
+}
+@media (max-width: 520px) {
+  .card.has-art {
+    width: 58px;
+    height: 86px;
+  }
+  .card.has-art .cbadge .rk {
+    font-size: 0.7rem;
+  }
+  .card.has-art .cbadge svg {
+    width: 10px;
+    height: 10px;
+  }
+  .card.has-art.spc .nm i {
+    display: none;
+  }
+  :root[data-skin='schnapsrunner'] .center {
+    min-height: 210px;
+  }
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Schnapsertal</h1>
+    <h1 id="app-title">Schnapsertal</h1>
     <span class="stat"><span id="where-lbl">Ort</span> <b id="where">Dorfwirt</b></span>
     <span class="spacer"></span>
     <button id="coach" type="button" aria-pressed="false" title="Erklärt Regeln und gibt Tipps">Coach: aus</button>
@@ -1538,6 +1858,10 @@ button.link {
     <button id="stats" type="button" aria-pressed="true" title="Schickt nach jeder Hand anonym Karten, Ansage und Ergebnis, damit wir die Simulationen mit echten Spielen vergleichen können. Nichts über dich.">Statistik: an</button>
     <button id="reset" type="button">Neue Reise</button>
     <button id="fb-open" type="button" title="Fehler oder Idee melden">⚑ Feedback</button>
+    <div class="lang-switch skin-switch" id="skin-switch" role="group" aria-label="Skin">
+      <button type="button" data-skin="schnapsertal" aria-pressed="true" title="Schnapsertal">Tal</button>
+      <button type="button" data-skin="schnapsrunner" aria-pressed="false" title="Schnapsrunner">Runner</button>
+    </div>
     <div class="lang-switch" id="lang-switch" role="group" aria-label="Sprache">
       <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
       <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -1595,7 +1919,7 @@ button.link {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 67acbe9151 · 27.11.2026, 14:33</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 7ffbcf7b6b · 28.11.2026, 10:28</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -2704,6 +3028,7 @@ button.link {
   var listOr = (items) => items.length <= 1 ? items.join("") : items.slice(0, -1).join(", ") + " oder " + items[items.length - 1];
   var de_default = {
     meta: {
+      title: "Schnapsertal",
       description: "Bauernschnapsen mit Landkarte"
     },
     cards: {
@@ -3526,7 +3851,9 @@ button.link {
         resetArmed: "Wirklich neu starten?",
         fbBtn: "\u2691 Feedback",
         fbTip: "Fehler oder Idee melden",
-        langLabel: "Sprache"
+        langLabel: "Sprache",
+        skinLabel: "Skin",
+        skins: { schnapsertal: "Tal", schnapsrunner: "Runner" }
       },
       update: {
         text: "Eine neue Version von Schnapsertal ist da. Dein Spielstand bleibt erhalten.",
@@ -3785,6 +4112,7 @@ button.link {
   var listOr2 = (items) => items.length <= 1 ? items.join("") : items.slice(0, -1).join(", ") + " or " + items[items.length - 1];
   var en_default = {
     meta: {
+      title: "Schnapsertal",
       description: "Bauernschnapsen card game with a campaign map"
     },
     cards: {
@@ -4602,7 +4930,9 @@ button.link {
         resetArmed: "Really restart?",
         fbBtn: "\u2691 Feedback",
         fbTip: "Report a bug or idea",
-        langLabel: "Language"
+        langLabel: "Language",
+        skinLabel: "Skin",
+        skins: { schnapsertal: "Valley", schnapsrunner: "Runner" }
       },
       update: {
         text: "A new version of Schnapsertal is available. Your save game will be kept.",
@@ -4848,36 +5178,2366 @@ button.link {
     }
   };
 
+  // src/themes/schnapsertal/index.js
+  var SUITS = [
+    '<svg viewBox="0 0 24 24"><path fill="var(--herz)" d="M12 21C5 15 2 11.5 2 7.6A4.6 4.6 0 0 1 12 5a4.6 4.6 0 0 1 10 2.6C22 11.5 19 15 12 21z"/></svg>',
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="var(--schellen)"/><rect x="3.5" y="10.5" width="17" height="2.6" fill="#8a5d06"/><circle cx="12" cy="17.3" r="1.6" fill="#5a3c02"/><rect x="10.8" y="2.6" width="2.4" height="2.6" fill="#8a5d06"/></svg>',
+    '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="6" ry="7.2" fill="var(--eichel)"/><path d="M4.5 10.5C5 5.5 19 5.5 19.5 10.5z" fill="#4c2c10"/><rect x="11" y="2.5" width="2" height="4" fill="#4c2c10"/></svg>',
+    '<svg viewBox="0 0 24 24"><path fill="var(--laub)" d="M12 2C19.5 7.5 19 15.5 12 20.5 5 15.5 4.5 7.5 12 2z"/><path d="M12 6v17" stroke="#1d4f24" stroke-width="1.6"/></svg>'
+  ];
+  var VALLEY = `
+    <path d="M0 250 C70 235 120 270 150 255 S230 205 250 230" fill="none" stroke="var(--water)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+    <g fill="var(--paper-ink)" opacity=".18"><path d="M230 120 l45 -80 l45 80z"/><path d="M290 125 l55 -100 l55 100z"/><path d="M380 110 l35 -60 l35 60z"/></g>
+    <g fill="var(--laub)" opacity=".25"><circle cx="40" cy="120" r="14"/><circle cx="62" cy="108" r="11"/><circle cx="470" cy="330" r="14"/><circle cx="495" cy="318" r="10"/><circle cx="520" cy="335" r="12"/></g>`;
+  var CITY = `
+    <path d="M0 270 C90 250 140 290 210 265 S330 230 360 280 S470 330 620 300" fill="none" stroke="var(--water)" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+    <g fill="var(--paper-ink)" opacity=".16"><path d="M250 60 h30 v-20 l15 -12 l15 12 v20 h30 v40 h-90z"/><path d="M360 90 h25 v-25 l12 -10 l12 10 v25 h25 v30 h-74z"/><path d="M120 60 h40 v35 h-40z"/><path d="M455 330 h35 v-22 l17 -14 l17 14 v22 h20 v30 h-89z"/></g>
+    <g fill="var(--laub)" opacity=".25"><circle cx="40" cy="120" r="14"/><circle cx="62" cy="108" r="11"/><circle cx="560" cy="250" r="13"/><circle cx="582" cy="262" r="10"/></g>`;
+  var LAKE = `
+    <path d="M150 395 C170 330 250 300 330 285 S470 250 500 190 S560 90 610 60 L620 0 L620 120 C590 170 560 250 520 300 S380 370 300 400z" fill="var(--water)" opacity=".35"/>
+    <g fill="var(--paper-ink)" opacity=".18"><path d="M440 150 l50 -110 l50 110z"/><path d="M500 160 l35 -70 l35 70z"/><path d="M20 140 l40 -70 l40 70z"/></g>
+    <g fill="var(--laub)" opacity=".25"><circle cx="40" cy="200" r="14"/><circle cx="62" cy="188" r="11"/><circle cx="140" cy="60" r="13"/><circle cx="162" cy="72" r="10"/></g>`;
+  var GORGE = `
+    <g fill="var(--paper-ink)" opacity=".2"><path d="M0 0 h160 l-40 60 l30 50 l-60 70 l20 60 l-110 40z"/><path d="M620 400 h-150 l40 -50 l-30 -60 l60 -50 l-20 -70 l100 -40z"/></g>
+    <path d="M110 400 C140 330 200 300 250 280 S360 250 420 200 S520 120 600 30" fill="none" stroke="var(--water)" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+    <g fill="var(--them)" opacity=".25"><circle cx="575" cy="70" r="6"/><circle cx="590" cy="88" r="4"/><circle cx="560" cy="92" r="3"/></g>
+    <g fill="var(--laub)" opacity=".22"><circle cx="40" cy="250" r="12"/><circle cx="60" cy="238" r="9"/><circle cx="250" cy="70" r="11"/></g>`;
+  var schnapsertal_default = {
+    id: "schnapsertal",
+    themeColor: "#2d5a47",
+    dicts: { de: de_default, en: en_default },
+    suits: SUITS,
+    terrain: { valley: VALLEY, city: CITY, lake: LAKE, gorge: GORGE },
+    fein: /* @__PURE__ */ new Set(["schloss", "kaffee", "oper", "residenz", "seeschloss", "hoellentor"]),
+    cards: null
+  };
+
+  // src/themes/schnapsrunner/de.js
+  var you3 = "Du";
+  var partner3 = "Nix";
+  var defaultSeats3 = ["Du", "West", "Partner", "Ost"];
+  var teamName3 = (t2) => t2 === 0 ? "Ihr" : "Die Gegenseite";
+  var subj3 = (name, s, du, er) => `${name} ${s === 0 ? du : er}`;
+  var teamSubj2 = (t2, ihr, sie) => `${teamName3(t2)} ${t2 === 0 ? ihr : sie}`;
+  var seatDat3 = (name, s) => s === 0 ? "dir" : name;
+  var teamAcc3 = (t2) => t2 === 0 ? "euch" : "die Gegenseite";
+  var punkte3 = (n) => `${n} Cred${n === 1 ? "" : "s"}`;
+  var stichCount3 = (n) => `${n} Zugriff${n === 1 ? "" : "e"}`;
+  var listOr3 = (items) => items.length <= 1 ? items.join("") : items.slice(0, -1).join(", ") + " oder " + items[items.length - 1];
+  var de_default2 = {
+    meta: {
+      title: "Schnapsrunner",
+      description: "Cyberpunk-Taktik-Kartenspiel im Netz mit 4-Sektoren-Kampagne"
+    },
+    cards: {
+      suits: ["Puls", "Volt", "Chrom", "Code"],
+      ranks: ["Alpha", "Kernel", "Host", "Proxy", "Node"],
+      short: ["A", "10", "H", "P", "N"],
+      cardName: (suit, rank, spName) => spName ? `${spName} (${suit}-${rank})` : `${suit}-${rank}`
+    },
+    contracts: {
+      names: {
+        normal: "Standard-Run",
+        spritzer: "Trace",
+        bettler: "Ghost-Run",
+        schnapser: "Zero-Day",
+        gang: "Blind-Run",
+        zehnergang: "Kernel-Flip",
+        kschnapser: "Counter-Zero-Day",
+        bauern: "Full-Breach",
+        farbengang: "Mono-Bus",
+        kbauern: "Counter-Breach",
+        herren: "Root-Takeover"
+      },
+      goals: {
+        normal: "Mit deinem Partner zuerst 66 Daten sichern.",
+        spritzer: "Den Standard-Run der Gegenseite beim Bieten verdoppeln (auch gegen einen Ghost-Run der Vorhand): Ihr wettet gegen ihre 66 Daten.",
+        bettler: "Allein laufen und keinen einzigen Zugriff abbekommen.",
+        schnapser: "In den ersten drei Zugriffen 66 Daten holen und jeden Zugriff gewinnen. Bei 66 sofort gewonnen.",
+        gang: "Alle f\xFCnf Zugriffe holen, ohne Override.",
+        zehnergang: "Alle f\xFCnf Zugriffe ohne Override, der Kernel (10) ist die st\xE4rkste Karte, Alpha die schw\xE4chste.",
+        kschnapser: "Wie Zero-Day, aber vom Gegnerteam der Vorhand.",
+        bauern: "Alle f\xFCnf Zugriffe mit Override holen.",
+        farbengang: "Alle f\xFCnf Zugriffe, du h\xE4ltst alle f\xFCnf Karten eines Bus.",
+        kbauern: "Alle f\xFCnf Zugriffe mit Override, vom Gegnerteam der Vorhand.",
+        herren: "Alle f\xFCnf Zugriffe, du h\xE4ltst alle f\xFCnf Override-Karten."
+      },
+      kontra: {
+        spritzer: "Trace",
+        kontra: "ICE",
+        re: "Overclock"
+      }
+    },
+    specials: {
+      muehlstein: {
+        name: "Daten-Siphon",
+        short: "saugt Daten ab",
+        text: "Volt-Node. Wenn ihn sein Besitzer-Team spielt, flie\xDFen alle Daten des Zugriffs immer an dieses Team, egal wer gewinnt."
+      },
+      weihwasser: {
+        name: "Sp\xE4tz\xFCnder-Wurm",
+        short: "ab Z4: schl\xE4gt Override, \xD72",
+        text: "Puls-Kernel. Ab dem vierten Zugriff schl\xE4gt er bei aktivem Override alles au\xDFer dem Override-Alpha; die Daten flie\xDFen an sein Team, doppelt bei eigenem Zugriff. Ein Zero-Day ist nach drei Zugriffen vorbei."
+      },
+      klingelbeutel: {
+        name: "Sp\xE4t-Skimmer",
+        short: "ab Z4: saugt Daten ab",
+        text: "Volt-Proxy. Ab dem vierten Zugriff flie\xDFen alle Daten des Zugriffs an sein Besitzer-Team, egal wer ihn holt."
+      },
+      kuhglocke: {
+        name: "Honeypot",
+        short: "gegen dich: Daten \xD72",
+        text: "Volt-Host. Aktiviert sich nur gegen Runs, die die Gegenseite angesagt hat: Die Daten des Zugriffs flie\xDFen an sein Team, doppelt bei eigenem Zugriff. Im eigenen Run eine normale Karte."
+      },
+      enzian: {
+        name: "St\xF6rsender",
+        short: "Z1\u20133: schl\xE4gt Override",
+        text: "Chrom-Node, gilt als Override. In den ersten drei Zugriffen schl\xE4gt er alles au\xDFer dem Override-Alpha, danach ist er der niedrigste Override. Wer schnell alle Zugriffe will, prallt an ihm ab."
+      },
+      siegelring: {
+        name: "AES-Tresor",
+        short: "kein Override dr\xFCber",
+        text: "Code-Kernel. Solange er den Zugriff h\xE4lt, durchbricht kein Override ihn \u2013 nur das Code-Alpha."
+      },
+      zepter: {
+        name: "Signal-Verst\xE4rker",
+        short: "Daten \xD72",
+        text: "Chrom-Host. Gewinnt sein Team den Zugriff, in dem er liegt, z\xE4hlen die Daten doppelt."
+      },
+      wappen: {
+        name: "Konzern-Rootkit",
+        short: "schl\xE4gt Override",
+        text: "Puls-Alpha. Schl\xE4gt in Runs mit Override jede Karte au\xDFer dem Override-Alpha. Ohne Override ein normales Alpha."
+      },
+      melange: {
+        name: "\xDCberlast-Spule",
+        short: "mit Override: top, \xD72",
+        text: "Volt-Alpha. Mit Override schl\xE4gt sie alles au\xDFer dem Override-Alpha und verdoppelt die Daten. Ohne Override gewinnt sie nie."
+      },
+      masskrug: {
+        name: "Packet-Sniffer",
+        short: "mit Override: saugt Daten",
+        text: "Code-Host. In Runs mit Override flie\xDFen alle Daten des Zugriffs an sein Besitzer-Team, egal wer gewinnt."
+      },
+      primadonna: {
+        name: "Holo-Doppelg\xE4nger",
+        short: "mit Override: top, \xD72",
+        text: "Puls-Host. Schl\xE4gt mit Override jede Karte au\xDFer dem Override-Alpha und verdoppelt die Daten. Im Kernel-Flip und ohne Override ein normaler Host."
+      },
+      krone: {
+        name: "Master-Key",
+        short: "Override-sicher, \xD72",
+        text: "Code-Alpha. Mit Override durchbricht kein Override ihn, und bei eigenem Zugriff z\xE4hlen die Daten doppelt."
+      },
+      faecher: {
+        name: "Spiegel-Firewall",
+        short: "Override-sicher, saugt ab",
+        text: "Chrom-Kernel. Solange sie vorne liegt, durchbricht kein Override sie (nur Chrom-Alpha), und die Daten flie\xDFen immer an ihr Team."
+      },
+      salzpfanne: {
+        name: "K\xFChl-Falle",
+        short: "gegen dich: Override, saugt",
+        text: "Code-Node. Wirkt nur gegen Runs der Gegenseite: z\xE4hlt bei Override als kleinster Override und saugt die Daten des Zugriffs ab. Im eigenen Run ein normaler Node."
+      },
+      dampfkessel: {
+        name: "R\xFCckkopplung",
+        short: "gegen dich: Daten \xD72",
+        text: "Chrom-Proxy. Wirkt nur gegen Runs der Gegenseite: Gewinnt sein Team den Zugriff, z\xE4hlen dessen Daten doppelt."
+      },
+      fischerkanzel: {
+        name: "Sonar-Sweep",
+        short: "ab Z4: schl\xE4gt Override, \xD72",
+        text: "Puls-Node. Ab dem vierten Zugriff schl\xE4gt er mit Override alles au\xDFer Override-Alpha und verdoppelt bei eigenem Zugriff die Daten. Ein Zero-Day ist nach drei Zugriffen vorbei."
+      },
+      doppeladler: {
+        name: "Dual-Firewall",
+        short: "gegen dich: sicher, \xD72",
+        text: "Volt-Kernel. Wirkt nur gegen Runs der Gegenseite: kein Override dr\xFCber (nur Volt-Alpha) und Daten \xD72 bei eigenem Zugriff."
+      },
+      jagdhorn: {
+        name: "Tracer-Drohne",
+        short: "gegen dich: saugt Daten",
+        text: "Code-Proxy. Wirkt nur gegen Runs der Gegenseite: Die Daten des Zugriffs flie\xDFen immer an ihr Team."
+      },
+      rute: {
+        name: "Quarant\xE4ne-Sperre",
+        short: "ab Z4: Daten \xD72",
+        text: "Volt-Node. Ab dem vierten Zugriff flie\xDFen alle Daten des Zugriffs doppelt an ihr Team. Wer nach drei Zugriffen 66 Daten hat, entkommt ihr."
+      },
+      larve: {
+        name: "Spoof-Maske",
+        short: "mit Override: saugt (\xD72)",
+        text: "Puls-Proxy. In Runs mit Override flie\xDFen die Daten des Zugriffs an ihr Team \u2013 doppelt bei eigenem Zugriff. Ohne Override ein normaler Proxy."
+      },
+      besen: {
+        name: "Boot-Sequenz",
+        short: "Z1\u20132 aus, dann sicher \xD72",
+        text: "Chrom-Alpha. In Zugriff 1\u20132 offline (gewinnt nie). Ab Zugriff 3 durchbricht kein Override sie und eigene Zugriffe z\xE4hlen doppelt. Fr\xFCh herauslocken entsch\xE4rft sie."
+      },
+      pferdefuss: {
+        name: "Hintert\xFCr",
+        short: "Override, saugt Daten",
+        text: "Chrom-Node, gilt als niedrigster Override. Wenn sie ihr Besitzer-Team spielt, flie\xDFen alle Daten des Zugriffs an dieses Team."
+      },
+      hoellenfeuer: {
+        name: "Black-ICE-Kern",
+        short: "ab Z4 unschlagbar, \xD72",
+        text: "Puls-Kernel. Ab dem vierten Zugriff schl\xE4gt er jede Karte im Netz, und die Daten z\xE4hlen doppelt."
+      },
+      schwefel: {
+        name: "Pakt-Malware",
+        short: "saugt Daten ab",
+        text: "Volt-Host, Preis eines \xDCbertaktungs-Deals. Wenn sie ihr Besitzer-Team spielt, flie\xDFen die Daten des Zugriffs an dieses Team."
+      }
+    },
+    levels: {
+      1: {
+        name: "Das Subnetz",
+        into: "das Subnetz",
+        intro: "Du h\xE4ngst im Safehouse \u201EKabelbruch\u201C. Ziel: die Konzern-Zitadelle am Rand des Subnetz knacken.",
+        title: "Phantom des Subnetz",
+        won: "Du knackst die Konzern-Zitadelle. Du bist das Phantom des Subnetz!"
+      },
+      2: {
+        name: "Konzern-Kern",
+        into: "den Konzern-Kern",
+        intro: "Hinter der Zitadelle \xF6ffnen sich die Glasfaser-Trassen in den Konzern-Kern. Du checkst im Kapselhotel \u201ERelais 9\u201C ein. Ziel: die CEO im Vorstandsturm ausstechen.",
+        title: "Konzernbrecher",
+        won: "Du schl\xE4gst die CEO im Vorstandsturm. Du bist Konzernbrecher!"
+      },
+      3: {
+        name: "Das Datenmeer",
+        into: "das Datenmeer",
+        intro: "Per Datenf\xE4hre geht es hinaus in den Offshore-Ring im Datenmeer. Hier greifen die Sicherheits-Teams offensiv an \u2013 gewonnen wird im Gegenspiel. Ziel: Plattform \u201EOrt-0\u201C \xFCbernehmen.",
+        title: "Gegenspiel-Architekt",
+        won: "Du \xFCbernimmst Plattform \u201EOrt-0\u201C. Du bist Gegenspiel-Architekt!"
+      },
+      4: {
+        name: "Black-ICE-Schlucht",
+        into: "die Black-ICE-Schlucht",
+        intro: "Hinter den Seekabeln st\xFCrzt das Netz in die finstere Black-ICE-Schlucht. Im Letzten Proxy raunt man von Mainframe Zero, der um ganze Identit\xE4ten spielt. Ziel: den Hauptkern brechen.",
+        title: "Wer Mainframe Zero brach",
+        won: "Du brichst Mainframe Zero im fairen Duell. Du bist der, der den Hauptkern brach!"
+      }
+    },
+    locs: {
+      dorf: {
+        name: "Safehouse \u201EKabelbruch\u201C",
+        at: "im Safehouse \u201EKabelbruch\u201C",
+        opp: ["Flick", "Tessa"],
+        text: "Deine Basis im Subnetz. Hier l\xE4ufst du Trainings-Runs ohne Risiko, um alle Protokolle zu \xFCben.",
+        ruleText: "Im Safehouse sind Pings erlaubt.",
+        lose: ""
+      },
+      muehle: {
+        name: "Miner-Farm",
+        at: "in der Miner-Farm",
+        opp: ["Miner Knox", "Miner Sora"],
+        text: "Die Miner lassen keinen Datenblock liegen: Ihr Daten-Siphon saugt Punkte weg. Wer alle Zugriffe holt, braucht keine Daten zu z\xE4hlen.",
+        ruleText: "Blind-Run z\xE4hlt hier 12. Ghost-Run ist in der Farm gesperrt.",
+        lose: "Knox grinst und l\xE4sst die L\xFCfter hochdrehen.",
+        tip: "Spiel Blind-Run (z\xE4hlt 12 = ganzer Knoten): Dort z\xE4hlen nur Zugriffe, der Daten-Siphon greift ins Leere. Im Standard-Run hilft dir ein eigener Volt-Node, damit Knox ihn nicht h\xE4lt."
+      },
+      kirche: {
+        name: "Archiv-Knoten",
+        at: "im Archiv-Knoten",
+        opp: ["Archivar Vance", "Operator Lin"],
+        text: "K\xFChle Serverreihen, strenge Etikette. Kein Ghost-Run im Archiv \u2013 Vance und Lin z\xFCnden ihre Programme erst im Endspiel.",
+        ruleText: "Kein ICE und kein Trace im Archiv.",
+        lose: "Vance protokolliert deine Niederlage im gesamten Subnetz.",
+        tip: "Spiel Zero-Day: Nach drei Zugriffen ist Schluss, bevor Sp\xE4tz\xFCnder-Wurm und Sp\xE4t-Skimmer ab Zugriff 4 z\xFCnden. Im Standard-Run fr\xFCh Daten sichern."
+      },
+      markt: {
+        name: "Schwarzmarkt-B\xF6rse",
+        at: "an der Schwarzmarkt-B\xF6rse",
+        opp: ["Broker Krane", "Broker Milo"],
+        text: "Die Broker bieten aggressiv und lieben den Ghost-Run. Wer selbst angreift, l\xE4uft in ihren Honeypot. Wer dagegenh\xE4lt, kassiert mit ICE.",
+        ruleText: "Ghost-Run z\xE4hlt 8. Die Broker sagen \xF6fter an.",
+        lose: "Die Broker buchen grinsend deine Creds um.",
+        tip: "Lass die Broker ansagen und kontere mit ICE: Der Honeypot schnappt nur gegen eure eigenen Runs zu. Ghost-Run z\xE4hlt 8 und lohnt sich mit kleiner Hand."
+      },
+      alm: {
+        name: "Relaisturm Nord",
+        at: "am Relaisturm Nord",
+        opp: ["Funker Ivo", "Funkerin Maja"],
+        text: "Hoch oben auf dem Mast gilt hartes Protokoll: Es wird nur mit Override gelaufen. Wer sofort durchbrechen will, prallt am St\xF6rsender ab.",
+        ruleText: "Puls ist immer Override.",
+        lose: "Maja wirft dir aus Mitleid einen Not-Akku zu: Dein n\xE4chster Run startet mit 2 Creds Vorsprung.",
+        tip: "Bleib beim Standard-Run und spiel geduldig: Der St\xF6rsender blockt in Zugriff 1\u20133 alles au\xDFer dem Puls-Alpha. Heb starke Overrides f\xFCrs Ende auf."
+      },
+      schloss: {
+        name: "Konzern-Zitadelle",
+        at: "in der Konzern-Zitadelle",
+        opp: ["Direktor Valerius", "Assistentin Vera"],
+        text: "Wer die Zitadelle knackt, beherrscht das Subnetz. Der Direktor verteidigt sich mit drei Spezialprogrammen.",
+        ruleText: "Voller Knoten bis 24 Creds.",
+        lose: "Der Direktor l\xE4chelt k\xFChl. Versuch es wieder.",
+        tip: "Ghost-Run umgeht Konzern-Rootkit, AES-Tresor und Signal-Verst\xE4rker komplett. Im Standard-Run brauchst du eigene erbeutete Programme und das Override-Alpha gegen das Konzern-Rootkit."
+      },
+      post: {
+        name: "Kapselhotel \u201ERelais 9\u201C",
+        at: "im Kapselhotel \u201ERelais 9\u201C",
+        opp: ["Portier Karl", "Hostess Ava"],
+        text: "Dein Unterschlupf im Konzern-Kern. Hier trainierst du ohne Risiko.",
+        ruleText: "In der Lobby sind Pings erlaubt.",
+        lose: ""
+      },
+      kaffee: {
+        name: "Neon-Lounge",
+        at: "in der Neon-Lounge",
+        opp: ["Concierge Leo", "Brokerin Eve"],
+        text: "Hier liebt man Runs ohne Override \u2013 klar und kompromisslos. Mit Override feuert die \xDCberlast-Spule.",
+        ruleText: "Blind-Run z\xE4hlt hier 12.",
+        lose: "Leo steckt dir aus Mitleid ein Stim-Patch zu: Dein n\xE4chster Run startet mit 2 Creds Vorsprung.",
+        tip: "Spiel Blind-Run (z\xE4hlt 12 = ganzer Knoten): Ohne Override bleibt die \xDCberlast-Spule wirkungslos. Mit Override holt sie doppelte Daten."
+      },
+      brauerei: {
+        name: "Synth-Labor",
+        at: "im Synth-Labor",
+        opp: ["Chemiker Vic", "Doktor Kat"],
+        text: "Im Labor laufen nur Override-Protokolle \u2013 kein Ghost-Run. Wer Daten sammelt, verliert sie an den Packet-Sniffer.",
+        ruleText: "Nur Runs mit Override.",
+        lose: "Vic mischt dir zum Trost einen kalten Synth-Drink.",
+        tip: "Spiel Full-Breach mit starken Overrides: Dort z\xE4hlen keine Daten, der Packet-Sniffer l\xE4uft leer. Im Standard-Run keine dicken Daten in seinen Zugriff werfen."
+      },
+      oper: {
+        name: "Holo-Arena",
+        at: "in der Holo-Arena",
+        opp: ["Star Amadeo", "Diva Nova"],
+        text: "Auf der B\xFChne dominiert der Holo-Doppelg\xE4nger jeden Override-Run mit doppelten Daten. Ohne Override und im Kernel-Flip verliert er das Signal.",
+        ruleText: "Kernel-Flip z\xE4hlt hier 15. Kein Ghost-Run in der Arena.",
+        lose: "Diva Nova streamt deine Pleite stadtweit.",
+        tip: "Spiel Kernel-Flip (z\xE4hlt 15 = ganzer Knoten) oder Blind-Run: Ohne Override ist der Holo-Doppelg\xE4nger nur ein gew\xF6hnlicher Puls-Host. Mit Override verdoppelt er seine Zugriffe."
+      },
+      residenz: {
+        name: "Vorstandsturm",
+        at: "im Vorstandsturm",
+        opp: ["CEO Theodora", "Justiziar Pike"],
+        text: "Die CEO f\xE4hrt zwei Top-Programme auf: \xDCber beide sticht kein Override \u2013 der Master-Key verdoppelt, die Spiegel-Firewall saugt Daten ab. Ohne eigene starke Module kommst du nicht durch.",
+        ruleText: "Voller Knoten bis 24, kein Ghost-Run.",
+        lose: "Die CEO nickt gelangweilt. Du darfst es wieder versuchen.",
+        tip: "Meist Standard-Run mit eigenen Beuteprogrammen: Master-Key und Spiegel-Firewall sind override-sicher; bediene Code und Chrom hoch und f\xFCttere die Spiegel-Firewall nicht."
+      },
+      gmunden: {
+        name: "Hafen-Terminal",
+        at: "am Hafen-Terminal",
+        opp: ["Dock-Admin Xaver", "Dispatcher Bea"],
+        text: "Dein Uplink am Rand des Datenmeers. Hier testest du neue Gegenma\xDFnahmen ohne Risiko.",
+        ruleText: "Am Terminal sind Pings erlaubt.",
+        lose: ""
+      },
+      saline: {
+        name: "Offshore-K\xFChlwerk",
+        at: "im Offshore-K\xFChlwerk",
+        opp: ["K\xFChlmeister Gero", "Technikerin Lo"],
+        text: "Zwischen den Kryo-Tanks friert die K\xFChl-Falle jeden eigenen Angriff ein. Nur wer gar keinen Zugriff will, lacht \xFCber sie.",
+        ruleText: "Kein Blind-Run, kein Kernel-Flip, kein Mono-Bus.",
+        lose: "Gero dreht die K\xFChlung hoch und lacht.",
+        tip: "Spiel Ghost-Run oder lass die Gegner ansagen: Die K\xFChl-Falle z\xFCndet nur gegen deine eigenen Runs und ist im Ghost-Run (ohne Override, keine Daten) v\xF6llig harmlos."
+      },
+      dampfer: {
+        name: "Drohnenschiff \u201EGisela-IX\u201C",
+        at: "auf der \u201EGisela-IX\u201C",
+        opp: ["Kapit\xE4n Anton", "Zahlmeisterin Fan"],
+        text: "An Bord l\xE4uft nur Standard-Run. Eigene Angriffe l\xF6st die R\xFCckkopplung aus \u2013 ist ihr Run schwach, setzt du einen Trace.",
+        ruleText: "Nur Standard-Run und Trace.",
+        lose: "Fan reicht dir aus Mitleid einen Cache-Boost: Dein n\xE4chster Run startet mit 2 Creds Vorsprung.",
+        tip: "Hier gibt es nur Standard-Run: Lass die Gegner ansagen und setze Trace, wenn ihre Hand schwach wirkt. Die R\xFCckkopplung verdoppelt nur gegen deine eigenen Ansagen."
+      },
+      traunkirchen: {
+        name: "Abh\xF6r-Boje",
+        at: "an der Abh\xF6r-Boje",
+        opp: ["Horcher Hans", "Analystin Len"],
+        text: "Auf der Boje z\xE4hlt Tempo: Ab dem vierten Zugriff beherrscht der Sonar-Sweep das Netz. Drei Zugriffe mit 66 Daten reichen \u2013 aber nur als Counter-Zero-Day.",
+        ruleText: "Kein Ghost-Run, kein Zero-Day, kein Full-Breach. Counter-Zero-Day ist erlaubt.",
+        lose: "Len sch\xFCttelt den Kopf: Zu langsam getaktet.",
+        tip: "Spiel Counter-Zero-Day, wenn du als Gegner der Vorhand 66 Daten in drei Zugriffen siehst: Dann endet der Run, bevor der Sonar-Sweep ab Zugriff 4 greift."
+      },
+      seeschloss: {
+        name: "Plattform \u201EOrt-0\u201C",
+        at: "auf Plattform \u201EOrt-0\u201C",
+        opp: ["Kommandant Salvator", "Sicherheitsrat Jo"],
+        text: "Die Kommandoplattform im Datenmeer. Beide Spezialprogramme wirken nur gegen Runs, die du ansagst. Lass den Kommandanten vorlegen und kontere.",
+        ruleText: "Voller Knoten bis 24, kein Ghost-Run.",
+        lose: "Kommandant Salvator winkt ab. Versuch es erneut.",
+        tip: "Lass den Kommandanten ansagen und kontere mit ICE: Dual-Firewall und Tracer-Drohne schlafen in seinen eigenen Runs und strafen nur deine Ansagen."
+      },
+      einkehr: {
+        name: "Letzter Proxy",
+        at: "im Letzten Proxy",
+        opp: ["Sysop Seb", "Operator Afra"],
+        text: "Der letzte sichere Knoten vor Mainframe Zero. Hier spielst du ohne Folgen.",
+        ruleText: "Im Proxy sind Pings erlaubt.",
+        lose: ""
+      },
+      krampushoehle: {
+        name: "Quarant\xE4ne-Sektor",
+        at: "im Quarant\xE4ne-Sektor",
+        opp: ["W\xE4chter-Bot R-01", "W\xE4chter-Bot G-02"],
+        text: "Ab dem vierten Zugriff schnappt die Quarant\xE4ne-Sperre zu. Wer seine 66 Daten nach drei Zugriffen zusammenhat, rutscht durch.",
+        ruleText: "Kein Ghost-Run.",
+        lose: "Die W\xE4chter-Bots verriegeln das Tor mit einem schrillen Alarm.",
+        tip: "Spiel Zero-Day, sobald du 66 Daten in den ersten drei Zugriffen siehst: So entkommst du der Quarant\xE4ne-Sperre, die erst ab Zugriff 4 doppelt absaugt."
+      },
+      perchtenstube: {
+        name: "Masken-Node",
+        at: "im Masken-Node",
+        opp: ["Mimik-KI Lenz", "T\xE4usch-KI Hulda"],
+        text: "Hinter der Spoof-Maske saugt die KI bei Override jeden Zugriff leer \u2013 doppelt bei eigenem Gewinn. Ohne Override ist sie nur ein normaler Proxy. Im Standard-Run keine Daten f\xFCttern; mit sicheren Zugriffen entkommst du im Blind-Run.",
+        ruleText: "Kein Ghost-Run.",
+        lose: "Die Masken-KIs flackern sp\xF6ttisch \xFCber deinen Schirm.",
+        tip: "Im Standard-Run keine Daten in den Zugriff der Spoof-Maske werfen; hast du alle Zugriffe ohne Override sicher, umgehst du sie im Blind-Run."
+      },
+      hexenhaus: {
+        name: "Orakel-Cluster",
+        at: "im Orakel-Cluster",
+        opp: ["Orakel Gret", "Kryptologin Val"],
+        text: "Das Orakel liest jeden Ping. Seine Boot-Sequenz f\xE4hrt erst ab dem dritten Zugriff hoch. Hier gewinnt, wer mit Nix pingt, Overrides aufhebt und Daten mitz\xE4hlt.",
+        ruleText: "Nur Runs mit Override, kein Ghost-Run.",
+        lose: "Orakel Gret kichert durch den Sprachkanal.",
+        tip: "Standard-Run mit Pings: Lock die Boot-Sequenz in Zugriff 1\u20132 heraus, dort ist sie offline. Ab Zugriff 3 durchbricht kein Override mehr das Chrom-Alpha."
+      },
+      hoellentor: {
+        name: "Mainframe Zero",
+        at: "am Mainframe Zero",
+        opp: ["KI \u201ELuzifer-0\u201C", "Subroutine \u201EMutter\u201C"],
+        text: "Mainframe Zero spielt sauber, aber gnadenlos pr\xE4zise. Zwei Spezialprogramme warten im Kern \u2013 gewinnen kannst du nur durch echtes K\xF6nnen.",
+        ruleText: "Voller Knoten bis 24, alle Runs erlaubt.",
+        lose: "Luzifer-0 blinkt ruhig auf. Du darfst neu verbinden.",
+        tip: "Meist Standard-Run, sauber mitz\xE4hlen: Die Hintert\xFCr saugt als Override Daten ab, der Black-ICE-Kern schl\xE4gt ab Zugriff 4 alles f\xFCr doppelte Daten. Fr\xFChe Zugriffe und deine eigenen Module entscheiden."
+      }
+    },
+    routes: {
+      bruecke: "Datenbr\xFCcke",
+      kirchweg: "Archiv-Link",
+      almweg: "Richtfunk",
+      muehlweg: "Miner-Bus",
+      marktweg: "B\xF6rsen-Bus",
+      stadttor: "Zitadellen-Gate",
+      bergpfad: "Uplink-Pfad",
+      furt: "Notleitung",
+      geheimgang: "Wartungstunnel",
+      ring: "Kern-Ring",
+      gassl: "Labor-Gasse",
+      opernring: "Arena-Ring",
+      hinterhof: "Backbone",
+      hofgasse: "Vorstands-Link",
+      bastei: "Glasfaser-Br\xFCcke",
+      esplanade: "K\xFCsten-Trunk",
+      landungssteg: "Dock-Uplink",
+      salzweg: "K\xFChlleitung",
+      seeweg: "Funkstrecke",
+      schlossbruecke: "Plattform-Link",
+      ostufer: "Ost-Kabel",
+      traunstein: "Tiefseekabel",
+      hoehlenweg: "Sperr-Kanal",
+      perchtenweg: "Masken-Link",
+      hexensteig: "Orakel-Bus",
+      moorweg: "Dunkel-Trasse",
+      hoellenweg: "Kern-Leitung",
+      klamm: "ICE-Graben",
+      koehlersteig: "Roh-Leitung"
+    },
+    temper: {
+      treu: "synchron",
+      stur: "autonom",
+      schlitzohr: "Spoofer"
+    },
+    speck: {
+      1: "Not-Akku",
+      2: "Stim-Patch",
+      3: "Cache-Boost"
+    },
+    passages: {
+      1: "Dein Full-Breach macht im Subnetz die Runde. Vance schaltet dir den Wartungstunnel vom Archiv-Knoten zur Konzern-Zitadelle frei.",
+      2: "Dein Blind-Run macht im Kern die Runde. Concierge Leo \xF6ffnet dir die Glasfaser-Br\xFCcke von der Neon-Lounge zum Vorstandsturm.",
+      3: "Dein Gegenspiel macht im Datenmeer die Runde. Kapit\xE4n Anton gibt dir das Tiefseekabel zur Plattform \u201EOrt-0\u201C frei.",
+      4: "Dein sauberer Run ohne Deal und Module spricht sich herum. Eine Roh-Leitung verbindet den Masken-Node direkt mit Mainframe Zero."
+    },
+    lessons: {
+      stiche: {
+        title: "Zugriffe und Daten",
+        goal: "Sichert mit Nix zusammen zuerst 66 Daten.",
+        intro: [
+          "Ihr lauft zu viert, zwei gegen zwei: Du und Nix gegen\xFCber gegen das Gegner-Duo. Jeder erh\xE4lt 5 Karten.",
+          "Jede Karte tr\xE4gt Daten: <b>Alpha 11, Kernel 10, Host 4, Proxy 3, Node 2</b>. Im gesamten Netz liegen 120 Daten.",
+          "Wer er\xF6ffnet, legt eine Karte vor. Alle anderen m\xFCssen denselben Bus bedienen und, wenn m\xF6glich, \xFCberbieten (<b>Zugriffszwang</b>) \u2013 sogar \xFCber den eigenen Partner.",
+          "Fehlt der Bus, musst du <b>Override</b> legen. Override schl\xE4gt jeden anderen Bus. In dieser Lektion ist Puls immer Override.",
+          "Die st\xE4rkste Karte holt den Zugriff samt allen Daten darin. Wer zuerst <b>66 Daten</b> erreicht, gewinnt den Run."
+        ],
+        tips: [
+          "Hat Nix den Zugriff sicher, f\xFCttere ihn mit vielen Daten (Alpha, Kernel).",
+          "Keine hohen Daten verschenken, wenn die Gegenseite den Zugriff holt."
+        ]
+      },
+      melden: {
+        title: "Override und Handshake",
+        goal: "W\xE4hle selbst Override und starte einen Handshake.",
+        intro: [
+          "Die <b>Vorhand</b> (links vom Geber) sieht zuerst drei Karten und w\xE4hlt daraus einen Bus als Override. Passt keiner, startet sie den Blind-Scan: Eine verdeckte Karte bestimmt den Override.",
+          "Host und Proxy desselben Bus bilden einen <b>Handshake</b>: 20 Daten, im Override-Bus 40 Daten.",
+          "Ein Handshake l\xF6st aus, wenn du Host oder Proxy <b>ausspielst</b> und das Gegenst\xFCck h\xE4ltst \u2013 erst ab einem eigenen Zugriff (Vorhand schon im ersten).",
+          "Creds pro Run: 1 Cred, 2 wenn die Gegenseite unter 33 Daten bleibt, 3 wenn sie ohne Zugriff bleibt."
+        ],
+        tips: ["Ein Handshake z\xE4hlt erst, sobald euer Team mindestens einen Zugriff hat."]
+      },
+      bettler: {
+        title: "Der Ghost-Run",
+        goal: "Sag mit einer schwachen Hand Ghost-Run an oder fang einen gegnerischen Ghost-Run ab.",
+        intro: [
+          "Statt Standard-Run kannst du ein h\xF6heres Protokoll <b>ansagen</b>. Der Einstieg ist der <b>Ghost-Run</b>: Du darfst keinen einzigen Zugriff nehmen. Lohn: 4 Creds.",
+          "Im Ghost-Run gibt es keinen Override und dein Partner setzt aus \u2013 du l\xE4ufst allein gegen zwei.",
+          "Stark f\xFCr den Ghost-Run sind kleine Karten (Node, Proxy) ohne Alphas.",
+          "L\xE4uft ein Gegner Ghost-Run, zwingt ihn zum Zugriff: Spielt niedrig an, damit er dr\xFCber muss."
+        ],
+        tips: ["Der Coach berechnet beim Bieten deine exakte Erfolgschance."]
+      },
+      schnapser: {
+        title: "Der Zero-Day",
+        goal: "Erkenne eine starke Hand und sag Zero-Day an.",
+        intro: [
+          "Beim <b>Zero-Day</b> musst du in h\xF6chstens drei Zugriffen 66 Daten holen und dabei jeden Zugriff gewinnen (Handshakes z\xE4hlen mit). Bei 66 ist sofort gewonnen \u2013 auch nach zwei Zugriffen. Lohn: 6 Creds.",
+          "Nur das Team der Vorhand darf Zero-Day ansagen. Dein Partner spielt mit, darf aber keinen Zugriff nehmen \u2013 er liefert dir Daten.",
+          "Gut daf\xFCr sind Override-Alpha, Override-Kernel und ein Handshake-Paar.",
+          "Ein h\xF6herer Run \xFCberbietet einen niedrigeren: Zero-Day schl\xE4gt Ghost-Run."
+        ],
+        tips: ["Drei sichere Zugriffe reichen nur, wenn darin genug Daten stecken."]
+      },
+      gross: {
+        title: "Gro\xDFe Runs und ICE",
+        goal: "Spiel mit allen Ansagen, ICE und Overclock.",
+        intro: [
+          "Bei <b>Blind-Run</b> (9 Creds, ohne Override) und <b>Full-Breach</b> (12, mit Override) musst du alle f\xFCnf Zugriffe holen. <b>Kernel-Flip</b> ist wie Blind-Run, aber der Kernel (10) ist die h\xF6chste und Alpha die niedrigste Karte.",
+          "Noch h\xF6her: Mono-Bus (alle f\xFCnf Karten eines Bus), Root-Takeover (alle f\xFCnf Overrides) und die Counter-Runs f\xFCr das Gegnerteam der Vorhand.",
+          "Glaubst du, der Ansager scheitert, ruf <b>ICE</b>: Die Creds verdoppeln sich. Mit <b>Overclock</b> verdoppelt er noch einmal.",
+          "<b>Trace</b> (Knotenregel): Gegen einen Standard-Run kann ein Gegner schon beim Bieten verdoppeln. Er\xF6ffnet die Vorhand mit Ghost-Run, zwingt ein Trace sie stattdessen ins doppelte Standard-Spiel."
+        ],
+        tips: ["Ein einziger gegnerischer Zugriff bricht jeden Run, der alle f\xFCnf Zugriffe verlangt."]
+      },
+      zeichen: {
+        title: "Pings und Signale",
+        goal: "Koordiniere dich mit Nix \xFCber stille Netz-Signale.",
+        intro: [
+          "Sprachfunk ist am Tisch gesperrt. Partner arbeiten mit <b>Signalen</b>.",
+          "<b>Drop-Signal:</b> Kannst du nicht bedienen und wirfst einen kleinen Proxy oder Node ab, meldest du: Auf diesem Bus bin ich leer.",
+          "<b>Ping</b> (wo erlaubt): Du pingst auf die Karte, die du spielst. Im Standard-Run hei\xDFt das: Auf diesem Bus bin ich stark, du musst ihn nicht decken.",
+          "Im Ghost-Run pingen die zwei J\xE4ger untereinander: Diesen Bus habe ich nicht mehr, spiel ihn nach.",
+          "Alle am Knoten sehen den Ping \u2013 auch die Gegenseite wertet ihn aus."
+        ],
+        tips: ["Nicht jeder erkennt jeden Ping. Nix verbessert seine Trefferquote mit jedem Knoten."]
+      },
+      gegenspiel: {
+        title: "Gegenspiel",
+        goal: "Kontere gegnerische Runs mit ICE, Trace oder Counter-Zero-Day.",
+        intro: [
+          "Im Datenmeer greifen die Gegner offensiv an. Gewonnen wird oft in der Defensive: im <b>Gegenspiel</b>.",
+          "<b>ICE:</b> H\xE4ltst du den gegnerischen Run f\xFCr schwach, verdoppelst du nach dem Bieten die Creds. Der Ansager kann mit <b>Overclock</b> noch einmal verdoppeln.",
+          "<b>Trace:</b> Er\xF6ffnet die gegnerische Vorhand mit Standard-Run, verdoppelst du schon beim Bieten \u2013 stark, wenn du selbst Override-Alpha, Override-Kernel oder einen Handshake h\xE4ltst.",
+          "<b>Counter-Zero-Day:</b> Hast du als Gegner der Vorhand eine dominante Hand, \xFCbernimm selbst: 66 Daten in max. drei Zugriffen, jeden holen (12 Creds).",
+          "Z\xE4hl mit: Wie viele Daten hat die Gegenseite schon, wie viele fehlen noch? Daran h\xE4ngt dein ICE."
+        ],
+        tips: ["ICE lohnt sich mit zwei sicheren Zugriffen auf der Hand.", "Setze Trace nur, wenn auch Nix mithelfen kann."]
+      },
+      zaehlen: {
+        title: "Daten z\xE4hlen",
+        goal: "Z\xE4hl die Daten beider Teams mit: Wie viele fehlen euch noch bis 66?",
+        intro: [
+          "Wer mitz\xE4hlt, wei\xDF in jedem Zugriff, wie viele Daten bis 66 fehlen. In dieser Lektion ist der Z\xE4hler ausgeblendet.",
+          "Z\xE4hl nach jedem Zugriff: <b>Alpha 11, Kernel 10, Host 4, Proxy 3, Node 2</b>. Handshakes z\xE4hlen mit (20, im Override 40), sobald ein Zugriff steht.",
+          "Fehlen nur noch wenige Daten, geh auf Nummer sicher. Fehlen viele, heb Overrides f\xFCr datenreiche Zugriffe auf.",
+          "Z\xE4hlen hilft auch beim Bieten: Bringen deine drei sicheren Zugriffe 66 Daten? Dann sag <b>Zero-Day</b> an.",
+          "Unter dem Scoreboard kannst du den Z\xE4hler jederzeit aufdecken."
+        ],
+        tips: [
+          "Im Netz liegen 120 Daten. Bei 55 fehlen nur noch ein Kernel und ein Node.",
+          "Z\xE4hl auch f\xFCr die Gegenseite: Bei 60 darf kein Alpha mehr durchgehen."
+        ]
+      }
+    },
+    banter: {
+      opp: {
+        derb: {
+          winBig: [
+            "Die Daten geh\xF6ren uns!",
+            "Danke f\xFCrs Paket!",
+            "Sauber abgegriffen.",
+            "L\xE4uft wie geschmiert.",
+            "Langsam wird euer Bandbreiten-Limit eng."
+          ],
+          trumped: ["Override rein, Alpha weg.", "Abgefangen!", "Sch\xF6ne Karte \u2013 war mal deine.", "Pech gehabt, Runner."],
+          loseBig: [
+            "Autsch. Das war teuer.",
+            "Verdammter Glitch.",
+            "Warte ab, das holen wir zur\xFCck.",
+            "Musste das jetzt sein?",
+            "Reines Rauschen, sonst nichts."
+          ],
+          callYou: ["Ein {c}? Zeig erst mal Code.", "Mutige Ansage.", "{c}? Klingt nach Crash.", "Du lehnst dich weit raus."],
+          callOwn: ["{c}! Leitung frei.", "{c}. Augen auf den Schirm.", "Heute l\xE4uft alles glatt: {c}!"],
+          kontraOwn: ["ICE! Das kaufe ich dir nicht ab.", "ICE rein \u2013 mal sehen, ob du durchkommst."],
+          kontraYou: ["Oh, Gegenwehr.", "ICE? Bist du dir da sicher?"],
+          meldOwn: ["Handshake {p}! Leitung steht.", "Und nochmal {p} obendrauf.", "{p} \u2013 sauber gekoppelt!"],
+          meldYou: ["Schon wieder ein Handshake.", "G\xF6nn dir.", "Netter Trick."],
+          spOwn: ["{sp} aktiviert! Damit hast du nicht gerechnet.", "Sag hallo zu {sp}!"],
+          spYou: ["Wo hast du {sp} her?", "{sp}? Das Modul ist doch verboten!"],
+          win: [
+            "Verbindung getrennt. N\xE4chster Run geht auf dich!",
+            "Sauberer Durchgang. Von uns.",
+            "Komm, ich zeig dir das Protokoll nochmal.",
+            "Verdiente Creds."
+          ],
+          lose: ["Gl\xFCck im Rauschen.", "N\xE4chster Knoten geh\xF6rt uns.", "Na gut, sauber gelaufen.", "\xC4rgerlicher Fehler."]
+        },
+        fein: {
+          winBig: ["Besten Dank f\xFCr die Daten.", "Sehr entgegenkommend.", "Das verbuchen wir gern."],
+          trumped: ["Pardon, Override sticht.", "Unangenehm f\xFCr Ihre Planung.", "Wie bedauerlich."],
+          loseBig: ["Eine l\xE4stige St\xF6rung.", "Statistisches Rauschen.", "Wir bewahren Fassung.", "Bemerkenswert."],
+          callYou: ["Ein {c}? Wie ambitioniert.", "Interessant. Ein {c}.", "Ein gewagter Zugriff."],
+          callOwn: ["{c}. Wenn Sie gestatten.", "Ich starte {c}. Routinesache."],
+          kontraOwn: ["ICE. Mit Verlaub.", "ICE. Das Risiko tragen Sie."],
+          kontraYou: ["Wie forsch.", "ICE? Sie \xFCberraschen mich."],
+          meldOwn: ["Handshake: {p}, wenn ich bitten darf.", "Ich kopple {p}. Pr\xE4zise wie immer."],
+          meldYou: ["Nicht ungeschickt.", "Beachtlich."],
+          spOwn: ["Darf ich vorstellen: {sp}.", "{sp} \u2013 Konzernstandard."],
+          spYou: ["{sp}? Unautorisierte Hardware.", "Woher haben Sie {sp}?"],
+          win: ["Eine reine Formsache.", "Vielleicht im n\xE4chsten Zyklus.", "Sie haben sich wacker gehalten."],
+          lose: ["Nun gut. Ein seltener Ausrei\xDFer.", "Respekt. Widerwillig.", "Das landet nicht im Protokoll."]
+        }
+      },
+      quips: {
+        dorf: ["Noch ein Trainings-Run!", "Im Kabelbruch verliert man nicht den Kopf."],
+        muehle: ["Alles sch\xF6n gehasht.", "In der Farm geht kein Byte verloren."],
+        kirche: ["Archiviert.", "Sauber ins Kaltlager gelegt."],
+        markt: ["Verkauft an den Meistbietenden!", "Den Kurs schl\xE4gst du nirgends."],
+        alm: ["Hier oben haben wir Vollausschlag.", "Starkes Signal auf dem Mast!"],
+        schloss: ["In der Zitadelle gewinnt das Haus.", "Der Direktor bedankt sich."],
+        post: ["Willkommen im Relais 9.", "Check-in abgeschlossen!"],
+        kaffee: ["Ein Datenpaket auf Ihre Rechnung.", "Abrechnung, bitte."],
+        brauerei: ["Frisch aus der Synthese!", "Starkes Gemisch, oder?"],
+        oper: ["Applaus im Stream!", "Zugabe in 8K!"],
+        residenz: ["Der Vorstand dankt.", "Wie im Quartalsbericht geplant."],
+        gmunden: ["Willkommen am Dock!", "Frische Brise im Datenmeer."],
+        saline: ["Eiskalt abgek\xFChlt.", "Hier friert jede Leitung ein."],
+        dampfer: ["Volle Schubkraft voraus!", "Alle Drohnen auf Position!"],
+        traunkirchen: ["Signal geortet!", "Das Meer gibt, das Meer schluckt."],
+        seeschloss: ["Plattform Ort-0 meldet Vollzug.", "Protokoll erf\xFCllt."],
+        einkehr: ["Noch ein letzter Backup-Check?", "Pass da drau\xDFen auf dich auf."],
+        krampushoehle: ["Quarant\xE4ne aktiv!", "H\xF6rst du die Riegel einrasten?"],
+        perchtenstube: ["Echte ID oder Spoof?", "Die Maske sieht alles."],
+        hexenhaus: ["Hihihi, Signal gelesen!", "Das Orakel wei\xDF es schon."],
+        hoellentor: ["Ein faires Duell, Runner.", "Deine Daten laufen mir nicht davon."]
+      },
+      ferdl: {
+        treu: {
+          winBig: ["Sauber gelaufen, Partner!", "Genau so!", "Die Daten sind sicher!"],
+          mine: ["Zugriff steht!", "F\xFCr uns, Partner."],
+          trumped: ["Kein Problem, holen wir zur\xFCck.", "Bleib fokussiert."],
+          loseBig: ["Weiter, n\xE4chster Zugriff.", "Das drehen wir noch."],
+          callYou: ["Ich decke dich!", "Das ziehen wir durch."],
+          callMine: ["Vertrau meinem Signal.", "Jetzt z\xE4hlt\u2019s!"],
+          kontraOwn: ["Guter Konter!", "Zeigen wir ihnen unser ICE."],
+          kontraThem: ["Kein Grund zur Panik.", "Ruhig bleiben, das h\xE4lt."],
+          win: ["Perfekt synchron!", "Stark gelaufen, Partner!"],
+          lose: ["N\xE4chster Zyklus geh\xF6rt uns.", "Kopf hoch, Leitung bleibt stabil."]
+        },
+        stur: {
+          winBig: ["Na endlich.", "Hab ich doch berechnet."],
+          mine: ["Siehst du, so geht das.", "Schreib\u2019s dir ins Log."],
+          trumped: ["Ich h\xE4tte anders geroutet.", "Das haben wir jetzt davon.", "Tja."],
+          loseBig: ["Typisch.", "H\xE4tte nicht passieren m\xFCssen."],
+          callYou: ["Wenn du meinst.", "Auf dein Risiko."],
+          callMine: ["Funk mir nicht rein.", "Ich wei\xDF, was ich tue."],
+          kontraOwn: ["Schon wieder ICE \u2026", "Na meinetwegen."],
+          kontraThem: ["Hab ich vorausgesagt.", "Jetzt h\xE4ngt der Prozess."],
+          win: ["War absehbar.", "Haupts\xE4chlich meine Arbeit."],
+          lose: ["H\xE4ttest auf mich h\xF6ren sollen.", "Lag nicht an mir."]
+        },
+        schlitzohr: {
+          winBig: ["Ups, alles weg!", "Das tut weh im Log, oder?", "Besten Dank!"],
+          mine: ["Hehe, sauber weggesnifft.", "\xDCberraschung!", "Guckt mal aufs Scoreboard!"],
+          trumped: ["Autsch, Alpha abgefangen.", "Das war ein teurer Hop."],
+          loseBig: ["G\xF6nnen wir ihnen mal.", "Alles nur Tarnung, klar."],
+          callYou: ["Oh, mutig!", "Das wird ein Spa\xDF."],
+          callMine: ["Jetzt wird\u2019s wild.", "Achtung, Trick-Route!"],
+          kontraOwn: ["ICE, weil\u2019s so sch\xF6n blinkt.", "Jetzt zahlen sie doppelt."],
+          kontraThem: ["ICE? Ach komm.", "Die bluffen nur im Kanal."],
+          win: ["Abkassiert!", "Sch\xF6ne Gr\xFC\xDFe ans Backup!"],
+          lose: ["Na gut, einmal d\xFCrfen sie.", "War quasi ein Geschenk."]
+        }
+      }
+    },
+    names: {
+      you: you3,
+      partner: partner3,
+      defaultSeats: defaultSeats3,
+      teamName: teamName3,
+      punkte: punkte3,
+      stichCount: stichCount3,
+      listOr: listOr3
+    },
+    log: {
+      fixedTrump: ({ suitName: suitName2, lesson }) => lesson ? `In dieser Lektion ist ${suitName2} Override.` : `Knotenregel: ${suitName2} ist Override.`,
+      trumpAuf: ({ name, seat, card: card2, suitName: suitName2 }) => `${subj3(name, seat, "startest", "startet")} Blind-Scan: ${card2} \u2013 ${suitName2} ist Override.`,
+      trumpSet: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "setzt", "setzt")} ${suitName2} als Override.`,
+      bidPass: ({ name }) => `${name}: weiter.`,
+      bidCall: ({ name, contract }) => `${name}: ${contract}.`,
+      spritzerStands: ({ seatName: seatName2, callerName, caller, from }) => `Der Trace von ${seatName2} steht: ${subj3(callerName, caller, "l\xE4ufst", "l\xE4uft")} ${from === "bettler" ? "statt Ghost-Run " : ""}den Standard-Run doppelt (\xD72).`,
+      noKontra: ({ lesson }) => lesson ? "In dieser Lektion gibt es kein ICE." : "Knotenregel: kein ICE.",
+      kontraCall: ({ name, label }) => `${name}: ${label}!`,
+      knock: ({ name, seat, card: card2 }) => `${subj3(name, seat, "pingst", "pingt")} auf ${card2}.`,
+      meld: ({ name, seat, pts, suitName: suitName2 }) => `${subj3(name, seat, "koppelst", "koppelt")} Handshake +${pts} (${suitName2}).`,
+      aiDumpSignal: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "wirfst", "wirft")} ${suitName2} ab, weil der Partner dort stark ist.`,
+      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "erkennst", "erkennt")} den Ping und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`
+    },
+    fx: {
+      dbl: ({ spName, pts }) => `${spName}: Daten verdoppelt (${pts} \u2192 ${pts * 2})`,
+      steal: ({ spName, pts, to, winnerName, winner }) => `${spName}: ${pts} Daten gehen an ${teamAcc3(to)}, obwohl ${subj3(winnerName, winner, "gewinnst", "gewinnt")}`,
+      wild: ({ spName, won }) => won ? `${spName} z\xE4hlt als Override und gewinnt` : `${spName} z\xE4hlt als Override`,
+      blessed: ({ spName }) => `${spName}: kein Override kommt dr\xFCber`,
+      top: ({ spName }) => `${spName} schl\xE4gt den Override`,
+      nil: ({ spName }) => `${spName} gewinnt nie`,
+      max: ({ spName }) => `${spName} ist in diesem Zugriff unschlagbar`
+    },
+    result: {
+      close: ({ team: team2, pts }) => `${teamSubj2(team2, "habt", "haben")} ${pts} Daten und ${team2 === 0 ? "schlie\xDFt" : "schlie\xDFen"} ab`,
+      lastTrick: ({ team: team2 }) => `Keiner hat 66 \u2013 letzter Zugriff an ${teamAcc3(team2)}`,
+      bettlerLost: ({ declName, decl }) => `${subj3(declName, decl, "musst", "muss")} einen Zugriff nehmen \u2013 Ghost-Run verloren`,
+      bettlerWon: ({ declName, decl }) => `${subj3(declName, decl, "bleibst", "bleibt")} unentdeckt \u2013 Ghost-Run gewonnen`,
+      broken: ({ winnerName, winner, contract, declName, decl }) => `${subj3(winnerName, winner, "gewinnst", "gewinnt")} \u2013 ${contract} von ${seatDat3(declName, decl)} gebrochen`,
+      schnapserWon: ({ declName, decl, n, pts, contract }) => {
+        const nach = n === 1 ? "einem Zugriff" : n === 2 ? "zwei Zugriffen" : "drei Zugriffen";
+        return `${subj3(declName, decl, "hast", "hat")} nach ${nach} ${pts} Daten \u2013 ${contract} gewonnen`;
+      },
+      schnapserLost: ({ pts, contract }) => `Nur ${pts} Daten nach drei Zugriffen \u2013 ${contract} verloren`,
+      allWon: ({ declName, decl, contract }) => `${subj3(declName, decl, "holst", "holt")} alle Zugriffe \u2013 ${contract} gewonnen`,
+      format: (outcome, base, mult, points) => `${outcome}: ${punkte3(base)}${mult > 1 ? ` \xD7${mult} = ${punkte3(points)}` : ""}.`
+    },
+    hist: {
+      levelIntro: ({ intro }) => intro,
+      nextLevel: ({ intro, spName }) => `${intro} Im Speicher: ${spName}.`,
+      travel: ({ locName }) => `Du verbindest dich mit ${locName}.`,
+      passage: ({ text }) => text,
+      lessonDone: ({ title }) => `Lektion \u201E${title}\u201C abgeschlossen.`,
+      levelWon: ({ won }) => won,
+      partieWon: ({ at, s0, s1 }) => `Knoten ${at} geknackt ${s0}:${s1}.`,
+      loot: ({ spName, spText }) => `Beute-Modul: ${spName}. ${spText}`,
+      partieLost: ({ at, s0, s1, lose }) => `Run ${at} gescheitert ${s0}:${s1}. ${lose}`,
+      leave: ({ at }) => `Du kappst die Verbindung ${at} vorzeitig.`,
+      pact: ({ at, price, spName }) => price === "pfand" ? `\xDCbertaktungs-Deal ${at}: ${spName} verpf\xE4ndet.` : `\xDCbertaktungs-Deal ${at}: Gegenseite erh\xE4lt ${spName}.`,
+      pactEnd: ({ at, spName }) => `Der Deal ${at} ist beglichen.${spName ? ` ${spName} geh\xF6rt wieder dir.` : ""}`
+    },
+    bonus: {
+      speck: ({ name }) => `${name}: +2 zum Start.`,
+      pact: ({ n }) => `\xDCbertaktungs-Deal: +${n} zum Start.`
+    },
+    idle: {
+      againstOpp: ({ o1, o3 }) => ({
+        stamp: "inaktiv",
+        tip: `wirkt nur f\xFCr ${o1} und ${o3}, und nur gegen Runs, die ihr angesagt habt. Hier eine normale Karte.`
+      }),
+      againstOwn: ({ o1, o3 }) => ({
+        stamp: "inaktiv",
+        tip: `euer Beute-Modul, wirkt nur gegen Runs, die ${o1} oder ${o3} angesagt haben. Hier eine normale Karte.`
+      }),
+      oppOnly: ({ o1, o3 }) => ({
+        stamp: "inaktiv",
+        tip: `Gegner-Modul: wirkt nur, wenn ${o1} oder ${o3} es spielt. Hier eine normale Karte.`
+      }),
+      ownOnly: ({ mate }) => ({
+        stamp: "inaktiv",
+        tip: `euer Beute-Modul: wirkt nur, wenn du oder ${mate} es spielt. Hier eine normale Karte.`
+      })
+    },
+    coach: {
+      explain: {
+        bettlerSelf: () => "Du l\xE4ufst Ghost-Run: Du darfst keinen einzigen Zugriff nehmen. Bleib immer unter der st\xE4rksten Karte.",
+        bettlerOther: ({ declName }) => `${declName} l\xE4uft Ghost-Run. Euer Ziel: einen Zugriff erzwingen. Spielt Busse an, in denen hohe Karten sitzen k\xF6nnten.`,
+        mateDecl: ({ contract, three }) => `Dein Partner l\xE4uft ${contract}. Du darfst keinen Zugriff nehmen${three ? ", aber liefere ihm m\xF6glichst viele Daten" : ""}.`,
+        selfSchnapser: () => "Du l\xE4ufst Zero-Day: Hol jeden Zugriff, bis 66 Daten stehen, sp\xE4testens nach Zugriff 3.",
+        selfAll: ({ contract }) => `Du l\xE4ufst ${contract}: Du musst jeden Zugriff holen.`,
+        defAll: ({ declName, contract }) => `${declName} l\xE4uft ${contract}. Ein einziger Zugriff von euch bricht den Run.`,
+        leadAny: () => "Du er\xF6ffnest: Jede Karte ist erlaubt.",
+        canMeld: ({ cards, pts }) => `Handshake m\xF6glich: Spiel ${cards} aus, dann bringt das Paar ${pts} Daten.`,
+        meldLeadWarn: ({ name, card: card2 }) => `${name} hat mit ${card2} einen Handshake gekoppelt. Das verr\xE4t nicht, ob dahinter noch Alpha oder Kernel sitzen.`,
+        followBeat: ({ suit, cards }) => `${suit} liegt vor. Du musst ${suit} bedienen und, weil du kannst, \xFCberbieten (Zugriffszwang). Erlaubt: ${cards}.`,
+        followAny: ({ suit, winCard }) => `${suit} liegt vor. Du musst ${suit} bedienen. \xDCber ${winCard} kommst du nicht, also darfst du jede ${suit}-Karte legen.`,
+        trumpBeat: ({ led, trump, cards }) => `Du hast kein ${led}, also musst du mit Override (${trump}) \xFCbernehmen. Erlaubt: ${cards}.`,
+        trumpAny: ({ led }) => `Du hast kein ${led}, also musst du Override legen, auch wenn er nicht reicht.`,
+        discardAny: ({ led, hasTrump }) => `Du hast kein ${led}${hasTrump ? " und keinen Override" : ""}: Du darfst jede Karte abwerfen.`,
+        smearDanger: ({ wName, nextName, winCard }) => `${wName} f\xFChrt, aber ${nextName} folgt noch und kann \xFCberbieten. F\xFCttere nur, wenn ${winCard} sicher h\xE4lt.`,
+        smearSafe: ({ wName }) => `${wName} f\xFChrt sicher \u2013 gib ruhig hohe Daten dazu.`,
+        discardSignal: () => "Wirf eine kleine Karte eines Bus ab, auf dem du nichts h\xE4ltst \u2013 das sendet ein Drop-Signal an deinen Partner."
+      },
+      why: {
+        only: () => "Das ist die einzige legale Karte in diesem Zugriff.",
+        meld: ({ pts, isOber }) => `Damit koppelst du ${pts} Daten per Handshake. Die zweite Paarkarte bleibt auf deiner Hand und wird nur gezeigt.${isOber ? " Meist spielt man den Proxy aus, damit der st\xE4rkere Host bleibt." : ""}`,
+        "lead-ace": () => "Ein Alpha ist die st\xE4rkste Karte seines Bus. Sofort ausspielen sichert 11 Daten, solange kein Override dazwischengeht.",
+        "lead-trump-ace": () => "Mit dem Override-Alpha ziehst du gegnerische Overrides heraus und beh\xE4ltst selbst noch einen.",
+        "lead-low": () => "Niedrig anspielen und das Feld lesen. Hohe Karten bleiben in Reserve.",
+        "lead-low-avoid": () => "Eine kleine Karte, aber nicht auf einem Bus, auf dem dein Partner leer oder die Gegenseite stark ist.",
+        "want-signal": ({ suitName: suitName2 }) => `Dein Partner hat auf ${suitName2} gepingt: Er ist dort leer. Spiel den Bus nach.`,
+        "dump-signal": ({ suitName: suitName2 }) => `Dein Partner hat auf ${suitName2} gepingt, er ist dort stark. Du musst den Bus nicht decken und kannst abwerfen.`,
+        schmier: () => "Euer Team holt diesen Zugriff sicher. F\xFCttere hohe Daten, aber keinen Override.",
+        "win-trump": () => "Du kannst nicht bedienen. Mit Override \xFCbernimmst du den Zugriff.",
+        "win-cheap": () => "Damit holst du den Zugriff mit der kleinstm\xF6glichen Karte.",
+        "win-points": () => "Damit holst du den Zugriff sicher mit mehr Daten \u2013 die kleinere Nachbarkarte beh\xE4lt dieselbe Schlagkraft.",
+        "save-trump": () => "\xDCbernehmen w\xFCrde einen hohen Override kosten. F\xFCr so wenige Daten lohnt sich das nicht.",
+        "discard-low": () => "Diesen Zugriff holst du nicht. Gib die kleinste Karte ab, um Daten zu sparen.",
+        "sp-steal": () => "Die Gegenseite holt einen dicken Zugriff. Dein Modul saugt ihr die Daten weg.",
+        "sp-dbl": () => "Euer Team gewinnt diesen Zugriff. Mit deinem Modul z\xE4hlen die Daten doppelt.",
+        "bettler-lead-low": () => "Die kleinste Karte: Fast sicher \xFCbernimmt jemand anderes.",
+        "bettler-under": () => "Die h\xF6chste Karte, die gerade nicht \xFCbernimmt \u2013 so entsorgst du Risiko.",
+        "bettler-forced": () => "Leider musst du \xFCbernehmen. Nimm wenigstens die kleinste Karte.",
+        "bettler-def-lead": () => "Spiel niedrig an. Der Ghost-Runner muss dann h\xF6her bedienen, wenn er den Bus hat.",
+        "bettler-def-low": () => "Bleib tief. Je kleiner eure Karten, desto eher l\xE4uft der Ghost-Runner rein.",
+        "decl-lead-high": () => "Spiel deine st\xE4rkste Karte aus, damit niemand den Zugriff abf\xE4ngt.",
+        "decl-lost": () => "Den Zugriff holst du nicht mehr. Gib die kleinste Karte ab.",
+        "mate-lead-low": () => "Die kleinste Karte, damit du deinem Partner nicht den Zugriff wegnimmst.",
+        "mate-forced": () => "Du musst leider \xFCbernehmen.",
+        "mate-feed": () => "Dein Partner soll den Zugriff holen. Liefere m\xF6glichst viele Daten, ohne ihn zu \xFCberbieten.",
+        "mate-under": () => "Bleib unter deinem Partner, damit er den Zugriff beh\xE4lt.",
+        "def-lead-high": () => "Spiel deine st\xE4rkste Karte. Ein einziger Zugriff von euch bricht den Run.",
+        "def-break": () => "Mit dieser Karte \xFCbernimmst du und brichst den Run."
+      },
+      review: {
+        missedMeld: ({ nr, meld }) => `Zugriff ${nr}: Du h\xE4ttest einen Handshake (${meld}) koppeln k\xF6nnen, indem du Host oder Proxy ausspielst.`,
+        wastedPoints: ({ nr, card: card2, pts }) => `Zugriff ${nr}: ${card2} (${pts} Daten) ging an die Gegenseite. Eine kleinere Karte h\xE4tte gereicht.`,
+        missedSmear: ({ nr }) => `Zugriff ${nr}: Dein Partner hat gewonnen. Mit Alpha oder Kernel dazu h\xE4ttet ihr mehr Daten geholt.`,
+        overkill: ({ nr, cheaper }) => `Zugriff ${nr}: Gewonnen h\xE4tte auch ${cheaper}. Die st\xE4rkere Karte h\xE4tte in Reserve bleiben k\xF6nnen.`
+      }
+    },
+    feedback: {
+      reasons: {
+        "Regel stimmt nicht": "Regel stimmt nicht",
+        "KI spielt komisch": "KI spielt komisch",
+        "Coach / Erkl\xE4rung falsch": "Coach / Erkl\xE4rung falsch",
+        "Fehler / h\xE4ngt": "Fehler / h\xE4ngt",
+        "Idee / Wunsch": "Idee / Wunsch",
+        Sonstiges: "Sonstiges"
+      },
+      where: {
+        map: (locName) => `Auf der Netzkarte (${locName}).`,
+        lesson: (title) => `Lektion \u201E${title}\u201C`,
+        plain: (what) => `${what}.`,
+        bidding: (what) => `${what}, beim Bieten.`,
+        done: (what, c, n) => `${what}, ${c}, Run vorbei nach ${n} Zugriff${n === 1 ? "" : "en"}.`,
+        trick: (what, c, n) => `${what}, ${c}, Zugriff ${n}.`
+      },
+      errNeedComment: "Bitte kurz beschreiben, worum es geht.",
+      errSaveFailed: "Konnte nicht gespeichert werden (Speicher voll oder gesperrt).",
+      sending: "Wird gesendet \u2026",
+      sent: "Danke! Gesendet \u2713",
+      offline: "Gerade offline: gespeichert, wird automatisch nachgeschickt. Danke!"
+    },
+    ui: {
+      header: {
+        locLabel: "Knoten",
+        coach: (on) => "Coach: " + (on ? "an" : "aus"),
+        coachTip: "Erkl\xE4rt Protokolle und gibt Taktik-Tipps",
+        coachLessonTip: "In den Lektionen ist der Coach immer aktiv",
+        ferdl: (temper) => "Nix: " + temper,
+        ferdlTip: "Wie Nix auf Netz-Signale reagiert",
+        melee: (on) => "Clash-FX: " + (on ? "an" : "aus"),
+        banter: (on) => "Funk: " + (on ? "an" : "aus"),
+        banterTip: "Nix und die Gegenseite funken Kommentare",
+        stats: (on) => "Statistik: " + (on ? "an" : "aus"),
+        statsTip: "Sendet nach jedem Run anonym Karten, Ansage und Ergebnis f\xFCr Balance-Vergleiche. Keine pers\xF6nlichen Daten.",
+        reset: "Neuer Run",
+        resetArmed: "Wirklich zur\xFCcksetzen?",
+        fbBtn: "\u2691 Feedback",
+        fbTip: "Fehler oder Idee melden",
+        langLabel: "Sprache",
+        skinLabel: "Skin",
+        skins: { schnapsertal: "Tal", schnapsrunner: "Runner" }
+      },
+      update: {
+        text: "Eine neue Version von Schnapsrunner ist da. Dein Fortschritt bleibt erhalten.",
+        reload: "Neu laden"
+      },
+      rules: {
+        summary: "Protokoll-Regeln dieser Variante",
+        intro: "Taktisches 4-Personen-Stichspiel (2 gegen 2, Regeln identisch zur Standard-Fassung). 20 Karten in 4 Bussen (Puls, Volt, Chrom, Code): Alpha 11, Kernel 10, Host 4, Proxy 3, Node 2.",
+        items: [
+          "<b>Override:</b> Vorhand (links vom Geber) sieht drei Karten und w\xE4hlt daraus einen Bus als Override, oder startet den Blind-Scan: eine der zwei verdeckten Karten bestimmt den Override.",
+          "<b>Zugriffsregeln:</b> Bus bedienen, wenn m\xF6glich \xFCberbieten (auch den eigenen Partner), ohne passenden Bus mit Override \xFCbernehmen.",
+          "<b>Standard-Run (1\u20133 Creds):</b> Das Team mit zuerst 66 Daten schlie\xDFt automatisch ab. 1 Cred, 2 wenn die Gegenseite unter 33 bleibt, 3 wenn sie keinen Zugriff holt. Erreicht niemand 66, geht 1 Cred an den letzten Zugriff.",
+          "<b>Handshake (20/40):</b> Host oder Proxy ausspielen und das Gegenst\xFCck halten (Override 40). Erst nach einem eigenen Zugriff (Vorhand schon im ersten). L\xF6st beim Ausspielen automatisch aus.",
+          "<b>Ansagen:</b> Ghost-Run 4 (0 Zugriffe, Partner setzt aus), Zero-Day 6 (66 Daten in max. 3 Zugriffen, jeden gewinnen), Blind-Run 9 (alle 5 ohne Override), Kernel-Flip 10 (ohne Override, 10 > H > P > N > A), Counter-Zero-Day 12, Full-Breach 12 (alle 5 mit Override), Mono-Bus 18, Counter-Breach 24, Root-Takeover 24. Counter-Runs darf nur das Gegnerteam der Vorhand ansagen. Bei allen 5-Zugriff-Runs und Zero-Day spielt der Partner mit, darf aber keinen Zugriff nehmen.",
+          "<b>Signale:</b> Sprachfunk ist gesperrt. <i>Drop-Signal:</i> Kannst du nicht bedienen und wirfst einen Proxy oder Node ab, meldest du \u201Eauf diesem Bus leer\u201C. <i>Ping</i> (wo erlaubt, max. einmal pro Zugriff): Du pingst auf die gespielte Karte. Im <i>Ghost-Run</i> pingen die J\xE4ger untereinander: \u201EBus leer, nachspielen\u201C. In <i>allen anderen Runs</i> hei\xDFt Ping: \u201EAuf diesem Bus bin ich stark, du kannst ihn abwerfen.\u201C Alle am Knoten sehen den Ping.",
+          "<b>Coach:</b> Oben aktivieren. Erkl\xE4rt legale Z\xFCge, zeigt auf Wunsch Nix\u2019 Zug, sch\xE4tzt Gewinnchancen beim Bieten und gibt nach jedem Run bis zu drei Hinweise.",
+          "<b>Nix:</b> Im Kopf w\xE4hlst du Nix\u2019 Signal-Modus: <i>synchron</i> pingt ehrlich und folgt deinen Signalen, <i>autonom</i> ignoriert Signale, <i>Spoofer</i> folgt Signalen und blufft gelegentlich. Trefferquote h\xE4ngt von der Erfahrung ab; Nix lernt mit jedem Knoten dazu (50 % bis 95 %).",
+          "<b>Trace:</b> Gegen einen Standard-Run (oder Ghost-Run-Er\xF6ffnung der Vorhand) kann ein Gegner beim Bieten sofort verdoppeln (2\u20136 Creds). Ein Ghost-Run kann nicht mehr \xFCberbieten, erst Zero-Day oder h\xF6her. Das Ansager-Team darf noch Overclock rufen.",
+          "<b>ICE / Overclock:</b> verdoppeln jeweils (\xD72 / \xD74).",
+          "<b>Knotenregeln:</b> Jeder Knoten sperrt einzelne Runs oder \xE4ndert Werte und Ping-Freigabe.",
+          "<b>Spezialmodule:</b> Gegner laufen mit ihren Spezialkarten, die im Deck dieselbe Grundkarte ersetzen. Ihr Effekt wirkt nur beim Besitzer-Team (Gegner-Module bei ihnen, erbeutete Module bei dir oder Nix); sonst inaktiv. Schl\xE4gst du einen Knoten, erbeutest du sein Modul f\xFCr k\xFCnftige Runs (ab Sektor 3 max. 2 im Deck-RAM).",
+          "<b>Kompaktmodus:</b> automatischer Abschluss bei 66 Daten; Zwischenknoten bis 10/12/15 Creds, Sektor-Bosse bis 24."
+        ]
+      },
+      fbDlg: {
+        title: "Feedback",
+        reasonLabel: "Worum geht es?",
+        commentLabel: "Was ist passiert?",
+        optional: "(optional)",
+        placeholder: "z. B. \u201ENix hat mein Alpha \xFCberboten, obwohl \u2026\u201C",
+        stateLabel: "Spielstand mitschicken (Karten aller Spieler, Zugriffe, Knoten)",
+        whatSentSummary: "Was wird gesendet?",
+        whatSentText: "Grund, dein Text, auf Wunsch der Spielstand, die Spielversion, deine Einstellungen (Coach, Nix, Clash-FX), Browser und Bildschirmgr\xF6\xDFe sowie letzte Fehlerlogs. Kein Name, keine E-Mail, keine Cookies. Offline wird lokal gepuffert und sp\xE4ter gesendet.",
+        cancel: "Abbrechen",
+        send: "Senden"
+      },
+      trDlg: {
+        ariaLabel: "Zugriffe",
+        close: "Schlie\xDFen"
+      },
+      footer: {
+        imprint: "Impressum",
+        privacy: "Datenschutz"
+      },
+      dom: {
+        houseRulePrefix: "Knotenregel:",
+        tipPrefix: "Taktik:",
+        knockAllowed: "Pings erlaubt.",
+        knockForbidden: "Pings gesperrt.",
+        notAllowed: (list) => `Gesperrt: ${list}.`,
+        partieTo: (target) => `Knoten bis ${target} Creds.`,
+        pairTag: "HS",
+        coachTitle: "Coach"
+      },
+      map: {
+        lessonHeading: "Trainings-Protokoll",
+        lessonProgress: (done, total) => `${done} von ${total} erledigt`,
+        lessonRepeatHint: "W\xE4hl eine Lektion zum Wiederholen oder starte direkt ins Netz.",
+        lessonNewHint: "Neu im Netz? Starte mit Lektion 1 \u2013 wer das Protokoll kennt, kann jede Lektion \xFCberspringen.",
+        lessonGoalLabel: "Ziel:",
+        lessonHandsMeta: (hands) => `(${hands} Runs, Coach aktiv)`,
+        startLesson: "Lektion starten",
+        routeClosed: " (gesperrt)",
+        locHome: "Basis",
+        locBeaten: "geknackt",
+        locTo: (target) => `bis ${target}`,
+        nextLevelIntro: (into) => `Weiter geht es in ${into}. Ein erbeutetes Modul nimmst du mit, die anderen bleiben zur\xFCck.`,
+        carryBtn: (spName) => `${spName} mitnehmen`,
+        wonRestart: (won) => `${won} \u201ENeuer Run\u201C startet von vorn.`,
+        playPractice: "Trainings-Run starten",
+        playRematch: "Revanche an diesem Knoten",
+        travelBtn: "Verbinden",
+        alreadyBeaten: "Schon geknackt, kein Run n\xF6tig.",
+        challengeBtn: "Verbinden und angreifen",
+        challengeHint: (hasSpecial, lose) => `Sieg: Knoten \xFCbernommen${hasSpecial ? " und das Spezialmodul geh\xF6rt dir" : ""}. Niederlage: du bleibst. ${lose}`,
+        noRoute: (fromName) => `Von ${fromName} aus keine offene Leitung dorthin.`,
+        mapAria: (lvName) => `Netzkarte: ${lvName}`,
+        opponentsLabel: "Gegenseite:",
+        oppSpecialPrefix: "Gegner-Modul: ",
+        alreadyLooted: (spName) => `Das Modul ${spName} ist bereits in deinem Speicher.`,
+        yourSpecialsHeading: "Deine Module",
+        lootHint: (mate) => `Alle erbeuteten Module werden in jeden Run gemischt. Ihr Effekt z\xFCndet, wenn du oder ${mate} sie spielt.`,
+        bagHeading: (n, max) => `Deck-RAM (${n} von ${max} Slots)`,
+        bagIn: "In den RAM",
+        bagOut: "Aus dem RAM",
+        bagPacked: "geladen",
+        bagPawned: "im Deal verpf\xE4ndet",
+        pactHeading: "\xDCbertaktungs-Deal",
+        pactOffer: (n) => `Du kannst den Knoten \xFCbertakten: Jeder Run hier startet mit +${n} Creds Vorsprung, bis der Knoten f\xE4llt. So lange gilt auch der Preis. Ein Deal l\xE4sst sich nicht widerrufen.`,
+        pactPfandBtn: (spName) => `${spName} verpf\xE4nden`,
+        pactPfandTip: "Das Modul l\xE4uft hier f\xFCr die Gegenseite und bleibt bis zum Sieg aus deinem Deck-RAM.",
+        pactHoelleBtn: (spName) => `Gegenseite erh\xE4lt ${spName}`,
+        pactActive: (n, price, spName) => `Deal aktiv: +${n} zum Start. Preis: ${price === "pfand" ? `${spName} l\xE4uft f\xFCr die Gegenseite` : `Gegenseite nutzt ${spName}`}.`,
+        bagHint: (max, mate) => `In jeden Run l\xE4dst du h\xF6chstens ${max} Module. W\xE4hle vor dem Angriff, was zum Knoten passt. Effekte z\xFCnden bei dir und ${mate}.`,
+        noLootHint: "Noch keine. Knackst du einen Knoten, erbeutest du das gegnerische Spezialmodul.",
+        backpack: (speck) => `Im Cache: ${speck} (+2 Creds zum Start des n\xE4chsten Runs).`,
+        passageHint: (level) => `Knack die Knoten auf dem Weg zum Sektor-Boss. ${{ 1: "Ein gewonnener Full-Breach", 2: "Ein gewonnener Blind-Run", 3: "Ein gewonnener Trace oder Counter-Zero-Day", 4: "Ein Sieg ganz ohne Deal und ohne eigene Module" }[level] || "Ein besonderer Run"} schaltet eine versteckte Leitung frei.`,
+        diaryHeading: "Netz-Log"
+      },
+      table: {
+        signalsTitle: "Signale",
+        sigKnockBlank: (who2, seat, suit) => `${who2} ${seat === 0 ? "pingst" : "pingt"} auf ${suit}: <b>kein ${suit} mehr, nachspielen</b>`,
+        sigKnockStrong: (who2, seat, suit) => `${who2} ${seat === 0 ? "pingst" : "pingt"} auf ${suit}: <b>stark, Partner muss den Bus nicht halten</b>`,
+        sigDiscard: (who2, seat, suit) => `${who2} ${seat === 0 ? "wirfst" : "wirft"} ${suit} ab: <b>leer auf ${suit}</b>`,
+        pileUsLabel: "Eure Zugriffe",
+        pileUsHtml: "Eure<br>Zugriffe",
+        pileThemLabel: "Gegner",
+        pileAria: (label, n) => `${label}: ${stichCount3(n)}`,
+        pileAriaOpen: (label, n) => `${label}: ${stichCount3(n)} pr\xFCfen`,
+        trickPts: "Daten",
+        ourTricksTitle: "Eure Zugriffe",
+        ourTricksMeta: (n, sum) => `${stichCount3(n)}, ${sum} Daten ohne Handshakes. Eure Zugriffe darfst du jederzeit pr\xFCfen.`,
+        theirTricksTitle: "Zugriffe der Gegenseite",
+        theirTricksMeta: (done) => done ? "Der Run ist vorbei: alle Zugriffe liegen offen." : "Nur ihr erster Zugriff liegt offen, die anderen verschl\xFCsselt.",
+        hiddenTricks: (n) => `dazu ${n} verschl\xFCsselt${n > 1 ? "e Zugriffe" : "er Zugriff"}`,
+        tricksSummary: (ours, theirs) => `Zugriffe: ihr ${ours}, Gegner ${theirs}`,
+        firstOppTrick: "Erster Zugriff der Gegenseite (offen)",
+        meldNow: (suits) => `Handshake bereit: Spiel Host oder Proxy in ${suits} aus.`,
+        meldNotAllowed: (suits) => `Dein Handshake in ${suits} z\xE4hlt in diesem Run nicht.`,
+        meldLater: (suits, hasTrick) => `Handshake in ${suits}: geht beim Ausspielen${hasTrick ? "" : " nach dem ersten eigenen Zugriff"}.`,
+        pickTrumpTip: (suit) => `${suit} als Override setzen`,
+        turnUpTip: "Blind-Scan: diese Karte bestimmt den Override",
+        turnUpAria: "Verdeckte Karte scannen",
+        youSitOut: "Du setzt diesen Run aus.",
+        tagDealer: "Geber",
+        tagForehand: "Vorhand",
+        tagTurn: "aktiv",
+        tagKnock: (suit) => `Ping \xB7 ${suit}`,
+        knockTipBlank: "Bus leer: nachspielen",
+        knockTipStrong: "Stark auf dem Bus: Partner kann abwerfen",
+        callPass: "weiter",
+        sitsOut: "offline",
+        turnedUp: "gescannt:",
+        leadTag: (live, who2) => `${live ? "f\xFChrt" : "gewinnt"}: ${who2}`,
+        whoShortYou: "du",
+        liveSpBanner: (spName, seat, shortName, shortFx) => `\u2605 ${spName} (${seat === 0 ? "du" : shortName}) aktiv: ${shortFx}`,
+        meldBanner: (seat, shortName, pts) => `${seat === 0 ? "Du koppelst" : shortName + " koppelt"} Handshake +${pts}`,
+        meldShows: "zeigt",
+        contractLine: (cName, declName, mult) => `${cName} von ${declName}${mult > 1 ? " \xB7 \xD7" + mult : ""}`,
+        bidLine: (cName, holderName) => `Gebot: ${cName} (${holderName})`,
+        noBidYet: "noch kein Protokoll (Bieten l\xE4uft)",
+        meldSum: (pts) => `(davon ${pts} Handshake)`,
+        lessonSummary: (cur, total, goal) => `Run ${cur} von ${total} \xB7 ${goal}`,
+        rememberLabel: "Merke:",
+        lessonHeading: (nr, title) => `Lektion ${nr}: ${title}`,
+        practiceSuffix: " \xB7 Training",
+        leavePractice: "Trennen",
+        leaveMatch: "Trennen (gilt als verloren)",
+        leavePracticeTip: "Training ohne Folgen abbrechen",
+        leaveMatchTip: "Z\xE4hlt als verlorener Knoten-Run",
+        leavePracticeArmed: "Wirklich trennen?",
+        leaveMatchArmed: (lose) => `Wirklich abbrechen? ${lose || ""}`,
+        oppPrefix: "Gegner: ",
+        ourPrefix: "Euer: ",
+        scoreLesson: "Trainings-Creds",
+        scoreTo: (target) => `Ziel ${target} Creds`,
+        scorePoints: "Creds",
+        scoreCardPts: "Daten",
+        countHidden: "?",
+        countQuestion: "Mitz\xE4hlen: Wie viele Daten habt ihr, wie viele fehlen bis 66? Aufdecken",
+        countReveal: (us, them) => `Ihr habt ${us} Daten, es fehlen ${Math.max(0, 66 - us)}. Gegenseite hat ${them}.`,
+        usTeam: (mate) => `Du & ${mate}`,
+        gameLabel: "Run:",
+        signalExpTip: "Wahrscheinlichkeit, ein Netz-Signal zu bemerken und richtig zu deuten",
+        signalExp: (mate, mPct, oppPct) => `Signal-Erfahrung: ${mate} ${mPct}, Gegner ${oppPct}`,
+        hrFixedTrump: (suit) => `${suit} immer Override`,
+        hrNoKontra: "kein ICE",
+        hrBanned: (cName) => `kein ${cName}`,
+        hrBettlerNoAce: "Ghost-Run nur ohne Alpha",
+        hrBettlerVal: (v) => `Ghost-Run z\xE4hlt ${v}`,
+        hrContractVal: (cName, v) => `${cName} z\xE4hlt ${v}`,
+        hrTo: (target) => `bis ${target}`,
+        hrKnockAllowed: "Pings erlaubt",
+        hrAria: "Knotenregeln",
+        hrHeading: (locName) => `Knoten ${locName}:`,
+        shortContract: (cName, decl, shortName, mult) => `${cName} \xB7 ${decl === 0 ? "du" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
+        shortBid: (cName) => `Gebot: ${cName}`,
+        biddingInProgress: "Bieten l\xE4uft",
+        trumpOpen: "Override: offen",
+        noTrump: "ohne Override",
+        trumpLabel: "Override",
+        skipLessonTip: "Lektion als erledigt abhaken",
+        skipLessonNext: "Verstanden, n\xE4chste Lektion",
+        skipLessonEnd: "Verstanden, Training beenden",
+        spChip: (spName, baseCard, shortFx, isOpp, mate) => `\u2605 ${spName} (${baseCard}): ${shortFx}, aktiv bei ${isOpp ? "Gegenseite" : `dir & ${mate}`}`
+      },
+      actions: {
+        pointsAwarded: (ours, pts) => `${ours ? "Ihr erhaltet" : "Die Gegenseite erh\xE4lt"} ${punkte3(pts)}.`,
+        fbHand: "\u2691 Bug gefunden? Feedback zu diesem Run",
+        reviewHeader: "Run-Analyse:",
+        reviewClean: "Run-Analyse: Sauber gelaufen, kein Fehler erkannt.",
+        lessonDone: "Lektion abgeschlossen!",
+        lessonNextPrompt: (title) => `Weiter mit \u201E${title}\u201C.`,
+        lessonAllDone: "Alle Protokolle sitzen. Auf der Netzkarte warten die n\xE4chsten Knoten.",
+        nextLessonBtn: "N\xE4chste Lektion",
+        backToMap: "Zur Netzkarte",
+        partieWon: "Knoten geknackt!",
+        partieLost: "Run gescheitert.",
+        nextHand: "N\xE4chster Run",
+        trickWonMsg: (name, seat, pts) => `${subj3(name, seat, "gewinnst", "gewinnt")} (${pts} Daten).`,
+        waitPhase: {
+          trump: (name, seat) => `${subj3(name, seat, "w\xE4hlst Override", "w\xE4hlt Override")} \u2026`,
+          bid: (name, seat) => `${subj3(name, seat, "pr\xFCfst Gebote", "pr\xFCft Gebote")} \u2026`,
+          kontra: (name, seat) => `${subj3(name, seat, "pr\xFCfst ICE", "pr\xFCft ICE")} \u2026`,
+          play: (name, seat) => `${subj3(name, seat, "spielst", "spielt")} \u2026`
+        },
+        trumpPrompt: "Du bist Vorhand. Klick auf eine deiner drei Karten f\xFCr ihren Override-Bus \u2013 oder auf eine verdeckte Karte f\xFCr den Blind-Scan.",
+        trumpCoach: [
+          "Override schl\xE4gt jeden anderen Bus. W\xE4hle den Bus mit den meisten oder st\xE4rksten Karten (Alpha, Kernel).",
+          "Passt keiner, starte den Blind-Scan \xFCber eine verdeckte Karte."
+        ],
+        lessonAutoBid: "H\xF6here Protokolle folgen sp\xE4ter. Es l\xE4uft der Standard-Run.",
+        curBid: (cName, holderName) => `Aktuell: <b>${cName}</b> von ${holderName}.`,
+        openBid: "Du er\xF6ffnest. Standard-Run oder h\xF6her?",
+        spritzerTipBettler: "Vorhand muss statt Ghost-Run den Standard-Run doppelt spielen (2\u20136 Creds). Ein Ghost-Run kann das nicht mehr \xFCberbieten.",
+        spritzerTipNormal: "Verdoppelt den Standard-Run der Gegenseite (2\u20136 Creds). Ein Ghost-Run kann nicht mehr \xFCberbieten.",
+        blockedNoNormalTip: "Trace geht nur direkt gegen die Er\xF6ffnung der Vorhand (Standard-Run oder Ghost-Run). Hier wurde schon h\xF6her geboten.",
+        blockedNoNormalSub: "(nur gegen Vorhand)",
+        blockedHouseRuleTip: "Knotenregel",
+        blockedAceSub: "(nur ohne Alpha)",
+        blockedBannedSub: (at) => `(${at} gesperrt)`,
+        passBtn: "Weiter",
+        coachCalcBids: "Berechne Erfolgschancen \u2026",
+        coachBidRow: (cName, pct, goal) => `<div><b>${cName}</b>: ${pct} % Chance. <span class="muted">${goal}</span></div>`,
+        coachBidLow: (names) => `<div class="muted">Geringe Chance (unter 30 %): ${names}.</div>`,
+        coachBidRule: "Faustregel: Ein h\xF6heres Protokoll lohnt sich ab ca. 60 % Chance. Sonst lieber \u201EWeiter\u201C.",
+        kontraAsk: (declName, cName) => `${declName} l\xE4uft ${cName}. ICE aktivieren?`,
+        reAfterSpritz: "Die Gegenseite hat einen Trace gesetzt. Overclock?",
+        reAfterKontra: "Die Gegenseite setzt ICE. Overclock?",
+        noBtn: "Nein",
+        coachKontra: (pct) => `ICE verdoppelt die Creds. Erfolgschance des Ansagers ca. ${pct} %. ICE lohnt sich unter 30 %.`,
+        coachRe: (pct) => `Overclock verdoppelt erneut. Eure Erfolgschance liegt bei ca. ${pct} %. Lohnt sich ab ca. 80 %.`,
+        knockMeanBlank: "Signal: Auf diesem Bus leer \u2013 bitte nachspielen.",
+        knockMeanStrong: "Signal: Auf diesem Bus stark \u2013 Partner kann abwerfen.",
+        knockArmed: "Ping scharf: Karte w\xE4hlen (nochmal klicken = abbrechen)",
+        knockIdle: "Ping auf n\xE4chste Karte",
+        yourTurnLead: "Du bist am Zug. Du er\xF6ffnest.",
+        yourTurnFollow: (leaderLabel, isOurs) => `Du bist am Zug. Es f\xFChrt ${leaderLabel} (${isOurs ? "euer Team" : "Gegenseite"}).`,
+        partnerLeader: (mate) => `dein Partner ${mate}`,
+        tipLine: (card2, why) => `Tipp: <b>${card2}</b>. ${why}`,
+        tipBtn: "Was w\xFCrde Nix spielen?"
+      }
+    }
+  };
+
+  // src/themes/schnapsrunner/en.js
+  var you4 = "You";
+  var partner4 = "Nix";
+  var defaultSeats4 = ["You", "West", "Partner", "East"];
+  var teamName4 = (t2) => t2 === 0 ? "You" : "The opposition";
+  var subj4 = (name, s, youVerb, heVerb) => `${name} ${s === 0 ? youVerb : heVerb}`;
+  var seatDat4 = (name, s) => s === 0 ? "you" : name;
+  var teamAcc4 = (t2) => t2 === 0 ? "you" : "the opposition";
+  var punkte4 = (n) => `${n} cred${n === 1 ? "" : "s"}`;
+  var stichCount4 = (n) => `${n} breach${n === 1 ? "" : "es"}`;
+  var listOr4 = (items) => items.length <= 1 ? items.join("") : items.slice(0, -1).join(", ") + " or " + items[items.length - 1];
+  var en_default2 = {
+    meta: {
+      title: "Schnapsrunner",
+      description: "Cyberpunk tactical trick-taking card game with a 4-sector campaign"
+    },
+    cards: {
+      suits: ["Pulse", "Volt", "Chrome", "Code"],
+      ranks: ["Alpha", "Kernel", "Host", "Proxy", "Node"],
+      short: ["A", "10", "H", "P", "N"],
+      cardName: (suit, rank, spName) => spName ? `${spName} (${suit} ${rank})` : `${suit} ${rank}`
+    },
+    contracts: {
+      names: {
+        normal: "Standard Run",
+        spritzer: "Trace",
+        bettler: "Ghost Run",
+        schnapser: "Zero-Day",
+        gang: "Blind Run",
+        zehnergang: "Kernel Flip",
+        kschnapser: "Counter Zero-Day",
+        bauern: "Full Breach",
+        farbengang: "Mono Bus",
+        kbauern: "Counter Breach",
+        herren: "Root Takeover"
+      },
+      goals: {
+        normal: "Be the first team to secure 66 data with your partner.",
+        spritzer: "Double the opponents\u2019 Standard Run right during bidding (also against a forehand Ghost Run): you bet they won\u2019t hit 66.",
+        bettler: "Run solo and do not take a single breach.",
+        schnapser: "Reach 66 data within the first three breaches while winning every breach. Won immediately at 66.",
+        gang: "Win all five breaches with no Override bus.",
+        zehnergang: "Win all five breaches with no Override; Kernel (10) is highest and Alpha is lowest.",
+        kschnapser: "Like Zero-Day, but called by the team opposing forehand.",
+        bauern: "Win all five breaches with Override.",
+        farbengang: "Win all five breaches holding all five cards of one bus.",
+        kbauern: "Win all five breaches with Override, called by the team opposing forehand.",
+        herren: "Win all five breaches holding all five Override cards."
+      },
+      kontra: {
+        spritzer: "Trace",
+        kontra: "ICE",
+        re: "Overclock"
+      }
+    },
+    specials: {
+      muehlstein: {
+        name: "Data Siphon",
+        short: "siphons data",
+        text: "Volt Node. When played by its owning team, they always siphon the breach\u2019s data, no matter who wins it."
+      },
+      weihwasser: {
+        name: "Timebomb Worm",
+        short: "breach 4+: beats Override \xD72",
+        text: "Pulse Kernel. From breach 4 onward it beats everything except the Override Alpha in Override runs; its team siphons the data, doubled if they also win. A Zero-Day ends after three breaches."
+      },
+      klingelbeutel: {
+        name: "Late Skimmer",
+        short: "breach 4+: siphons data",
+        text: "Volt Proxy. From breach 4 onward, when played by its owning team, they siphon the breach\u2019s data regardless of who wins."
+      },
+      kuhglocke: {
+        name: "Honeypot",
+        short: "vs. callers: data \xD72",
+        text: "Volt Host. Triggers only against runs declared by the other team: siphons the breach\u2019s data, doubled if its team also wins. Ordinary card in its own run."
+      },
+      enzian: {
+        name: "Early Jammer",
+        short: "breaches 1\u20133: beats Override",
+        text: "Chrome Node, counts as Override. Beats everything except the Override Alpha in the first three breaches, then becomes the lowest Override. Shuts down rushed sweeps."
+      },
+      siegelring: {
+        name: "Cipher Lock",
+        short: "Override-proof",
+        text: "Code Kernel. While it leads the breach, no Override can break it\u2014only the Code Alpha."
+      },
+      zepter: {
+        name: "Amplifier",
+        short: "data \xD72",
+        text: "Chrome Host. When its team wins the breach it is played in, that breach\u2019s data counts double."
+      },
+      wappen: {
+        name: "Corp Rootkit",
+        short: "beats Override",
+        text: "Pulse Alpha. Beats every card except the Override Alpha in Override runs. Ordinary Alpha without Override."
+      },
+      melange: {
+        name: "Surge Coil",
+        short: "w/ Override: top \xD72",
+        text: "Volt Alpha. With Override it beats everything except the Override Alpha and doubles data. Without Override it never wins."
+      },
+      masskrug: {
+        name: "Packet Sniffer",
+        short: "w/ Override: siphons data",
+        text: "Code Host. In Override runs, its owning team siphons the breach\u2019s data no matter who wins."
+      },
+      primadonna: {
+        name: "Holo Decoy",
+        short: "w/ Override: top \xD72",
+        text: "Pulse Host. With Override it beats everything except the Override Alpha and doubles data. Ordinary Host in Kernel Flip and without Override."
+      },
+      krone: {
+        name: "Master Key",
+        short: "Override-proof, \xD72",
+        text: "Code Alpha. With Override, no Override beats it and winning the breach doubles its data."
+      },
+      faecher: {
+        name: "Mirror Shield",
+        short: "Override-proof, siphons",
+        text: "Chrome Kernel. While it leads, no Override can break it (only Chrome Alpha), and its team always siphons the breach\u2019s data."
+      },
+      salzpfanne: {
+        name: "Cryo Trap",
+        short: "vs. callers: Override, siphons",
+        text: "Code Node. Triggers only against runs declared by the other team: counts as the lowest Override and siphons the breach\u2019s data. Ordinary Node in its own run."
+      },
+      dampfkessel: {
+        name: "Feedback Loop",
+        short: "vs. callers: data \xD72",
+        text: "Chrome Proxy. Triggers only against runs declared by the other team: winning the breach doubles its data."
+      },
+      fischerkanzel: {
+        name: "Late Sweep",
+        short: "breach 4+: beats Override \xD72",
+        text: "Pulse Node. From breach 4 onward it beats everything except the Override Alpha and doubles data on a win. A Zero-Day ends after three breaches."
+      },
+      doppeladler: {
+        name: "Twin Firewall",
+        short: "vs. callers: proof \xD72",
+        text: "Volt Kernel. Triggers only against runs declared by the other team: Override-proof (only Volt Alpha beats it) and data \xD72 on a win."
+      },
+      jagdhorn: {
+        name: "Hunter Drone",
+        short: "vs. callers: siphons data",
+        text: "Code Proxy. Triggers only against runs declared by the other team: its team always siphons the breach\u2019s data."
+      },
+      rute: {
+        name: "Lockdown Gate",
+        short: "breach 4+: data \xD72",
+        text: "Volt Node. From breach 4 onward, its team siphons the breach\u2019s data doubled. Hit 66 in three breaches to slip past it."
+      },
+      larve: {
+        name: "Spoof Mask",
+        short: "w/ Override: siphons (\xD72)",
+        text: "Pulse Proxy. With Override, its team siphons the breach\u2019s data\u2014doubled if they also win. Ordinary Proxy without Override."
+      },
+      besen: {
+        name: "Cold Boot",
+        short: "B1\u20132 offline, then proof \xD72",
+        text: "Chrome Alpha. Offline in breaches 1\u20132 (never wins). From breach 3 onward it is Override-proof and doubles data on a win. Bait it out early."
+      },
+      pferdefuss: {
+        name: "Backdoor",
+        short: "Override, siphons data",
+        text: "Chrome Node, counts as the lowest Override. When played by its owning team, they always siphon the breach\u2019s data."
+      },
+      hoellenfeuer: {
+        name: "Black ICE Core",
+        short: "breach 4+ unbeatable \xD72",
+        text: "Pulse Kernel. From breach 4 onward it beats every card on the grid and doubles the breach\u2019s data."
+      },
+      schwefel: {
+        name: "Pact Malware",
+        short: "siphons data",
+        text: "Volt Host, price of an Overclock Deal. When played by its owning team, they always siphon the breach\u2019s data."
+      }
+    },
+    levels: {
+      1: {
+        name: "The Fringe Grid",
+        into: "the Fringe Grid",
+        intro: "You are staged at Safehouse Dead-Drop. Goal: crack the Corp Citadel at the edge of the grid.",
+        title: "Phantom of the Fringe",
+        won: "You crack the Corp Citadel. You are the Phantom of the Fringe!"
+      },
+      2: {
+        name: "Metro Core",
+        into: "the Metro Core",
+        intro: "Past the Citadel, high-speed trunks lead into Metro Core. You book a berth at Pod Hotel Relay 9. Goal: outplay the CEO in the Executive Spire.",
+        title: "Core Breaker",
+        won: "You outplay the CEO in the Executive Spire. You are a Core Breaker!"
+      },
+      3: {
+        name: "Subsea Ring",
+        into: "the Subsea Ring",
+        intro: "A data ferry carries you out to the offshore Subsea Ring. Security teams bid aggressively here\u2014victory comes from counter-play. Goal: take Rig Ort-0.",
+        title: "Counter-ICE Architect",
+        won: "You seize Rig Ort-0. You are a Counter-ICE Architect!"
+      },
+      4: {
+        name: "Darknet Trench",
+        into: "the Darknet Trench",
+        intro: "Beyond the subsea cables the grid drops into the Darknet Trench. At Last Proxy they whisper of Mainframe Zero, playing for entire identities. Goal: break Mainframe Zero.",
+        title: "Breaker of Mainframe Zero",
+        won: "You break Mainframe Zero on pure skill. You are the Breaker of Mainframe Zero!"
+      }
+    },
+    locs: {
+      dorf: {
+        name: "Safehouse Dead-Drop",
+        at: "at Safehouse Dead-Drop",
+        opp: ["Flick", "Tessa"],
+        text: "Your base on the fringe. Run zero-risk practice matches here to learn every protocol.",
+        ruleText: "Pings are allowed at the safehouse.",
+        lose: ""
+      },
+      muehle: {
+        name: "Mining Rig",
+        at: "at the Mining Rig",
+        opp: ["Miner Knox", "Miner Sora"],
+        text: "The miners waste no cycle: their Data Siphon drains points straight out of your breach. Sweep every breach and data stops mattering.",
+        ruleText: "Blind Run pays 12 here. No Ghost Runs on the rig.",
+        lose: "Knox grins and cranks the cooling fans higher.",
+        tip: "Call Blind Run (pays 12 = full node): only breaches count, so Data Siphon steals nothing. In Standard Run, holding a Volt Node denies it to Knox."
+      },
+      kirche: {
+        name: "Cold Archive",
+        at: "at the Cold Archive",
+        opp: ["Archivist Vance", "Operator Lin"],
+        text: "Quiet server aisles, strict protocol. No Ghost Runs inside\u2014Vance and Lin save their payloads for the endgame.",
+        ruleText: "No ICE and no Trace in the archive.",
+        lose: "Vance logs your defeat across the entire fringe.",
+        tip: "Call Zero-Day: it ends after three breaches before Timebomb Worm and Late Skimmer activate on breach 4. In Standard Run, bank data early."
+      },
+      markt: {
+        name: "Black Exchange",
+        at: "at the Black Exchange",
+        opp: ["Broker Krane", "Broker Milo"],
+        text: "The brokers bid hard and love Ghost Runs. Attack yourself and their Honeypot snaps shut; let them bid and punish with ICE.",
+        ruleText: "Ghost Run pays 8. Brokers bid aggressively.",
+        lose: "The brokers transfer your creds with a grin.",
+        tip: "Let the brokers bid and fire ICE: Honeypot only triggers against runs you declare. Ghost Run pays 8 and shines with a low hand."
+      },
+      alm: {
+        name: "North Relay",
+        at: "at North Relay",
+        opp: ["Tech Ivo", "Tech Maja"],
+        text: "High on the tower only Override runs are live. Rush the first three breaches and Early Jammer shuts you down.",
+        ruleText: "Pulse is always Override.",
+        lose: "Maja tosses you a Backup Cell out of pity: your next run starts 2 creds ahead.",
+        tip: "Stick to Standard Run and stay patient: Early Jammer beats everything except Pulse Alpha in breaches 1\u20133. Hold strong Overrides for the finish."
+      },
+      schloss: {
+        name: "Corp Citadel",
+        at: "at the Corp Citadel",
+        opp: ["Director Valerius", "Aide Vera"],
+        text: "Crack the Citadel to own the Fringe Grid. The Director defends with three custom modules.",
+        ruleText: "Full node to 24 creds.",
+        lose: "The Director smiles coldly. Try again.",
+        tip: "Ghost Run sidesteps Corp Rootkit, Cipher Lock and Amplifier completely. In Standard Run bring looted modules and the Override Alpha against Corp Rootkit."
+      },
+      post: {
+        name: "Pod Hotel Relay 9",
+        at: "at Pod Hotel Relay 9",
+        opp: ["Clerk Karl", "Hostess Ava"],
+        text: "Your hideout in Metro Core. Practice here with zero stakes.",
+        ruleText: "Pings are allowed in the lobby.",
+        lose: ""
+      },
+      kaffee: {
+        name: "Neon Lounge",
+        at: "at the Neon Lounge",
+        opp: ["Concierge Leo", "Broker Eve"],
+        text: "Down here they prefer clean runs with no Override. Turn Override on and Surge Coil fries the table.",
+        ruleText: "Blind Run pays 12 here.",
+        lose: "Leo slips you a Stim Patch out of pity: your next run starts 2 creds ahead.",
+        tip: "Call Blind Run (pays 12 = full node): without Override, Surge Coil never wins. In Override runs it scores double data."
+      },
+      brauerei: {
+        name: "Synth Lab",
+        at: "at the Synth Lab",
+        opp: ["Chemist Vic", "Doctor Kat"],
+        text: "Only Override protocols run in the lab\u2014no Ghost Runs. Count data and Packet Sniffer drains it away.",
+        ruleText: "Override runs only.",
+        lose: "Vic pours you a chilled synth-tonic for consolation.",
+        tip: "Call Full Breach with dominant Overrides: data points do not matter, leaving Packet Sniffer useless. In Standard Run, avoid feeding heavy data into its breach."
+      },
+      oper: {
+        name: "Holo Arena",
+        at: "at the Holo Arena",
+        opp: ["Star Amadeo", "Diva Nova"],
+        text: "On stage Holo Decoy crushes Override runs for double data. Without Override or in Kernel Flip its projection glitches.",
+        ruleText: "Kernel Flip pays 15 here. No Ghost Runs in the arena.",
+        lose: "Diva Nova streams your crash citywide.",
+        tip: "Call Kernel Flip (pays 15 = full node) or Blind Run: without Override, Holo Decoy is just a plain Pulse Host. In Override runs it doubles its breaches."
+      },
+      residenz: {
+        name: "Executive Spire",
+        at: "at the Executive Spire",
+        opp: ["CEO Theodora", "Counsel Pike"],
+        text: "The CEO deploys two elite modules: both are Override-proof, Master Key doubles data and Mirror Shield siphons it. You need strong modules of your own.",
+        ruleText: "Full node to 24, no Ghost Run.",
+        lose: "The CEO nods politely. You may retry.",
+        tip: "Mostly Standard Run backed by looted modules: Master Key and Mirror Shield cannot be trumped by Override; follow Code and Chrome high and never feed Mirror Shield."
+      },
+      gmunden: {
+        name: "Harbor Terminal",
+        at: "at Harbor Terminal",
+        opp: ["Dock Admin Xaver", "Dispatcher Bea"],
+        text: "Your uplink at the edge of the Subsea Ring. Drill counter-play here with no risk.",
+        ruleText: "Pings are allowed at the terminal.",
+        lose: ""
+      },
+      saline: {
+        name: "Offshore Cooler",
+        at: "at the Offshore Cooler",
+        opp: ["Cryo Lead Gero", "Tech Lo"],
+        text: "Between the cryo tanks, Cryo Trap freezes any run you call yourself. Only someone dodging every breach shrugs it off.",
+        ruleText: "No Blind Run, Kernel Flip or Mono Bus.",
+        lose: "Gero cranks the coolant and laughs.",
+        tip: "Call Ghost Run or let them bid: Cryo Trap only fires against your own contracts and is completely harmless in a Ghost Run (no Override, no data)."
+      },
+      dampfer: {
+        name: "Drone Ship Gisela-IX",
+        at: "aboard Gisela-IX",
+        opp: ["Captain Anton", "Purser Fan"],
+        text: "Standard Runs only on deck. Bid yourself and Feedback Loop spikes\u2014catch a weak enemy run and drop a Trace.",
+        ruleText: "Standard Run and Trace only.",
+        lose: "Fan hands you a Cache Boost out of sympathy: your next run starts 2 creds ahead.",
+        tip: "Standard Run only here: let the opponents bid and fire Trace when their hand looks thin. Feedback Loop only doubles against your own calls."
+      },
+      traunkirchen: {
+        name: "Listening Buoy",
+        at: "at the Listening Buoy",
+        opp: ["Spotter Hans", "Analyst Len"],
+        text: "Speed decides on the buoy: from breach 4 onward Late Sweep owns the grid. Three breaches to 66 win\u2014but only via Counter Zero-Day.",
+        ruleText: "No Ghost Run, Zero-Day or Full Breach. Counter Zero-Day is allowed.",
+        lose: "Len shakes her head: too slow.",
+        tip: "Call Counter Zero-Day when opposing forehand with 66 data in three breaches: the run finishes before Late Sweep activates on breach 4."
+      },
+      seeschloss: {
+        name: "Rig Ort-0",
+        at: "on Rig Ort-0",
+        opp: ["Commander Salvator", "Officer Jo"],
+        text: "Command platform of the Subsea Ring. Both enemy modules stay dormant unless you declare. Let the Commander bid and counter.",
+        ruleText: "Full node to 24, no Ghost Run.",
+        lose: "Commander Salvator waves you off. Try again.",
+        tip: "Let the Commander bid and counter with ICE: Twin Firewall and Hunter Drone stay idle in his own runs and only punish your calls."
+      },
+      einkehr: {
+        name: "Last Proxy",
+        at: "at Last Proxy",
+        opp: ["Sysop Seb", "Operator Afra"],
+        text: "The final safe hop before Mainframe Zero. Practice here with no stakes.",
+        ruleText: "Pings are allowed at the proxy.",
+        lose: ""
+      },
+      krampushoehle: {
+        name: "Quarantine Vault",
+        at: "in the Quarantine Vault",
+        opp: ["Sentinel R-01", "Sentinel G-02"],
+        text: "From breach 4 onward Lockdown Gate slams shut. Secure 66 data in three breaches and you slip past.",
+        ruleText: "No Ghost Run.",
+        lose: "The sentinels slam the blast doors with a shrill alarm.",
+        tip: "Call Zero-Day whenever 66 data lines up in the first three breaches: you dodge Lockdown Gate, which doubles stolen data from breach 4 onward."
+      },
+      perchtenstube: {
+        name: "Spoof Node",
+        at: "at the Spoof Node",
+        opp: ["Mimic AI Lenz", "Decoy AI Hulda"],
+        text: "Behind Spoof Mask the AI siphons every Override breach\u2014doubled on a win. Without Override it is just a plain Proxy. Do not feed it in Standard Run; sweep safely with Blind Run.",
+        ruleText: "No Ghost Run.",
+        lose: "The mimic AIs flicker mockingly across your HUD.",
+        tip: "In Standard Run never feed data into Spoof Mask\u2019s breach; with five locked-in breaches without Override, bypass it with Blind Run."
+      },
+      hexenhaus: {
+        name: "Oracle Cluster",
+        at: "at the Oracle Cluster",
+        opp: ["Oracle Gret", "Cryptographer Val"],
+        text: "The cluster decodes every ping. Cold Boot stays offline until breach 3. Win by pinging with Nix, saving Overrides and counting data.",
+        ruleText: "Override runs only, no Ghost Run.",
+        lose: "Oracle Gret laughs over the open channel.",
+        tip: "Standard Run with pings: flush Cold Boot in breaches 1\u20132 while it is offline. From breach 3 onward no Override beats that Chrome Alpha."
+      },
+      hoellentor: {
+        name: "Mainframe Zero",
+        at: "at Mainframe Zero",
+        opp: ["AI Lucifer-0", "Subroutine Mother"],
+        text: "Mainframe Zero plays clean and lethal. Only two modules guard the core\u2014victory comes down to pure skill.",
+        ruleText: "Full node to 24, all protocols allowed.",
+        lose: "Lucifer-0 blinks calmly. Reconnect anytime.",
+        tip: "Mostly Standard Run with sharp counting: Backdoor acts as Override and siphons data, while Black ICE Core beats everything for \xD72 from breach 4 onward. Early breaches and your own modules decide."
+      }
+    },
+    routes: {
+      bruecke: "Data Bridge",
+      kirchweg: "Archive Link",
+      almweg: "Relay Beam",
+      muehlweg: "Miner Bus",
+      marktweg: "Trade Bus",
+      stadttor: "Citadel Gate",
+      bergpfad: "Uplink Path",
+      furt: "Aux Line",
+      geheimgang: "Service Conduit",
+      ring: "Core Ring",
+      gassl: "Lab Alley",
+      opernring: "Arena Loop",
+      hinterhof: "Backbone",
+      hofgasse: "Exec Link",
+      bastei: "Fiber Skybridge",
+      esplanade: "Coast Trunk",
+      landungssteg: "Dock Uplink",
+      salzweg: "Cryo Pipe",
+      seeweg: "Wave Link",
+      schlossbruecke: "Rig Bridge",
+      ostufer: "East Cable",
+      traunstein: "Subsea Trunk",
+      hoehlenweg: "Vault Channel",
+      perchtenweg: "Spoof Link",
+      hexensteig: "Oracle Bus",
+      moorweg: "Dark Trunk",
+      hoellenweg: "Core Feed",
+      klamm: "ICE Trench",
+      koehlersteig: "Bare-Metal Line"
+    },
+    temper: {
+      treu: "synced",
+      stur: "rogue",
+      schlitzohr: "spoofer"
+    },
+    speck: {
+      1: "Backup Cell",
+      2: "Stim Patch",
+      3: "Cache Boost"
+    },
+    passages: {
+      1: "Word of your Full Breach spreads across the Fringe. Vance unlocks the Service Conduit from Cold Archive to Corp Citadel.",
+      2: "Word of your Blind Run spreads across Metro Core. Concierge Leo opens the Fiber Skybridge from Neon Lounge to Executive Spire.",
+      3: "Word of your counter-play spreads across the Ring. Captain Anton unlocks the Subsea Trunk to Rig Ort-0.",
+      4: "Word of your clean run without deals or modules spreads. A Bare-Metal Line now links Spoof Node straight to Mainframe Zero."
+    },
+    lessons: {
+      stiche: {
+        title: "Breaches & Data",
+        goal: "Be the first team to secure 66 data with Nix.",
+        intro: [
+          "Four runners, two versus two: you and Nix sit across from the opposing pair. Everyone gets 5 cards.",
+          "Every card carries data: <b>Alpha 11, Kernel 10, Host 4, Proxy 3, Node 2</b>. The grid holds 120 data in total.",
+          "The leader opens a bus. Everyone else must follow the same bus and beat the current high card if able (<b>forced over-breach</b>)\u2014even beating your own partner.",
+          "If you are out of that bus, you must play <b>Override</b>. Override beats any other bus. In this lesson Pulse is always Override.",
+          "The strongest card wins the breach and all data in it. First team to <b>66 data</b> wins the run."
+        ],
+        tips: [
+          "When Nix has the breach locked down, feed him high data (Alpha, Kernel).",
+          "Avoid throwing heavy data into a breach the opposition is winning."
+        ]
+      },
+      melden: {
+        title: "Override & Handshake",
+        goal: "Pick Override yourself and trigger a Handshake.",
+        intro: [
+          "<b>Forehand</b> (left of the dealer) sees three cards first and picks one bus as Override\u2014or runs a Blind Scan by flipping one of the two hidden cards.",
+          "Host and Proxy of the same bus form a <b>Handshake</b>: 20 data, or 40 data in the Override bus.",
+          "Trigger a Handshake by <b>leading</b> Host or Proxy while holding its match\u2014once your team already has a breach (forehand may do it on breach 1).",
+          "Creds per run: 1 cred, 2 if the opposition stays under 33 data, 3 if they take zero breaches."
+        ],
+        tips: ["A Handshake only counts once your team wins at least one breach."]
+      },
+      bettler: {
+        title: "The Ghost Run",
+        goal: "Call Ghost Run with a weak hand, or force an enemy Ghost Runner to take a breach.",
+        intro: [
+          "Instead of Standard Run you can <b>bid</b> a higher protocol. First up is <b>Ghost Run</b>: take zero breaches for 4 creds.",
+          "Ghost Run has no Override and your partner goes offline\u2014you run solo against two.",
+          "Low cards (Node, Proxy) and no Alphas make a strong Ghost Run.",
+          "Against an enemy Ghost Run, lead low to force them over your card."
+        ],
+        tips: ["Coach computes your win odds live during bidding."]
+      },
+      schnapser: {
+        title: "Zero-Day",
+        goal: "Spot a dominant hand and call Zero-Day.",
+        intro: [
+          "In <b>Zero-Day</b> you must reach 66 data within the first three breaches while winning every single breach (Handshakes count). Hit 66 and you win immediately\u2014even after two breaches. Pays 6 creds.",
+          "Only forehand\u2019s team may call Zero-Day. Your partner plays along but must never win a breach\u2014they feed you data.",
+          "Override Alpha, Override Kernel and a Handshake pair fuel great Zero-Days.",
+          "Higher bids outrank lower ones: Zero-Day beats Ghost Run."
+        ],
+        tips: ["Three guaranteed breaches are not enough if they do not add up to 66 data."]
+      },
+      gross: {
+        title: "High Runs & ICE",
+        goal: "Play with all protocols, ICE and Overclock.",
+        intro: [
+          "<b>Blind Run</b> (9 creds, no Override) and <b>Full Breach</b> (12, with Override) require all five breaches. <b>Kernel Flip</b> is like Blind Run, but Kernel (10) is highest and Alpha is lowest.",
+          "Higher still: Mono Bus (all five cards of one bus), Root Takeover (all five Overrides) and Counter runs for the team opposing forehand.",
+          "Think the caller will fail? Fire <b>ICE</b> to double the creds. They can fire <b>Overclock</b> to double again.",
+          "<b>Trace</b> (node rule): double an enemy Standard Run right during bidding. Against a forehand Ghost Run, Trace forces them into a doubled Standard Run instead."
+        ],
+        tips: ["A single enemy breach breaks any five-breach sweep."]
+      },
+      zeichen: {
+        title: "Pings & Signals",
+        goal: "Coordinate silently with Nix using grid signals.",
+        intro: [
+          "Voice comms are jammed. Partners communicate via <b>signals</b>.",
+          "<b>Drop Signal:</b> Unable to follow and discarding a low Proxy or Node tells your partner you hold nothing on that bus.",
+          "<b>Ping</b> (where allowed): ping the card you play. In Standard Run it means \u201CI am strong on this bus\u2014you can drop it.\u201D",
+          "In Ghost Run the two hunters ping each other: \u201CI am out of this bus\u2014lead it next.\u201D",
+          "Everyone at the node sees the ping\u2014opponents read it too."
+        ],
+        tips: ["Not everyone catches every ping. Nix sharpens up with every node you play."]
+      },
+      gegenspiel: {
+        title: "Counter-Play",
+        goal: "Punish enemy bids with ICE, Trace or Counter Zero-Day.",
+        intro: [
+          "In the Subsea Ring opponents bid aggressively. Many nodes are won on defense: through <b>counter-play</b>.",
+          "<b>ICE:</b> Doubt the caller will make it? Double the creds after bidding. They can answer with <b>Overclock</b>.",
+          "<b>Trace:</b> When enemy forehand opens Standard Run, double it during bidding\u2014strong when you hold Override Alpha, Override Kernel or a Handshake.",
+          "<b>Counter Zero-Day:</b> Holding a monster hand against forehand? Call it yourself: 66 data in three breaches, winning every one (12 creds).",
+          "Keep count: how much data do the callers have and how much do they still need? That decides your ICE."
+        ],
+        tips: ["ICE pays off when you hold two sure breaches.", "Only fire Trace when Nix can back you up."]
+      },
+      zaehlen: {
+        title: "Counting Data",
+        goal: "Track both teams\u2019 data: how much more do you need for 66?",
+        intro: [
+          "Counting lets you know on every breach how close both teams are to 66. This lesson hides the live data counter.",
+          "Add after every breach: <b>Alpha 11, Kernel 10, Host 4, Proxy 3, Node 2</b>. Handshakes add 20 (40 in Override) once you hold a breach.",
+          "Close to 66? Cash out safely. Far away? Save Overrides for data-rich breaches.",
+          "Counting sharpens bidding too: do your three sure breaches reach 66? Call <b>Zero-Day</b>.",
+          "You can reveal the true count under the scoreboard anytime."
+        ],
+        tips: [
+          "There are 120 data total. At 55 you only need a Kernel and a Node.",
+          "Count for the opposition too: at 60, never let an Alpha slip through."
+        ]
+      }
+    },
+    banter: {
+      opp: {
+        derb: {
+          winBig: [
+            "That payload is ours!",
+            "Thanks for the free data!",
+            "Clean siphon.",
+            "Smooth routing.",
+            "Your bandwidth is looking thin."
+          ],
+          trumped: ["Override in, Alpha gone.", "Intercepted!", "Nice card\u2014was yours.", "Tough break, runner."],
+          loseBig: [
+            "Ouch. Costly hop.",
+            "Damned glitch.",
+            "Hold on, we\u2019re taking that back.",
+            "Was that really necessary?",
+            "Pure static, nothing else."
+          ],
+          callYou: ["A {c}? Show me the code.", "Bold bid.", "{c}? Smells like a crash.", "Sticking your neck out."],
+          callOwn: ["{c}! Clear the line.", "{c}. Watch the feed.", "Clean signal today: {c}!"],
+          kontraOwn: ["ICE! Not buying it.", "ICE online\u2014let\u2019s see you get through."],
+          kontraYou: ["Ooh, pushback.", "ICE? Sure about that?"],
+          meldOwn: ["Handshake {p}! Link locked.", "And {p} more on top.", "{p}\u2014clean sync!"],
+          meldYou: ["Another Handshake.", "Enjoy it.", "Cute trick."],
+          spOwn: ["{sp} deployed! Bet you didn\u2019t scan for that.", "Say hi to {sp}!"],
+          spYou: ["Where\u2019d you pull {sp} from?", "{sp}? That module\u2019s contraband!"],
+          win: [
+            "Connection dropped. Next run\u2019s on you!",
+            "Clean sweep. By us.",
+            "Come back once you patch your deck.",
+            "Easy creds."
+          ],
+          lose: ["Lucky noise.", "Next node is ours.", "Alright, clean run.", "Annoying fault."]
+        },
+        fein: {
+          winBig: ["Much obliged for the data.", "How generous of you.", "We\u2019ll archive that nicely."],
+          trumped: ["Pardon me\u2014Override prevails.", "Unfortunate for your forecast.", "Such a pity."],
+          loseBig: ["A minor disruption.", "Statistical noise.", "Composure.", "Noteworthy."],
+          callYou: ["A {c}? How ambitious.", "Intriguing. A {c}.", "Quite the bold breach."],
+          callOwn: ["{c}. If you will permit.", "Executing {c}. Routine."],
+          kontraOwn: ["ICE. With due respect.", "ICE. The risk is yours."],
+          kontraYou: ["How spirited.", "ICE? You surprise me."],
+          meldOwn: ["Handshake: {p}, if I may.", "Syncing {p}. Precise as ever."],
+          meldYou: ["Not unskillful.", "Commendable."],
+          spOwn: ["Allow me to introduce {sp}.", "{sp}\u2014corporate standard."],
+          spYou: ["{sp}? Unauthorized hardware.", "Where did you acquire {sp}?"],
+          win: ["A mere formality.", "Perhaps next cycle.", "A valiant attempt."],
+          lose: ["Well then. A rare outlier.", "Respect. Reluctantly.", "This stays off the logs."]
+        }
+      },
+      quips: {
+        dorf: ["One more drill run!", "Nobody loses their cool at Dead-Drop."],
+        muehle: ["Hashed and pocketed.", "Not a single byte escapes the rig."],
+        kirche: ["Archived.", "Filed straight into cold storage."],
+        markt: ["Sold to the highest bidder!", "You won\u2019t beat that spread anywhere."],
+        alm: ["Full bars up here.", "Strong signal on the tower!"],
+        schloss: ["In the Citadel, the house always wins.", "The Director sends regards."],
+        post: ["Welcome to Relay 9.", "Check-in complete!"],
+        kaffee: ["One data tab on your account.", "Settle up, please."],
+        brauerei: ["Fresh out of synthesis!", "Strong brew, isn\u2019t it?"],
+        oper: ["Applause on the stream!", "Encore in 8K!"],
+        residenz: ["The board thanks you.", "Right on quarterly target."],
+        gmunden: ["Welcome to the dock!", "Fresh breeze on the Subsea Ring."],
+        saline: ["Flash-frozen.", "Every line chills down here."],
+        dampfer: ["Full thrust ahead!", "All drones in formation!"],
+        traunkirchen: ["Signal locked!", "The sea gives, the sea takes."],
+        seeschloss: ["Rig Ort-0 reports compliance.", "Protocol satisfied."],
+        einkehr: ["One last backup check?", "Watch your signal out there."],
+        krampushoehle: ["Quarantine engaged!", "Hear those blast bolts lock?"],
+        perchtenstube: ["Real ID or spoof?", "The mask sees everything."],
+        hexenhaus: ["Hehehe, signal decoded!", "The oracle saw that coming."],
+        hoellentor: ["A fair duel, runner.", "Your data isn\u2019t going anywhere."]
+      },
+      ferdl: {
+        treu: {
+          winBig: ["Clean run, partner!", "Just like we planned!", "Data secured!"],
+          mine: ["Breach locked!", "For us, partner."],
+          trumped: ["No sweat, we\u2019ll take it back.", "Stay locked in."],
+          loseBig: ["Next breach.", "We\u2019ll swing it back."],
+          callYou: ["Got your six!", "Let\u2019s push it through."],
+          callMine: ["Trust my ping.", "Showtime!"],
+          kontraOwn: ["Sharp counter!", "Let\u2019s test their shields."],
+          kontraThem: ["Stay cool.", "No panic, we hold."],
+          win: ["Perfect sync!", "Solid run, partner!"],
+          lose: ["Next cycle is ours.", "Keep the line steady."]
+        },
+        stur: {
+          winBig: ["About time.", "Ran the numbers already."],
+          mine: ["See? That\u2019s how it\u2019s routed.", "Log that one."],
+          trumped: ["I\u2019d have routed differently.", "And there we go.", "Hmph."],
+          loseBig: ["Typical.", "Didn\u2019t need to happen."],
+          callYou: ["If you say so.", "On your tab."],
+          callMine: ["Stay off my channel.", "I know my code."],
+          kontraOwn: ["ICE again \u2026", "Fine by me."],
+          kontraThem: ["Called it.", "Now the thread\u2019s hung."],
+          win: ["Predictable.", "Mostly my routing."],
+          lose: ["Should\u2019ve listened to me.", "Not on my log."]
+        },
+        schlitzohr: {
+          winBig: ["Oops, all gone!", "Bet that stings in the logs!", "Much obliged!"],
+          mine: ["Hehe, sniffed it clean.", "Surprise!", "Check the scoreboard!"],
+          trumped: ["Oof, Alpha intercepted.", "Pricey hop right there."],
+          loseBig: ["Let them have one.", "Pure misdirection, obviously."],
+          callYou: ["Whoa, gutsy!", "This\u2019ll be fun."],
+          callMine: ["Watch this trick route.", "Here comes the spoof!"],
+          kontraOwn: ["ICE, just to watch it blink.", "Double creds coming up."],
+          kontraThem: ["ICE? Please.", "They\u2019re bluffing on open comms."],
+          win: ["Cashed out!", "Regards to your backup!"],
+          lose: ["Alright, they get one.", "Consider it a free sample."]
+        }
+      }
+    },
+    names: {
+      you: you4,
+      partner: partner4,
+      defaultSeats: defaultSeats4,
+      teamName: teamName4,
+      punkte: punkte4,
+      stichCount: stichCount4,
+      listOr: listOr4
+    },
+    log: {
+      fixedTrump: ({ suitName: suitName2, lesson }) => lesson ? `In this lesson ${suitName2} is Override.` : `Node rule: ${suitName2} is Override.`,
+      trumpAuf: ({ name, seat, card: card2, suitName: suitName2 }) => `${subj4(name, seat, "run", "runs")} Blind Scan: ${card2} \u2013 ${suitName2} is Override.`,
+      trumpSet: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "set", "sets")} ${suitName2} as Override.`,
+      bidPass: ({ name }) => `${name}: pass.`,
+      bidCall: ({ name, contract }) => `${name}: ${contract}.`,
+      spritzerStands: ({ seatName: seatName2, callerName, caller, from }) => `${seatName2}\u2019s Trace stands: ${subj4(callerName, caller, "run", "runs")} ${from === "bettler" ? "a Standard Run instead of Ghost Run " : "Standard Run "}doubled (\xD72).`,
+      noKontra: ({ lesson }) => lesson ? "No ICE in this lesson." : "Node rule: no ICE.",
+      kontraCall: ({ name, label }) => `${name}: ${label}!`,
+      knock: ({ name, seat, card: card2 }) => `${subj4(name, seat, "ping", "pings")} ${card2}.`,
+      meld: ({ name, seat, pts, suitName: suitName2 }) => `${subj4(name, seat, "sync", "syncs")} Handshake +${pts} (${suitName2}).`,
+      aiDumpSignal: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "drop", "drops")} ${suitName2} because partner is strong there.`,
+      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "read", "reads")} the ping and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`
+    },
+    fx: {
+      dbl: ({ spName, pts }) => `${spName}: data doubled (${pts} \u2192 ${pts * 2})`,
+      steal: ({ spName, pts, to, winnerName, winner }) => `${spName}: ${pts} data siphoned to ${teamAcc4(to)} even though ${subj4(winnerName, winner, "win", "wins")}`,
+      wild: ({ spName, won }) => won ? `${spName} counts as Override and wins` : `${spName} counts as Override`,
+      blessed: ({ spName }) => `${spName}: Override-proof`,
+      top: ({ spName }) => `${spName} beats Override`,
+      nil: ({ spName }) => `${spName} never wins`,
+      max: ({ spName }) => `${spName} is unbeatable in this breach`
+    },
+    result: {
+      close: ({ team: team2, pts }) => `${teamName4(team2)} ${team2 === 0 ? "hit" : "hits"} ${pts} data and ${team2 === 0 ? "close" : "closes"} out`,
+      lastTrick: ({ team: team2 }) => `Nobody hit 66 \u2013 last breach goes to ${teamAcc4(team2)}`,
+      bettlerLost: ({ declName, decl }) => `${subj4(declName, decl, "take", "takes")} a breach \u2013 Ghost Run lost`,
+      bettlerWon: ({ declName, decl }) => `${subj4(declName, decl, "stay", "stays")} undetected \u2013 Ghost Run won`,
+      broken: ({ winnerName, winner, contract, declName, decl }) => `${subj4(winnerName, winner, "win", "wins")} the breach \u2013 ${seatDat4(declName, decl)}\u2019s ${contract} broken`,
+      schnapserWon: ({ declName, decl, n, pts, contract }) => `${subj4(declName, decl, "hit", "hits")} ${pts} data in ${stichCount4(n)} \u2013 ${contract} won`,
+      schnapserLost: ({ pts, contract }) => `Only ${pts} data after three breaches \u2013 ${contract} lost`,
+      allWon: ({ declName, decl, contract }) => `${subj4(declName, decl, "sweep", "sweeps")} all breaches \u2013 ${contract} won`,
+      format: (outcome, base, mult, points) => `${outcome}: ${punkte4(base)}${mult > 1 ? ` \xD7${mult} = ${punkte4(points)}` : ""}.`
+    },
+    hist: {
+      levelIntro: ({ intro }) => intro,
+      nextLevel: ({ intro, spName }) => `${intro} Loaded in memory: ${spName}.`,
+      travel: ({ locName }) => `Connected to ${locName}.`,
+      passage: ({ text }) => text,
+      lessonDone: ({ title }) => `Lesson \u201C${title}\u201D complete.`,
+      levelWon: ({ won }) => won,
+      partieWon: ({ at, s0, s1 }) => `Cracked node ${at} ${s0}:${s1}.`,
+      loot: ({ spName, spText }) => `Looted module: ${spName}. ${spText}`,
+      partieLost: ({ at, s0, s1, lose }) => `Run failed ${at} ${s0}:${s1}. ${lose}`,
+      leave: ({ at }) => `Disconnected early ${at}.`,
+      pact: ({ at, price, spName }) => price === "pfand" ? `Overclock Deal ${at}: ${spName} pawned.` : `Overclock Deal ${at}: opposition deploys ${spName}.`,
+      pactEnd: ({ at, spName }) => `Overclock Deal ${at} settled.${spName ? ` ${spName} is back in your deck.` : ""}`
+    },
+    bonus: {
+      speck: ({ name }) => `${name}: +2 to start.`,
+      pact: ({ n }) => `Overclock Deal: +${n} to start.`
+    },
+    idle: {
+      againstOpp: ({ o1, o3 }) => ({
+        stamp: "offline",
+        tip: `only works for ${o1} and ${o3}, and only against runs you declared. Ordinary card here.`
+      }),
+      againstOwn: ({ o1, o3 }) => ({
+        stamp: "offline",
+        tip: `your looted module, only triggers against runs declared by ${o1} or ${o3}. Ordinary card here.`
+      }),
+      oppOnly: ({ o1, o3 }) => ({
+        stamp: "offline",
+        tip: `enemy module: only triggers when played by ${o1} or ${o3}. Ordinary card here.`
+      }),
+      ownOnly: ({ mate }) => ({
+        stamp: "offline",
+        tip: `your looted module: only triggers when played by you or ${mate}. Ordinary card here.`
+      })
+    },
+    coach: {
+      explain: {
+        bettlerSelf: () => "You are running Ghost Run: take zero breaches. Stay underneath the leading card.",
+        bettlerOther: ({ declName }) => `${declName} is running Ghost Run. Goal: force a breach. Attack buses where they may hold high cards.`,
+        mateDecl: ({ contract, three }) => `Your partner is running ${contract}. Do not win any breach${three ? ", and feed them maximum data" : ""}.`,
+        selfSchnapser: () => "You are running Zero-Day: win every breach until you reach 66 data, within three breaches.",
+        selfAll: ({ contract }) => `You are running ${contract}: you must win every breach.`,
+        defAll: ({ declName, contract }) => `${declName} is running ${contract}. One breach by your side breaks it.`,
+        leadAny: () => "You lead: any card is legal.",
+        canMeld: ({ cards, pts }) => `Handshake ready: lead ${cards} to score ${pts} data.`,
+        meldLeadWarn: ({ name, card: card2 }) => `${name} synced a Handshake with ${card2}. That says nothing about whether Alpha or Kernel sits behind it.`,
+        followBeat: ({ suit, cards }) => `${suit} was led. You must follow ${suit} and beat the lead if able. Legal: ${cards}.`,
+        followAny: ({ suit, winCard }) => `${suit} was led. You must follow ${suit}. Nothing beats ${winCard}, so any ${suit} card is legal.`,
+        trumpBeat: ({ led, trump, cards }) => `You are out of ${led}, so you must play Override (${trump}) and beat the lead. Legal: ${cards}.`,
+        trumpAny: ({ led }) => `You are out of ${led}, so you must play Override even if it cannot beat the lead.`,
+        discardAny: ({ led, hasTrump }) => `Out of ${led}${hasTrump ? " and Override" : ""}: you may discard any card.`,
+        smearDanger: ({ wName, nextName, winCard }) => `${wName} leads, but ${nextName} still acts and could beat it. Only feed heavy data if ${winCard} holds.`,
+        smearSafe: ({ wName }) => `${wName} holds the breach safely\u2014feed heavy data.`,
+        discardSignal: () => "Drop a low card on a bus you are empty in\u2014that sends a Drop Signal to your partner."
+      },
+      why: {
+        only: () => "Only legal card on this breach.",
+        meld: ({ pts, isOber }) => `Syncs a ${pts}-data Handshake. The matching card stays in hand and is just shown.${isOber ? " Usually lead Proxy so the stronger Host stays in hand." : ""}`,
+        "lead-ace": () => "Alpha tops its bus. Leading it secures 11 data unless someone plays Override.",
+        "lead-trump-ace": () => "Leading Override Alpha draws enemy Overrides out while keeping another in reserve.",
+        "lead-low": () => "Lead low to probe the grid. Save heavy cards for later.",
+        "lead-low-avoid": () => "Lead low, avoiding buses where your partner is weak or enemies are strong.",
+        "want-signal": ({ suitName: suitName2 }) => `Your partner pinged ${suitName2}: they are out of it. Lead that bus.`,
+        "dump-signal": ({ suitName: suitName2 }) => `Your partner pinged ${suitName2}, signaling strength. You do not need to guard it and can drop it.`,
+        schmier: () => "Your team has this breach locked. Feed high data, never an Override.",
+        "win-trump": () => "Unable to follow bus. Override takes the breach.",
+        "win-cheap": () => "Takes the breach with the cheapest winning card.",
+        "win-points": () => "Takes the breach safely with more data\u2014the lower neighbor keeps the same winning power.",
+        "save-trump": () => "Winning would burn a high Override for too little data\u2014save it.",
+        "discard-low": () => "Cannot win this breach. Dump your lowest card to deny data.",
+        "sp-steal": () => "Opposition is taking a rich breach. Your module siphons the data away.",
+        "sp-dbl": () => "Your team wins this breach. Your module doubles its data.",
+        "bettler-lead-low": () => "Lowest card: someone else will almost surely take it.",
+        "bettler-under": () => "Highest card that stays underneath\u2014sheds dangerous weight safely.",
+        "bettler-forced": () => "Forced to win here. At least take it with the lowest card.",
+        "bettler-def-lead": () => "Lead low so the Ghost Runner is forced over if they hold the bus.",
+        "bettler-def-low": () => "Stay low. Smaller cards make it harder for the Ghost Runner to duck.",
+        "decl-lead-high": () => "Lead your strongest card so nobody steals the breach.",
+        "decl-lost": () => "Cannot win this breach. Drop your lowest card.",
+        "mate-lead-low": () => "Lowest card so you do not steal the breach from your partner.",
+        "mate-forced": () => "Forced to take this breach.",
+        "mate-feed": () => "Let your partner win the breach and feed maximum data underneath.",
+        "mate-under": () => "Stay under your partner so they keep the breach.",
+        "def-lead-high": () => "Lead your strongest card. One breach by your side breaks the run.",
+        "def-break": () => "Takes the breach and breaks the run."
+      },
+      review: {
+        missedMeld: ({ nr, meld }) => `Breach ${nr}: you could have synced a Handshake (${meld}) by leading Host or Proxy.`,
+        wastedPoints: ({ nr, card: card2, pts }) => `Breach ${nr}: ${card2} (${pts} data) went to the opposition. A lower card sufficed.`,
+        missedSmear: ({ nr }) => `Breach ${nr}: your partner won. Feeding an Alpha or Kernel would have banked more data.`,
+        overkill: ({ nr, cheaper }) => `Breach ${nr}: ${cheaper} would also have won. You could have saved the stronger card.`
+      }
+    },
+    feedback: {
+      reasons: {
+        "Regel stimmt nicht": "Rule seems wrong",
+        "KI spielt komisch": "AI made a strange play",
+        "Coach / Erkl\xE4rung falsch": "Coach explanation wrong",
+        "Fehler / h\xE4ngt": "Bug / stuck",
+        "Idee / Wunsch": "Idea / suggestion",
+        Sonstiges: "Other"
+      },
+      where: {
+        map: (locName) => `On the grid map (${locName}).`,
+        lesson: (title) => `Lesson \u201C${title}\u201D`,
+        plain: (what) => `${what}.`,
+        bidding: (what) => `${what}, during bidding.`,
+        done: (what, c, n) => `${what}, ${c}, run finished after ${stichCount4(n)}.`,
+        trick: (what, c, n) => `${what}, ${c}, breach ${n}.`
+      },
+      errNeedComment: "Please briefly describe what happened.",
+      errSaveFailed: "Could not save locally (storage full or blocked).",
+      sending: "Sending \u2026",
+      sent: "Thanks! Sent \u2713",
+      offline: "Offline right now: queued locally and will send automatically. Thanks!"
+    },
+    ui: {
+      header: {
+        locLabel: "Node",
+        coach: (on) => "Coach: " + (on ? "on" : "off"),
+        coachTip: "Explains protocols and gives tactical advice",
+        coachLessonTip: "Coach stays on during lessons",
+        ferdl: (temper) => "Nix: " + temper,
+        ferdlTip: "How Nix reacts to grid signals",
+        melee: (on) => "Clash FX: " + (on ? "on" : "off"),
+        banter: (on) => "Comms: " + (on ? "on" : "off"),
+        banterTip: "Nix and opponents exchange banter",
+        stats: (on) => "Stats: " + (on ? "on" : "off"),
+        statsTip: "Sends anonymous card, bid and result data after each run for balance tuning. Nothing personal.",
+        reset: "New Run",
+        resetArmed: "Reset everything?",
+        fbBtn: "\u2691 Feedback",
+        fbTip: "Report a bug or idea",
+        langLabel: "Language",
+        skinLabel: "Skin",
+        skins: { schnapsertal: "Valley", schnapsrunner: "Runner" }
+      },
+      update: {
+        text: "A new version of Schnapsrunner is ready. Your save game will be kept.",
+        reload: "Reload"
+      },
+      rules: {
+        summary: "Protocol rules for this variant",
+        intro: "Four-player tactical trick-taking game (2 vs. 2, identical rules to the standard edition). 20 cards across 4 buses (Pulse, Volt, Chrome, Code): Alpha 11, Kernel 10, Host 4, Proxy 3, Node 2.",
+        items: [
+          "<b>Override:</b> Forehand (left of dealer) views three cards and chooses one bus as Override, or runs a Blind Scan by turning up one of the two hidden cards.",
+          "<b>Breach rules:</b> Follow the led bus and beat the leading card if able (even your partner); if out of that bus, play Override.",
+          "<b>Standard Run (1\u20133 creds):</b> First team to 66 data closes automatically. 1 cred, 2 if opponents have under 33, 3 if they took zero breaches. If neither hits 66, last breach scores 1 cred.",
+          "<b>Handshake (20/40):</b> Lead Host or Proxy while holding its match (Override 40). Requires one won breach (forehand may sync on breach 1). Triggers automatically on lead.",
+          "<b>Protocols:</b> Ghost Run 4 (0 breaches, partner offline), Zero-Day 6 (66 data in max 3 breaches, win each), Blind Run 9 (all 5, no Override), Kernel Flip 10 (no Override, 10 > H > P > N > A), Counter Zero-Day 12, Full Breach 12 (all 5 with Override), Mono Bus 18, Counter Breach 24, Root Takeover 24. Only forehand\u2019s opponents may call Counter protocols. Partner plays along in sweeps and Zero-Day but must not take a breach.",
+          "<b>Signals:</b> Voice comms are jammed. <i>Drop Signal:</i> Discarding a Proxy or Node off-bus signals \u201Cempty here\u201D. <i>Ping</i> (where allowed, max once per breach): ping the card you play. In <i>Ghost Run</i>, hunters ping \u201Cempty\u2014lead this bus\u201D. In <i>all other runs</i>, ping means \u201Cstrong on this bus\u2014safe to drop\u201D. Everyone sees it.",
+          "<b>Coach:</b> Toggle in the header for legal-move explanations, Nix\u2019s move hint, live bid odds and post-run review.",
+          "<b>Nix:</b> Set Nix\u2019s signal mode in the header: <i>synced</i> pings honestly and follows signals, <i>rogue</i> ignores signals, <i>spoofer</i> follows signals and bluffs occasionally. Signal reading scales with experience (50% to 95%).",
+          "<b>Trace:</b> Double an opponent\u2019s Standard Run (or forehand Ghost Run) during bidding (2\u20136 creds). Cannot be outbid by Ghost Run\u2014needs Zero-Day or higher. Callers may answer with Overclock.",
+          "<b>ICE / Overclock:</b> Each doubles the stakes (\xD72 / \xD74).",
+          "<b>Node rules:</b> Each node bans specific protocols, adjusts values or toggles Pings.",
+          "<b>Special modules:</b> Opponents run custom modules replacing matching base cards in the deck. Effects only trigger for their owning team (enemies for theirs; you or Nix for looted ones); otherwise offline. Beat a node to loot its module (from Sector 3 onward, load up to 2 in Deck RAM).",
+          "<b>Compact match rules:</b> automatic close at 66 data; intermediate nodes play to 10/12/15 creds, sector bosses to 24."
+        ]
+      },
+      fbDlg: {
+        title: "Feedback",
+        reasonLabel: "What is this about?",
+        commentLabel: "What happened?",
+        optional: "(optional)",
+        placeholder: "e.g. \u201CNix over-breached my Alpha even though \u2026\u201D",
+        stateLabel: "Attach game state (all hands, breaches, node)",
+        whatSentSummary: "What is sent?",
+        whatSentText: "Reason, your note, optionally the game state, build version, settings (Coach, Nix, Clash FX, language), browser and screen size plus recent error logs. No name, email or cookies. Queued locally when offline.",
+        cancel: "Cancel",
+        send: "Send"
+      },
+      trDlg: {
+        ariaLabel: "Breaches",
+        close: "Close"
+      },
+      footer: {
+        imprint: "Imprint",
+        privacy: "Privacy"
+      },
+      dom: {
+        houseRulePrefix: "Node rule:",
+        tipPrefix: "Tactics:",
+        knockAllowed: "Pings allowed.",
+        knockForbidden: "Pings blocked.",
+        notAllowed: (list) => `Blocked: ${list}.`,
+        partieTo: (target) => `Node to ${target} creds.`,
+        pairTag: "HS",
+        coachTitle: "Coach"
+      },
+      map: {
+        lessonHeading: "Training Protocol",
+        lessonProgress: (done, total) => `${done} of ${total} done`,
+        lessonRepeatHint: "Pick a lesson to replay or dive straight into the grid.",
+        lessonNewHint: "New to the grid? Start with lesson 1\u2014skip any lesson if you already know the rules.",
+        lessonGoalLabel: "Goal:",
+        lessonHandsMeta: (hands) => `(${hands} runs, Coach on)`,
+        startLesson: "Start lesson",
+        routeClosed: " (locked)",
+        locHome: "Base",
+        locBeaten: "cracked",
+        locTo: (target) => `to ${target}`,
+        nextLevelIntro: (into) => `Next sector: ${into}. Carry one looted module forward; the rest stay behind.`,
+        carryBtn: (spName) => `Carry ${spName}`,
+        wonRestart: (won) => `${won} \u201CNew Run\u201D starts over.`,
+        playPractice: "Start practice run",
+        playRematch: "Replay this node",
+        travelBtn: "Connect",
+        alreadyBeaten: "Already cracked, no run required.",
+        challengeBtn: "Connect & breach",
+        challengeHint: (hasSpecial, lose) => `Win: node seized${hasSpecial ? " and you loot its module" : ""}. Loss: you stay put. ${lose}`,
+        noRoute: (fromName) => `No open link there from ${fromName}.`,
+        mapAria: (lvName) => `Grid map: ${lvName}`,
+        opponentsLabel: "Opposition:",
+        oppSpecialPrefix: "Enemy module: ",
+        alreadyLooted: (spName) => `You already looted ${spName}.`,
+        yourSpecialsHeading: "Your modules",
+        lootHint: (mate) => `All looted modules are shuffled into every run. Their effect triggers when played by you or ${mate}.`,
+        bagHeading: (n, max) => `Deck RAM (${n} of ${max} slots)`,
+        bagIn: "Load RAM",
+        bagOut: "Unload",
+        bagPacked: "loaded",
+        bagPawned: "pawned in deal",
+        pactHeading: "Overclock Deal",
+        pactOffer: (n) => `Overclock this node: every run here starts +${n} creds ahead until you crack it. The price holds just as long and cannot be canceled.`,
+        pactPfandBtn: (spName) => `Pawn ${spName}`,
+        pactPfandTip: "The module runs for the opposition here and stays out of your Deck RAM until you win.",
+        pactHoelleBtn: (spName) => `Opposition gets ${spName}`,
+        pactActive: (n, price, spName) => `Deal active: +${n} to start. Price: ${price === "pfand" ? `${spName} runs for the opposition` : `opposition runs ${spName}`}.`,
+        bagHint: (max, mate) => `Load up to ${max} modules per run. Pick what counters the next node\u2014effects trigger for you and ${mate}.`,
+        noLootHint: "None yet. Crack a node to loot its special module.",
+        backpack: (speck) => `In cache: ${speck} (+2 creds at the start of your next run).`,
+        passageHint: (level) => `Crack nodes along the way to the sector boss. ${{ 1: "Winning a Full Breach", 2: "Winning a Blind Run", 3: "Winning a Trace or Counter Zero-Day", 4: "Winning clean without deals or own modules" }[level] || "A standout run"} reveals a hidden link.`,
+        diaryHeading: "Grid Log"
+      },
+      table: {
+        signalsTitle: "Signals",
+        sigKnockBlank: (who2, seat, suit) => `${who2} ${seat === 0 ? "ping" : "pings"} ${suit}: <b>empty on ${suit}, lead it</b>`,
+        sigKnockStrong: (who2, seat, suit) => `${who2} ${seat === 0 ? "ping" : "pings"} ${suit}: <b>strong, partner may drop it</b>`,
+        sigDiscard: (who2, seat, suit) => `${who2} ${seat === 0 ? "drop" : "drops"} ${suit}: <b>empty on ${suit}</b>`,
+        pileUsLabel: "Your breaches",
+        pileUsHtml: "Your<br>breaches",
+        pileThemLabel: "Enemies",
+        pileAria: (label, n) => `${label}: ${stichCount4(n)}`,
+        pileAriaOpen: (label, n) => `${label}: inspect ${stichCount4(n)}`,
+        trickPts: "data",
+        ourTricksTitle: "Your breaches",
+        ourTricksMeta: (n, sum) => `${stichCount4(n)}, ${sum} data before Handshakes. Inspect your team\u2019s breaches anytime.`,
+        theirTricksTitle: "Opposition\u2019s breaches",
+        theirTricksMeta: (done) => done ? "Run over: all breaches decrypted." : "Only their first breach is decrypted; the rest stay encrypted.",
+        hiddenTricks: (n) => `plus ${n} encrypted breach${n > 1 ? "es" : ""}`,
+        tricksSummary: (ours, theirs) => `Breaches: you ${ours}, enemies ${theirs}`,
+        firstOppTrick: "Opposition\u2019s first breach (open)",
+        meldNow: (suits) => `Handshake ready: lead Host or Proxy in ${suits}.`,
+        meldNotAllowed: (suits) => `Your Handshake in ${suits} does not score in this run.`,
+        meldLater: (suits, hasTrick) => `Handshake in ${suits}: triggers when you lead${hasTrick ? "" : " once your team has a breach"}.`,
+        pickTrumpTip: (suit) => `Set ${suit} as Override`,
+        turnUpTip: "Blind Scan: flip this card to set Override",
+        turnUpAria: "Blind Scan hidden card",
+        youSitOut: "You are offline for this run.",
+        tagDealer: "Dealer",
+        tagForehand: "Forehand",
+        tagTurn: "active",
+        tagKnock: (suit) => `Ping \xB7 ${suit}`,
+        knockTipBlank: "Empty on this bus: lead it",
+        knockTipStrong: "Strong on this bus: partner may drop it",
+        callPass: "pass",
+        sitsOut: "offline",
+        turnedUp: "scanned:",
+        leadTag: (live, who2) => `${live ? "leading" : "wins"}: ${who2}`,
+        whoShortYou: "you",
+        liveSpBanner: (spName, seat, shortName, shortFx) => `\u2605 ${seat === 0 ? "Your" : shortName + "\u2019s"} ${spName}: ${shortFx}`,
+        meldBanner: (seat, shortName, pts) => `${seat === 0 ? "You sync" : shortName + " syncs"} Handshake +${pts}`,
+        meldShows: "shows",
+        contractLine: (cName, declName, mult) => `${cName} by ${declName}${mult > 1 ? " \xB7 \xD7" + mult : ""}`,
+        bidLine: (cName, holderName) => `Bid: ${cName} (${holderName})`,
+        noBidYet: "no protocol yet (bidding)",
+        meldSum: (pts) => `(${pts} Handshake)`,
+        lessonSummary: (cur, total, goal) => `Run ${cur} of ${total} \xB7 ${goal}`,
+        rememberLabel: "Note:",
+        lessonHeading: (nr, title) => `Lesson ${nr}: ${title}`,
+        practiceSuffix: " \xB7 practice",
+        leavePractice: "Disconnect",
+        leaveMatch: "Disconnect (counts as loss)",
+        leavePracticeTip: "Leave practice without penalty",
+        leaveMatchTip: "Counts as a failed node run",
+        leavePracticeArmed: "Really disconnect?",
+        leaveMatchArmed: (lose) => `Really abort? ${lose || ""}`,
+        oppPrefix: "Enemy: ",
+        ourPrefix: "Yours: ",
+        scoreLesson: "Practice creds",
+        scoreTo: (target) => `Target ${target} creds`,
+        scorePoints: "Creds",
+        scoreCardPts: "Data",
+        countHidden: "?",
+        countQuestion: "Count data: how much do you have, how much to 66? Reveal",
+        countReveal: (us, them) => `You have ${us} data, ${Math.max(0, 66 - us)} short of 66. Opposition has ${them}.`,
+        usTeam: (mate) => `You & ${mate}`,
+        gameLabel: "Run:",
+        signalExpTip: "Chance a runner notices and correctly decodes a grid signal",
+        signalExp: (mate, mPct, oppPct) => `Signal reading: ${mate} ${mPct}, opposition ${oppPct}`,
+        hrFixedTrump: (suit) => `${suit} always Override`,
+        hrNoKontra: "no ICE",
+        hrBanned: (cName) => `no ${cName}`,
+        hrBettlerNoAce: "Ghost Run only without Alpha",
+        hrBettlerVal: (v) => `Ghost Run pays ${v}`,
+        hrContractVal: (cName, v) => `${cName} pays ${v}`,
+        hrTo: (target) => `to ${target}`,
+        hrKnockAllowed: "Pings allowed",
+        hrAria: "Node rules",
+        hrHeading: (locName) => `Node ${locName}:`,
+        shortContract: (cName, decl, shortName, mult) => `${cName} \xB7 ${decl === 0 ? "you" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
+        shortBid: (cName) => `Bid: ${cName}`,
+        biddingInProgress: "Bidding",
+        trumpOpen: "Override: open",
+        noTrump: "no Override",
+        trumpLabel: "Override",
+        skipLessonTip: "Mark lesson complete",
+        skipLessonNext: "Got it, next lesson",
+        skipLessonEnd: "Got it, finish training",
+        spChip: (spName, baseCard, shortFx, isOpp, mate) => `\u2605 ${spName} (${baseCard}): ${shortFx}, active for ${isOpp ? "opposition" : `you & ${mate}`}`
+      },
+      actions: {
+        pointsAwarded: (ours, pts) => `${ours ? "You score" : "Opposition scores"} ${punkte4(pts)}.`,
+        fbHand: "\u2691 Found a bug? Feedback on this run",
+        reviewHeader: "Run analysis:",
+        reviewClean: "Run analysis: clean play, nothing flagged.",
+        lessonDone: "Lesson complete!",
+        lessonNextPrompt: (title) => `Up next: \u201C${title}\u201D.`,
+        lessonAllDone: "You know every protocol. Head to the grid map to breach the next nodes.",
+        nextLessonBtn: "Next lesson",
+        backToMap: "Back to grid map",
+        partieWon: "Node cracked!",
+        partieLost: "Run failed.",
+        nextHand: "Next run",
+        trickWonMsg: (name, seat, pts) => `${subj4(name, seat, "win", "wins")} (${pts} data).`,
+        waitPhase: {
+          trump: (name, seat) => `${subj4(name, seat, "pick", "picks")} Override \u2026`,
+          bid: (name, seat) => `${subj4(name, seat, "check", "checks")} bids \u2026`,
+          kontra: (name, seat) => `${subj4(name, seat, "check", "checks")} ICE \u2026`,
+          play: (name, seat) => `${subj4(name, seat, "play", "plays")} \u2026`
+        },
+        trumpPrompt: "You are forehand. Click one of your three cards to set its bus as Override\u2014or click a hidden card for a Blind Scan.",
+        trumpCoach: [
+          "Override beats every other bus. Pick the bus where you hold the most or strongest cards (Alpha, Kernel).",
+          "If none fit, run a Blind Scan on a hidden card."
+        ],
+        lessonAutoBid: "Higher protocols come later. Running Standard Run.",
+        curBid: (cName, holderName) => `Current: <b>${cName}</b> by ${holderName}.`,
+        openBid: "You open. Standard Run or higher?",
+        spritzerTipBettler: "Forces forehand into a doubled Standard Run (2\u20136 creds) instead of Ghost Run. Cannot be outbid by Ghost Run.",
+        spritzerTipNormal: "Doubles the opponents\u2019 Standard Run (2\u20136 creds). Cannot be outbid by Ghost Run.",
+        blockedNoNormalTip: "Trace is only legal right after forehand opens Standard Run or Ghost Run. Someone already bid higher.",
+        blockedNoNormalSub: "(vs. forehand only)",
+        blockedHouseRuleTip: "Node rule",
+        blockedAceSub: "(no Alpha only)",
+        blockedBannedSub: (at) => `(blocked ${at})`,
+        passBtn: "Pass",
+        coachCalcBids: "Computing win odds \u2026",
+        coachBidRow: (cName, pct, goal) => `<div><b>${cName}</b>: ${pct}% odds. <span class="muted">${goal}</span></div>`,
+        coachBidLow: (names) => `<div class="muted">Low odds (under 30%): ${names}.</div>`,
+        coachBidRule: "Rule of thumb: bid higher protocols at roughly 60%+ odds, otherwise pass.",
+        kontraAsk: (declName, cName) => `${declName} calls ${cName}. Deploy ICE?`,
+        reAfterSpritz: "Opposition fired a Trace. Overclock?",
+        reAfterKontra: "Opposition deployed ICE. Overclock?",
+        noBtn: "No",
+        coachKontra: (pct) => `ICE doubles the creds. Caller\u2019s odds look around ${pct}%. ICE pays off below 30%.`,
+        coachRe: (pct) => `Overclock doubles again. Your odds look around ${pct}%. Worth it from roughly 80%+.`,
+        knockMeanBlank: "Signal: empty on this bus\u2014lead it next.",
+        knockMeanStrong: "Signal: strong on this bus\u2014partner may drop it.",
+        knockArmed: "Ping armed: pick a card (click again to cancel)",
+        knockIdle: "Ping next card",
+        yourTurnLead: "Your turn. Lead any card.",
+        yourTurnFollow: (leaderLabel, isOurs) => `Your turn. ${leaderLabel} leads (${isOurs ? "your team" : "opposition"}).`,
+        partnerLeader: (mate) => `your partner ${mate}`,
+        tipLine: (card2, why) => `Tip: <b>${card2}</b>. ${why}`,
+        tipBtn: "What would Nix play?"
+      }
+    }
+  };
+
+  // src/themes/schnapsrunner/index.js
+  var SUITS2 = [
+    '<svg viewBox="0 0 24 24"><path fill="none" stroke="var(--herz)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2 13h4l2.5-7 4 12 3-7 2 2H22"/></svg>',
+    '<svg viewBox="0 0 24 24"><path fill="var(--schellen)" d="M13.5 2L4 13.5h6.5L9.5 22 20 10.5h-6.5z"/></svg>',
+    '<svg viewBox="0 0 24 24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="none" stroke="var(--eichel)" stroke-width="2.3"/><polygon points="12,7 16.5,9.6 16.5,14.4 12,17 7.5,14.4 7.5,9.6" fill="var(--eichel)"/></svg>',
+    '<svg viewBox="0 0 24 24"><path fill="none" stroke="var(--laub)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M8 6L3 12l5 6M16 6l5 6-5 6M13.5 4l-3 16"/></svg>'
+  ];
+  var VALLEY2 = `
+    <g stroke="var(--line)" stroke-width="0.7" opacity=".32">
+      <path d="M0 80 H620 M0 160 H620 M0 240 H620 M0 320 H620 M120 0 V400 M260 0 V400 M400 0 V400 M520 0 V400"/>
+    </g>
+    <path d="M0 250 H110 L150 225 H240 L275 250" fill="none" stroke="var(--water)" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    <g fill="none" stroke="var(--eichel)" stroke-width="1.6" opacity=".32">
+      <path d="M275 115 V45 M262 65 L275 45 L288 65 M345 125 V35 M330 60 L345 35 L360 60 M415 110 V55"/>
+    </g>
+    <g fill="var(--laub)" opacity=".22"><rect x="30" y="106" width="20" height="20" rx="3"/><rect x="56" y="96" width="14" height="14" rx="2"/><rect x="470" y="318" width="22" height="22" rx="3"/><rect x="498" y="308" width="14" height="14" rx="2"/></g>`;
+  var CITY2 = `
+    <g stroke="var(--line)" stroke-width="0.7" opacity=".28">
+      <path d="M0 100 H620 M0 200 H620 M0 300 H620 M155 0 V400 M310 0 V400 M465 0 V400"/>
+    </g>
+    <path d="M0 270 H145 L185 245 H345 L395 295 H620" fill="none" stroke="var(--water)" stroke-width="6" opacity=".8"/>
+    <g fill="var(--paper-ink)" opacity=".14">
+      <path d="M250 100 V32 h22 v18 h16 V22 h24 v78z M365 115 V52 h20 v16 h18 V40 h22 v75z M115 95 V54 h38 v41z M462 360 V308 h28 v16 h22 V296 h26 v64z"/>
+    </g>
+    <g fill="var(--eichel)" opacity=".24"><circle cx="48" cy="118" r="9"/><circle cx="566" cy="252" r="10"/></g>`;
+  var LAKE2 = `
+    <path d="M150 400 L220 310 L355 275 L495 190 L605 55 L620 0 V135 L520 300 L315 400z" fill="var(--water)" opacity=".32"/>
+    <g fill="none" stroke="var(--laub)" stroke-width="1.2" opacity=".24">
+      <circle cx="485" cy="185" r="38"/><circle cx="485" cy="185" r="74"/><circle cx="485" cy="185" r="112"/>
+    </g>
+    <path d="M95 330 L260 295 L420 235 L545 115" fill="none" stroke="var(--laub)" stroke-width="1.4" stroke-dasharray="4 5" opacity=".3"/>`;
+  var GORGE2 = `
+    <g fill="var(--paper-ink)" opacity=".15">
+      <path d="M0 0 H170 L125 65 L155 115 L95 185 L120 245 L0 285z"/>
+      <path d="M620 400 H460 L505 345 L475 285 L540 235 L515 165 L620 120z"/>
+    </g>
+    <path d="M110 400 L185 315 L290 275 L415 205 L535 125 L605 28" fill="none" stroke="var(--them)" stroke-width="4" opacity=".48"/>
+    <g fill="var(--them)" opacity=".4">
+      <rect x="570" y="64" width="9" height="9" transform="rotate(45 574 68)"/>
+      <rect x="590" y="84" width="6" height="6" transform="rotate(45 593 87)"/>
+      <rect x="556" y="88" width="5" height="5" transform="rotate(45 558 90)"/>
+    </g>`;
+  var CARD_DIR = "skins/schnapsrunner/cards";
+  var SPECIAL_KEYS = [
+    "muehlstein",
+    "weihwasser",
+    "klingelbeutel",
+    "kuhglocke",
+    "enzian",
+    "siegelring",
+    "zepter",
+    "wappen",
+    "melange",
+    "masskrug",
+    "primadonna",
+    "krone",
+    "faecher",
+    "salzpfanne",
+    "dampfkessel",
+    "fischerkanzel",
+    "doppeladler",
+    "jagdhorn",
+    "rute",
+    "larve",
+    "besen",
+    "pferdefuss",
+    "hoellenfeuer",
+    "schwefel"
+  ];
+  var schnapsrunner_default = {
+    id: "schnapsrunner",
+    themeColor: "#070b14",
+    dicts: { de: de_default2, en: en_default2 },
+    suits: SUITS2,
+    terrain: { valley: VALLEY2, city: CITY2, lake: LAKE2, gorge: GORGE2 },
+    fein: /* @__PURE__ */ new Set(["schloss", "kaffee", "oper", "residenz", "seeschloss", "hoellentor"]),
+    cards: {
+      back: `${CARD_DIR}/back.webp`,
+      ranks: [0, 1, 2, 3, 4].map((r) => `${CARD_DIR}/rank-${r}.webp`),
+      specials: Object.fromEntries(SPECIAL_KEYS.map((k) => [k, `${CARD_DIR}/sp-${k}.webp`]))
+    }
+  };
+
+  // src/themes/index.js
+  var THEMES = { schnapsertal: schnapsertal_default, schnapsrunner: schnapsrunner_default };
+  var SKINS = Object.keys(THEMES);
+  var DEFAULT_SKIN = "schnapsertal";
+  var SKIN_KEY = "schnapsertal-skin";
+  var curSkin = DEFAULT_SKIN;
+  var getSkin = () => curSkin;
+  function setSkin(id) {
+    if (THEMES[id]) curSkin = id;
+    return curSkin;
+  }
+  function detectSkin({ search = "", storage = null } = {}) {
+    try {
+      const q = new URLSearchParams(search).get("skin");
+      if (q) {
+        const norm = q.trim().toLowerCase();
+        if (THEMES[norm]) return norm;
+      }
+    } catch {
+    }
+    try {
+      const saved = storage && storage.getItem(SKIN_KEY);
+      if (saved && THEMES[saved]) return saved;
+    } catch {
+    }
+    return DEFAULT_SKIN;
+  }
+  var theme = (id = curSkin) => THEMES[id] || THEMES[DEFAULT_SKIN];
+  var suitSvg = (s, id = curSkin) => theme(id).suits[s] || "";
+  var terrainSvg = (kind, id = curSkin) => {
+    const t2 = theme(id).terrain;
+    return t2[kind] || t2.valley;
+  };
+  var themeFein = (id = curSkin) => theme(id).fein;
+  function cardArt(card2, id = curSkin) {
+    const cfg = theme(id).cards;
+    if (!cfg) return null;
+    if (!card2) return cfg.back ? { src: cfg.back, kind: "back" } : null;
+    const spKey = card2.sp && card2.sp.key || card2.spIdle && card2.spIdle.key || null;
+    if (spKey && cfg.specials && cfg.specials[spKey]) {
+      return { src: cfg.specials[spKey], kind: "special", suit: card2.s };
+    }
+    if (cfg.ranks && cfg.ranks[card2.r]) {
+      return { src: cfg.ranks[card2.r], kind: "rank", suit: card2.s };
+    }
+    return null;
+  }
+
   // src/i18n/index.js
-  var DICTS = { de: de_default, en: en_default };
-  var LANGS = Object.keys(DICTS);
+  var LANGS = Object.keys(theme().dicts);
   var LANG_KEY = "schnapsertal-lang";
   var curLang = "de";
   var getLang = () => curLang;
   function setLang(lang) {
-    if (DICTS[lang]) curLang = lang;
+    if (theme().dicts[lang]) curLang = lang;
     return curLang;
   }
   function detectLang({ search = "", storage = null, languages = null, language = "" } = {}) {
+    const dicts = theme().dicts;
     try {
       const q = new URLSearchParams(search).get("lang");
       if (q) {
         const norm = q.toLowerCase().slice(0, 2);
-        if (DICTS[norm]) return norm;
+        if (dicts[norm]) return norm;
       }
     } catch {
     }
     try {
       const saved = storage && storage.getItem(LANG_KEY);
-      if (saved && DICTS[saved]) return saved;
+      if (saved && dicts[saved]) return saved;
     } catch {
     }
     const list = Array.isArray(languages) && languages.length ? languages : language ? [language] : [];
     if (!list.length) return "de";
     return String(list[0]).toLowerCase().startsWith("de") ? "de" : "en";
   }
-  var dict = (lang = curLang) => DICTS[lang] || DICTS.de;
-  var t = (lang = curLang) => dict(lang);
+  var dict = (lang = curLang, skin = getSkin()) => {
+    const dicts = theme(skin).dicts;
+    return dicts[lang] || dicts.de;
+  };
+  var t = (lang = curLang, skin = getSkin()) => dict(lang, skin);
+  var appTitle = (lang, skin) => dict(lang, skin).meta.title;
+  var partnerName = (lang, skin) => dict(lang, skin).names.partner;
   var suitName = (s, lang) => dict(lang).cards.suits[s];
   var rankShort = (r, lang) => dict(lang).cards.short[r];
   function cardName(c, lang) {
@@ -6145,7 +8805,6 @@ button.link {
   }
 
   // src/world/banter.js
-  var FEIN = /* @__PURE__ */ new Set(["schloss", "kaffee", "oper", "residenz", "seeschloss", "hoellentor"]);
   var OPPS = [1, 3];
   var MAX_LINES = 1;
   var pick = (rng, a) => a[Math.floor(rng() * a.length) % a.length];
@@ -6165,7 +8824,8 @@ button.link {
   function banter(st, mem, ctx) {
     const rng = ctx.rng || Math.random;
     const pools = banterPools(ctx.lang);
-    const opp = pools.opp[FEIN.has(ctx.loc) ? "fein" : "derb"];
+    const fein = themeFein(ctx.skin);
+    const opp = pools.opp[fein.has(ctx.loc) ? "fein" : "derb"];
     const fer = pools.ferdl[ctx.temper] || pools.ferdl.treu;
     const quips = pools.quips[ctx.loc] || [];
     const contract = st.contract && C[st.contract.key];
@@ -6497,12 +9157,8 @@ button.link {
   // src/ui/dom.js
   var $ = (id) => document.getElementById(id);
   var SEATPOS = ["s", "w", "n", "e"];
-  var SUITSVG = [
-    '<svg viewBox="0 0 24 24"><path fill="var(--herz)" d="M12 21C5 15 2 11.5 2 7.6A4.6 4.6 0 0 1 12 5a4.6 4.6 0 0 1 10 2.6C22 11.5 19 15 12 21z"/></svg>',
-    '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5" fill="var(--schellen)"/><rect x="3.5" y="10.5" width="17" height="2.6" fill="#8a5d06"/><circle cx="12" cy="17.3" r="1.6" fill="#5a3c02"/><rect x="10.8" y="2.6" width="2.4" height="2.6" fill="#8a5d06"/></svg>',
-    '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15" rx="6" ry="7.2" fill="var(--eichel)"/><path d="M4.5 10.5C5 5.5 19 5.5 19.5 10.5z" fill="#4c2c10"/><rect x="11" y="2.5" width="2" height="4" fill="#4c2c10"/></svg>',
-    '<svg viewBox="0 0 24 24"><path fill="var(--laub)" d="M12 2C19.5 7.5 19 15.5 12 20.5 5 15.5 4.5 7.5 12 2z"/><path d="M12 6v17" stroke="#1d4f24" stroke-width="1.6"/></svg>'
-  ];
+  var SUITSVG = theme("schnapsertal").suits;
+  var SUIT_CSS_VAR = ["var(--herz)", "var(--schellen)", "var(--eichel)", "var(--laub)"];
   var pct100 = (x) => Math.round(x * 100) + "%";
   var who = (st, seat, loc) => shortSeat(st, seat, loc);
   var sortHand = (h, trump) => h.slice().sort((a, b) => {
@@ -6529,8 +9185,12 @@ button.link {
   };
   function cardHTML(c, opts, P = null) {
     opts = opts || {};
-    if (!c) return '<div class="card back"></div>';
+    if (!c) {
+      const backArt = cardArt(null);
+      return backArt ? `<div class="card back has-art"><img class="art" src="${backArt.src}" alt=""></div>` : '<div class="card back"></div>';
+    }
     const D = t().ui.dom;
+    const art = cardArt(c);
     const cls = ["card"];
     if (opts.small) cls.push("small");
     if (opts.trump) cls.push("trump");
@@ -6540,13 +9200,19 @@ button.link {
     if (opts.hint) cls.push("hint");
     if (c.sp) cls.push("spc");
     if (c.spIdle) cls.push("spc", "idle");
+    if (art) {
+      cls.push("has-art");
+      if (art.kind === "rank") cls.push("tinted");
+    }
     const tag = opts.play ? "button" : "div";
     const spInfo = c.sp ? specialText(c.sp.key) : null;
     const spIdleInfo = c.spIdle ? specialText(c.spIdle.key) : null;
     const lbl = cardName(c), idle = c.spIdle && P && idleNote(P, c.spIdle), tip2 = spInfo ? `${lbl}: ${spInfo.text}` : idle ? `${spIdleInfo.name}: ${idle.tip}` : lbl;
     const rk = rankShort(c.r);
-    return `<${tag} class="${cls.join(" ")}" ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${idle ? ` data-idle="${idle.stamp}"` : ""} aria-label="${tip2}" title="${tip2}">
-    <span class="rk">${rk}</span>${SUITSVG[c.s]}<span class="rk2">${rk}</span>${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
+    const suitStyle = art ? ` style="--bus:${SUIT_CSS_VAR[c.s]}"` : "";
+    const body = art ? `<img class="art" src="${art.src}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
+    return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${idle ? ` data-idle="${idle.stamp}"` : ""} aria-label="${tip2}" title="${tip2}">
+    ${body}${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
   }
   function specHTML(key, ownerLabel, small, P = null) {
     const sp = specialText(key);
@@ -6636,6 +9302,12 @@ button.link {
   function saveLang(lang) {
     try {
       localStorage.setItem(LANG_KEY, lang);
+    } catch {
+    }
+  }
+  function saveSkin(skin) {
+    try {
+      localStorage.setItem(SKIN_KEY, skin);
     } catch {
     }
   }
@@ -6770,25 +9442,7 @@ button.link {
   }
 
   // src/ui/map.js
-  var { LOCS: LOCS2, ROUTES: ROUTES2, PARTNER: PARTNER2 } = world_exports;
-  var VALLEY = `
-    <path d="M0 250 C70 235 120 270 150 255 S230 205 250 230" fill="none" stroke="var(--water)" stroke-width="9" stroke-linecap="round" opacity=".8"/>
-    <g fill="var(--paper-ink)" opacity=".18"><path d="M230 120 l45 -80 l45 80z"/><path d="M290 125 l55 -100 l55 100z"/><path d="M380 110 l35 -60 l35 60z"/></g>
-    <g fill="var(--laub)" opacity=".25"><circle cx="40" cy="120" r="14"/><circle cx="62" cy="108" r="11"/><circle cx="470" cy="330" r="14"/><circle cx="495" cy="318" r="10"/><circle cx="520" cy="335" r="12"/></g>`;
-  var CITY = `
-    <path d="M0 270 C90 250 140 290 210 265 S330 230 360 280 S470 330 620 300" fill="none" stroke="var(--water)" stroke-width="9" stroke-linecap="round" opacity=".7"/>
-    <g fill="var(--paper-ink)" opacity=".16"><path d="M250 60 h30 v-20 l15 -12 l15 12 v20 h30 v40 h-90z"/><path d="M360 90 h25 v-25 l12 -10 l12 10 v25 h25 v30 h-74z"/><path d="M120 60 h40 v35 h-40z"/><path d="M455 330 h35 v-22 l17 -14 l17 14 v22 h20 v30 h-89z"/></g>
-    <g fill="var(--laub)" opacity=".25"><circle cx="40" cy="120" r="14"/><circle cx="62" cy="108" r="11"/><circle cx="560" cy="250" r="13"/><circle cx="582" cy="262" r="10"/></g>`;
-  var LAKE = `
-    <path d="M150 395 C170 330 250 300 330 285 S470 250 500 190 S560 90 610 60 L620 0 L620 120 C590 170 560 250 520 300 S380 370 300 400z" fill="var(--water)" opacity=".35"/>
-    <g fill="var(--paper-ink)" opacity=".18"><path d="M440 150 l50 -110 l50 110z"/><path d="M500 160 l35 -70 l35 70z"/><path d="M20 140 l40 -70 l40 70z"/></g>
-    <g fill="var(--laub)" opacity=".25"><circle cx="40" cy="200" r="14"/><circle cx="62" cy="188" r="11"/><circle cx="140" cy="60" r="13"/><circle cx="162" cy="72" r="10"/></g>`;
-  var GORGE = `
-    <g fill="var(--paper-ink)" opacity=".2"><path d="M0 0 h160 l-40 60 l30 50 l-60 70 l20 60 l-110 40z"/><path d="M620 400 h-150 l40 -50 l-30 -60 l60 -50 l-20 -70 l100 -40z"/></g>
-    <path d="M110 400 C140 330 200 300 250 280 S360 250 420 200 S520 120 600 30" fill="none" stroke="var(--water)" stroke-width="6" stroke-linecap="round" opacity=".6"/>
-    <g fill="var(--them)" opacity=".25"><circle cx="575" cy="70" r="6"/><circle cx="590" cy="88" r="4"/><circle cx="560" cy="92" r="3"/></g>
-    <g fill="var(--laub)" opacity=".22"><circle cx="40" cy="250" r="12"/><circle cx="60" cy="238" r="9"/><circle cx="250" cy="70" r="11"/></g>`;
-  var TERRAIN = { valley: VALLEY, city: CITY, lake: LAKE, gorge: GORGE };
+  var { LOCS: LOCS2, ROUTES: ROUTES2 } = world_exports;
   function lessonHTML(W, activeLesson) {
     const M = t().ui.map;
     const done = W.lessons || {};
@@ -6852,7 +9506,7 @@ button.link {
       <text class="sub" x="${l2.x}" y="${l2.y + 46}" text-anchor="middle">${l2.home ? M.locHome : W.beaten[k2] ? M.locBeaten : M.locTo(l2.rules.target)}</text>
     </g>`;
     }).join("");
-    const terrain = TERRAIN[LEVELS[W.level].terrain] || VALLEY;
+    const terrain = terrainSvg(LEVELS[W.level].terrain);
     const k = sel || W.loc;
     const l = LOCS2[k];
     const lt = locText(k);
@@ -6879,6 +9533,7 @@ button.link {
     const activeLesson = selLesson === null && !nDone && !W.partien && levelLessons.length ? levelLessons[0].id : selLesson;
     const lessons = l.home && lessonsShown(W) ? lessonHTML(W, activeLesson) : "";
     const bag = bagSize(W);
+    const mate = partnerName();
     $("view").innerHTML = `<div class="mapgrid">
     <div class="mapbox"><svg viewBox="0 0 620 400" role="img" aria-label="${M.mapAria(lv.name)}">${terrain}${routes}${locs}</svg></div>
     <div class="panel">
@@ -6893,7 +9548,7 @@ button.link {
       ${action}
       <h2 style="font-size:1.05rem">${bag ? M.bagHeading(partyLoot(W).length, bag) : M.yourSpecialsHeading}</h2>
       ${W.loot.length ? `${W.loot.map((key) => specHTML(key, "", true) + (bag ? bagButton(W, key, M) : "")).join("")}
-        <div class="small muted">${bag ? M.bagHint(bag, PARTNER2) : M.lootHint(PARTNER2)}</div>` : `<div class="small muted">${M.noLootHint}</div>`}
+        <div class="small muted">${bag ? M.bagHint(bag, mate) : M.lootHint(mate)}</div>` : `<div class="small muted">${M.noLootHint}</div>`}
       ${W.speck ? `<div class="small">${M.backpack(speckName(W))}</div>` : ""}
       <div class="small muted">${M.passageHint(W.level)}</div>
       <h2 style="font-size:1.05rem">${M.diaryHeading}</h2>
@@ -6930,7 +9585,7 @@ button.link {
   }
 
   // src/ui/table.js
-  var { LOCS: LOCS3, PARTNER: PARTNER3 } = world_exports;
+  var { LOCS: LOCS3 } = world_exports;
   function sigHTML(st, loc) {
     const T = t().ui.table;
     const sig = st.signals || [];
@@ -7013,11 +9668,12 @@ button.link {
     let html;
     if (st.phase === "trump") {
       const mine = actor(st).seat === 0 && !ui2.busy;
+      const backArt = cardArt(null);
       html = h.map(
         (c, i) => i < 3 ? mine ? cardHTML(c, { play: true }, P).replace(
           "data-cid",
           `data-tr="${c.s}" title="${T.pickTrumpTip(suitName(c.s))}" data-cid`
-        ) : cardHTML(c, {}, P) : mine ? `<button type="button" class="card back play" data-auf="${i}" title="${T.turnUpTip}" aria-label="${T.turnUpAria}"></button>` : cardHTML(null)
+        ) : cardHTML(c, {}, P) : mine ? `<button type="button" class="card back play${backArt ? " has-art" : ""}" data-auf="${i}" title="${T.turnUpTip}" aria-label="${T.turnUpAria}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</button>` : cardHTML(null)
       ).join("");
       $("myhand").innerHTML = html;
       if (mine) {
@@ -7053,6 +9709,7 @@ button.link {
     const st = P.hand, a = actor(st), l = LOCS3[P.loc], lt = locText(P.loc);
     const trumpKnown = st.phase !== "trump";
     const decl = st.contract ? st.contract.declarer : null;
+    const backArt = cardArt(null);
     const seatBox = (seat) => {
       const pos = SEATPOS[seat];
       const tags = [];
@@ -7080,7 +9737,11 @@ button.link {
       if (st.outSeat === seat) body = `<div class="small">${T.sitsOut}</div>`;
       else if (st.phase === "done")
         body = `<div class="hand">${sortHand(st.hands[seat], st.trump).map((c) => cardHTML(c, { small: true }, P)).join("")}</div>`;
-      else body = `<div class="backs">${Array.from({ length: n }, () => '<div class="cb"></div>').join("")}</div>`;
+      else
+        body = `<div class="backs">${Array.from(
+          { length: n },
+          () => `<div class="cb${backArt ? " has-art" : ""}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</div>`
+        ).join("")}</div>`;
       const up = st.upcard && seat === st.fh && st.hands[seat].some((c) => c.id === st.upcard.id) ? `<div class="small">${T.turnedUp} ${cardHTML(st.upcard, { small: true }, P)}</div>` : "";
       return `<div class="seat ${pos}">${name}${body}${up}</div>`;
     };
@@ -7118,6 +9779,7 @@ button.link {
     const lessonBox = lesson ? `<details class="lessonintro small"${P.played ? "" : " open"}><summary>${T.lessonSummary(Math.min(P.played + 1, lesson.hands), lesson.hands, LT.goal)}</summary>
       <ul>${LT.intro.map((line) => `<li>${line}</li>`).join("")}</ul>
       ${LT.tips.map((tip2) => `<div><b>${T.rememberLabel}</b> ${tip2}</div>`).join("")}</details>` : "";
+    const mate = partnerName();
     const side = `<div class="panel">
     <div class="ptitle"><h2>${lesson ? T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title) : lt.name + (P.practice ? T.practiceSuffix : "")}</h2>
     <button type="button" id="leave" class="leave" title="${P.practice ? T.leavePracticeTip : T.leaveMatchTip}">${P.practice ? T.leavePractice : T.leaveMatch}</button></div>
@@ -7127,14 +9789,14 @@ button.link {
     ${P.specials.map((x) => specHTML(x.key, x.team ? T.oppPrefix : T.ourPrefix, true, P)).join("")}
     <div class="score">
       <span class="h">${lesson ? T.scoreLesson : T.scoreTo(P.target)}</span><span class="h">${T.scorePoints}</span><span class="h">${T.scoreCardPts}</span>
-      <span style="color:var(--you)">${T.usTeam(PARTNER3)}</span><b>${P.score[0]}</b><span>${eyes(0)}</span>
+      <span style="color:var(--you)">${T.usTeam(mate)}</span><b>${P.score[0]}</b><span>${eyes(0)}</span>
       <span style="color:var(--them)">${lt.opp[0].split(" ").pop()} & ${lt.opp[1].split(" ").pop()}</span><b>${P.score[1]}</b><span>${eyes(1)}</span>
     </div>
     ${hide ? `<details class="count small"><summary>${T.countQuestion}</summary>${T.countReveal(st.teamPts[0], st.teamPts[1])}</details>` : ""}
     ${lesson ? "" : `<div class="bar"><i style="width:${pct(0)}%;background:var(--you)"></i></div>
     <div class="bar"><i style="width:${pct(1)}%;background:var(--them)"></i></div>`}
     <div class="small">${T.gameLabel} <b>${contract}</b></div>
-    ${P.rules.klopfen ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(PARTNER3, pct100(ferdlExp(W)), pct100(l.exp))}</div>` : ""}
+    ${P.rules.klopfen ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(ferdlExp(W)), pct100(l.exp))}</div>` : ""}
     ${sigHTML(st, P.loc)}
     ${tricksHTML(P)}
     <div class="log" id="log">${st.log.map((x) => `<div>${formatLog(x, st, P.loc)}</div>`).join("")}</div>
@@ -7153,7 +9815,7 @@ button.link {
     if (P.rules.klopfen) hr.push(T.hrKnockAllowed);
     const shortContract = st.contract ? T.shortContract(contractName(st.contract.key), decl, who(st, decl, P.loc), st.mult) : st.auction && st.auction.cur ? T.shortBid(contractName(st.auction.cur)) : T.biddingInProgress;
     const trumpBar = `<div class="trumpbar" id="trumpbar" aria-live="polite">
-      <div class="trumpbadge${trumpKnown && st.trump != null ? "" : " none"}">${!trumpKnown ? T.trumpOpen : st.trump == null ? T.noTrump : `${T.trumpLabel} ${SUITSVG[st.trump]} <b>${suitName(st.trump)}</b>`}</div>
+      <div class="trumpbadge${trumpKnown && st.trump != null ? "" : " none"}">${!trumpKnown ? T.trumpOpen : st.trump == null ? T.noTrump : `${T.trumpLabel} ${suitSvg(st.trump)} <b>${suitName(st.trump)}</b>`}</div>
       <div class="gamebadge${st.contract ? "" : " none"}">${shortContract}</div></div>`;
     $("view").innerHTML = `<div class="tablegrid"><div class="felt">${trumpBar}
     <div class="houserules" aria-label="${T.hrAria}" style="flex-direction:column;align-items:center">
@@ -7162,7 +9824,7 @@ button.link {
       ${P.specials.length ? `<div class="spchips">${P.specials.map((x) => {
       const sp = specialText(x.key);
       const def = SPECIALS[x.key];
-      return `<span class="${x.team ? "them" : ""}" title="${sp.text}">${T.spChip(sp.name, cardName({ s: def.s, r: def.r }), sp.short, !!x.team, PARTNER3)}</span>`;
+      return `<span class="${x.team ? "them" : ""}" title="${sp.text}">${T.spChip(sp.name, cardName({ s: def.s, r: def.r }), sp.short, !!x.team, mate)}</span>`;
     }).join("")}</div>` : ""}</div>
     ${seatBox(2)}${seatBox(1)}${center}${seatBox(3)}${seatBox(0)}
     <div class="actions" id="actions"></div></div>${side}</div>`;
@@ -7189,7 +9851,6 @@ button.link {
   }
 
   // src/ui/actions.js
-  var { PARTNER: PARTNER4 } = world_exports;
   function renderActions(ui2, ctl2) {
     const A = t().ui.actions;
     const P = ui2.P;
@@ -7298,7 +9959,7 @@ button.link {
       const cw = currentWinner(st);
       const kmean = C[st.contract.key].goal === "none" ? A.knockMeanBlank : A.knockMeanStrong;
       const kb = canKnock(st, 0) ? `<div class="row" style="justify-content:center"><button type="button" id="knock" class="${ui2.knockArmed ? "armed" : ""}" aria-pressed="${ui2.knockArmed}" title="${kmean}">${ui2.knockArmed ? A.knockArmed : A.knockIdle}</button></div><div class="small" style="text-align:center;opacity:.8">${ui2.knockArmed ? kmean : ""}</div>` : "";
-      const turnMsg = cw ? A.yourTurnFollow(cw.seat === 2 ? A.partnerLeader(PARTNER4) : seatLabel(st, cw.seat, P.loc), team(cw.seat) === 0) : A.yourTurnLead;
+      const turnMsg = cw ? A.yourTurnFollow(cw.seat === 2 ? A.partnerLeader(partnerName()) : seatLabel(st, cw.seat, P.loc), team(cw.seat) === 0) : A.yourTurnLead;
       el.innerHTML = `<div class="msg">${turnMsg}</div>${kb}${coach ? "" : meldHint(st)}`;
       if (kb)
         $("knock").onclick = () => {
@@ -7429,7 +10090,7 @@ button.link {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "67acbe9151" : "dev";
+  var BUILD = true ? "7ffbcf7b6b" : "dev";
   var ENGINE = true ? "2ddd7865ee" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(migrateWorld(loadWorld() || freshWorld()));
@@ -7658,6 +10319,30 @@ button.link {
       $("reset").textContent = t().ui.header.reset;
     }, 3e3);
   };
+  function skinButtons() {
+    const cur = getSkin();
+    const sw = $("skin-switch");
+    if (!sw) return;
+    const H = t().ui.header;
+    sw.setAttribute("aria-label", H.skinLabel);
+    sw.querySelectorAll("[data-skin]").forEach((b) => {
+      const id = b.dataset.skin;
+      b.setAttribute("aria-pressed", String(id === cur));
+      if (H.skins && H.skins[id]) b.textContent = H.skins[id];
+      b.title = appTitle(getLang(), id);
+    });
+  }
+  document.querySelectorAll("#skin-switch [data-skin]").forEach((b) => {
+    b.onclick = () => {
+      const next = b.dataset.skin;
+      if (next === getSkin()) return;
+      setSkin(next);
+      saveSkin(next);
+      hideBubble();
+      applyStaticI18n();
+      render();
+    };
+  });
   function langButtons() {
     const cur = getLang();
     const sw = $("lang-switch");
@@ -7681,9 +10366,15 @@ button.link {
   function applyStaticI18n() {
     const d = t();
     const U = d.ui;
+    const title = appTitle();
     document.documentElement.lang = getLang();
+    document.documentElement.dataset.skin = getSkin();
+    document.title = title;
+    if ($("app-title")) $("app-title").textContent = title;
     const metaDesc = $("meta-desc");
     if (metaDesc) metaDesc.setAttribute("content", d.meta.description);
+    const metaTheme = $("meta-theme");
+    if (metaTheme && theme().themeColor) metaTheme.setAttribute("content", theme().themeColor);
     $("where-lbl").textContent = U.header.locLabel;
     $("reset").textContent = $("reset").dataset.armed ? U.header.resetArmed : U.header.reset;
     $("fb-open").textContent = U.header.fbBtn;
@@ -7712,9 +10403,16 @@ button.link {
     meleeButton();
     banterButton();
     ferdlButton();
+    skinButtons();
     langButtons();
     refreshFeedbackI18n();
   }
+  setSkin(
+    detectSkin({
+      search: location.search,
+      storage: localStorage
+    })
+  );
   setLang(
     detectLang({
       search: location.search,
