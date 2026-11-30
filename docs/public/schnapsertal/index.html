@@ -137,9 +137,155 @@ body {
 }
 header {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.head-id {
+  display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 18px;
+  gap: 2px 16px;
+  min-width: 0;
+}
+.menu-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+.menu-btn[aria-expanded='true'] {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 8%, var(--panel));
+}
+.menu-ico {
+  display: block;
+  flex: none;
+}
+/* Options dropdown popover tethered to #menu-btn via CSS Anchor Positioning (with @supports fallback). */
+.options-menu {
+  width: min(280px, calc(100vw - 24px));
+  max-height: min(82dvh, calc(100vh - 24px));
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  gap: 8px;
+}
+.options-menu:is(:popover-open, .\:popover-open) {
+  display: grid;
+}
+@supports not selector(:popover-open) {
+  .options-menu:not(.\:popover-open) {
+    display: none;
+  }
+}
+@supports (position-area: block-end) {
+  .options-menu {
+    inset: auto;
+    margin: 0;
+    margin-block-start: 6px;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+@supports not (position-area: block-end) {
+  .options-menu[data-pos] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    z-index: 40;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports selector(:popover-open) {
+    .options-menu {
+      opacity: 0;
+      translate: 0 -0.25rem;
+      transition: opacity, translate, display, overlay;
+      transition-duration: 0.14s;
+      transition-behavior: allow-discrete;
+    }
+    .options-menu:popover-open {
+      opacity: 1;
+      translate: 0 0;
+      transition-duration: 0.1s;
+    }
+    @starting-style {
+      .options-menu:popover-open {
+        opacity: 0;
+        translate: 0 -0.25rem;
+      }
+    }
+  }
+}
+.options-menu hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2px 0;
+}
+.opt-group {
+  display: grid;
+  gap: 6px;
+}
+.opt-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  padding: 9px 11px;
+  background: var(--bg);
+}
+.opt-item[aria-pressed]::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--muted);
+  background: transparent;
+}
+.opt-item[aria-pressed='true']::before {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+.opt-cycle::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: var(--you);
+  transform: rotate(45deg);
+}
+.opt-act {
+  justify-content: flex-start;
+}
+#reset[data-armed] {
+  background: var(--them);
+  border-color: var(--them);
+  color: #fff;
+}
+.opt-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px;
+}
+.opt-lbl {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
 }
 h1 {
   font-family: var(--display);
@@ -1086,6 +1232,9 @@ button.pile:focus-visible {
   display: none;
 }
 @media (max-width: 520px) {
+  h1 {
+    font-size: 1.65rem;
+  }
   .card {
     width: 48px;
     height: 72px;
@@ -1566,6 +1715,12 @@ button.link {
   font-weight: 700;
   letter-spacing: 0.03em;
 }
+:root[data-skin='schnapsrunner'] .options-menu {
+  border-color: #243652;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(34, 229, 155, 0.14);
+}
 :root[data-skin='schnapsrunner'] .felt {
   background:
     radial-gradient(circle at 50% 0%, rgba(34, 229, 155, 0.09), transparent 58%),
@@ -1825,6 +1980,9 @@ button.link {
   height: 50px;
 }
 @media (max-width: 520px) {
+  :root[data-skin='schnapsrunner'] h1 {
+    font-size: 1.35rem;
+  }
   .card.has-art {
     width: 58px;
     height: 86px;
@@ -2056,23 +2214,44 @@ body.tut-focus details.panel {
 <body>
 <div class="wrap">
   <header>
-    <h1 id="app-title">Schnapsertal</h1>
-    <span class="stat"><span id="where-lbl">Ort</span> <b id="where">Dorfwirt</b></span>
-    <span class="spacer"></span>
-    <button id="coach" type="button" aria-pressed="false" title="Erklärt Regeln und gibt Tipps">Coach: aus</button>
-    <button id="ferdl" type="button" title="Wie Ferdl mit Zeichen umgeht">Ferdl: treu</button>
-    <button id="melee" type="button" aria-pressed="true">Stichkampf: an</button>
-    <button id="banter" type="button" aria-pressed="true" title="Ferdl und die Gegner kommentieren das Spiel">Sprüche: an</button>
-    <button id="stats" type="button" aria-pressed="true" title="Schickt nach jeder Hand anonym Karten, Ansage und Ergebnis, damit wir die Simulationen mit echten Spielen vergleichen können. Nichts über dich.">Statistik: an</button>
-    <button id="reset" type="button">Neue Reise</button>
-    <button id="fb-open" type="button" title="Fehler oder Idee melden">⚑ Feedback</button>
-    <div class="lang-switch skin-switch" id="skin-switch" role="group" aria-label="Skin">
-      <button type="button" data-skin="schnapsertal" aria-pressed="true" title="Schnapsertal">Tal</button>
-      <button type="button" data-skin="schnapsrunner" aria-pressed="false" title="Schnapsrunner">Runner</button>
+    <div class="head-id">
+      <h1 id="app-title">Schnapsertal</h1>
+      <span class="stat"><span id="where-lbl">Ort</span> <b id="where">Dorfwirt</b></span>
     </div>
-    <div class="lang-switch" id="lang-switch" role="group" aria-label="Sprache">
-      <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
-      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    <button id="menu-btn" class="menu-btn" type="button" popovertarget="options-menu" aria-controls="options-menu" aria-expanded="false" title="Optionen, Skin, Sprache und Feedback">
+      <svg class="menu-ico" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span id="menu-btn-lbl">Menü</span>
+    </button>
+    <div id="options-menu" class="options-menu" popover="auto" aria-labelledby="menu-btn">
+      <div class="opt-group">
+        <button id="coach" class="opt-item" type="button" aria-pressed="false" title="Erklärt Regeln und gibt Tipps">Coach: aus</button>
+        <button id="ferdl" class="opt-item opt-cycle" type="button" title="Wie Ferdl mit Zeichen umgeht">Ferdl: treu</button>
+        <button id="melee" class="opt-item" type="button" aria-pressed="true">Stichkampf: an</button>
+        <button id="banter" class="opt-item" type="button" aria-pressed="true" title="Ferdl und die Gegner kommentieren das Spiel">Sprüche: an</button>
+        <button id="stats" class="opt-item" type="button" aria-pressed="true" title="Schickt nach jeder Hand anonym Karten, Ansage und Ergebnis, damit wir die Simulationen mit echten Spielen vergleichen können. Nichts über dich.">Statistik: an</button>
+      </div>
+      <hr>
+      <div class="opt-group">
+        <div class="opt-row">
+          <span class="opt-lbl" id="skin-lbl">Skin</span>
+          <div class="lang-switch skin-switch" id="skin-switch" role="group" aria-labelledby="skin-lbl">
+            <button type="button" data-skin="schnapsertal" aria-pressed="true" title="Schnapsertal">Tal</button>
+            <button type="button" data-skin="schnapsrunner" aria-pressed="false" title="Schnapsrunner">Runner</button>
+          </div>
+        </div>
+        <div class="opt-row">
+          <span class="opt-lbl" id="lang-lbl">Sprache</span>
+          <div class="lang-switch" id="lang-switch" role="group" aria-labelledby="lang-lbl">
+            <button type="button" data-lang="de" lang="de" aria-pressed="true">DE</button>
+            <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="opt-group">
+        <button id="fb-open" class="opt-item opt-act" type="button" title="Fehler oder Idee melden">⚑ Feedback</button>
+        <button id="reset" class="opt-item opt-act" type="button">Neue Reise</button>
+      </div>
     </div>
   </header>
   <div id="update" class="updatebar" role="status" hidden>
@@ -2090,8 +2269,8 @@ body.tut-focus details.panel {
       <li><b>20er/40er:</b> König oder Ober ausspielen und das Gegenstück halten (Trumpf 40). Erst nach einem Stich deines Teams, Vorhand schon im ersten Stich. Wird beim Ausspielen automatisch gemeldet.</li>
       <li><b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, spätestens im dritten Stich), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner höchste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. „Kontra“-Ansagen dürfen nur die Gegner der Vorhand machen. Beim Bettler sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.</li>
       <li><b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit „da hab ich nichts“. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, höchstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Beim <i>Bettler</i> klopfen die zwei Gegner des Bettlers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> heißt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch hören das Klopfen.</li>
-      <li><b>Coach:</b> Oben einschalten. Er erklärt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen würde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.</li>
-      <li><b>Ferdl:</b> Im Kopf der Seite stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, hängt von seiner Erfahrung ab: Die Stammtischler übersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).</li>
+      <li><b>Coach:</b> Oben im Menü einschalten. Er erklärt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen würde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.</li>
+      <li><b>Ferdl:</b> Im Menü stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, hängt von seiner Erfahrung ab: Die Stammtischler übersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).</li>
       <li><b>Spritzen:</b> Hat jemand Normalspiel angesagt, kann ein Gegner schon beim Ansagen spritzen. Das geht auch, wenn die Vorhand gleich Bettler ansagt: Dann muss sie stattdessen ein Normalspiel spielen. Das Normalspiel zählt dann doppelt (2 bis 6 Punkte) und kann nicht mehr mit einem Bettler überboten werden, nur mit Schnapser oder höher. Das Team des Ansagers kann danach noch Re sagen.</li>
       <li><b>Kontra / Re:</b> verdoppeln jeweils. Subkontra ist im Prototyp weggelassen.</li>
       <li><b>Hausregeln:</b> Jeder Ort verbietet einzelne Ansagen oder schränkt sie ein (zum Beispiel kein Bettler) oder ändert, was sie zählen.</li>
@@ -2127,7 +2306,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version f6d3e9ad9c · 30.11.2026, 15:10</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 5e1bf5053c · 30.11.2026, 20:38</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -4045,6 +4224,8 @@ body.tut-focus details.panel {
     ui: {
       header: {
         locLabel: "Ort",
+        menuBtn: "Men\xFC",
+        menuTip: "Optionen, Skin, Sprache und Feedback",
         coach: (on) => "Coach: " + (on ? "an" : "aus"),
         coachTip: "Erkl\xE4rt Regeln und gibt Tipps",
         coachLessonTip: "In den Lektionen ist der Coach immer an",
@@ -4077,8 +4258,8 @@ body.tut-focus details.panel {
           "<b>20er/40er:</b> K\xF6nig oder Ober ausspielen und das Gegenst\xFCck halten (Trumpf 40). Erst nach einem Stich deines Teams, Vorhand schon im ersten Stich. Wird beim Ausspielen automatisch gemeldet.",
           "<b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, sp\xE4testens im dritten Stich), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner h\xF6chste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. \u201EKontra\u201C-Ansagen d\xFCrfen nur die Gegner der Vorhand machen. Beim Bettler sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.",
           "<b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit \u201Eda hab ich nichts\u201C. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, h\xF6chstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Beim <i>Bettler</i> klopfen die zwei Gegner des Bettlers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> hei\xDFt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch h\xF6ren das Klopfen.",
-          "<b>Coach:</b> Oben einschalten. Er erkl\xE4rt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen w\xFCrde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.",
-          "<b>Ferdl:</b> Im Kopf der Seite stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, h\xE4ngt von seiner Erfahrung ab: Die Stammtischler \xFCbersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).",
+          "<b>Coach:</b> Oben im Men\xFC einschalten. Er erkl\xE4rt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen w\xFCrde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.",
+          "<b>Ferdl:</b> Im Men\xFC stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, h\xE4ngt von seiner Erfahrung ab: Die Stammtischler \xFCbersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).",
           "<b>Spritzen:</b> Hat jemand Normalspiel angesagt, kann ein Gegner schon beim Ansagen spritzen. Das geht auch, wenn die Vorhand gleich Bettler ansagt: Dann muss sie stattdessen ein Normalspiel spielen. Das Normalspiel z\xE4hlt dann doppelt (2 bis 6 Punkte) und kann nicht mehr mit einem Bettler \xFCberboten werden, nur mit Schnapser oder h\xF6her. Das Team des Ansagers kann danach noch Re sagen.",
           "<b>Kontra / Re:</b> verdoppeln jeweils. Subkontra ist im Prototyp weggelassen.",
           "<b>Hausregeln:</b> Jeder Ort verbietet einzelne Ansagen oder schr\xE4nkt sie ein (zum Beispiel kein Bettler) oder \xE4ndert, was sie z\xE4hlen.",
@@ -5169,6 +5350,8 @@ body.tut-focus details.panel {
     ui: {
       header: {
         locLabel: "Place",
+        menuBtn: "Menu",
+        menuTip: "Options, skin, language and feedback",
         coach: (on) => "Coach: " + (on ? "on" : "off"),
         coachTip: "Explains rules and suggests plays",
         coachLessonTip: "Coach is always on during lessons",
@@ -5201,8 +5384,8 @@ body.tut-focus details.panel {
           "<b>Marriages (20/40):</b> Lead King or Queen while holding the mate (40 in trump, 20 in side suits). Allowed once your team has a trick (forehand may meld on trick 1). Melded automatically on lead.",
           "<b>Contracts:</b> Beggar 4 (no tricks), 3-Trick 66 6 (win every trick until 66, at most 3 tricks), No-Trump Slam 9 (all 5 tricks, no trump), Ten-High Slam 10 (like No-Trump Slam, Ten highest, Ace lowest), Counter 3-Trick 66 12, Trump Slam 12 (all 5 tricks with trump), One-Suit Slam 18, Counter Trump Slam 24, All-Trump Slam 24. \u201CCounter\u201D contracts may only be called by the forehand\u2019s opponents. In Beggar the declarer\u2019s partner sits out; in Slam contracts the partner plays along but must not win a trick.",
           "<b>Signals:</b> Talking is forbidden; partners signal indirectly. <i>Discarding:</i> Discarding a Queen or Jack of a side suit when void means \u201CI have nothing there.\u201D <i>Knocking</i> (only where house rules allow it, at most once per trick): knock on the card you play. Against <i>Beggar</i>, defenders knock to say \u201CI\u2019m void in this suit, keep leading it.\u201D In <i>all other contracts</i>, knocking means \u201CI\u2019m strong in this suit, you don\u2019t need to hold it.\u201D Everyone hears a knock.",
-          "<b>Coach:</b> Toggle in the header. Explains legal moves, shows what Ferdl would play, estimates win chances during bidding, and gives up to three review tips after each hand.",
-          "<b>Ferdl:</b> Set your partner\u2019s temperament in the header. <i>Loyal</i> knocks honestly and follows your signals. <i>Stubborn</i> never knocks and ignores signals. <i>Rascal</i> follows signals but occasionally bluffs. Noticing a signal depends on experience: tavern regulars miss many, the Count almost none. Ferdl improves with every match (50% up to 95%).",
+          "<b>Coach:</b> Toggle in the menu. Explains legal moves, shows what Ferdl would play, estimates win chances during bidding, and gives up to three review tips after each hand.",
+          "<b>Ferdl:</b> Set your partner\u2019s temperament in the menu. <i>Loyal</i> knocks honestly and follows your signals. <i>Stubborn</i> never knocks and ignores signals. <i>Rascal</i> follows signals but occasionally bluffs. Noticing a signal depends on experience: tavern regulars miss many, the Count almost none. Ferdl improves with every match (50% up to 95%).",
           "<b>Early Double:</b> Against a standing Normal Game\u2014or a forehand opening straight with Beggar\u2014an opponent can call Early Double during bidding. Forehand then plays Normal Game doubled (2\u20136 points), which can no longer be overbid by Beggar (only 3-Trick 66 or higher). Forehand\u2019s team may still Redouble.",
           "<b>Double / Redouble:</b> Each doubles the game points. Sub-redouble is omitted in this prototype.",
           "<b>House rules:</b> Each location bans or restricts specific contracts (e.g. no Beggar) or changes how many points they score.",
@@ -6330,6 +6513,8 @@ body.tut-focus details.panel {
     ui: {
       header: {
         locLabel: "Knoten",
+        menuBtn: "Men\xFC",
+        menuTip: "Optionen, Skin, Sprache und Feedback",
         coach: (on) => "Coach: " + (on ? "an" : "aus"),
         coachTip: "Erkl\xE4rt Protokolle und gibt Taktik-Tipps",
         coachLessonTip: "In den Lektionen ist der Coach immer aktiv",
@@ -6362,8 +6547,8 @@ body.tut-focus details.panel {
           "<b>Handshake (20/40):</b> Host oder Proxy ausspielen und das Gegenst\xFCck halten (Override 40). Erst nach einem eigenen Zugriff (Vorhand schon im ersten). L\xF6st beim Ausspielen automatisch aus.",
           "<b>Ansagen:</b> Ghost-Run 4 (0 Zugriffe, Partner setzt aus), Zero-Day 6 (66 Daten in max. 3 Zugriffen, jeden gewinnen), Blind-Run 9 (alle 5 ohne Override), Kernel-Flip 10 (ohne Override, 10 > H > P > N > A), Counter-Zero-Day 12, Full-Breach 12 (alle 5 mit Override), Mono-Bus 18, Counter-Breach 24, Root-Takeover 24. Counter-Runs darf nur das Gegnerteam der Vorhand ansagen. Bei allen 5-Zugriff-Runs und Zero-Day spielt der Partner mit, darf aber keinen Zugriff nehmen.",
           "<b>Signale:</b> Sprachfunk ist gesperrt. <i>Drop-Signal:</i> Kannst du nicht bedienen und wirfst einen Proxy oder Node ab, meldest du \u201Eauf diesem Bus leer\u201C. <i>Ping</i> (wo erlaubt, max. einmal pro Zugriff): Du pingst auf die gespielte Karte. Im <i>Ghost-Run</i> pingen die J\xE4ger untereinander: \u201EBus leer, nachspielen\u201C. In <i>allen anderen Runs</i> hei\xDFt Ping: \u201EAuf diesem Bus bin ich stark, du kannst ihn abwerfen.\u201C Alle am Knoten sehen den Ping.",
-          "<b>Coach:</b> Oben aktivieren. Erkl\xE4rt legale Z\xFCge, zeigt auf Wunsch Nix\u2019 Zug, sch\xE4tzt Gewinnchancen beim Bieten und gibt nach jedem Run bis zu drei Hinweise.",
-          "<b>Nix:</b> Im Kopf w\xE4hlst du Nix\u2019 Signal-Modus: <i>synchron</i> pingt ehrlich und folgt deinen Signalen, <i>autonom</i> ignoriert Signale, <i>Spoofer</i> folgt Signalen und blufft gelegentlich. Trefferquote h\xE4ngt von der Erfahrung ab; Nix lernt mit jedem Knoten dazu (50 % bis 95 %).",
+          "<b>Coach:</b> Oben im Men\xFC aktivieren. Erkl\xE4rt legale Z\xFCge, zeigt auf Wunsch Nix\u2019 Zug, sch\xE4tzt Gewinnchancen beim Bieten und gibt nach jedem Run bis zu drei Hinweise.",
+          "<b>Nix:</b> Im Men\xFC w\xE4hlst du Nix\u2019 Signal-Modus: <i>synchron</i> pingt ehrlich und folgt deinen Signalen, <i>autonom</i> ignoriert Signale, <i>Spoofer</i> folgt Signalen und blufft gelegentlich. Trefferquote h\xE4ngt von der Erfahrung ab; Nix lernt mit jedem Knoten dazu (50 % bis 95 %).",
           "<b>Trace:</b> Gegen einen Standard-Run (oder Ghost-Run-Er\xF6ffnung der Vorhand) kann ein Gegner beim Bieten sofort verdoppeln (2\u20136 Creds). Ein Ghost-Run kann nicht mehr \xFCberbieten, erst Zero-Day oder h\xF6her. Das Ansager-Team darf noch Overclock rufen.",
           "<b>ICE / Overclock:</b> verdoppeln jeweils (\xD72 / \xD74).",
           "<b>Knotenregeln:</b> Jeder Knoten sperrt einzelne Runs oder \xE4ndert Werte und Ping-Freigabe.",
@@ -7453,6 +7638,8 @@ body.tut-focus details.panel {
     ui: {
       header: {
         locLabel: "Node",
+        menuBtn: "Menu",
+        menuTip: "Options, skin, language and feedback",
         coach: (on) => "Coach: " + (on ? "on" : "off"),
         coachTip: "Explains protocols and gives tactical advice",
         coachLessonTip: "Coach stays on during lessons",
@@ -7485,8 +7672,8 @@ body.tut-focus details.panel {
           "<b>Handshake (20/40):</b> Lead Host or Proxy while holding its match (Override 40). Requires one won breach (forehand may sync on breach 1). Triggers automatically on lead.",
           "<b>Protocols:</b> Ghost Run 4 (0 breaches, partner offline), Zero-Day 6 (66 data in max 3 breaches, win each), Blind Run 9 (all 5, no Override), Kernel Flip 10 (no Override, 10 > H > P > N > A), Counter Zero-Day 12, Full Breach 12 (all 5 with Override), Mono Bus 18, Counter Breach 24, Root Takeover 24. Only forehand\u2019s opponents may call Counter protocols. Partner plays along in sweeps and Zero-Day but must not take a breach.",
           "<b>Signals:</b> Voice comms are jammed. <i>Drop Signal:</i> Discarding a Proxy or Node off-bus signals \u201Cempty here\u201D. <i>Ping</i> (where allowed, max once per breach): ping the card you play. In <i>Ghost Run</i>, hunters ping \u201Cempty\u2014lead this bus\u201D. In <i>all other runs</i>, ping means \u201Cstrong on this bus\u2014safe to drop\u201D. Everyone sees it.",
-          "<b>Coach:</b> Toggle in the header for legal-move explanations, Nix\u2019s move hint, live bid odds and post-run review.",
-          "<b>Nix:</b> Set Nix\u2019s signal mode in the header: <i>synced</i> pings honestly and follows signals, <i>rogue</i> ignores signals, <i>spoofer</i> follows signals and bluffs occasionally. Signal reading scales with experience (50% to 95%).",
+          "<b>Coach:</b> Toggle in the menu for legal-move explanations, Nix\u2019s move hint, live bid odds and post-run review.",
+          "<b>Nix:</b> Set Nix\u2019s signal mode in the menu: <i>synced</i> pings honestly and follows signals, <i>rogue</i> ignores signals, <i>spoofer</i> follows signals and bluffs occasionally. Signal reading scales with experience (50% to 95%).",
           "<b>Trace:</b> Double an opponent\u2019s Standard Run (or forehand Ghost Run) during bidding (2\u20136 creds). Cannot be outbid by Ghost Run\u2014needs Zero-Day or higher. Callers may answer with Overclock.",
           "<b>ICE / Overclock:</b> Each doubles the stakes (\xD72 / \xD74).",
           "<b>Node rules:</b> Each node bans specific protocols, adjusts values or toggles Pings.",
@@ -10812,7 +10999,7 @@ body.tut-focus details.panel {
     if (st.phase === "done") return F.done(what, c, st.done.length);
     return F.trick(what, c, st.done.length + 1);
   }
-  function initFeedback({ BUILD: BUILD2, fbUrl: fbUrl2, ui: ui2, getSettings }) {
+  function initFeedback({ BUILD: BUILD2, fbUrl: fbUrl2, ui: ui2, getSettings, onOpen }) {
     const fbPost = httpPost(fbUrl2);
     const fbFlush = () => fbUrl2 ? flush(localStorage, fbPost).catch(() => 0) : Promise.resolve(0);
     document.body.classList.toggle("no-feedback", !fbUrl2);
@@ -10824,6 +11011,7 @@ body.tut-focus details.panel {
     }
     refreshFeedbackI18n2();
     function openFeedback2(reason) {
+      if (onOpen) onOpen();
       $("fb-what").textContent = fbWhere(ui2.W, ui2.P);
       $("fb-reason").value = reason || (ui2.P ? "KI spielt komisch" : "Idee / Wunsch");
       $("fb-comment").value = "";
@@ -10905,7 +11093,7 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "f6d3e9ad9c" : "dev";
+  var BUILD = true ? "5e1bf5053c" : "dev";
   var ENGINE = true ? "2ddd7865ee" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(migrateWorld(loadWorld() || freshWorld()));
@@ -10982,10 +11170,78 @@ body.tut-focus details.panel {
     if (ui.P.lesson || !statsOn(localStorage)) return;
     sendRecord(statsUrl(fbUrl), handRecord({ P: ui.P, build: BUILD, engine: ENGINE, coach: coachOn(ui.P) }));
   }
+  var menuBtn = $("menu-btn");
+  var optionsMenu = $("options-menu");
+  var hasPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+  var hasAnchorPos = typeof CSS !== "undefined" && CSS.supports("position-area: block-end");
+  var resetTimer = null;
+  function isMenuOpen() {
+    if (!optionsMenu) return false;
+    return hasPopover ? optionsMenu.matches(":popover-open") : optionsMenu.classList.contains(":popover-open");
+  }
+  function positionMenuFallback() {
+    if (hasAnchorPos || !menuBtn || !optionsMenu) return;
+    optionsMenu.dataset.pos = "1";
+    const r = menuBtn.getBoundingClientRect();
+    const w = optionsMenu.offsetWidth || 260;
+    const h = optionsMenu.offsetHeight || 320;
+    const gap = 6;
+    const left = Math.max(8, Math.min(r.right - w, innerWidth - w - 8));
+    const below = r.bottom + gap;
+    const top = below + h <= innerHeight - 8 ? below : Math.max(8, r.top - h - gap);
+    optionsMenu.style.left = `${Math.round(left)}px`;
+    optionsMenu.style.top = `${Math.round(top)}px`;
+  }
+  function disarmReset() {
+    clearTimeout(resetTimer);
+    resetTimer = null;
+    const btn = $("reset");
+    if (btn && btn.dataset.armed) {
+      delete btn.dataset.armed;
+      btn.textContent = t().ui.header.reset;
+    }
+  }
+  function setFallbackMenuOpen(open) {
+    if (!optionsMenu || !menuBtn) return;
+    optionsMenu.classList.toggle(":popover-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) positionMenuFallback();
+    else disarmReset();
+  }
+  function closeMenu() {
+    if (!isMenuOpen()) return;
+    if (hasPopover) optionsMenu.hidePopover();
+    else setFallbackMenuOpen(false);
+  }
+  if (hasPopover && optionsMenu && menuBtn) {
+    optionsMenu.addEventListener("toggle", (e) => {
+      const open = e.newState === "open";
+      menuBtn.setAttribute("aria-expanded", String(open));
+      if (open) positionMenuFallback();
+      else disarmReset();
+    });
+  } else if (optionsMenu && menuBtn) {
+    menuBtn.addEventListener("click", () => setFallbackMenuOpen(!isMenuOpen()));
+    document.addEventListener("pointerdown", (e) => {
+      if (isMenuOpen() && !optionsMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+        setFallbackMenuOpen(false);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMenuOpen()) {
+        setFallbackMenuOpen(false);
+        menuBtn.focus();
+      }
+    });
+  }
+  if (!hasAnchorPos) {
+    addEventListener("resize", () => isMenuOpen() && positionMenuFallback(), { passive: true });
+  }
   var { openFeedback, refreshFeedbackI18n } = initFeedback({
     BUILD,
     fbUrl,
     ui,
+    onOpen: closeMenu,
     getSettings: () => ({
       coach: coachOn(ui.P),
       ferdl: ui.W.ferdl || "treu",
@@ -11162,24 +11418,22 @@ body.tut-focus details.panel {
       resetWorld(ui);
       save();
       saveP();
-      delete $("reset").dataset.armed;
-      $("reset").textContent = H.reset;
+      disarmReset();
+      closeMenu();
       render();
       return;
     }
     $("reset").dataset.armed = "1";
     $("reset").textContent = H.resetArmed;
-    setTimeout(() => {
-      delete $("reset").dataset.armed;
-      $("reset").textContent = t().ui.header.reset;
-    }, 3e3);
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(disarmReset, 3e3);
   };
   function skinButtons() {
     const cur = getSkin();
     const sw = $("skin-switch");
     if (!sw) return;
     const H = t().ui.header;
-    sw.setAttribute("aria-label", H.skinLabel);
+    if ($("skin-lbl")) $("skin-lbl").textContent = H.skinLabel;
     sw.querySelectorAll("[data-skin]").forEach((b) => {
       const id = b.dataset.skin;
       b.setAttribute("aria-pressed", String(id === cur));
@@ -11202,7 +11456,7 @@ body.tut-focus details.panel {
     const cur = getLang();
     const sw = $("lang-switch");
     if (!sw) return;
-    sw.setAttribute("aria-label", t().ui.header.langLabel);
+    if ($("lang-lbl")) $("lang-lbl").textContent = t().ui.header.langLabel;
     sw.querySelectorAll("[data-lang]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.lang === cur));
     });
@@ -11231,6 +11485,8 @@ body.tut-focus details.panel {
     const metaTheme = $("meta-theme");
     if (metaTheme && theme().themeColor) metaTheme.setAttribute("content", theme().themeColor);
     $("where-lbl").textContent = U.header.locLabel;
+    if ($("menu-btn-lbl")) $("menu-btn-lbl").textContent = U.header.menuBtn;
+    if (menuBtn) menuBtn.title = U.header.menuTip;
     $("reset").textContent = $("reset").dataset.armed ? U.header.resetArmed : U.header.reset;
     $("fb-open").textContent = U.header.fbBtn;
     $("fb-open").title = U.header.fbTip;
