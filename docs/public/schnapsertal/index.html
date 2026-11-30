@@ -1843,6 +1843,214 @@ button.link {
     min-height: 210px;
   }
 }
+
+/* ---------- tutorial wizard, welcome card, focus mode & card point badges ---------- */
+.welcome-card {
+  background: color-mix(in srgb, var(--panel) 88%, var(--warn) 12%);
+  border: 2px solid var(--warn);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+.welcome-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 260px;
+}
+.welcome-copy p {
+  margin: 0;
+  font-size: 0.96rem;
+}
+.welcome-actions {
+  flex: none;
+}
+
+.eyesbar {
+  width: min(100%, 420px);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 6px 12px 8px;
+  display: grid;
+  gap: 5px;
+}
+.eyesbar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--felt-ink);
+}
+.eyesbar-head span {
+  opacity: 0.82;
+  font-size: 0.8rem;
+}
+.eyesbar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.eyesbar-track i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5da0ff, #f3d36b);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.tutbox {
+  width: min(100%, 540px);
+  background: rgba(20, 34, 27, 0.88);
+  border: 2px solid #f3d36b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #f8f5ea;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+.tut-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+.tut-speaker {
+  font-weight: 700;
+  color: #f3d36b;
+  letter-spacing: 0.02em;
+}
+.tut-step {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8f5ea;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.74rem;
+}
+.tut-body {
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+.tut-calc {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.88rem;
+  display: grid;
+  gap: 3px;
+}
+.tutbox .nudge {
+  background: color-mix(in srgb, #f3d36b 22%, rgba(168, 38, 45, 0.45));
+  border-left: 3px solid #f3d36b;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+.tut-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+.tutbox button.primary {
+  font-weight: 700;
+  padding: 8px 18px;
+}
+
+.card .pts {
+  position: absolute;
+  bottom: 3px;
+  left: 4px;
+  background: #23332b;
+  color: #f6e7b0;
+  border: 1px solid rgba(243, 211, 107, 0.65);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 1px 4px;
+  border-radius: 5px;
+  pointer-events: none;
+  z-index: 3;
+}
+.card.tut-hi {
+  box-shadow:
+    0 0 0 3px #f3d36b,
+    0 0 18px 4px rgba(243, 211, 107, 0.8);
+  transform: translateY(-4px);
+}
+.tut-glow {
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 2px #f3d36b,
+    0 0 16px rgba(243, 211, 107, 0.55);
+  padding: 6px 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card.tut-hi {
+    animation: tutpulse 1.5s ease-in-out infinite;
+  }
+  @keyframes tutpulse {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 3px #f3d36b,
+        0 0 12px 2px rgba(243, 211, 107, 0.65);
+    }
+    50% {
+      box-shadow:
+        0 0 0 4px #fff0a8,
+        0 0 22px 6px rgba(243, 211, 107, 0.95);
+    }
+  }
+}
+
+.tablegrid.focus-mode {
+  grid-template-columns: minmax(0, 1fr);
+}
+.tablegrid.focus-mode .focus-panel {
+  order: -1;
+  padding: 10px 14px;
+  gap: 4px;
+}
+body.tut-focus #ferdl,
+body.tut-focus #melee,
+body.tut-focus #banter,
+body.tut-focus #stats,
+body.tut-focus #reset,
+body.tut-focus details.panel {
+  display: none;
+}
+
+:root[data-skin='schnapsrunner'] .tutbox {
+  background: rgba(11, 17, 32, 0.94);
+  border-color: #22e59b;
+  color: #e2e8f0;
+}
+:root[data-skin='schnapsrunner'] .tut-speaker {
+  color: #22e59b;
+}
+:root[data-skin='schnapsrunner'] .eyesbar-track i {
+  background: linear-gradient(90deg, #38bdf8, #22e59b);
+}
+:root[data-skin='schnapsrunner'] .card .pts {
+  background: rgba(11, 17, 32, 0.92);
+  color: #22e59b;
+  border-color: rgba(34, 229, 155, 0.65);
+}
+:root[data-skin='schnapsrunner'] .card.tut-hi,
+:root[data-skin='schnapsrunner'] .tut-glow {
+  box-shadow:
+    0 0 0 3px #22e59b,
+    0 0 18px 4px rgba(34, 229, 155, 0.7);
+}
 </style>
 </head>
 <body>
@@ -1919,7 +2127,7 @@ button.link {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 7ffbcf7b6b · 28.11.2026, 10:28</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version f6d3e9ad9c · 30.11.2026, 15:10</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -4095,6 +4303,51 @@ button.link {
         partnerLeader: (mate) => `dein Partner ${mate}`,
         tipLine: (card2, why) => `Tipp: <b>${card2}</b>. ${why}`,
         tipBtn: "Was w\xFCrde Ferdl spielen?"
+      },
+      tutorial: {
+        welcomeTitle: "Neu bei Bauernschnapsen?",
+        welcomeBody: "Ferdl zeigt dir die Regeln direkt am Tisch \u2013 Schritt f\xFCr Schritt in ein paar Minuten.",
+        welcomeStart: "Los geht\u2019s",
+        welcomeDismiss: "Ich kenn\u2019s schon",
+        speaker: "Ferdl erkl\xE4rt",
+        stepProgress: (cur, total) => `Schritt ${cur} von ${total}`,
+        continueBtn: "Weiter",
+        nextFreeHandBtn: "Jetzt selbst spielen",
+        eyesLabel: (us, target) => `Eure Augen: ${us} / ${target}`,
+        eyesOpp: (them) => `Gegner: ${them}`,
+        calcLine: (parts, sum, ours, total) => `${parts} = <b>+${sum} Augen</b> (${ours ? `euer Team \u2192 ${total} / 66` : "f\xFCr die Gegner"})`,
+        calcMeld: (meld, total) => `<b>+${meld} Augen</b> gemeldet \u2192 ${total} / 66 (z\xE4hlt ab eurem ersten Stich!)`,
+        wait: "Schau kurz zu, was die anderen legen \u2026",
+        playGeneric: "Such dir eine Karte aus.",
+        trickGeneric: "Stich fertig!",
+        stiche: {
+          intro: "Hallo! Ich bin Ferdl und sitze dir gegen\xFCber \u2013 wir spielen zusammen im Team gegen die anderen beiden. Unser Ziel: zuerst <b>66 Augen</b> sammeln!",
+          t0Prompt: "Schellen wurde ausgespielt. Du musst dieselbe Farbe legen und h\xF6her stechen \u2013 dein <b>Schellen-Ass (11)</b> schl\xE4gt den Zehner (10)!",
+          t0Nudge: "Tippe auf das Schellen-Ass (11), um den Stich zu holen.",
+          t0After: "Super gemacht! Das Ass ist die h\xF6chste Karte (11 Augen). Der ganze Stich geh\xF6rt euch!",
+          t1Prompt: "Du hast gestochen, also spielst du jetzt aus! Spiel den kleinen <b>Schellen-K\xF6nig (4)</b> \u2013 deinen Zehner (10) und deinen Trumpf hebst du auf.",
+          t1Nudge: "Heb diese Karte lieber noch auf \u2013 spiel zuerst den kleinen Schellen-K\xF6nig (4) aus.",
+          t1After: "Oh, Trumpf! Herz ist Trumpf und schl\xE4gt jede andere Farbe. Kein Problem: Du hast nur 4 Augen verloren.",
+          t2Prompt: "Mein <b>Eichel-Ass (11)</b> holt diesen Stich sicher! Welche Eichel-Karte legst du dazu, damit wir m\xF6glichst viele Augen sammeln?",
+          t2Nudge: "Fast! Der Stich geh\xF6rt schon uns. Mit dem <b>Eichel-Zehner (10)</b> schenkst du uns 10 Augen statt nur 2 \u2013 probier den Zehner!",
+          t2After: "Genial geschmiert! Wenn dein Partner sicher sticht, gibst du ihm viele Augen dazu. Nur noch 12 Augen fehlen!",
+          t3Prompt: "Achtung: Gegen\xFCber liegt das <b>Pik-Ass (11)</b> und du hast kein Pik! Aber <b>Herz ist Trumpf</b> \u2013 dein kleiner <b>Herz-Ober (3)</b> sticht sogar das Ass!",
+          t3Nudge: "Tippe auf deinen Herz-Ober (3) \u2013 Trumpf schl\xE4gt das gegnerische Ass!",
+          t3After: "Geschafft!",
+          done: "<b>74 Augen \u2013 gewonnen!</b> Du kennst jetzt die Grundregeln: Farbe bedienen, h\xF6her stechen, Trumpf und Schmieren. Jetzt spiel eine Runde ganz frei!"
+        },
+        melden: {
+          trumpPrompt: "Du bist <b>Vorhand</b> und siehst zuerst 3 Karten. W\xE4hle deine st\xE4rkste Farbe als <b>Trumpf</b>! (Wenn nichts passt, k\xF6nntest du rechts eine verdeckte Karte aufschlagen.)",
+          trumpNudgeSuit: "Schau genau: Du hast schon zwei starke <b>Herz</b>-Karten (Ass und K\xF6nig)! Tippe lieber auf ein Herz.",
+          trumpNudgeAuf: "Aufschlagen ist super, wenn nichts passt \u2013 aber hier hast du schon Herz-Ass und Herz-K\xF6nig! Tippe auf ein Herz.",
+          t0Prompt: "Volltreffer! Die zwei restlichen Karten sind da und du hast <b>Herz-K\xF6nig + Herz-Ober</b> \u2013 ein <b>40er-Paar</b>! Spiel den <b>Herz-Ober</b> aus, um sofort 40 Augen zu melden.",
+          t0Nudge: "Melde zuerst deinen 40er! Spiel den <b>Herz-Ober</b> (oder Herz-K\xF6nig) aus.",
+          t0After: "Stark! +40 Augen sind gemeldet. Wichtig: Ein Paar z\xE4hlt am Ende erst, wenn euer Team mindestens <b>einen Stich</b> holt!",
+          t1Prompt: "Jetzt brauchst du noch einen Stich! Dein <b>Eichel-Ass (11)</b> ist h\xF6her als der Eichel-Zehner \u2013 hol ihn dir!",
+          t1Nudge: "Tippe auf dein Eichel-Ass (11), um den Stich und das Spiel zu holen!",
+          t1After: "Geschafft!",
+          done: "<b>68 Augen \u2013 gewonnen!</b> 40 gemeldet plus 28 im Stich. Jetzt probier Trumpf ansagen und Melden einmal ganz allein!"
+        }
       }
     }
   };
@@ -5174,6 +5427,51 @@ button.link {
         partnerLeader: (mate) => `your partner ${mate}`,
         tipLine: (card2, why) => `Tip: <b>${card2}</b>. ${why}`,
         tipBtn: "What would Ferdl play?"
+      },
+      tutorial: {
+        welcomeTitle: "New to Bauernschnapsen?",
+        welcomeBody: "Ferdl teaches you the rules right at the table\u2014step by step in just a few minutes.",
+        welcomeStart: "Let\u2019s go",
+        welcomeDismiss: "I already know how",
+        speaker: "Ferdl explains",
+        stepProgress: (cur, total) => `Step ${cur} of ${total}`,
+        continueBtn: "Continue",
+        nextFreeHandBtn: "Play on your own now",
+        eyesLabel: (us, target) => `Your card pts: ${us} / ${target}`,
+        eyesOpp: (them) => `Opponents: ${them}`,
+        calcLine: (parts, sum, ours, total) => `${parts} = <b>+${sum} pts</b> (${ours ? `your team \u2192 ${total} / 66` : "for opponents"})`,
+        calcMeld: (meld, total) => `<b>+${meld} pts</b> melded \u2192 ${total} / 66 (counts once you win a trick!)`,
+        wait: "Watch what the others play \u2026",
+        playGeneric: "Pick a card to play.",
+        trickGeneric: "Trick complete!",
+        stiche: {
+          intro: "Hi! I\u2019m Ferdl across the table\u2014we\u2019re teammates against the other two. Our goal: be the first team to reach <b>66 card points</b>!",
+          t0Prompt: "Bells was led. You must follow suit and beat the highest card\u2014your <b>Ace of Bells (11)</b> beats the Ten (10)!",
+          t0Nudge: "Tap the Ace of Bells (11) to win the trick.",
+          t0After: "Nice! The Ace is the strongest card (11 points). Your team collects the whole trick!",
+          t1Prompt: "You won the trick, so now you lead! Play your small <b>King of Bells (4)</b>\u2014save your Ten (10) and your trump for later.",
+          t1Nudge: "Better save that card for later\u2014lead the small King of Bells (4) first.",
+          t1After: "Whoa, trump! Hearts is trump and beats every other suit. No worries\u2014you only gave up 4 points.",
+          t2Prompt: "My <b>Ace of Acorns (11)</b> wins this trick for sure! Which Acorn card should you add to give our team the most points?",
+          t2Nudge: "Almost! This trick is already ours. Playing the <b>Ten of Acorns (10)</b> gives us 10 points instead of 2\u2014try the Ten!",
+          t2After: "Great smear! When your partner safely wins a trick, feed them big points. Only 12 points left to 66!",
+          t3Prompt: "Watch out: the opponent played the <b>Ace of Spades (11)</b> and you have no Spades! But <b>Hearts is trump</b>\u2014even your small <b>Queen of Hearts (3)</b> beats the Ace!",
+          t3Nudge: "Tap your Queen of Hearts (3)\u2014trump beats the opponent\u2019s Ace!",
+          t3After: "Done!",
+          done: "<b>74 points\u2014you won!</b> You now know the basics: follow suit, beat higher, trump, and smearing. Now try a free hand on your own!"
+        },
+        melden: {
+          trumpPrompt: "You are <b>forehand</b> and see 3 cards first. Pick your strongest suit as <b>trump</b>! (If nothing fits, you can tap a face-down card on the right to turn it up.)",
+          trumpNudgeSuit: "Look closely: you already have two strong <b>Hearts</b> (Ace and King)! Tap a Heart instead.",
+          trumpNudgeAuf: "Turning up is great when nothing fits\u2014but you already hold Ace and King of Hearts! Tap a Heart.",
+          t0Prompt: "Jackpot! The other two cards arrived and you hold <b>King + Queen of Hearts</b>\u2014a <b>40-point marriage</b>! Lead the <b>Queen of Hearts</b> to meld 40 right away.",
+          t0Nudge: "Meld your 40 first! Lead the <b>Queen of Hearts</b> (or King of Hearts).",
+          t0After: "Awesome! +40 points melded. Remember: a marriage only counts once your team wins at least <b>one trick</b>!",
+          t1Prompt: "Now win one trick! Your <b>Ace of Acorns (11)</b> beats the Ten of Acorns\u2014grab it!",
+          t1Nudge: "Tap your Ace of Acorns (11) to win the trick and the hand!",
+          t1After: "Done!",
+          done: "<b>68 points\u2014you won!</b> 40 melded plus 28 in the trick. Now try picking trump and melding on your own!"
+        }
       }
     }
   };
@@ -6290,6 +6588,51 @@ button.link {
         partnerLeader: (mate) => `dein Partner ${mate}`,
         tipLine: (card2, why) => `Tipp: <b>${card2}</b>. ${why}`,
         tipBtn: "Was w\xFCrde Nix spielen?"
+      },
+      tutorial: {
+        welcomeTitle: "Neu im Netz?",
+        welcomeBody: "Nix f\xFChrt dich direkt am Terminal durch die Grundregeln \u2013 Schritt f\xFCr Schritt in wenigen Minuten.",
+        welcomeStart: "Training starten",
+        welcomeDismiss: "Ich kenn\u2019s schon",
+        speaker: "Nix erkl\xE4rt",
+        stepProgress: (cur, total) => `Schritt ${cur} von ${total}`,
+        continueBtn: "Weiter",
+        nextFreeHandBtn: "Jetzt frei laufen",
+        eyesLabel: (us, target) => `Eure Daten: ${us} / ${target}`,
+        eyesOpp: (them) => `Gegenseite: ${them}`,
+        calcLine: (parts, sum, ours, total) => `${parts} = <b>+${sum} Daten</b> (${ours ? `euer Team \u2192 ${total} / 66` : "f\xFCr die Gegenseite"})`,
+        calcMeld: (meld, total) => `<b>+${meld} Daten</b> gemeldet \u2192 ${total} / 66 (z\xE4hlt ab eurem ersten Zugriff!)`,
+        wait: "Beobachte kurz, was die anderen legen \u2026",
+        playGeneric: "W\xE4hle eine Karte aus.",
+        trickGeneric: "Zugriff abgeschlossen!",
+        stiche: {
+          intro: "Hey! Ich bin Nix gegen\xFCber am Terminal \u2013 wir laufen im Team gegen die anderen beiden. Unser Ziel: zuerst <b>66 Daten</b> sichern!",
+          t0Prompt: "Volt wurde er\xF6ffnet. Du musst denselben Bus bedienen und h\xF6her schlagen \u2013 dein <b>Volt-Alpha (11)</b> schl\xE4gt den Kernel (10)!",
+          t0Nudge: "Tippe auf das Volt-Alpha (11), um den Zugriff zu gewinnen.",
+          t0After: "Sauber! Alpha ist die st\xE4rkste Karte (11 Daten). Der ganze Zugriff geht an euch!",
+          t1Prompt: "Du hast gewonnen, also er\xF6ffnest du jetzt! Spiel den kleinen <b>Volt-Host (4)</b> \u2013 deinen Kernel (10) und dein Override hebst du auf.",
+          t1Nudge: "Heb diese Karte lieber auf \u2013 er\xF6ffne zuerst mit dem kleinen Volt-Host (4).",
+          t1After: "Achtung, Override! Puls ist Override und schl\xE4gt jeden anderen Bus. Kein Problem: Nur 4 Daten abgegeben.",
+          t2Prompt: "Mein <b>Chrom-Alpha (11)</b> holt diesen Zugriff sicher! Welche Chrom-Karte legst du dazu, damit wir m\xF6glichst viele Daten abgreifen?",
+          t2Nudge: "Fast! Der Zugriff geh\xF6rt schon uns. Mit dem <b>Chrom-Kernel (10)</b> laden wir 10 Daten statt nur 2 \u2013 nimm den Kernel!",
+          t2After: "Perfekt zugef\xFCttert! Wenn dein Partner sicher gewinnt, gib ihm viele Daten mit. Nur noch 12 Daten fehlen!",
+          t3Prompt: "Vorsicht: Gegen\xFCber liegt das <b>Code-Alpha (11)</b> und du hast kein Code! Aber <b>Puls ist Override</b> \u2013 dein kleiner <b>Puls-Proxy (3)</b> schl\xE4gt sogar das Alpha!",
+          t3Nudge: "Tippe auf deinen Puls-Proxy (3) \u2013 Override schl\xE4gt das gegnerische Alpha!",
+          t3After: "Geschafft!",
+          done: "<b>74 Daten \u2013 Run gewonnen!</b> Die Basics sitzen: Bus bedienen, h\xF6her schlagen, Override und Zuf\xFCttern. Jetzt spiel einen freien Run!"
+        },
+        melden: {
+          trumpPrompt: "Du bist <b>Vorhand</b> und siehst zuerst 3 Karten. W\xE4hle deinen st\xE4rksten Bus als <b>Override</b>! (Passt keiner, tippst du rechts eine verdeckte Karte f\xFCr den Blind-Scan an.)",
+          trumpNudgeSuit: "Schau genau: Du hast schon zwei starke <b>Puls</b>-Karten (Alpha und Host)! Tippe lieber auf Puls.",
+          trumpNudgeAuf: "Blind-Scan hilft, wenn nichts passt \u2013 aber hier hast du schon Puls-Alpha und Puls-Host! Tippe auf Puls.",
+          t0Prompt: "Treffer! Die restlichen zwei Karten sind da und du hast <b>Puls-Host + Puls-Proxy</b> \u2013 ein <b>40er-Paar</b>! Spiel den <b>Puls-Proxy</b> aus, um sofort 40 Daten zu melden.",
+          t0Nudge: "Melde zuerst deinen 40er! Spiel den <b>Puls-Proxy</b> (oder Puls-Host) aus.",
+          t0After: "Stark! +40 Daten sind gemeldet. Wichtig: Ein Paar z\xE4hlt am Ende erst, wenn euer Team mindestens <b>einen Zugriff</b> holt!",
+          t1Prompt: "Jetzt fehlt nur noch ein Zugriff! Dein <b>Chrom-Alpha (11)</b> schl\xE4gt den Chrom-Kernel \u2013 hol es dir!",
+          t1Nudge: "Tippe auf dein Chrom-Alpha (11), um Zugriff und Run abzuschlie\xDFen!",
+          t1After: "Geschafft!",
+          done: "<b>68 Daten \u2013 Run gewonnen!</b> 40 gemeldet plus 28 im Zugriff. Jetzt teste Override-Wahl und Melden einmal komplett frei!"
+        }
       }
     }
   };
@@ -7368,6 +7711,51 @@ button.link {
         partnerLeader: (mate) => `your partner ${mate}`,
         tipLine: (card2, why) => `Tip: <b>${card2}</b>. ${why}`,
         tipBtn: "What would Nix play?"
+      },
+      tutorial: {
+        welcomeTitle: "New to the grid?",
+        welcomeBody: "Nix walks you through the core rules right at the terminal\u2014step by step in just a few minutes.",
+        welcomeStart: "Start training",
+        welcomeDismiss: "I already know how",
+        speaker: "Nix explains",
+        stepProgress: (cur, total) => `Step ${cur} of ${total}`,
+        continueBtn: "Continue",
+        nextFreeHandBtn: "Run solo now",
+        eyesLabel: (us, target) => `Your data: ${us} / ${target}`,
+        eyesOpp: (them) => `Opposition: ${them}`,
+        calcLine: (parts, sum, ours, total) => `${parts} = <b>+${sum} data</b> (${ours ? `your team \u2192 ${total} / 66` : "for opposition"})`,
+        calcMeld: (meld, total) => `<b>+${meld} data</b> melded \u2192 ${total} / 66 (counts once you win an access!)`,
+        wait: "Watch what the others play \u2026",
+        playGeneric: "Pick a card to play.",
+        trickGeneric: "Access complete!",
+        stiche: {
+          intro: "Hey! I\u2019m Nix across the terminal\u2014we\u2019re teamed up against the other two. Our goal: be first to secure <b>66 data</b>!",
+          t0Prompt: "Volt was led. You must match the bus and beat the highest card\u2014your <b>Volt Alpha (11)</b> beats the Kernel (10)!",
+          t0Nudge: "Tap the Volt Alpha (11) to take the access.",
+          t0After: "Clean! Alpha is the strongest rank (11 data). Your team grabs the entire access!",
+          t1Prompt: "You won, so now you open! Lead your small <b>Volt Host (4)</b>\u2014save your Kernel (10) and your Override for later.",
+          t1Nudge: "Better save that card\u2014open with your small Volt Host (4) first.",
+          t1After: "Override hit! Pulse is Override and beats every other bus. No sweat\u2014you only lost 4 data.",
+          t2Prompt: "My <b>Chrome Alpha (11)</b> wins this access for sure! Which Chrome card should you add to load up the most data?",
+          t2Nudge: "Almost! This access is already ours. Adding the <b>Chrome Kernel (10)</b> scores 10 data instead of 2\u2014try the Kernel!",
+          t2After: "Great feed! When your partner safely wins, load them with high data. Only 12 data left to 66!",
+          t3Prompt: "Heads up: opposition dropped <b>Code Alpha (11)</b> and you have no Code! But <b>Pulse is Override</b>\u2014even your small <b>Pulse Proxy (3)</b> beats the Alpha!",
+          t3Nudge: "Tap your Pulse Proxy (3)\u2014Override beats the opposition\u2019s Alpha!",
+          t3After: "Done!",
+          done: "<b>74 data\u2014run won!</b> You\u2019ve got the core rules: match bus, beat higher, Override, and feeding. Now try a free run!"
+        },
+        melden: {
+          trumpPrompt: "You are <b>forehand</b> and see 3 cards first. Pick your strongest bus as <b>Override</b>! (If nothing fits, tap a hidden card on the right for a Blind Scan.)",
+          trumpNudgeSuit: "Look closely: you already hold two strong <b>Pulse</b> cards (Alpha and Host)! Tap Pulse instead.",
+          trumpNudgeAuf: "Blind Scan is great when nothing fits\u2014but you already hold Pulse Alpha and Pulse Host! Tap Pulse.",
+          t0Prompt: "Jackpot! The last two cards arrived and you hold <b>Pulse Host + Pulse Proxy</b>\u2014a <b>40-data pair</b>! Lead <b>Pulse Proxy</b> to meld 40 right away.",
+          t0Nudge: "Meld your 40 first! Lead <b>Pulse Proxy</b> (or Pulse Host).",
+          t0After: "Strong! +40 data melded. Remember: a pair only counts once your team wins at least <b>one access</b>!",
+          t1Prompt: "Now grab one access! Your <b>Chrome Alpha (11)</b> beats the Chrome Kernel\u2014take it!",
+          t1Nudge: "Tap your Chrome Alpha (11) to win the access and the run!",
+          t1After: "Done!",
+          done: "<b>68 data\u2014run won!</b> 40 melded plus 28 in the access. Now try picking Override and melding on your own!"
+        }
       }
     }
   };
@@ -7954,11 +8342,16 @@ button.link {
     PARTNER: () => PARTNER,
     ROUTES: () => ROUTES,
     TEMPER: () => TEMPER,
+    TUTORIALS: () => TUTORIALS,
+    advanceTutorial: () => advanceTutorial,
+    autoAdvanceTutorialAuction: () => autoAdvanceTutorialAuction,
     bagSize: () => bagSize,
     banter: () => banter,
     banterMemory: () => banterMemory,
     canChallenge: () => canChallenge,
     carryOptions: () => carryOptions,
+    checkTutorialPlay: () => checkTutorialPlay,
+    checkTutorialTrump: () => checkTutorialTrump,
     countHand: () => countHand,
     endPartie: () => endPartie,
     ferdlExp: () => ferdlExp,
@@ -7966,6 +8359,8 @@ button.link {
     handOptions: () => handOptions,
     hasNextLevel: () => hasNextLevel,
     idleNote: () => idleNote,
+    initTutorialState: () => initTutorialState,
+    isTutorialHand: () => isTutorialHand,
     lessonById: () => lessonById,
     lessonLevel: () => lessonLevel,
     lessonPartie: () => lessonPartie,
@@ -7986,12 +8381,21 @@ button.link {
     pactOptions: () => pactOptions,
     partieResult: () => partieResult,
     partyLoot: () => partyLoot,
+    pauseTutorialTrick: () => pauseTutorialTrick,
     pawned: () => pawned,
     reachable: () => reachable,
     seatNames: () => seatNames,
+    setTutorialNudge: () => setTutorialNudge,
+    shouldShowWelcome: () => shouldShowWelcome,
+    showPointBadges: () => showPointBadges,
     speckName: () => speckName,
     toggleBag: () => toggleBag,
-    travel: () => travel
+    travel: () => travel,
+    trickBreakdown: () => trickBreakdown,
+    tutorialAiAct: () => tutorialAiAct,
+    tutorialFor: () => tutorialFor,
+    tutorialHandOptions: () => tutorialHandOptions,
+    tutorialStep: () => tutorialStep
   });
 
   // src/world/locations.js
@@ -8400,7 +8804,8 @@ button.link {
       id: "stiche",
       title: "Stiche und Augen",
       goal: "Holt mit Ferdl zusammen zuerst 66 Augen.",
-      hands: 3,
+      hands: 2,
+      tutorial: "stiche",
       rules: { fixedTrump: 0, banned: only(), noMeld: true, noKontra: true },
       intro: [
         "Ihr spielt zu viert, zwei gegen zwei: Du und Ferdl gegen\xFCber gegen die zwei vom Stammtisch. Jeder bekommt 5 Karten.",
@@ -8418,7 +8823,8 @@ button.link {
       id: "melden",
       title: "Trumpf ansagen und Melden",
       goal: "Sag selbst Trumpf an und melde ein Paar.",
-      hands: 3,
+      hands: 2,
+      tutorial: "melden",
       rules: { banned: only(), noKontra: true },
       intro: [
         "Die <b>Vorhand</b> (links vom Geber) sieht zuerst nur drei Karten und sagt daraus eine Farbe als Trumpf an. Passt keine, schl\xE4gt sie auf: Eine verdeckte Karte bestimmt Trumpf.",
@@ -8545,6 +8951,290 @@ button.link {
     P.played = 0;
     P.specials = [];
     return P;
+  }
+
+  // src/world/tutorial.js
+  var TUTORIALS = {
+    stiche: {
+      id: "stiche",
+      dealer: 0,
+      // seat 1 (West) is forehand and leads trick 1 so seat 0 acts last after watching the trick build
+      hasIntro: true,
+      totalSteps: 5,
+      // Seat 0 (Du):    SA(5),  SK(7),  E10(11), EU(14), HO(3)
+      // Seat 1 (West):  S10(6), HA(0),  EK(12),  PU(19), P10(16)
+      // Seat 2 (Ferdl): SU(9),  HU(4),  EA(10),  PK(17), PO(18)
+      // Seat 3 (Ost):   SO(8),  H10(1), HK(2),   EO(13), PA(15)
+      deal: [
+        [5, 7, 11, 14, 3],
+        [6, 0, 12, 19, 16],
+        [9, 4, 10, 17, 18],
+        [8, 1, 2, 13, 15]
+      ],
+      aiPlays: {
+        0: { 1: 6, 2: 9, 3: 8 },
+        1: { 1: 0, 2: 4, 3: 2 },
+        2: { 1: 12, 2: 10, 3: 13 },
+        3: { 2: 17, 3: 15, 1: 19 }
+      },
+      humanMoves: {
+        // Trick 0: Follow suit & beat (only SA is legal)
+        0: { allow: [5], highlight: [5], prompt: "t0Prompt", nudge: "t0Nudge", after: "t0After" },
+        // Trick 1: Lead a low card (SK), save ten and trump
+        1: { allow: [7], highlight: [7], prompt: "t1Prompt", nudge: "t1Nudge", after: "t1After" },
+        // Trick 2: Denksport smearing — Ferdl holds the trick with EA; choose E10 (10) over EU (2)
+        2: { allow: [11], highlight: [], prompt: "t2Prompt", nudge: "t2Nudge", after: "t2After" },
+        // Trick 3: Trump beats Ace — void in Pik, HO trumps Ost's PA -> 74/66 win
+        3: { allow: [3], highlight: [3], prompt: "t3Prompt", nudge: "t3Nudge", after: "t3After" }
+      }
+    },
+    melden: {
+      id: "melden",
+      dealer: 3,
+      // seat 0 (Du) is forehand: sees first 3 cards, picks trump, leads trick 1
+      hasIntro: false,
+      totalSteps: 4,
+      // Seat 0 (Du):    first 3 open: HA(0), HK(2), SU(9); covered: HO(3), EA(10)
+      // Seat 1 (West):  H10(1), S10(6), EK(12), PA(15), PU(19)
+      // Seat 2 (Ferdl): HU(4),  SA(5),  EO(13), P10(16), PO(18)
+      // Seat 3 (Ost):   SK(7),  SO(8),  E10(11), EU(14), PK(17)
+      deal: [
+        [0, 2, 9, 3, 10],
+        [1, 6, 12, 15, 19],
+        [4, 5, 13, 16, 18],
+        [7, 8, 11, 14, 17]
+      ],
+      trump: {
+        allowSuit: 0,
+        highlightSuits: [],
+        prompt: "trumpPrompt",
+        nudgeSuit: "trumpNudgeSuit",
+        nudgeAuf: "trumpNudgeAuf"
+      },
+      aiPlays: {
+        0: { 1: 1, 2: 4, 3: 14 },
+        1: { 1: 12, 2: 13, 3: 11 }
+      },
+      humanMoves: {
+        // Trick 0: Meld 40 with HO (preferred highlight) or HK
+        0: { allow: [3, 2], highlight: [3], prompt: "t0Prompt", nudge: "t0Nudge", after: "t0After" },
+        // Trick 1: Take trick with EA -> 40 meld + 28 trick = 68/66 win
+        1: { allow: [10], highlight: [10], prompt: "t1Prompt", nudge: "t1Nudge", after: "t1After" }
+      }
+    }
+  };
+  function initTutorialState(lessonId, played = 0) {
+    const L = lessonById(lessonId);
+    if (!L || !L.tutorial || played > 0) return null;
+    const def = TUTORIALS[L.tutorial];
+    if (!def) return null;
+    return {
+      id: def.id,
+      introDone: !def.hasIntro,
+      trickPause: null,
+      nudge: null
+    };
+  }
+  function tutorialFor(P) {
+    return P && P.tutorial && TUTORIALS[P.tutorial.id] ? TUTORIALS[P.tutorial.id] : null;
+  }
+  var isTutorialHand = (P) => !!tutorialFor(P);
+  function showPointBadges(P) {
+    const L = P && P.lesson && lessonById(P.lesson);
+    return !!(L && L.tutorial);
+  }
+  function shouldShowWelcome(W) {
+    if (!W || W.level !== 1 || W.welcomeDismissed) return false;
+    if (W.partien) return false;
+    return Object.keys(W.lessons || {}).length === 0;
+  }
+  function tutorialHandOptions(P) {
+    const def = tutorialFor(P);
+    if (!def) return null;
+    return { dealer: def.dealer, deal: def.deal };
+  }
+  function autoAdvanceTutorialAuction(st, P) {
+    if (!isTutorialHand(P) || !st) return false;
+    let moved = false;
+    while (st.phase === "bid") {
+      const a = actor(st);
+      const opts = bidOptions(st, a.seat);
+      if (!opts.every((k) => k === "normal")) break;
+      applyBid(st, a.seat, opts.includes("normal") ? "normal" : null);
+      moved = true;
+    }
+    return moved;
+  }
+  function tutorialAiAct(st, P) {
+    const def = tutorialFor(P);
+    const a = actor(st);
+    if (def && a.phase === "play" && a.seat !== 0) {
+      const tIdx = st.done.length;
+      const plan = def.aiPlays && def.aiPlays[tIdx];
+      const cid = plan && plan[a.seat];
+      if (cid != null && legal(st, a.seat).some((c) => c.id === cid)) {
+        playCard(st, a.seat, cid);
+        return;
+      }
+    }
+    aiAct(st);
+  }
+  function checkTutorialTrump(P, choice) {
+    const def = tutorialFor(P);
+    if (!def || !def.trump) return { ok: true };
+    if (typeof choice === "object" && choice && choice.auf != null) {
+      return { ok: false, nudge: def.trump.nudgeAuf };
+    }
+    if (choice !== def.trump.allowSuit) {
+      return { ok: false, nudge: def.trump.nudgeSuit };
+    }
+    return { ok: true };
+  }
+  function checkTutorialPlay(P, cid) {
+    const def = tutorialFor(P);
+    if (!def || !P.hand) return { ok: true };
+    const move = def.humanMoves && def.humanMoves[P.hand.done.length];
+    if (!move || !move.allow || !move.allow.length) return { ok: true };
+    if (!move.allow.includes(cid)) {
+      return { ok: false, nudge: move.nudge };
+    }
+    return { ok: true };
+  }
+  function trickBreakdown(st, trickObj) {
+    if (!trickObj) return null;
+    const cards = trickObj.cards.map((tr) => ({ seat: tr.seat, card: tr.card, pts: ptsOf(tr.card) }));
+    const sum = trickObj.pts;
+    const ours = team(trickObj.winner) === 0;
+    const tIdx = st.done.indexOf(trickObj);
+    const meld = st.marriages.find((m) => m.t === tIdx && team(m.seat) === 0);
+    return {
+      cards,
+      sum,
+      winner: trickObj.winner,
+      ours,
+      teamPts: st.teamPts[0],
+      oppPts: st.teamPts[1],
+      melded: meld ? meld.pts : 0
+    };
+  }
+  function tutorialStep(P) {
+    const def = tutorialFor(P);
+    if (!def || !P.hand) return null;
+    const st = P.hand;
+    const ts = P.tutorial;
+    const a = actor(st);
+    if (!ts.introDone) {
+      return {
+        id: def.id,
+        kind: "intro",
+        stepNum: 1,
+        totalSteps: def.totalSteps,
+        textKey: "intro",
+        nudgeKey: null,
+        highlightCards: [],
+        highlightZone: "partner",
+        needsContinue: true,
+        trickCalc: null
+      };
+    }
+    if (st.phase === "done") {
+      const last = st.done[st.done.length - 1] || null;
+      return {
+        id: def.id,
+        kind: "done",
+        stepNum: def.totalSteps,
+        totalSteps: def.totalSteps,
+        textKey: "done",
+        nudgeKey: null,
+        highlightCards: [],
+        highlightZone: "bar",
+        needsContinue: false,
+        trickCalc: trickBreakdown(st, last)
+      };
+    }
+    if (ts.trickPause != null && st.done[ts.trickPause]) {
+      const tIdx2 = ts.trickPause;
+      const move = def.humanMoves && def.humanMoves[tIdx2];
+      const baseStep2 = def.hasIntro ? 2 : 2;
+      return {
+        id: def.id,
+        kind: "trick",
+        stepNum: Math.min(def.totalSteps, baseStep2 + tIdx2),
+        totalSteps: def.totalSteps,
+        textKey: move ? move.after : "trickGeneric",
+        nudgeKey: null,
+        highlightCards: [],
+        highlightZone: "center",
+        needsContinue: true,
+        trickCalc: trickBreakdown(st, st.done[tIdx2])
+      };
+    }
+    if (st.phase === "trump" && a.seat === 0 && def.trump) {
+      return {
+        id: def.id,
+        kind: "trump",
+        stepNum: 1,
+        totalSteps: def.totalSteps,
+        textKey: def.trump.prompt,
+        nudgeKey: ts.nudge || null,
+        highlightCards: [],
+        highlightZone: "hand",
+        needsContinue: false,
+        trickCalc: null
+      };
+    }
+    if (st.phase === "play" && a.seat === 0) {
+      const tIdx2 = st.done.length;
+      const move = def.humanMoves && def.humanMoves[tIdx2];
+      const baseStep2 = def.hasIntro ? 2 : 2;
+      return {
+        id: def.id,
+        kind: "play",
+        stepNum: Math.min(def.totalSteps, baseStep2 + tIdx2),
+        totalSteps: def.totalSteps,
+        textKey: move ? move.prompt : "playGeneric",
+        nudgeKey: ts.nudge || null,
+        highlightCards: move ? move.highlight : [],
+        highlightZone: "hand",
+        needsContinue: false,
+        trickCalc: null
+      };
+    }
+    const tIdx = st.done.length;
+    const baseStep = def.hasIntro ? 2 : 2;
+    return {
+      id: def.id,
+      kind: "wait",
+      stepNum: Math.min(def.totalSteps, baseStep + tIdx),
+      totalSteps: def.totalSteps,
+      textKey: "wait",
+      nudgeKey: null,
+      highlightCards: [],
+      highlightZone: "center",
+      needsContinue: false,
+      trickCalc: null
+    };
+  }
+  function advanceTutorial(P) {
+    if (!P || !P.tutorial) return;
+    P.tutorial.nudge = null;
+    if (!P.tutorial.introDone) {
+      P.tutorial.introDone = true;
+      return;
+    }
+    if (P.tutorial.trickPause != null) {
+      P.tutorial.trickPause = null;
+    }
+  }
+  function setTutorialNudge(P, nudgeKey) {
+    if (P && P.tutorial) P.tutorial.nudge = nudgeKey || null;
+  }
+  function pauseTutorialTrick(P) {
+    if (!isTutorialHand(P) || !P.hand || P.hand.phase === "done") return false;
+    if (!P.hand.done.length) return false;
+    P.tutorial.trickPause = P.hand.done.length - 1;
+    P.tutorial.nudge = null;
+    return true;
   }
 
   // src/world/campaign.js
@@ -8732,8 +9422,10 @@ button.link {
   }
   function handOptions(W, P, rng) {
     const exp = LOCS[P.loc].exp;
+    const tut = !P.played ? tutorialHandOptions(P) : null;
     return {
-      dealer: P.dealer,
+      dealer: tut ? tut.dealer : P.dealer,
+      ...tut ? { deal: tut.deal } : {},
       names: seatNames(P.loc),
       rules: P.rules,
       specials: P.specials,
@@ -9198,6 +9890,7 @@ button.link {
     if (opts.dim) cls.push("dim");
     if (opts.m) cls.push("meld");
     if (opts.hint) cls.push("hint");
+    if (opts.tutHi) cls.push("tut-hi");
     if (c.sp) cls.push("spc");
     if (c.spIdle) cls.push("spc", "idle");
     if (art) {
@@ -9212,7 +9905,7 @@ button.link {
     const suitStyle = art ? ` style="--bus:${SUIT_CSS_VAR[c.s]}"` : "";
     const body = art ? `<img class="art" src="${art.src}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
     return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${idle ? ` data-idle="${idle.stamp}"` : ""} aria-label="${tip2}" title="${tip2}">
-    ${body}${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
+    ${body}${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.ptsBadge ? `<span class="pts" aria-hidden="true">${ptsOf(c)}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
   }
   function specHTML(key, ownerLabel, small, P = null) {
     const sp = specialText(key);
@@ -9353,7 +10046,9 @@ button.link {
     clearHandUI(ui2);
   }
   function dealHand(ui2, rng) {
+    ui2.P.tutorial = ui2.P.lesson ? initTutorialState(ui2.P.lesson, ui2.P.played || 0) : null;
     ui2.P.hand = newHand(handOptions(ui2.W, ui2.P, rng));
+    autoAdvanceTutorialAuction(ui2.P.hand, ui2.P);
     ui2.P.counted = false;
     ui2.P.notes = [];
     clearHandUI(ui2);
@@ -9373,7 +10068,24 @@ button.link {
     if (!ui2.P.practice) note2(ui2.W, { k: "hist.leave", p: { loc: ui2.P.loc } }, "bad");
     endPartie2(ui2, false);
   }
+  function pickTrump(ui2, choice) {
+    const chk = checkTutorialTrump(ui2.P, choice);
+    if (!chk.ok) {
+      setTutorialNudge(ui2.P, chk.nudge);
+      return false;
+    }
+    setTutorialNudge(ui2.P, null);
+    setTrump(ui2.P.hand, choice);
+    autoAdvanceTutorialAuction(ui2.P.hand, ui2.P);
+    return true;
+  }
   function playHumanCard(ui2, cid, coachActive) {
+    const chk = checkTutorialPlay(ui2.P, cid);
+    if (!chk.ok) {
+      setTutorialNudge(ui2.P, chk.nudge);
+      return null;
+    }
+    setTutorialNudge(ui2.P, null);
     const st = ui2.P.hand;
     const before = st.done.length;
     if (coachActive) (ui2.P.notes = ui2.P.notes || []).push(coach_exports.note(st, 0, cid));
@@ -9399,8 +10111,14 @@ button.link {
     nextLevel(ui2.W, key);
     ui2.sel = null;
   }
+  function dismissWelcome(ui2) {
+    ui2.W.welcomeDismissed = true;
+  }
   function resetWorld(ui2) {
-    ui2.W = Object.assign(freshWorld(), { lessons: ui2.W.lessons || {} });
+    ui2.W = Object.assign(freshWorld(), {
+      lessons: ui2.W.lessons || {},
+      ...ui2.W.welcomeDismissed ? { welcomeDismissed: true } : {}
+    });
     ui2.P = null;
     ui2.sel = null;
     clearHandUI(ui2);
@@ -9439,6 +10157,68 @@ button.link {
     const pop = chat.fresh ? " pop" : "";
     chat.fresh = false;
     return `<div class="bubble${pop}" role="status">${chat.line.text}</div>`;
+  }
+
+  // src/ui/tutorial.js
+  function welcomeHTML(W) {
+    if (!shouldShowWelcome(W)) return "";
+    const T = t().ui.tutorial;
+    return `<section class="welcome-card" aria-label="${T.welcomeTitle}">
+    <div class="welcome-copy">
+      <h2>${T.welcomeTitle}</h2>
+      <p>${T.welcomeBody}</p>
+    </div>
+    <div class="row welcome-actions">
+      <button type="button" class="primary" id="welcomeStart">${T.welcomeStart}</button>
+      <button type="button" id="welcomeDismiss">${T.welcomeDismiss}</button>
+    </div>
+  </section>`;
+  }
+  function eyesBarHTML(P, highlight = false) {
+    const st = P && P.hand;
+    if (!st) return "";
+    const T = t().ui.tutorial;
+    const us = st.teamPts[0];
+    const them = st.teamPts[1];
+    const pct = Math.min(100, Math.round(us / 66 * 100));
+    return `<div class="eyesbar${highlight ? " tut-glow" : ""}" aria-live="polite">
+    <div class="eyesbar-head">
+      <b>${T.eyesLabel(us, 66)}</b>
+      <span>${T.eyesOpp(them)}</span>
+    </div>
+    <div class="eyesbar-track" role="progressbar" aria-valuenow="${us}" aria-valuemin="0" aria-valuemax="66">
+      <i style="width:${pct}%"></i>
+    </div>
+  </div>`;
+  }
+  function tutProse(id, key) {
+    const T = t().ui.tutorial;
+    if (T[id] && T[id][key]) return T[id][key];
+    return T[key] || "";
+  }
+  function tutorialBoxHTML(P, step) {
+    if (!P || !step) return "";
+    const T = t().ui.tutorial;
+    const body = tutProse(step.id, step.textKey);
+    const nudge = step.nudgeKey ? `<div class="nudge" role="alert">${tutProse(step.id, step.nudgeKey)}</div>` : "";
+    let calc = "";
+    if (step.trickCalc) {
+      const tc = step.trickCalc;
+      const parts = tc.cards.map((x) => x.pts).join(" + ");
+      const meldLine = tc.melded ? `<div>${T.calcMeld(tc.melded, tc.teamPts)}</div>` : "";
+      calc = `<div class="tut-calc">${meldLine}<div>${T.calcLine(parts, tc.sum, tc.ours, tc.teamPts)}</div></div>`;
+    }
+    const nextBtn = step.needsContinue ? `<div class="tut-actions"><button type="button" class="primary" id="tutNext">${T.continueBtn}</button></div>` : "";
+    return `<div class="tutbox" role="status" aria-live="polite">
+    <div class="tut-head">
+      <span class="tut-speaker">${T.speaker}</span>
+      <span class="tut-step">${T.stepProgress(step.stepNum, step.totalSteps)}</span>
+    </div>
+    <div class="tut-body">${body}</div>
+    ${calc}
+    ${nudge}
+    ${nextBtn}
+  </div>`;
   }
 
   // src/ui/map.js
@@ -9534,7 +10314,7 @@ button.link {
     const lessons = l.home && lessonsShown(W) ? lessonHTML(W, activeLesson) : "";
     const bag = bagSize(W);
     const mate = partnerName();
-    $("view").innerHTML = `<div class="mapgrid">
+    $("view").innerHTML = `${welcomeHTML(W)}<div class="mapgrid">
     <div class="mapbox"><svg viewBox="0 0 620 400" role="img" aria-label="${M.mapAria(lv.name)}">${terrain}${routes}${locs}</svg></div>
     <div class="panel">
       <h2>${lt.name}</h2>
@@ -9582,6 +10362,10 @@ button.link {
     );
     const sl = $("startLesson");
     if (sl) sl.onclick = () => ctl2.startLesson(activeLesson);
+    const ws = $("welcomeStart");
+    if (ws) ws.onclick = () => ctl2.startLesson(levelLessons[0].id);
+    const wd = $("welcomeDismiss");
+    if (wd) wd.onclick = () => ctl2.dismissWelcome();
   }
 
   // src/ui/table.js
@@ -9665,15 +10449,18 @@ button.link {
     const P = ui2.P;
     const st = P.hand, a = actor(st);
     const h = st.hands[0];
+    const tutStep = tutorialStep(P);
+    const paused = !!(tutStep && tutStep.needsContinue);
+    const ptsBadge = showPointBadges(P);
     let html;
     if (st.phase === "trump") {
-      const mine = actor(st).seat === 0 && !ui2.busy;
+      const mine = actor(st).seat === 0 && !ui2.busy && !paused;
       const backArt = cardArt(null);
       html = h.map(
-        (c, i) => i < 3 ? mine ? cardHTML(c, { play: true }, P).replace(
+        (c, i) => i < 3 ? mine ? cardHTML(c, { play: true, ptsBadge }, P).replace(
           "data-cid",
           `data-tr="${c.s}" title="${T.pickTrumpTip(suitName(c.s))}" data-cid`
-        ) : cardHTML(c, {}, P) : mine ? `<button type="button" class="card back play${backArt ? " has-art" : ""}" data-auf="${i}" title="${T.turnUpTip}" aria-label="${T.turnUpAria}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</button>` : cardHTML(null)
+        ) : cardHTML(c, { ptsBadge }, P) : mine ? `<button type="button" class="card back play${backArt ? " has-art" : ""}" data-auf="${i}" title="${T.turnUpTip}" aria-label="${T.turnUpAria}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</button>` : cardHTML(null)
       ).join("");
       $("myhand").innerHTML = html;
       if (mine) {
@@ -9683,7 +10470,7 @@ button.link {
       return;
     } else if (st.outSeat === 0) html = `<div class="small">${T.youSitOut}</div>`;
     else {
-      const myTurn = a.phase === "play" && a.seat === 0 && !ui2.busy && !ui2.showTrick;
+      const myTurn = a.phase === "play" && a.seat === 0 && !ui2.busy && !ui2.showTrick && !paused;
       const L = myTurn ? legal(st, 0).map((c) => c.id) : [];
       html = sortHand(h, st.trump).map(
         (c) => cardHTML(
@@ -9694,6 +10481,8 @@ button.link {
             dim: myTurn && !L.includes(c.id),
             m: myTurn && L.includes(c.id) ? marriageFor(st, 0, c) : 0,
             pair: hasPair(h, c),
+            ptsBadge,
+            tutHi: myTurn && !!(tutStep && tutStep.highlightCards.includes(c.id)),
             hint: myTurn && ui2.coachHint && ui2.coachHint.id === c.id && ui2.coachHint.n === h.length
           },
           P
@@ -9710,8 +10499,13 @@ button.link {
     const trumpKnown = st.phase !== "trump";
     const decl = st.contract ? st.contract.declarer : null;
     const backArt = cardArt(null);
+    const tutStep = tutorialStep(P);
+    const focusMode = !!tutStep;
+    const ptsBadge = showPointBadges(P);
+    const tutTrick = tutStep && tutStep.kind === "trick" ? st.done[P.tutorial.trickPause] : null;
     const seatBox = (seat) => {
       const pos = SEATPOS[seat];
+      const glow = seat === 2 && tutStep && tutStep.highlightZone === "partner" ? " tut-glow" : "";
       const tags = [];
       if (seat === st.dealer) tags.push(`<span class="tag">${T.tagDealer}</span>`);
       if (seat === st.fh) tags.push(`<span class="tag">${T.tagForehand}</span>`);
@@ -9723,7 +10517,7 @@ button.link {
         );
       const calls = [];
       const said = st.auction && st.auction.said ? st.auction.said[seat] : null;
-      if (decl === seat) calls.push(`<span class="call decl">${contractName(st.contract.key)}</span>`);
+      if (decl === seat && !focusMode) calls.push(`<span class="call decl">${contractName(st.contract.key)}</span>`);
       else if (st.phase === "bid" && said)
         calls.push(
           said === "pass" ? `<span class="call pass">${T.callPass}</span>` : `<span class="call">${contractName(said)}</span>`
@@ -9743,17 +10537,18 @@ button.link {
           () => `<div class="cb${backArt ? " has-art" : ""}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</div>`
         ).join("")}</div>`;
       const up = st.upcard && seat === st.fh && st.hands[seat].some((c) => c.id === st.upcard.id) ? `<div class="small">${T.turnedUp} ${cardHTML(st.upcard, { small: true }, P)}</div>` : "";
-      return `<div class="seat ${pos}">${name}${body}${up}</div>`;
+      return `<div class="seat ${pos}${glow}">${name}${body}${up}</div>`;
     };
     const lastDone = st.done[st.done.length - 1];
-    const trick = showTrick || (st.phase === "done" && !st.trick.length && lastDone ? lastDone : st.trick);
-    const live = !showTrick && trick === st.trick && st.trick.length;
-    const winSeat = showTrick ? showTrick.winner : trick === lastDone ? lastDone.winner : live ? currentWinner(st).seat : null;
+    const activeShow = tutTrick || showTrick;
+    const trick = activeShow || (st.phase === "done" && !st.trick.length && lastDone ? lastDone : st.trick);
+    const live = !activeShow && trick === st.trick && st.trick.length;
+    const winSeat = activeShow ? activeShow.winner : trick === lastDone ? lastDone.winner : live ? currentWinner(st).seat : null;
     const shortWho = (seat) => seat === 0 ? T.whoShortYou : who(st, seat, P.loc);
     const leadTag = (seat) => `<span class="leadtag">${T.leadTag(live, shortWho(seat))}</span>`;
-    const trickIdx = showTrick ? st.done.indexOf(showTrick) : trick === lastDone ? st.done.length - 1 : st.done.length;
+    const trickIdx = activeShow ? st.done.indexOf(activeShow) : trick === lastDone ? st.done.length - 1 : st.done.length;
     const meld = st.marriages.find((m) => m.t === trickIdx);
-    const shownTrick = showTrick || (trick === lastDone ? lastDone : null);
+    const shownTrick = activeShow || (trick === lastDone ? lastDone : null);
     const liveSp = !shownTrick && st.trick.filter((tr) => tr.card.sp);
     const fxText = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => formatFx(x, st, P.loc)).join(" \xB7 ") : liveSp && liveSp.length ? liveSp.map((tr) => {
       const sp = specialText(tr.card.sp.key);
@@ -9761,10 +10556,10 @@ button.link {
     }).join(" \xB7 ") : "";
     const fxBanner = fxText && !meld ? `<div class="fxbanner">${fxText}</div>` : "";
     const meldBanner = meld ? `<div class="meldbanner"><b>${T.meldBanner(meld.seat, who(st, meld.seat, P.loc), meld.pts)}</b><span>${T.meldShows}</span>${cardHTML({ s: meld.suit, r: meld.led === 2 ? 3 : 2 }, { small: true })}</div>` : "";
-    const melee = meleeOn() && (showTrick || ui2.meleeFinal === st.done.length - 1) && trick === (showTrick || lastDone);
+    const melee = !tutTrick && meleeOn() && (showTrick || ui2.meleeFinal === st.done.length - 1) && trick === (showTrick || lastDone);
     ui2.meleeFinal = -1;
     const center = `${meldBanner}${fxBanner}<div class="center${melee ? " melee" : ""}">${melee ? '<div class="spark"></div>' : ""}${(trick.cards || trick).map(
-      (tr) => `<div class="trickslot ${SEATPOS[tr.seat]} ${team(tr.seat) === 0 ? "us" : "them"} ${winSeat === tr.seat ? "win" : ""}">${winSeat === tr.seat ? leadTag(tr.seat) : ""}${cardHTML(tr.card, { trump: st.trump != null && suitOf(tr.card, st.trump) === st.trump }, P)}</div>`
+      (tr) => `<div class="trickslot ${SEATPOS[tr.seat]} ${team(tr.seat) === 0 ? "us" : "them"} ${winSeat === tr.seat ? "win" : ""}">${winSeat === tr.seat ? leadTag(tr.seat) : ""}${cardHTML(tr.card, { trump: st.trump != null && suitOf(tr.card, st.trump) === st.trump, ptsBadge }, P)}</div>`
     ).join("")}</div>`;
     const contract = st.contract ? T.contractLine(contractName(st.contract.key), seatLabel(st, decl, P.loc), st.mult) : st.auction && st.auction.cur ? T.bidLine(contractName(st.auction.cur), seatLabel(st, st.auction.holder, P.loc)) : T.noBidYet;
     const meldSum = (tm) => {
@@ -9780,7 +10575,11 @@ button.link {
       <ul>${LT.intro.map((line) => `<li>${line}</li>`).join("")}</ul>
       ${LT.tips.map((tip2) => `<div><b>${T.rememberLabel}</b> ${tip2}</div>`).join("")}</details>` : "";
     const mate = partnerName();
-    const side = `<div class="panel">
+    const side = focusMode ? `<div class="panel focus-panel">
+    <div class="ptitle"><h2>${T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title)}</h2>
+    <button type="button" id="leave" class="leave" title="${T.leavePracticeTip}">${T.leavePractice}</button></div>
+    <div class="small muted">${T.lessonSummary(Math.min(P.played + 1, lesson.hands), lesson.hands, LT.goal)}</div>
+  </div>` : `<div class="panel">
     <div class="ptitle"><h2>${lesson ? T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title) : lt.name + (P.practice ? T.practiceSuffix : "")}</h2>
     <button type="button" id="leave" class="leave" title="${P.practice ? T.leavePracticeTip : T.leaveMatchTip}">${P.practice ? T.leavePractice : T.leaveMatch}</button></div>
     ${lessonBox}
@@ -9816,10 +10615,10 @@ button.link {
     const shortContract = st.contract ? T.shortContract(contractName(st.contract.key), decl, who(st, decl, P.loc), st.mult) : st.auction && st.auction.cur ? T.shortBid(contractName(st.auction.cur)) : T.biddingInProgress;
     const trumpBar = `<div class="trumpbar" id="trumpbar" aria-live="polite">
       <div class="trumpbadge${trumpKnown && st.trump != null ? "" : " none"}">${!trumpKnown ? T.trumpOpen : st.trump == null ? T.noTrump : `${T.trumpLabel} ${suitSvg(st.trump)} <b>${suitName(st.trump)}</b>`}</div>
-      <div class="gamebadge${st.contract ? "" : " none"}">${shortContract}</div></div>`;
-    $("view").innerHTML = `<div class="tablegrid"><div class="felt">${trumpBar}
+      ${focusMode ? "" : `<div class="gamebadge${st.contract ? "" : " none"}">${shortContract}</div>`}</div>`;
+    $("view").innerHTML = `<div class="tablegrid${focusMode ? " focus-mode" : ""}"><div class="felt">${trumpBar}
     <div class="houserules" aria-label="${T.hrAria}" style="flex-direction:column;align-items:center">
-      <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${hr.length ? `<span><b>${T.hrHeading(lt.name)}</b></span>${hr.map((x) => `<span>${x}</span>`).join("")}` : ""}</div>
+      ${focusMode ? eyesBarHTML(P, tutStep.highlightZone === "bar") : `<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${hr.length ? `<span><b>${T.hrHeading(lt.name)}</b></span>${hr.map((x) => `<span>${x}</span>`).join("")}` : ""}</div>`}
       ${lesson ? `<button type="button" id="skipLesson" class="skiplesson" title="${T.skipLessonTip}">${nextLesson(P.lesson) ? T.skipLessonNext : T.skipLessonEnd}</button>` : ""}
       ${P.specials.length ? `<div class="spchips">${P.specials.map((x) => {
       const sp = specialText(x.key);
@@ -9829,7 +10628,7 @@ button.link {
     ${seatBox(2)}${seatBox(1)}${center}${seatBox(3)}${seatBox(0)}
     <div class="actions" id="actions"></div></div>${side}</div>`;
     const lg = $("log");
-    lg.scrollTop = lg.scrollHeight;
+    if (lg) lg.scrollTop = lg.scrollHeight;
     if ($("skipLesson")) $("skipLesson").onclick = () => ctl2.skipLesson();
     $("leave").onclick = () => {
       const b = $("leave");
@@ -9857,6 +10656,22 @@ button.link {
     const st = P.hand, a = actor(st), el = $("actions");
     const coach = coachOn(P);
     const decl = () => st.contract.declarer;
+    const tutStep = tutorialStep(P);
+    if (tutStep) {
+      if (st.phase === "done") {
+        const over = partieResult(P) !== null;
+        const T = t().ui.tutorial;
+        el.innerHTML = `${tutorialBoxHTML(P, tutStep)}
+        <div class="row" style="justify-content:center"><button class="primary" id="next" type="button">${over ? A.backToMap : T.nextFreeHandBtn}</button></div>
+        <div><button class="link" id="fb-hand" type="button">${A.fbHand}</button></div>`;
+        $("fb-hand").onclick = () => ctl2.openFeedback("Regel stimmt nicht");
+        $("next").onclick = () => over ? ctl2.endPartie(partieResult(P)) : (P.dealer = (P.dealer + 1) % 4, ctl2.newDeal());
+        return;
+      }
+      el.innerHTML = tutorialBoxHTML(P, tutStep);
+      if ($("tutNext")) $("tutNext").onclick = () => ctl2.advanceTutorial();
+      return;
+    }
     if (st.phase === "done") {
       const r = st.result, ours = r.winTeam === 0;
       const over = partieResult(P) !== null;
@@ -10090,7 +10905,7 @@ button.link {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "7ffbcf7b6b" : "dev";
+  var BUILD = true ? "f6d3e9ad9c" : "dev";
   var ENGINE = true ? "2ddd7865ee" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(migrateWorld(loadWorld() || freshWorld()));
@@ -10106,6 +10921,13 @@ button.link {
     const st = ui.P.hand;
     saveP();
     if (st.done.length > before && st.phase !== "done") {
+      if (isTutorialHand(ui.P)) {
+        pauseTutorialTrick(ui.P);
+        ui.showTrick = null;
+        saveP();
+        render();
+        return;
+      }
       ui.showTrick = st.done[st.done.length - 1];
       render();
       setTimeout(
@@ -10136,6 +10958,11 @@ button.link {
   }
   function pump() {
     const st = ui.P.hand, a = actor(st);
+    const tut = isTutorialHand(ui.P);
+    if (tut) {
+      const step = tutorialStep(ui.P);
+      if (step && step.needsContinue) return;
+    }
     if (st.phase === "done" || a.seat === 0 || ui.showTrick || ui.busy) return;
     ui.busy = true;
     render();
@@ -10144,10 +10971,11 @@ button.link {
         if (!ui.P || ui.P.hand !== st) return;
         ui.busy = false;
         const before = st.done.length;
-        aiAct(st);
+        if (tut) tutorialAiAct(st, ui.P);
+        else aiAct(st);
         afterPlay(before);
       },
-      a.phase === "play" ? 650 : 450
+      tut ? 900 : a.phase === "play" ? 650 : 450
     );
   }
   function sendStats() {
@@ -10223,16 +11051,43 @@ button.link {
       render();
     },
     setTrump(choice) {
-      setTrump(ui.P.hand, choice);
+      if (!pickTrump(ui, choice)) {
+        saveP();
+        render();
+        return;
+      }
       after();
     },
     play(cid) {
-      afterPlay(playHumanCard(ui, cid, coachOn(ui.P)));
+      const before = playHumanCard(ui, cid, coachOn(ui.P));
+      if (before === null) {
+        saveP();
+        render();
+        return;
+      }
+      afterPlay(before);
+    },
+    dismissWelcome() {
+      dismissWelcome(ui);
+      save();
+      render();
+    },
+    advanceTutorial() {
+      advanceTutorial(ui.P);
+      ui.showTrick = null;
+      saveP();
+      render();
+      pump();
     }
   };
   function render() {
     coachButton();
-    if (ui.P) talk(ui.P, ui.W);
+    const tut = !!(ui.P && isTutorialHand(ui.P));
+    document.body.classList.toggle("tut-focus", tut);
+    if (ui.P) {
+      if (tut) hideBubble();
+      else talk(ui.P, ui.W);
+    }
     $("where").textContent = locText(ui.P ? ui.P.loc : ui.W.loc).name;
     if (ui.P) {
       renderTable(ui, ctl);
