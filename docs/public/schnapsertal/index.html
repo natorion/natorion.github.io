@@ -2427,7 +2427,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 3f5340e7aa · 01.12.2026, 09:01</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 83972e72ef · 01.12.2026, 09:40</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -10454,12 +10454,23 @@ body.tut-focus details.panel {
     for (const t2 of [...st.done.flatMap((d) => d.cards), ...st.trick]) deal[t2.seat].unshift(t2.card.id);
     deal.forEach((h) => h.sort((a, b) => a - b));
     const count = (kind) => st.signals.filter((x) => x.kind === kind).length;
+    const matchOver = !!(P.daily && P.score && P.target && (P.score[0] >= P.target || P.score[1] >= P.target));
+    const daily = P.daily ? {
+      date: P.daily.date,
+      official: !!P.daily.official,
+      handIndex: P.daily.handIndex || 0,
+      picks: [...P.daily.picks || []],
+      matchOver,
+      ...matchOver ? { matchWon: P.score[0] >= P.target } : {},
+      ...P.score ? { score: [P.score[0], P.score[1]] } : {}
+    } : null;
     return {
       v: STATS_VERSION,
       id: id || `${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
       build,
       engine,
-      mode: P.practice ? "uebung" : "kampagne",
+      mode: P.daily ? "daily" : P.practice ? "uebung" : "kampagne",
+      ...daily ? { daily } : {},
       loc: P.loc,
       rules: P.rules || {},
       specials: (P.specials || []).map((x) => ({ key: x.key, team: x.team })),
@@ -11756,7 +11767,7 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "3f5340e7aa" : "dev";
+  var BUILD = true ? "83972e72ef" : "dev";
   var ENGINE = true ? "2ddd7865ee" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(
@@ -11818,8 +11829,8 @@ body.tut-focus details.panel {
         saveD();
       } else {
         save();
-        sendStats();
       }
+      sendStats();
     }
     saveP();
     render();
@@ -11848,7 +11859,7 @@ body.tut-focus details.panel {
     );
   }
   function sendStats() {
-    if (ui.P.lesson || ui.P.daily || !statsOn(localStorage)) return;
+    if (ui.P.lesson || !statsOn(localStorage)) return;
     sendRecord(statsUrl(fbUrl), handRecord({ P: ui.P, build: BUILD, engine: ENGINE, coach: coachOn(ui.P) }));
   }
   var menuBtn = $("menu-btn");
