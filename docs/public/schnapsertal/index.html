@@ -2209,6 +2209,127 @@ body.tut-focus details.panel {
     0 0 0 3px #22e59b,
     0 0 18px 4px rgba(34, 229, 155, 0.7);
 }
+
+/* ---------- Daily Bummerl (Daily Challenge) ---------- */
+.daily-card {
+  background: color-mix(in srgb, var(--panel) 92%, var(--accent) 8%);
+  border: 2px solid color-mix(in srgb, var(--accent) 65%, var(--line));
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: grid;
+  gap: 10px;
+}
+.daily-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.daily-info {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+.daily-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+.daily-title-row h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.daily-date {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.daily-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.daily-status.open {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  color: var(--accent);
+}
+.daily-status.won {
+  border-color: var(--you);
+  color: var(--you);
+}
+.daily-status.lost {
+  border-color: var(--them);
+  color: var(--them);
+}
+.daily-actions {
+  flex: none;
+}
+.daily-grid {
+  font-size: 1rem;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.daily-draft {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+.daily-draft-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+.daily-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.daily-pick {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  min-width: 0;
+}
+.daily-pick:hover {
+  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+}
+.daily-pick[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--panel) 84%, var(--accent) 16%);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+@media (max-width: 680px) {
+  .daily-picks {
+    grid-template-columns: 1fr;
+  }
+}
+:root[data-skin='schnapsrunner'] .daily-card {
+  background: color-mix(in srgb, var(--panel) 88%, #22e59b 12%);
+  border-color: rgba(34, 229, 155, 0.55);
+}
+:root[data-skin='schnapsrunner'] .daily-pick[aria-pressed='true'] {
+  border-color: #22e59b;
+  box-shadow: 0 0 0 1px #22e59b;
+}
 </style>
 </head>
 <body>
@@ -2306,7 +2427,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 5e1bf5053c · 30.11.2026, 20:38</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 3f5340e7aa · 01.12.2026, 09:01</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -2329,6 +2450,10 @@ body.tut-focus details.panel {
       [a[i], a[j]] = [a[j], a[i]];
     }
     return a;
+  }
+  function seededRng(seed) {
+    let x = seed % 2147483647 || 1;
+    return () => (x = x * 16807 % 2147483647) / 2147483647;
   }
   var team = (seat) => seat % 2;
   var partnerOf = (seat) => (seat + 2) % 4;
@@ -4229,6 +4354,7 @@ body.tut-focus details.panel {
         coach: (on) => "Coach: " + (on ? "an" : "aus"),
         coachTip: "Erkl\xE4rt Regeln und gibt Tipps",
         coachLessonTip: "In den Lektionen ist der Coach immer an",
+        coachDailyTip: "Im T\xE4glichen Bummerl ist der Coach gesperrt",
         ferdl: (temper) => "Ferdl: " + temper,
         ferdlTip: "Wie Ferdl mit Zeichen umgeht",
         melee: (on) => "Stichkampf: " + (on ? "an" : "aus"),
@@ -4389,12 +4515,16 @@ body.tut-focus details.panel {
         rememberLabel: "Merke:",
         lessonHeading: (nr, title) => `Lektion ${nr}: ${title}`,
         practiceSuffix: " \xB7 \xDCbung",
+        dailySuffix: " \xB7 T\xE4gliches Bummerl",
+        dailyReplaySuffix: " \xB7 Nachspiel",
         leavePractice: "Tisch verlassen",
         leaveMatch: "Tisch verlassen (gilt als verloren)",
         leavePracticeTip: "\xDCbung abbrechen, ohne Folgen",
         leaveMatchTip: "Z\xE4hlt als verlorene Partie",
+        leaveDailyTip: "Z\xE4hlt als verlorener Tagesversuch",
         leavePracticeArmed: "Wirklich gehen?",
         leaveMatchArmed: (lose) => `Wirklich aufgeben? ${lose || ""}`,
+        leaveDailyArmed: "Wirklich abbrechen? Dein heutiger Versuch gilt dann als verloren.",
         oppPrefix: "Gegner: ",
         ourPrefix: "Eure: ",
         scoreLesson: "Punkte zum \xDCben",
@@ -4484,6 +4614,33 @@ body.tut-focus details.panel {
         partnerLeader: (mate) => `dein Partner ${mate}`,
         tipLine: (card2, why) => `Tipp: <b>${card2}</b>. ${why}`,
         tipBtn: "Was w\xFCrde Ferdl spielen?"
+      },
+      daily: {
+        title: "T\xE4gliches Bummerl",
+        shortLabel: "Tages-Bummerl",
+        subtitle: (opp1, opp2) => `24er-Bummerl \xB7 Coach aus \xB7 gegen ${opp1} & ${opp2}`,
+        streak: (n, played, won) => `Serie: ${n} \xB7 Siege: ${won}/${played}`,
+        statusOpen: "Heute offen",
+        statusWon: (s0, s1, schneider) => `Gewonnen ${s0}:${s1}${schneider ? " (Schneider!)" : ""}`,
+        statusLost: (s0, s1, abandoned) => abandoned ? `Aufgegeben (${s0}:${s1})` : `Verloren ${s0}:${s1}`,
+        draftToggleOpen: "Aufstellen & spielen",
+        draftToggleClose: "Zuklappen",
+        replayBtn: "Nochmal spielen",
+        copyBtn: "Ergebnis kopieren",
+        copiedBtn: "Kopiert \u2713",
+        draftHeading: "W\xE4hle 2 von 3 Spezialkarten f\xFCr dein Team",
+        draftHint: (mate) => `Alle bekommen heute denselben Ort, dieselben Gegnerkarten und pro Hand dieselbe Kartenverteilung. Deine 2 gew\xE4hlten Karten wirken f\xFCr dich und ${mate}.`,
+        draftCount: (n, max) => `Gew\xE4hlt: ${n} von ${max}`,
+        startBtn: "Tages-Bummerl starten",
+        tableReplayNote: "Nachspiel \u2013 dein offizielles Tagesergebnis bleibt unver\xE4ndert.",
+        tableOfficialNote: "Offizieller Tagesversuch \u2013 dein Ergebnis wird gespeichert.",
+        tableResultWon: (s0, s1, schneider) => `Tages-Bummerl gewonnen (${s0}:${s1})${schneider ? " \xB7 Schneider!" : ""}`,
+        tableResultLost: (s0, s1) => `Tages-Bummerl verloren (${s0}:${s1}).`,
+        schneiderTag: "Schneider!",
+        shareTitle: (date) => `Schnapsertal \xB7 T\xE4gliches Bummerl ${date}`,
+        shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Schneider!)" : ""} in ${nHands} H\xE4nden`,
+        shareAbandoned: (locName) => `${locName}: aufgegeben`,
+        shareStreak: (n) => `Serie: ${n}`
       },
       tutorial: {
         welcomeTitle: "Neu bei Bauernschnapsen?",
@@ -5355,6 +5512,7 @@ body.tut-focus details.panel {
         coach: (on) => "Coach: " + (on ? "on" : "off"),
         coachTip: "Explains rules and suggests plays",
         coachLessonTip: "Coach is always on during lessons",
+        coachDailyTip: "Coach is disabled in the Daily Bummerl",
         ferdl: (temper) => "Ferdl: " + temper,
         ferdlTip: "How Ferdl reacts to table signals",
         melee: (on) => "Clash FX: " + (on ? "on" : "off"),
@@ -5515,12 +5673,16 @@ body.tut-focus details.panel {
         rememberLabel: "Tip:",
         lessonHeading: (nr, title) => `Lesson ${nr}: ${title}`,
         practiceSuffix: " \xB7 Practice",
+        dailySuffix: " \xB7 Daily Bummerl",
+        dailyReplaySuffix: " \xB7 Replay",
         leavePractice: "Leave table",
         leaveMatch: "Leave table (counts as loss)",
         leavePracticeTip: "End practice without consequences",
         leaveMatchTip: "Counts as a lost match",
+        leaveDailyTip: "Counts as a lost daily attempt",
         leavePracticeArmed: "Really leave?",
         leaveMatchArmed: (lose) => `Really forfeit? ${lose || ""}`,
+        leaveDailyArmed: "Really forfeit? Today\u2019s official attempt will count as a loss.",
         oppPrefix: "Opponents: ",
         ourPrefix: "Yours: ",
         scoreLesson: "Practice points",
@@ -5610,6 +5772,33 @@ body.tut-focus details.panel {
         partnerLeader: (mate) => `your partner ${mate}`,
         tipLine: (card2, why) => `Tip: <b>${card2}</b>. ${why}`,
         tipBtn: "What would Ferdl play?"
+      },
+      daily: {
+        title: "Daily Bummerl",
+        shortLabel: "Daily Bummerl",
+        subtitle: (opp1, opp2) => `24-pt Bummerl \xB7 Coach off \xB7 vs. ${opp1} & ${opp2}`,
+        streak: (n, played, won) => `Streak: ${n} \xB7 Wins: ${won}/${played}`,
+        statusOpen: "Open today",
+        statusWon: (s0, s1, schneider) => `Won ${s0}:${s1}${schneider ? " (Schneider!)" : ""}`,
+        statusLost: (s0, s1, abandoned) => abandoned ? `Forfeited (${s0}:${s1})` : `Lost ${s0}:${s1}`,
+        draftToggleOpen: "Draft & play",
+        draftToggleClose: "Collapse",
+        replayBtn: "Play again",
+        copyBtn: "Copy result",
+        copiedBtn: "Copied \u2713",
+        draftHeading: "Pick 2 of 3 special cards for your team",
+        draftHint: (mate) => `Everyone gets the same location, enemy specials, and identical card deals per hand today. Your 2 chosen cards work for you and ${mate}.`,
+        draftCount: (n, max) => `Selected: ${n} of ${max}`,
+        startBtn: "Start Daily Bummerl",
+        tableReplayNote: "Replay\u2014your official daily result stays locked.",
+        tableOfficialNote: "Official daily attempt\u2014your result will be saved.",
+        tableResultWon: (s0, s1, schneider) => `Daily Bummerl won (${s0}:${s1})${schneider ? " \xB7 Schneider!" : ""}`,
+        tableResultLost: (s0, s1) => `Daily Bummerl lost (${s0}:${s1}).`,
+        schneiderTag: "Schneider!",
+        shareTitle: (date) => `Schnapsertal \xB7 Daily Bummerl ${date}`,
+        shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Schneider!)" : ""} in ${nHands} hands`,
+        shareAbandoned: (locName) => `${locName}: forfeited`,
+        shareStreak: (n) => `Streak: ${n}`
       },
       tutorial: {
         welcomeTitle: "New to Bauernschnapsen?",
@@ -6518,6 +6707,7 @@ body.tut-focus details.panel {
         coach: (on) => "Coach: " + (on ? "an" : "aus"),
         coachTip: "Erkl\xE4rt Protokolle und gibt Taktik-Tipps",
         coachLessonTip: "In den Lektionen ist der Coach immer aktiv",
+        coachDailyTip: "Im Tages-Run ist der Coach gesperrt",
         ferdl: (temper) => "Nix: " + temper,
         ferdlTip: "Wie Nix auf Netz-Signale reagiert",
         melee: (on) => "Clash-FX: " + (on ? "an" : "aus"),
@@ -6678,12 +6868,16 @@ body.tut-focus details.panel {
         rememberLabel: "Merke:",
         lessonHeading: (nr, title) => `Lektion ${nr}: ${title}`,
         practiceSuffix: " \xB7 Training",
+        dailySuffix: " \xB7 Tages-Run",
+        dailyReplaySuffix: " \xB7 Wiederholung",
         leavePractice: "Trennen",
         leaveMatch: "Trennen (gilt als verloren)",
         leavePracticeTip: "Training ohne Folgen abbrechen",
         leaveMatchTip: "Z\xE4hlt als verlorener Knoten-Run",
+        leaveDailyTip: "Z\xE4hlt als verlorener Tagesversuch",
         leavePracticeArmed: "Wirklich trennen?",
         leaveMatchArmed: (lose) => `Wirklich abbrechen? ${lose || ""}`,
+        leaveDailyArmed: "Wirklich trennen? Dein heutiger Versuch gilt dann als gescheitert.",
         oppPrefix: "Gegner: ",
         ourPrefix: "Euer: ",
         scoreLesson: "Trainings-Creds",
@@ -6773,6 +6967,33 @@ body.tut-focus details.panel {
         partnerLeader: (mate) => `dein Partner ${mate}`,
         tipLine: (card2, why) => `Tipp: <b>${card2}</b>. ${why}`,
         tipBtn: "Was w\xFCrde Nix spielen?"
+      },
+      daily: {
+        title: "Tages-Run",
+        shortLabel: "Tages-Run",
+        subtitle: (opp1, opp2) => `24-Cred-Run \xB7 Coach aus \xB7 gegen ${opp1} & ${opp2}`,
+        streak: (n, played, won) => `Serie: ${n} \xB7 Siege: ${won}/${played}`,
+        statusOpen: "Heute offen",
+        statusWon: (s0, s1, schneider) => `Geknackt ${s0}:${s1}${schneider ? " (Shutout!)" : ""}`,
+        statusLost: (s0, s1, abandoned) => abandoned ? `Abgebrochen (${s0}:${s1})` : `Gescheitert ${s0}:${s1}`,
+        draftToggleOpen: "Module laden & starten",
+        draftToggleClose: "Zuklappen",
+        replayBtn: "Nochmal laufen",
+        copyBtn: "Ergebnis kopieren",
+        copiedBtn: "Kopiert \u2713",
+        draftHeading: "Lade 2 von 3 Spezialmodulen f\xFCr dein Team",
+        draftHint: (mate) => `Alle erhalten heute denselben Knoten, dieselben Gegnermodule und pro Run identische Karten. Deine 2 gew\xE4hlten Module z\xFCnden bei dir und ${mate}.`,
+        draftCount: (n, max) => `Gew\xE4hlt: ${n} von ${max}`,
+        startBtn: "Tages-Run starten",
+        tableReplayNote: "Wiederholung \u2013 dein offizielles Tagesergebnis bleibt fix.",
+        tableOfficialNote: "Offizieller Tages-Run \u2013 dein Ergebnis wird gespeichert.",
+        tableResultWon: (s0, s1, schneider) => `Tages-Run geknackt (${s0}:${s1})${schneider ? " \xB7 Shutout!" : ""}`,
+        tableResultLost: (s0, s1) => `Tages-Run gescheitert (${s0}:${s1}).`,
+        schneiderTag: "Shutout!",
+        shareTitle: (date) => `Schnapsrunner \xB7 Tages-Run ${date}`,
+        shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Shutout!)" : ""} in ${nHands} Runs`,
+        shareAbandoned: (locName) => `${locName}: abgebrochen`,
+        shareStreak: (n) => `Serie: ${n}`
       },
       tutorial: {
         welcomeTitle: "Neu im Netz?",
@@ -7643,6 +7864,7 @@ body.tut-focus details.panel {
         coach: (on) => "Coach: " + (on ? "on" : "off"),
         coachTip: "Explains protocols and gives tactical advice",
         coachLessonTip: "Coach stays on during lessons",
+        coachDailyTip: "Coach is locked off during the Daily Run",
         ferdl: (temper) => "Nix: " + temper,
         ferdlTip: "How Nix reacts to grid signals",
         melee: (on) => "Clash FX: " + (on ? "on" : "off"),
@@ -7803,12 +8025,16 @@ body.tut-focus details.panel {
         rememberLabel: "Note:",
         lessonHeading: (nr, title) => `Lesson ${nr}: ${title}`,
         practiceSuffix: " \xB7 practice",
+        dailySuffix: " \xB7 Daily Run",
+        dailyReplaySuffix: " \xB7 Replay",
         leavePractice: "Disconnect",
         leaveMatch: "Disconnect (counts as loss)",
         leavePracticeTip: "Leave practice without penalty",
         leaveMatchTip: "Counts as a failed node run",
+        leaveDailyTip: "Counts as a failed daily attempt",
         leavePracticeArmed: "Really disconnect?",
         leaveMatchArmed: (lose) => `Really abort? ${lose || ""}`,
+        leaveDailyArmed: "Really disconnect? Today\u2019s official attempt will count as failed.",
         oppPrefix: "Enemy: ",
         ourPrefix: "Yours: ",
         scoreLesson: "Practice creds",
@@ -7898,6 +8124,33 @@ body.tut-focus details.panel {
         partnerLeader: (mate) => `your partner ${mate}`,
         tipLine: (card2, why) => `Tip: <b>${card2}</b>. ${why}`,
         tipBtn: "What would Nix play?"
+      },
+      daily: {
+        title: "Daily Run",
+        shortLabel: "Daily Run",
+        subtitle: (opp1, opp2) => `24-cred run \xB7 Coach off \xB7 vs. ${opp1} & ${opp2}`,
+        streak: (n, played, won) => `Streak: ${n} \xB7 Wins: ${won}/${played}`,
+        statusOpen: "Open today",
+        statusWon: (s0, s1, schneider) => `Cracked ${s0}:${s1}${schneider ? " (Shutout!)" : ""}`,
+        statusLost: (s0, s1, abandoned) => abandoned ? `Aborted (${s0}:${s1})` : `Failed ${s0}:${s1}`,
+        draftToggleOpen: "Load & run",
+        draftToggleClose: "Collapse",
+        replayBtn: "Run again",
+        copyBtn: "Copy result",
+        copiedBtn: "Copied \u2713",
+        draftHeading: "Load 2 of 3 special modules for your team",
+        draftHint: (mate) => `Everyone gets the same node, enemy modules, and identical card deals per run today. Your 2 chosen modules trigger for you and ${mate}.`,
+        draftCount: (n, max) => `Selected: ${n} of ${max}`,
+        startBtn: "Start Daily Run",
+        tableReplayNote: "Replay\u2014your official daily result stays locked.",
+        tableOfficialNote: "Official daily attempt\u2014your result will be saved.",
+        tableResultWon: (s0, s1, schneider) => `Daily Run cracked (${s0}:${s1})${schneider ? " \xB7 Shutout!" : ""}`,
+        tableResultLost: (s0, s1) => `Daily Run failed (${s0}:${s1}).`,
+        schneiderTag: "Shutout!",
+        shareTitle: (date) => `Schnapsrunner \xB7 Daily Run ${date}`,
+        shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Shutout!)" : ""} in ${nHands} runs`,
+        shareAbandoned: (locName) => `${locName}: aborted`,
+        shareStreak: (n) => `Streak: ${n}`
       },
       tutorial: {
         welcomeTitle: "New to the grid?",
@@ -8077,513 +8330,6 @@ body.tut-focus details.panel {
     }
     return null;
   }
-
-  // src/i18n/index.js
-  var LANGS = Object.keys(theme().dicts);
-  var LANG_KEY = "schnapsertal-lang";
-  var curLang = "de";
-  var getLang = () => curLang;
-  function setLang(lang) {
-    if (theme().dicts[lang]) curLang = lang;
-    return curLang;
-  }
-  function detectLang({ search = "", storage = null, languages = null, language = "" } = {}) {
-    const dicts = theme().dicts;
-    try {
-      const q = new URLSearchParams(search).get("lang");
-      if (q) {
-        const norm = q.toLowerCase().slice(0, 2);
-        if (dicts[norm]) return norm;
-      }
-    } catch {
-    }
-    try {
-      const saved = storage && storage.getItem(LANG_KEY);
-      if (saved && dicts[saved]) return saved;
-    } catch {
-    }
-    const list = Array.isArray(languages) && languages.length ? languages : language ? [language] : [];
-    if (!list.length) return "de";
-    return String(list[0]).toLowerCase().startsWith("de") ? "de" : "en";
-  }
-  var dict = (lang = curLang, skin = getSkin()) => {
-    const dicts = theme(skin).dicts;
-    return dicts[lang] || dicts.de;
-  };
-  var t = (lang = curLang, skin = getSkin()) => dict(lang, skin);
-  var appTitle = (lang, skin) => dict(lang, skin).meta.title;
-  var partnerName = (lang, skin) => dict(lang, skin).names.partner;
-  var suitName = (s, lang) => dict(lang).cards.suits[s];
-  var rankShort = (r, lang) => dict(lang).cards.short[r];
-  function cardName(c, lang) {
-    const d = dict(lang);
-    const spKey = typeof c.sp === "string" ? c.sp : c.sp && c.sp.key;
-    const spName = spKey && d.specials[spKey] ? d.specials[spKey].name : null;
-    return d.cards.cardName(d.cards.suits[c.s], d.cards.ranks[c.r], spName);
-  }
-  var contractName = (key, lang) => dict(lang).contracts.names[key];
-  var contractGoal = (key, lang) => dict(lang).contracts.goals[key] || "";
-  function kontraLabel(val, lang) {
-    const key = String(val || "").toLowerCase();
-    return dict(lang).contracts.kontra[key] || val;
-  }
-  var specialText = (key, lang) => dict(lang).specials[key];
-  var levelText = (level, lang) => dict(lang).levels[level];
-  var locText = (key, lang) => dict(lang).locs[key];
-  var routeName = (key, lang) => dict(lang).routes[key];
-  var temperName = (key, lang) => dict(lang).temper[key];
-  var speckLabel = (level, lang) => dict(lang).speck[level] || dict(lang).speck[1];
-  var lessonText = (id, lang) => dict(lang).lessons[id];
-  var banterPools = (lang) => dict(lang).banter;
-  var feedbackReasonLabel = (reason, lang) => dict(lang).feedback.reasons[reason] || reason;
-  function seatLabel(st, seat, loc, lang) {
-    const d = dict(lang);
-    if (loc && d.locs[loc]) {
-      if (seat === 0) return d.names.you;
-      if (seat === 2) return d.names.partner;
-      return d.locs[loc].opp[seat === 1 ? 0 : 1];
-    }
-    const raw = st && st.names && st.names[seat];
-    if (seat === 0 && (!raw || raw === "Du" || raw === "You")) return d.names.you;
-    return raw || d.names.defaultSeats[seat];
-  }
-  function shortSeat(st, seat, loc, lang) {
-    const d = dict(lang);
-    if (seat === 0) return d.names.you;
-    if (seat === 2) return d.names.partner;
-    return seatLabel(st, seat, loc, lang).split(" ").pop();
-  }
-  function formatFx(entry, st, loc, lang) {
-    if (typeof entry === "string") return entry;
-    const d = dict(lang);
-    const p = entry.p || {};
-    const spName = p.sp && d.specials[p.sp] ? d.specials[p.sp].name : p.sp || "";
-    switch (entry.k) {
-      case "fx.dbl":
-        return d.fx.dbl({ spName, pts: p.pts });
-      case "fx.steal":
-        return d.fx.steal({ spName, pts: p.pts, to: p.to, winnerName: seatLabel(st, p.winner, loc, lang), winner: p.winner });
-      case "fx.wild":
-        return d.fx.wild({ spName, won: p.won });
-      case "fx.blessed":
-        return d.fx.blessed({ spName });
-      case "fx.top":
-        return d.fx.top({ spName });
-      case "fx.nil":
-        return d.fx.nil({ spName });
-      case "fx.max":
-        return d.fx.max({ spName });
-      default:
-        return String(entry.k || "");
-    }
-  }
-  function formatResultObj(r, st, loc, lang) {
-    if (!r) return "";
-    if (!r.msg) return r.why || "";
-    const d = dict(lang);
-    const p = r.msg.p || {};
-    let outcome;
-    switch (r.msg.k) {
-      case "res.close":
-        outcome = d.result.close({ team: p.team, pts: p.pts });
-        break;
-      case "res.lastTrick":
-        outcome = d.result.lastTrick({ team: p.team });
-        break;
-      case "res.bettlerLost":
-        outcome = d.result.bettlerLost({ declName: seatLabel(st, p.seat, loc, lang), decl: p.seat });
-        break;
-      case "res.bettlerWon":
-        outcome = d.result.bettlerWon({ declName: seatLabel(st, p.seat, loc, lang), decl: p.seat });
-        break;
-      case "res.broken":
-        outcome = d.result.broken({
-          winnerName: seatLabel(st, p.winner, loc, lang),
-          winner: p.winner,
-          contract: contractName(p.contract, lang),
-          declName: seatLabel(st, p.decl, loc, lang),
-          decl: p.decl
-        });
-        break;
-      case "res.schnapserWon":
-        outcome = d.result.schnapserWon({
-          declName: seatLabel(st, p.decl, loc, lang),
-          decl: p.decl,
-          n: p.n,
-          pts: p.pts,
-          contract: contractName(p.contract, lang)
-        });
-        break;
-      case "res.schnapserLost":
-        outcome = d.result.schnapserLost({ pts: p.pts, contract: contractName(p.contract, lang) });
-        break;
-      case "res.allWon":
-        outcome = d.result.allWon({
-          declName: seatLabel(st, p.decl, loc, lang),
-          decl: p.decl,
-          contract: contractName(p.contract, lang)
-        });
-        break;
-      default:
-        outcome = String(r.msg.k || "");
-    }
-    return d.result.format(outcome, r.base, r.mult, r.points);
-  }
-  var formatResult = (st, loc, lang) => formatResultObj(st && st.result, st, loc, lang);
-  function formatLog(entry, st, loc, lang) {
-    if (typeof entry === "string") return entry;
-    if (!entry || !entry.k) return "";
-    if (entry.k.startsWith("fx.")) return formatFx(entry, st, loc, lang) + ".";
-    if (entry.k === "result") return formatResultObj(entry.p, st, loc, lang);
-    const d = dict(lang);
-    const p = entry.p || {};
-    switch (entry.k) {
-      case "fixedTrump":
-        return d.log.fixedTrump({ suitName: suitName(p.suit, lang), lesson: p.lesson });
-      case "trumpAuf":
-        return d.log.trumpAuf({
-          name: seatLabel(st, p.seat, loc, lang),
-          seat: p.seat,
-          card: cardName({ s: p.s, r: p.r, sp: p.sp }, lang),
-          suitName: suitName(p.s, lang)
-        });
-      case "trumpSet":
-        return d.log.trumpSet({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
-      case "bidPass":
-        return d.log.bidPass({ name: seatLabel(st, p.seat, loc, lang) });
-      case "bidCall":
-        return d.log.bidCall({ name: seatLabel(st, p.seat, loc, lang), contract: contractName(p.key, lang) });
-      case "spritzerStands":
-        return d.log.spritzerStands({
-          seatName: seatLabel(st, p.seat, loc, lang),
-          callerName: seatLabel(st, p.caller, loc, lang),
-          caller: p.caller,
-          from: p.from
-        });
-      case "noKontra":
-        return d.log.noKontra({ lesson: p.lesson });
-      case "kontraCall":
-        return d.log.kontraCall({ name: seatLabel(st, p.seat, loc, lang), label: kontraLabel(p.kind, lang) });
-      case "knock":
-        return d.log.knock({
-          name: seatLabel(st, p.seat, loc, lang),
-          seat: p.seat,
-          card: cardName({ s: p.s, r: p.r, sp: p.sp }, lang)
-        });
-      case "meld":
-        return d.log.meld({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, pts: p.pts, suitName: suitName(p.suit, lang) });
-      case "aiDumpSignal":
-        return d.log.aiDumpSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
-      case "aiWantSignal":
-        return d.log.aiWantSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
-      default:
-        return String(entry.k);
-    }
-  }
-  function formatHist(entry, lang) {
-    if (!entry) return "";
-    if (!entry.k) return entry.t || "";
-    const d = dict(lang);
-    const p = entry.p || {};
-    switch (entry.k) {
-      case "hist.levelIntro":
-        return d.hist.levelIntro({ intro: d.levels[p.level].intro });
-      case "hist.nextLevel":
-        return d.hist.nextLevel({ intro: d.levels[p.level].intro, spName: d.specials[p.carry].name });
-      case "hist.travel":
-        return d.hist.travel({ locName: d.locs[p.loc].name });
-      case "hist.passage":
-        return d.hist.passage({ text: d.passages[p.level] });
-      case "hist.lessonDone":
-        return d.hist.lessonDone({ title: d.lessons[p.id].title });
-      case "hist.levelWon":
-        return d.hist.levelWon({ won: d.levels[p.level].won });
-      case "hist.partieWon":
-        return d.hist.partieWon({ at: d.locs[p.loc].at, s0: p.s0, s1: p.s1 });
-      case "hist.loot":
-        return d.hist.loot({ spName: d.specials[p.sp].name, spText: d.specials[p.sp].text });
-      case "hist.partieLost":
-        return d.hist.partieLost({ at: d.locs[p.loc].at, s0: p.s0, s1: p.s1, lose: d.locs[p.loc].lose });
-      case "hist.pact":
-        return d.hist.pact({ at: d.locs[p.loc].at, price: p.price, spName: d.specials[p.card].name });
-      case "hist.pactEnd":
-        return d.hist.pactEnd({ at: d.locs[p.loc].at, spName: p.card ? d.specials[p.card].name : "" });
-      case "hist.leave":
-        return d.hist.leave({ at: d.locs[p.loc].at });
-      default:
-        return entry.t || String(entry.k);
-    }
-  }
-  function idleText(P, def, lang) {
-    const d = dict(lang);
-    const own = P && P.specials && P.specials.find((x) => x.key === def.key);
-    const opp = P && P.loc && d.locs[P.loc] ? d.locs[P.loc].opp : ["", ""];
-    if (def.against && own && own.team === 1) return d.idle.againstOpp({ o1: opp[0], o3: opp[1] });
-    if (def.against && own) return d.idle.againstOwn({ o1: opp[0], o3: opp[1] });
-    if (own && own.team === 1) return d.idle.oppOnly({ o1: opp[0], o3: opp[1] });
-    return d.idle.ownOnly({ mate: d.names.partner });
-  }
-
-  // src/engine/coach.js
-  var cardRef = (c) => ({ s: c.s, r: c.r, sp: c.sp ? c.sp.key : null });
-  function explain(st, seat, loc) {
-    const d = t();
-    const E = d.coach.explain;
-    const list = (cs) => d.names.listOr(cs.map((c) => cardName(c)));
-    const L = legal(st, seat);
-    const h = st.hands[seat];
-    const k = st.contract.key;
-    const g = C[k].goal;
-    const decl = st.contract.declarer;
-    const trump = st.trump;
-    const ten = isTen(st);
-    const sf = (c) => suitOf(c, trump);
-    const out = [];
-    if (g === "none" && seat === decl) out.push(E.bettlerSelf());
-    else if (g === "none") out.push(E.bettlerOther({ declName: seatLabel(st, decl, loc) }));
-    else if ((g === "all" || g === "three") && seat !== decl && team(seat) === team(decl))
-      out.push(E.mateDecl({ contract: contractName(k), three: g === "three" }));
-    else if ((g === "all" || g === "three") && seat === decl)
-      out.push(g === "three" ? E.selfSchnapser() : E.selfAll({ contract: contractName(k) }));
-    else if ((g === "all" || g === "three") && team(seat) !== team(decl))
-      out.push(E.defAll({ declName: seatLabel(st, decl, loc), contract: contractName(k) }));
-    if (!st.trick.length) {
-      out.push(E.leadAny());
-      const m = L.filter((c) => marriageFor(st, seat, c));
-      if (m.length) out.push(E.canMeld({ cards: list(m), pts: marriageFor(st, seat, m[0]) }));
-      return out;
-    }
-    const led = sf(st.trick[0].card);
-    const w = trickWinner(st.trick, trump, ten, st.done.length);
-    const follow = h.filter((c) => sf(c) === led);
-    const wName = seatLabel(st, w.seat, loc);
-    const meldLead = st.marriages.find((m) => m.t === st.done.length && m.seat === st.trick[0].seat);
-    if (meldLead && meldLead.seat !== seat)
-      out.push(E.meldLeadWarn({ name: seatLabel(st, meldLead.seat, loc), card: cardName(st.trick[0].card) }));
-    if (follow.length) {
-      const b = follow.filter((c) => beats(c, w.card, trump, ten, st.done.length));
-      if (b.length) out.push(E.followBeat({ suit: suitName(led), cards: list(b) }));
-      else out.push(E.followAny({ suit: suitName(led), winCard: cardName(w.card) }));
-    } else if (trump != null && h.some((c) => sf(c) === trump)) {
-      const b = h.filter((c) => sf(c) === trump).filter((c) => beats(c, w.card, trump, ten, st.done.length));
-      if (b.length) out.push(E.trumpBeat({ led: suitName(led), trump: suitName(trump), cards: list(b) }));
-      else out.push(E.trumpAny({ led: suitName(led) }));
-    } else {
-      out.push(E.discardAny({ led: suitName(led), hasTrump: trump != null }));
-      if (team(w.seat) === team(seat) && w.seat !== seat && g === "normal") {
-        const seen = new Set(
-          [...h, ...st.trick.map((tr) => tr.card), ...st.done.flatMap((dn) => dn.cards.map((tr) => tr.card))].map((c) => c.id)
-        );
-        const danger = st.trick.length < 3 && st.all.some((c) => !seen.has(c.id) && beats(c, w.card, trump, ten, st.done.length));
-        out.push(
-          danger ? E.smearDanger({ wName, nextName: seatLabel(st, (seat + 1) % 4, loc), winCard: cardName(w.card) }) : E.smearSafe({ wName })
-        );
-      } else if (g === "normal") out.push(E.discardSignal());
-    }
-    return out;
-  }
-  var WHY_CODES = [
-    "only",
-    "meld",
-    "lead-ace",
-    "lead-trump-ace",
-    "lead-low",
-    "lead-low-avoid",
-    "want-signal",
-    "dump-signal",
-    "schmier",
-    "win-trump",
-    "win-cheap",
-    "win-points",
-    "save-trump",
-    "discard-low",
-    "sp-steal",
-    "sp-dbl",
-    "bettler-lead-low",
-    "bettler-under",
-    "bettler-forced",
-    "bettler-def-lead",
-    "bettler-def-low",
-    "decl-lead-high",
-    "decl-lost",
-    "mate-lead-low",
-    "mate-forced",
-    "mate-feed",
-    "mate-under",
-    "def-lead-high",
-    "def-break"
-  ];
-  var WHY = Object.fromEntries(
-    WHY_CODES.map((code) => [
-      code,
-      ({ st, seat, c, suit }) => t().coach.why[code]({
-        pts: code === "meld" && st && c ? marriageFor(st, seat, c) : 0,
-        isOber: !!(c && c.r === 3),
-        suitName: suit != null ? suitName(suit) : ""
-      })
-    ])
-  );
-  function explainTip(st, seat, hint) {
-    const c = st.hands[seat].find((x) => x.id === hint.id);
-    const fn = WHY[hint.code];
-    return fn ? fn({ st, seat, c, suit: hint.suit }) : hint.why || "";
-  }
-  function tip(st, seat) {
-    const n = st.log.length;
-    const r = aiChoose(st, seat);
-    st.log.length = n;
-    const hint = { id: r.id, code: r.why, ...r.suit != null ? { suit: r.suit } : {} };
-    return { ...hint, why: explainTip(st, seat, hint) };
-  }
-  function bids(st, seat) {
-    return bidOptions(st, seat).map((key) => {
-      let p;
-      if (key === "normal") p = estimate(st, seat, "normal", seat, 30);
-      else if (key === "spritzer") p = 1 - estimate(st, seat, "normal", st.auction.holder, 30);
-      else if (C[key].req) p = 1;
-      else p = estimate(st, seat, key, seat, 30);
-      return { key, p };
-    });
-  }
-  function unseenInSuit(st, seat, suit) {
-    const own = new Set(st.hands[seat].map((x) => x.id));
-    const out = [];
-    for (let r = 0; r < 5; r++) {
-      const id = suit * 5 + r;
-      if (!own.has(id) && !isGone(st, id)) out.push({ s: suit, r, id });
-    }
-    return out;
-  }
-  function note(st, seat, cid) {
-    const L = legal(st, seat);
-    const c = L.find((x) => x.id === cid);
-    const ten = isTen(st);
-    const n = st.done.length;
-    const w = st.trick.length ? trickWinner(st.trick, st.trump, ten, n) : null;
-    const isTr = (x) => st.trump != null && suitOf(x, st.trump) === st.trump;
-    const lastToPlay = st.trick.length === playersPerTrick(st) - 1;
-    let cheaperWin = [];
-    if (w && lastToPlay) {
-      const cs = suitOf(c, st.trump);
-      const cStr = str(c, ten, st.trump, n);
-      const unseen = unseenInSuit(st, seat, cs);
-      const suitExhausted = !isTr(c) && unseen.length <= 1;
-      if (!suitExhausted) {
-        cheaperWin = L.filter((x) => {
-          if (x.id === cid || x.sp) return false;
-          if (suitOf(x, st.trump) !== cs) return false;
-          if (!beats(x, w.card, st.trump, ten, n)) return false;
-          const xStr = str(x, ten, st.trump, n);
-          if (xStr >= cStr) return false;
-          return unseen.some((u) => {
-            const uStr = str(u, ten, st.trump, n);
-            return uStr > xStr && uStr < cStr;
-          });
-        }).map(cardRef);
-      }
-    }
-    return {
-      t: n,
-      cid,
-      lead: !st.trick.length,
-      key: st.contract.key,
-      meld: st.trick.length ? 0 : Math.max(0, ...L.map((x) => marriageFor(st, seat, x))),
-      didMeld: marriageFor(st, seat, c),
-      partnerAhead: !!(w && team(w.seat) === team(seat) && w.seat !== seat),
-      legal: L.map((x) => ({ id: x.id, pts: ptsOf(x), tr: isTr(x), s: x.s, r: x.r, sp: !!x.sp })),
-      card: { pts: ptsOf(c), tr: isTr(c), ...cardRef(c) },
-      cheaperWin,
-      wins: w ? beats(c, w.card, st.trump, ten, n) : null
-    };
-  }
-  function review(st, seat, notes) {
-    const R = t().coach.review;
-    const tips = [];
-    for (const n of notes) {
-      const d = st.done[n.t];
-      const nr = n.t + 1;
-      if (!d) continue;
-      const ours = team(d.winner) === team(seat);
-      const playedName = n.card.s != null ? cardName(n.card) : n.card.name;
-      const cheaperName = n.cheaperWin.length ? typeof n.cheaperWin[0] === "string" ? n.cheaperWin[0] : cardName(n.cheaperWin[0]) : "";
-      if (n.lead && n.meld && !n.didMeld && n.key === "normal") tips.push(R.missedMeld({ nr, meld: n.meld }));
-      else if (!ours && n.card.pts >= 10 && n.legal.some((x) => x.pts < 10))
-        tips.push(R.wastedPoints({ nr, card: playedName, pts: n.card.pts }));
-      else if (ours && n.partnerAhead && n.key === "normal" && n.card.pts < 10 && n.legal.some((x) => x.pts >= 10 && !x.tr))
-        tips.push(R.missedSmear({ nr }));
-      else if (ours && n.wins && n.cheaperWin.length && n.key === "normal") tips.push(R.overkill({ nr, cheaper: cheaperName }));
-      if (tips.length >= 3) break;
-    }
-    return tips;
-  }
-
-  // src/engine/index.js
-  var currentWinner = (st) => st.trick.length ? trickWinner(st.trick, st.trump, isTen(st), st.done.length) : null;
-
-  // src/world/index.js
-  var world_exports = {};
-  __export(world_exports, {
-    LESSONS: () => LESSONS,
-    LEVELS: () => LEVELS,
-    LOCS: () => LOCS,
-    PARTNER: () => PARTNER,
-    ROUTES: () => ROUTES,
-    TEMPER: () => TEMPER,
-    TUTORIALS: () => TUTORIALS,
-    advanceTutorial: () => advanceTutorial,
-    autoAdvanceTutorialAuction: () => autoAdvanceTutorialAuction,
-    bagSize: () => bagSize,
-    banter: () => banter,
-    banterMemory: () => banterMemory,
-    canChallenge: () => canChallenge,
-    carryOptions: () => carryOptions,
-    checkTutorialPlay: () => checkTutorialPlay,
-    checkTutorialTrump: () => checkTutorialTrump,
-    countHand: () => countHand,
-    endPartie: () => endPartie,
-    ferdlExp: () => ferdlExp,
-    freshWorld: () => freshWorld,
-    handOptions: () => handOptions,
-    hasNextLevel: () => hasNextLevel,
-    idleNote: () => idleNote,
-    initTutorialState: () => initTutorialState,
-    isTutorialHand: () => isTutorialHand,
-    lessonById: () => lessonById,
-    lessonLevel: () => lessonLevel,
-    lessonPartie: () => lessonPartie,
-    lessonsFor: () => lessonsFor,
-    lessonsShown: () => lessonsShown,
-    levelOf: () => levelOf,
-    levelSlots: () => levelSlots,
-    makePact: () => makePact,
-    migratePartie: () => migratePartie,
-    migrateWorld: () => migrateWorld,
-    neighbors: () => neighbors,
-    newPartie: () => newPartie,
-    nextLesson: () => nextLesson,
-    nextLevel: () => nextLevel,
-    note: () => note2,
-    oppSpecial: () => oppSpecial,
-    oppSpecials: () => oppSpecials,
-    pactOptions: () => pactOptions,
-    partieResult: () => partieResult,
-    partyLoot: () => partyLoot,
-    pauseTutorialTrick: () => pauseTutorialTrick,
-    pawned: () => pawned,
-    reachable: () => reachable,
-    seatNames: () => seatNames,
-    setTutorialNudge: () => setTutorialNudge,
-    shouldShowWelcome: () => shouldShowWelcome,
-    showPointBadges: () => showPointBadges,
-    speckName: () => speckName,
-    toggleBag: () => toggleBag,
-    travel: () => travel,
-    trickBreakdown: () => trickBreakdown,
-    tutorialAiAct: () => tutorialAiAct,
-    tutorialFor: () => tutorialFor,
-    tutorialHandOptions: () => tutorialHandOptions,
-    tutorialStep: () => tutorialStep
-  });
 
   // src/world/locations.js
   var LEVELS = {
@@ -8983,6 +8729,719 @@ body.tut-focus details.panel {
     klamm: { a: "krampushoehle", b: "hoellentor", name: "Teufelsklamm" },
     koehlersteig: { a: "perchtenstube", b: "hoellentor", name: "K\xF6hlersteig", hidden: true }
   };
+
+  // src/world/daily.js
+  var DAILY_TARGET = 24;
+  var DAILY_FERDL_EXP = 0.8;
+  var DAILY_PICK_COUNT = 2;
+  var DAILY_OFFER_COUNT = 3;
+  var DAILY_HISTORY_MAX = 90;
+  var PACT_CARDS = new Set(
+    Object.values(LEVELS).map((lv) => lv.pact && lv.pact.card).filter(Boolean)
+  );
+  function localDateKey(now = /* @__PURE__ */ new Date()) {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+  function prevDateKey(dateKey) {
+    const [y, m, d] = String(dateKey).split("-").map(Number);
+    return localDateKey(new Date(y, m - 1, d - 1));
+  }
+  function hashSeed(str2) {
+    let h = 2166136261;
+    for (let i = 0; i < str2.length; i++) {
+      h ^= str2.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) % 2147483646 + 1;
+  }
+  function dailyRng(tag) {
+    const r = seededRng(hashSeed(tag));
+    r();
+    r();
+    r();
+    return r;
+  }
+  var dailyHandRng = (dateKey, handIndex = 0) => dailyRng(`schnapsertal-daily:${dateKey}:hand:${handIndex}`);
+  var dailyPoolLocations = () => Object.keys(LOCS).filter((k) => !LOCS[k].home);
+  var dailyPoolSpecials = () => Object.keys(SPECIALS).filter((k) => !PACT_CARDS.has(k));
+  function dailySetup(dateKey) {
+    const rng = dailyRng(`schnapsertal-daily:${dateKey}:setup`);
+    const locs = dailyPoolLocations();
+    const loc = locs[Math.floor(rng() * locs.length)];
+    const l = LOCS[loc];
+    const oppSpecials2 = [l.special, ...l.extra || []].filter(Boolean);
+    const slotOf = (k) => `${SPECIALS[k].s}:${SPECIALS[k].r}`;
+    const taken = new Set(oppSpecials2.map(slotOf));
+    const offer = [];
+    for (const key of shuffle(dailyPoolSpecials(), rng)) {
+      const slot = slotOf(key);
+      if (taken.has(slot)) continue;
+      taken.add(slot);
+      offer.push(key);
+      if (offer.length >= DAILY_OFFER_COUNT) break;
+    }
+    return {
+      date: dateKey,
+      loc,
+      rules: { ...l.rules, target: DAILY_TARGET },
+      oppSpecials: oppSpecials2,
+      offer
+    };
+  }
+  function freshDaily() {
+    return {
+      v: 1,
+      streak: 0,
+      bestStreak: 0,
+      lastWinDate: null,
+      played: 0,
+      won: 0,
+      days: {},
+      active: null
+    };
+  }
+  function migrateDaily(raw) {
+    const base = freshDaily();
+    if (!raw || typeof raw !== "object") return base;
+    const D = {
+      ...base,
+      streak: Number.isFinite(raw.streak) ? Math.max(0, raw.streak) : 0,
+      bestStreak: Number.isFinite(raw.bestStreak) ? Math.max(0, raw.bestStreak) : 0,
+      lastWinDate: typeof raw.lastWinDate === "string" ? raw.lastWinDate : null,
+      played: Number.isFinite(raw.played) ? Math.max(0, raw.played) : 0,
+      won: Number.isFinite(raw.won) ? Math.max(0, raw.won) : 0,
+      days: raw.days && typeof raw.days === "object" ? { ...raw.days } : {},
+      active: null
+    };
+    const act = raw.active;
+    if (act && act.daily && typeof act.daily.date === "string" && LOCS[act.loc] && (act.specials || []).every((x) => SPECIALS[x.key])) {
+      D.active = act;
+    }
+    return D;
+  }
+  function currentStreak(D, todayKey2 = localDateKey()) {
+    if (!D || !D.streak || !D.lastWinDate) return 0;
+    return D.lastWinDate === todayKey2 || D.lastWinDate === prevDateKey(todayKey2) ? D.streak : 0;
+  }
+  function newDailyPartie(D, dateKey, picks) {
+    const setup = dailySetup(dateKey);
+    const chosen = Array.isArray(picks) ? [...picks] : [];
+    if (chosen.length !== DAILY_PICK_COUNT || new Set(chosen).size !== DAILY_PICK_COUNT) {
+      throw new Error(`genau ${DAILY_PICK_COUNT} verschiedene Spezialkarten w\xE4hlen`);
+    }
+    if (!chosen.every((k) => setup.offer.includes(k))) {
+      throw new Error("Spezialkarte geh\xF6rt nicht zum heutigen Angebot");
+    }
+    return {
+      loc: setup.loc,
+      practice: false,
+      rules: { ...setup.rules },
+      target: DAILY_TARGET,
+      score: [0, 0],
+      dealer: 3,
+      hand: null,
+      bonus: [],
+      specials: [...setup.oppSpecials.map((key) => ({ key, team: 1 })), ...chosen.map((key) => ({ key, team: 0 }))],
+      daily: {
+        date: dateKey,
+        official: !(D && D.days && D.days[dateKey]),
+        picks: chosen,
+        handIndex: 0,
+        hands: [],
+        recorded: false
+      }
+    };
+  }
+  function recordDailyHand(P) {
+    if (!P || !P.daily || !P.hand || !P.hand.result) return;
+    const st = P.hand;
+    const r = st.result;
+    (P.daily.hands = P.daily.hands || []).push({
+      w: r.winTeam,
+      p: r.points,
+      c: r.contract,
+      m: st.mult || 1
+    });
+  }
+  function recordDailyResult(D, P, won, abandoned = false) {
+    if (!D || !P || !P.daily || !P.daily.official || P.daily.recorded) return false;
+    const date = P.daily.date;
+    D.days = D.days || {};
+    if (D.days[date]) return false;
+    P.daily.recorded = true;
+    const ok = !!won && !abandoned;
+    D.played = (D.played || 0) + 1;
+    if (ok) {
+      D.won = (D.won || 0) + 1;
+      D.streak = D.lastWinDate === prevDateKey(date) ? (D.streak || 0) + 1 : 1;
+      D.lastWinDate = date;
+      D.bestStreak = Math.max(D.bestStreak || 0, D.streak);
+    } else {
+      D.streak = 0;
+    }
+    D.days[date] = {
+      loc: P.loc,
+      won: ok,
+      abandoned: !!abandoned,
+      score: [P.score[0], P.score[1]],
+      schneider: ok && P.score[1] === 0,
+      hands: (P.daily.hands || []).map((h) => ({ ...h })),
+      picks: [...P.daily.picks || []]
+    };
+    const keys = Object.keys(D.days).sort();
+    if (keys.length > DAILY_HISTORY_MAX) {
+      for (const old of keys.slice(0, keys.length - DAILY_HISTORY_MAX)) delete D.days[old];
+    }
+    return true;
+  }
+  var dailyEmojiGrid = (hands) => (hands || []).map((h) => h.w === 0 ? h.p >= 6 ? "\u{1F7E8}" : "\u{1F7E9}" : "\u{1F7E5}").join("");
+
+  // src/i18n/index.js
+  var LANGS = Object.keys(theme().dicts);
+  var LANG_KEY = "schnapsertal-lang";
+  var curLang = "de";
+  var getLang = () => curLang;
+  function setLang(lang) {
+    if (theme().dicts[lang]) curLang = lang;
+    return curLang;
+  }
+  function detectLang({ search = "", storage = null, languages = null, language = "" } = {}) {
+    const dicts = theme().dicts;
+    try {
+      const q = new URLSearchParams(search).get("lang");
+      if (q) {
+        const norm = q.toLowerCase().slice(0, 2);
+        if (dicts[norm]) return norm;
+      }
+    } catch {
+    }
+    try {
+      const saved = storage && storage.getItem(LANG_KEY);
+      if (saved && dicts[saved]) return saved;
+    } catch {
+    }
+    const list = Array.isArray(languages) && languages.length ? languages : language ? [language] : [];
+    if (!list.length) return "de";
+    return String(list[0]).toLowerCase().startsWith("de") ? "de" : "en";
+  }
+  var dict = (lang = curLang, skin = getSkin()) => {
+    const dicts = theme(skin).dicts;
+    return dicts[lang] || dicts.de;
+  };
+  var t = (lang = curLang, skin = getSkin()) => dict(lang, skin);
+  var appTitle = (lang, skin) => dict(lang, skin).meta.title;
+  var partnerName = (lang, skin) => dict(lang, skin).names.partner;
+  var suitName = (s, lang) => dict(lang).cards.suits[s];
+  var rankShort = (r, lang) => dict(lang).cards.short[r];
+  function cardName(c, lang) {
+    const d = dict(lang);
+    const spKey = typeof c.sp === "string" ? c.sp : c.sp && c.sp.key;
+    const spName = spKey && d.specials[spKey] ? d.specials[spKey].name : null;
+    return d.cards.cardName(d.cards.suits[c.s], d.cards.ranks[c.r], spName);
+  }
+  var contractName = (key, lang) => dict(lang).contracts.names[key];
+  var contractGoal = (key, lang) => dict(lang).contracts.goals[key] || "";
+  function kontraLabel(val, lang) {
+    const key = String(val || "").toLowerCase();
+    return dict(lang).contracts.kontra[key] || val;
+  }
+  var specialText = (key, lang) => dict(lang).specials[key];
+  var levelText = (level, lang) => dict(lang).levels[level];
+  var locText = (key, lang) => dict(lang).locs[key];
+  var routeName = (key, lang) => dict(lang).routes[key];
+  var temperName = (key, lang) => dict(lang).temper[key];
+  var speckLabel = (level, lang) => dict(lang).speck[level] || dict(lang).speck[1];
+  var lessonText = (id, lang) => dict(lang).lessons[id];
+  var banterPools = (lang) => dict(lang).banter;
+  var feedbackReasonLabel = (reason, lang) => dict(lang).feedback.reasons[reason] || reason;
+  function seatLabel(st, seat, loc, lang) {
+    const d = dict(lang);
+    if (loc && d.locs[loc]) {
+      if (seat === 0) return d.names.you;
+      if (seat === 2) return d.names.partner;
+      return d.locs[loc].opp[seat === 1 ? 0 : 1];
+    }
+    const raw = st && st.names && st.names[seat];
+    if (seat === 0 && (!raw || raw === "Du" || raw === "You")) return d.names.you;
+    return raw || d.names.defaultSeats[seat];
+  }
+  function shortSeat(st, seat, loc, lang) {
+    const d = dict(lang);
+    if (seat === 0) return d.names.you;
+    if (seat === 2) return d.names.partner;
+    return seatLabel(st, seat, loc, lang).split(" ").pop();
+  }
+  function formatFx(entry, st, loc, lang) {
+    if (typeof entry === "string") return entry;
+    const d = dict(lang);
+    const p = entry.p || {};
+    const spName = p.sp && d.specials[p.sp] ? d.specials[p.sp].name : p.sp || "";
+    switch (entry.k) {
+      case "fx.dbl":
+        return d.fx.dbl({ spName, pts: p.pts });
+      case "fx.steal":
+        return d.fx.steal({ spName, pts: p.pts, to: p.to, winnerName: seatLabel(st, p.winner, loc, lang), winner: p.winner });
+      case "fx.wild":
+        return d.fx.wild({ spName, won: p.won });
+      case "fx.blessed":
+        return d.fx.blessed({ spName });
+      case "fx.top":
+        return d.fx.top({ spName });
+      case "fx.nil":
+        return d.fx.nil({ spName });
+      case "fx.max":
+        return d.fx.max({ spName });
+      default:
+        return String(entry.k || "");
+    }
+  }
+  function formatResultObj(r, st, loc, lang) {
+    if (!r) return "";
+    if (!r.msg) return r.why || "";
+    const d = dict(lang);
+    const p = r.msg.p || {};
+    let outcome;
+    switch (r.msg.k) {
+      case "res.close":
+        outcome = d.result.close({ team: p.team, pts: p.pts });
+        break;
+      case "res.lastTrick":
+        outcome = d.result.lastTrick({ team: p.team });
+        break;
+      case "res.bettlerLost":
+        outcome = d.result.bettlerLost({ declName: seatLabel(st, p.seat, loc, lang), decl: p.seat });
+        break;
+      case "res.bettlerWon":
+        outcome = d.result.bettlerWon({ declName: seatLabel(st, p.seat, loc, lang), decl: p.seat });
+        break;
+      case "res.broken":
+        outcome = d.result.broken({
+          winnerName: seatLabel(st, p.winner, loc, lang),
+          winner: p.winner,
+          contract: contractName(p.contract, lang),
+          declName: seatLabel(st, p.decl, loc, lang),
+          decl: p.decl
+        });
+        break;
+      case "res.schnapserWon":
+        outcome = d.result.schnapserWon({
+          declName: seatLabel(st, p.decl, loc, lang),
+          decl: p.decl,
+          n: p.n,
+          pts: p.pts,
+          contract: contractName(p.contract, lang)
+        });
+        break;
+      case "res.schnapserLost":
+        outcome = d.result.schnapserLost({ pts: p.pts, contract: contractName(p.contract, lang) });
+        break;
+      case "res.allWon":
+        outcome = d.result.allWon({
+          declName: seatLabel(st, p.decl, loc, lang),
+          decl: p.decl,
+          contract: contractName(p.contract, lang)
+        });
+        break;
+      default:
+        outcome = String(r.msg.k || "");
+    }
+    return d.result.format(outcome, r.base, r.mult, r.points);
+  }
+  var formatResult = (st, loc, lang) => formatResultObj(st && st.result, st, loc, lang);
+  function formatLog(entry, st, loc, lang) {
+    if (typeof entry === "string") return entry;
+    if (!entry || !entry.k) return "";
+    if (entry.k.startsWith("fx.")) return formatFx(entry, st, loc, lang) + ".";
+    if (entry.k === "result") return formatResultObj(entry.p, st, loc, lang);
+    const d = dict(lang);
+    const p = entry.p || {};
+    switch (entry.k) {
+      case "fixedTrump":
+        return d.log.fixedTrump({ suitName: suitName(p.suit, lang), lesson: p.lesson });
+      case "trumpAuf":
+        return d.log.trumpAuf({
+          name: seatLabel(st, p.seat, loc, lang),
+          seat: p.seat,
+          card: cardName({ s: p.s, r: p.r, sp: p.sp }, lang),
+          suitName: suitName(p.s, lang)
+        });
+      case "trumpSet":
+        return d.log.trumpSet({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+      case "bidPass":
+        return d.log.bidPass({ name: seatLabel(st, p.seat, loc, lang) });
+      case "bidCall":
+        return d.log.bidCall({ name: seatLabel(st, p.seat, loc, lang), contract: contractName(p.key, lang) });
+      case "spritzerStands":
+        return d.log.spritzerStands({
+          seatName: seatLabel(st, p.seat, loc, lang),
+          callerName: seatLabel(st, p.caller, loc, lang),
+          caller: p.caller,
+          from: p.from
+        });
+      case "noKontra":
+        return d.log.noKontra({ lesson: p.lesson });
+      case "kontraCall":
+        return d.log.kontraCall({ name: seatLabel(st, p.seat, loc, lang), label: kontraLabel(p.kind, lang) });
+      case "knock":
+        return d.log.knock({
+          name: seatLabel(st, p.seat, loc, lang),
+          seat: p.seat,
+          card: cardName({ s: p.s, r: p.r, sp: p.sp }, lang)
+        });
+      case "meld":
+        return d.log.meld({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, pts: p.pts, suitName: suitName(p.suit, lang) });
+      case "aiDumpSignal":
+        return d.log.aiDumpSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+      case "aiWantSignal":
+        return d.log.aiWantSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+      default:
+        return String(entry.k);
+    }
+  }
+  function formatHist(entry, lang) {
+    if (!entry) return "";
+    if (!entry.k) return entry.t || "";
+    const d = dict(lang);
+    const p = entry.p || {};
+    switch (entry.k) {
+      case "hist.levelIntro":
+        return d.hist.levelIntro({ intro: d.levels[p.level].intro });
+      case "hist.nextLevel":
+        return d.hist.nextLevel({ intro: d.levels[p.level].intro, spName: d.specials[p.carry].name });
+      case "hist.travel":
+        return d.hist.travel({ locName: d.locs[p.loc].name });
+      case "hist.passage":
+        return d.hist.passage({ text: d.passages[p.level] });
+      case "hist.lessonDone":
+        return d.hist.lessonDone({ title: d.lessons[p.id].title });
+      case "hist.levelWon":
+        return d.hist.levelWon({ won: d.levels[p.level].won });
+      case "hist.partieWon":
+        return d.hist.partieWon({ at: d.locs[p.loc].at, s0: p.s0, s1: p.s1 });
+      case "hist.loot":
+        return d.hist.loot({ spName: d.specials[p.sp].name, spText: d.specials[p.sp].text });
+      case "hist.partieLost":
+        return d.hist.partieLost({ at: d.locs[p.loc].at, s0: p.s0, s1: p.s1, lose: d.locs[p.loc].lose });
+      case "hist.pact":
+        return d.hist.pact({ at: d.locs[p.loc].at, price: p.price, spName: d.specials[p.card].name });
+      case "hist.pactEnd":
+        return d.hist.pactEnd({ at: d.locs[p.loc].at, spName: p.card ? d.specials[p.card].name : "" });
+      case "hist.leave":
+        return d.hist.leave({ at: d.locs[p.loc].at });
+      default:
+        return entry.t || String(entry.k);
+    }
+  }
+  function idleText(P, def, lang) {
+    const d = dict(lang);
+    const own = P && P.specials && P.specials.find((x) => x.key === def.key);
+    const opp = P && P.loc && d.locs[P.loc] ? d.locs[P.loc].opp : ["", ""];
+    if (def.against && own && own.team === 1) return d.idle.againstOpp({ o1: opp[0], o3: opp[1] });
+    if (def.against && own) return d.idle.againstOwn({ o1: opp[0], o3: opp[1] });
+    if (own && own.team === 1) return d.idle.oppOnly({ o1: opp[0], o3: opp[1] });
+    return d.idle.ownOnly({ mate: d.names.partner });
+  }
+  function formatDailyShare(dateKey, entry, streak = 0, lang = curLang, skin = getSkin()) {
+    const d = dict(lang, skin);
+    const D = d.ui.daily;
+    const locName = d.locs[entry.loc] ? d.locs[entry.loc].name : entry.loc;
+    const s0 = entry.score ? entry.score[0] : 0;
+    const s1 = entry.score ? entry.score[1] : 0;
+    const nHands = (entry.hands || []).length;
+    const lines = [
+      D.shareTitle(dateKey),
+      entry.abandoned ? D.shareAbandoned(locName) : D.shareScore(locName, s0, s1, !!entry.schneider, nHands)
+    ];
+    if (streak > 0) lines.push(D.shareStreak(streak));
+    const grid = dailyEmojiGrid(entry.hands);
+    if (grid) lines.push(grid);
+    return lines.join("\n");
+  }
+
+  // src/engine/coach.js
+  var cardRef = (c) => ({ s: c.s, r: c.r, sp: c.sp ? c.sp.key : null });
+  function explain(st, seat, loc) {
+    const d = t();
+    const E = d.coach.explain;
+    const list = (cs) => d.names.listOr(cs.map((c) => cardName(c)));
+    const L = legal(st, seat);
+    const h = st.hands[seat];
+    const k = st.contract.key;
+    const g = C[k].goal;
+    const decl = st.contract.declarer;
+    const trump = st.trump;
+    const ten = isTen(st);
+    const sf = (c) => suitOf(c, trump);
+    const out = [];
+    if (g === "none" && seat === decl) out.push(E.bettlerSelf());
+    else if (g === "none") out.push(E.bettlerOther({ declName: seatLabel(st, decl, loc) }));
+    else if ((g === "all" || g === "three") && seat !== decl && team(seat) === team(decl))
+      out.push(E.mateDecl({ contract: contractName(k), three: g === "three" }));
+    else if ((g === "all" || g === "three") && seat === decl)
+      out.push(g === "three" ? E.selfSchnapser() : E.selfAll({ contract: contractName(k) }));
+    else if ((g === "all" || g === "three") && team(seat) !== team(decl))
+      out.push(E.defAll({ declName: seatLabel(st, decl, loc), contract: contractName(k) }));
+    if (!st.trick.length) {
+      out.push(E.leadAny());
+      const m = L.filter((c) => marriageFor(st, seat, c));
+      if (m.length) out.push(E.canMeld({ cards: list(m), pts: marriageFor(st, seat, m[0]) }));
+      return out;
+    }
+    const led = sf(st.trick[0].card);
+    const w = trickWinner(st.trick, trump, ten, st.done.length);
+    const follow = h.filter((c) => sf(c) === led);
+    const wName = seatLabel(st, w.seat, loc);
+    const meldLead = st.marriages.find((m) => m.t === st.done.length && m.seat === st.trick[0].seat);
+    if (meldLead && meldLead.seat !== seat)
+      out.push(E.meldLeadWarn({ name: seatLabel(st, meldLead.seat, loc), card: cardName(st.trick[0].card) }));
+    if (follow.length) {
+      const b = follow.filter((c) => beats(c, w.card, trump, ten, st.done.length));
+      if (b.length) out.push(E.followBeat({ suit: suitName(led), cards: list(b) }));
+      else out.push(E.followAny({ suit: suitName(led), winCard: cardName(w.card) }));
+    } else if (trump != null && h.some((c) => sf(c) === trump)) {
+      const b = h.filter((c) => sf(c) === trump).filter((c) => beats(c, w.card, trump, ten, st.done.length));
+      if (b.length) out.push(E.trumpBeat({ led: suitName(led), trump: suitName(trump), cards: list(b) }));
+      else out.push(E.trumpAny({ led: suitName(led) }));
+    } else {
+      out.push(E.discardAny({ led: suitName(led), hasTrump: trump != null }));
+      if (team(w.seat) === team(seat) && w.seat !== seat && g === "normal") {
+        const seen = new Set(
+          [...h, ...st.trick.map((tr) => tr.card), ...st.done.flatMap((dn) => dn.cards.map((tr) => tr.card))].map((c) => c.id)
+        );
+        const danger = st.trick.length < 3 && st.all.some((c) => !seen.has(c.id) && beats(c, w.card, trump, ten, st.done.length));
+        out.push(
+          danger ? E.smearDanger({ wName, nextName: seatLabel(st, (seat + 1) % 4, loc), winCard: cardName(w.card) }) : E.smearSafe({ wName })
+        );
+      } else if (g === "normal") out.push(E.discardSignal());
+    }
+    return out;
+  }
+  var WHY_CODES = [
+    "only",
+    "meld",
+    "lead-ace",
+    "lead-trump-ace",
+    "lead-low",
+    "lead-low-avoid",
+    "want-signal",
+    "dump-signal",
+    "schmier",
+    "win-trump",
+    "win-cheap",
+    "win-points",
+    "save-trump",
+    "discard-low",
+    "sp-steal",
+    "sp-dbl",
+    "bettler-lead-low",
+    "bettler-under",
+    "bettler-forced",
+    "bettler-def-lead",
+    "bettler-def-low",
+    "decl-lead-high",
+    "decl-lost",
+    "mate-lead-low",
+    "mate-forced",
+    "mate-feed",
+    "mate-under",
+    "def-lead-high",
+    "def-break"
+  ];
+  var WHY = Object.fromEntries(
+    WHY_CODES.map((code) => [
+      code,
+      ({ st, seat, c, suit }) => t().coach.why[code]({
+        pts: code === "meld" && st && c ? marriageFor(st, seat, c) : 0,
+        isOber: !!(c && c.r === 3),
+        suitName: suit != null ? suitName(suit) : ""
+      })
+    ])
+  );
+  function explainTip(st, seat, hint) {
+    const c = st.hands[seat].find((x) => x.id === hint.id);
+    const fn = WHY[hint.code];
+    return fn ? fn({ st, seat, c, suit: hint.suit }) : hint.why || "";
+  }
+  function tip(st, seat) {
+    const n = st.log.length;
+    const r = aiChoose(st, seat);
+    st.log.length = n;
+    const hint = { id: r.id, code: r.why, ...r.suit != null ? { suit: r.suit } : {} };
+    return { ...hint, why: explainTip(st, seat, hint) };
+  }
+  function bids(st, seat) {
+    return bidOptions(st, seat).map((key) => {
+      let p;
+      if (key === "normal") p = estimate(st, seat, "normal", seat, 30);
+      else if (key === "spritzer") p = 1 - estimate(st, seat, "normal", st.auction.holder, 30);
+      else if (C[key].req) p = 1;
+      else p = estimate(st, seat, key, seat, 30);
+      return { key, p };
+    });
+  }
+  function unseenInSuit(st, seat, suit) {
+    const own = new Set(st.hands[seat].map((x) => x.id));
+    const out = [];
+    for (let r = 0; r < 5; r++) {
+      const id = suit * 5 + r;
+      if (!own.has(id) && !isGone(st, id)) out.push({ s: suit, r, id });
+    }
+    return out;
+  }
+  function note(st, seat, cid) {
+    const L = legal(st, seat);
+    const c = L.find((x) => x.id === cid);
+    const ten = isTen(st);
+    const n = st.done.length;
+    const w = st.trick.length ? trickWinner(st.trick, st.trump, ten, n) : null;
+    const isTr = (x) => st.trump != null && suitOf(x, st.trump) === st.trump;
+    const lastToPlay = st.trick.length === playersPerTrick(st) - 1;
+    let cheaperWin = [];
+    if (w && lastToPlay) {
+      const cs = suitOf(c, st.trump);
+      const cStr = str(c, ten, st.trump, n);
+      const unseen = unseenInSuit(st, seat, cs);
+      const suitExhausted = !isTr(c) && unseen.length <= 1;
+      if (!suitExhausted) {
+        cheaperWin = L.filter((x) => {
+          if (x.id === cid || x.sp) return false;
+          if (suitOf(x, st.trump) !== cs) return false;
+          if (!beats(x, w.card, st.trump, ten, n)) return false;
+          const xStr = str(x, ten, st.trump, n);
+          if (xStr >= cStr) return false;
+          return unseen.some((u) => {
+            const uStr = str(u, ten, st.trump, n);
+            return uStr > xStr && uStr < cStr;
+          });
+        }).map(cardRef);
+      }
+    }
+    return {
+      t: n,
+      cid,
+      lead: !st.trick.length,
+      key: st.contract.key,
+      meld: st.trick.length ? 0 : Math.max(0, ...L.map((x) => marriageFor(st, seat, x))),
+      didMeld: marriageFor(st, seat, c),
+      partnerAhead: !!(w && team(w.seat) === team(seat) && w.seat !== seat),
+      legal: L.map((x) => ({ id: x.id, pts: ptsOf(x), tr: isTr(x), s: x.s, r: x.r, sp: !!x.sp })),
+      card: { pts: ptsOf(c), tr: isTr(c), ...cardRef(c) },
+      cheaperWin,
+      wins: w ? beats(c, w.card, st.trump, ten, n) : null
+    };
+  }
+  function review(st, seat, notes) {
+    const R = t().coach.review;
+    const tips = [];
+    for (const n of notes) {
+      const d = st.done[n.t];
+      const nr = n.t + 1;
+      if (!d) continue;
+      const ours = team(d.winner) === team(seat);
+      const playedName = n.card.s != null ? cardName(n.card) : n.card.name;
+      const cheaperName = n.cheaperWin.length ? typeof n.cheaperWin[0] === "string" ? n.cheaperWin[0] : cardName(n.cheaperWin[0]) : "";
+      if (n.lead && n.meld && !n.didMeld && n.key === "normal") tips.push(R.missedMeld({ nr, meld: n.meld }));
+      else if (!ours && n.card.pts >= 10 && n.legal.some((x) => x.pts < 10))
+        tips.push(R.wastedPoints({ nr, card: playedName, pts: n.card.pts }));
+      else if (ours && n.partnerAhead && n.key === "normal" && n.card.pts < 10 && n.legal.some((x) => x.pts >= 10 && !x.tr))
+        tips.push(R.missedSmear({ nr }));
+      else if (ours && n.wins && n.cheaperWin.length && n.key === "normal") tips.push(R.overkill({ nr, cheaper: cheaperName }));
+      if (tips.length >= 3) break;
+    }
+    return tips;
+  }
+
+  // src/engine/index.js
+  var currentWinner = (st) => st.trick.length ? trickWinner(st.trick, st.trump, isTen(st), st.done.length) : null;
+
+  // src/world/index.js
+  var world_exports = {};
+  __export(world_exports, {
+    DAILY_FERDL_EXP: () => DAILY_FERDL_EXP,
+    DAILY_HISTORY_MAX: () => DAILY_HISTORY_MAX,
+    DAILY_OFFER_COUNT: () => DAILY_OFFER_COUNT,
+    DAILY_PICK_COUNT: () => DAILY_PICK_COUNT,
+    DAILY_TARGET: () => DAILY_TARGET,
+    LESSONS: () => LESSONS,
+    LEVELS: () => LEVELS,
+    LOCS: () => LOCS,
+    PARTNER: () => PARTNER,
+    ROUTES: () => ROUTES,
+    TEMPER: () => TEMPER,
+    TUTORIALS: () => TUTORIALS,
+    advanceTutorial: () => advanceTutorial,
+    autoAdvanceTutorialAuction: () => autoAdvanceTutorialAuction,
+    bagSize: () => bagSize,
+    banter: () => banter,
+    banterMemory: () => banterMemory,
+    canChallenge: () => canChallenge,
+    carryOptions: () => carryOptions,
+    checkTutorialPlay: () => checkTutorialPlay,
+    checkTutorialTrump: () => checkTutorialTrump,
+    countHand: () => countHand,
+    currentStreak: () => currentStreak,
+    dailyEmojiGrid: () => dailyEmojiGrid,
+    dailyHandRng: () => dailyHandRng,
+    dailyPoolLocations: () => dailyPoolLocations,
+    dailyPoolSpecials: () => dailyPoolSpecials,
+    dailyRng: () => dailyRng,
+    dailySetup: () => dailySetup,
+    endPartie: () => endPartie,
+    ferdlExp: () => ferdlExp,
+    freshDaily: () => freshDaily,
+    freshWorld: () => freshWorld,
+    handOptions: () => handOptions,
+    hasNextLevel: () => hasNextLevel,
+    hashSeed: () => hashSeed,
+    idleNote: () => idleNote,
+    initTutorialState: () => initTutorialState,
+    isTutorialHand: () => isTutorialHand,
+    lessonById: () => lessonById,
+    lessonLevel: () => lessonLevel,
+    lessonPartie: () => lessonPartie,
+    lessonsFor: () => lessonsFor,
+    lessonsShown: () => lessonsShown,
+    levelOf: () => levelOf,
+    levelSlots: () => levelSlots,
+    localDateKey: () => localDateKey,
+    makePact: () => makePact,
+    migrateDaily: () => migrateDaily,
+    migratePartie: () => migratePartie,
+    migrateWorld: () => migrateWorld,
+    neighbors: () => neighbors,
+    newDailyPartie: () => newDailyPartie,
+    newPartie: () => newPartie,
+    nextLesson: () => nextLesson,
+    nextLevel: () => nextLevel,
+    note: () => note2,
+    oppSpecial: () => oppSpecial,
+    oppSpecials: () => oppSpecials,
+    pactOptions: () => pactOptions,
+    partieFerdlExp: () => partieFerdlExp,
+    partieResult: () => partieResult,
+    partyLoot: () => partyLoot,
+    pauseTutorialTrick: () => pauseTutorialTrick,
+    pawned: () => pawned,
+    prevDateKey: () => prevDateKey,
+    reachable: () => reachable,
+    recordDailyHand: () => recordDailyHand,
+    recordDailyResult: () => recordDailyResult,
+    seatNames: () => seatNames,
+    setTutorialNudge: () => setTutorialNudge,
+    shouldShowWelcome: () => shouldShowWelcome,
+    showPointBadges: () => showPointBadges,
+    speckName: () => speckName,
+    toggleBag: () => toggleBag,
+    travel: () => travel,
+    trickBreakdown: () => trickBreakdown,
+    tutorialAiAct: () => tutorialAiAct,
+    tutorialFor: () => tutorialFor,
+    tutorialHandOptions: () => tutorialHandOptions,
+    tutorialStep: () => tutorialStep
+  });
 
   // src/world/lessons.js
   var only = (...allow) => ORDER.filter((k) => k !== "normal" && !allow.includes(k));
@@ -9498,6 +9957,7 @@ body.tut-focus details.panel {
     note2(W, { k: "hist.nextLevel", p: { level: W.level, carry } }, "good");
   }
   var ferdlExp = (W) => Math.min(0.95, 0.5 + 0.05 * (W.partien || 0));
+  var partieFerdlExp = (W, P) => P && P.daily ? DAILY_FERDL_EXP : ferdlExp(W);
   function note2(W, entry, c) {
     const row = typeof entry === "string" ? { t: entry, c: c || "" } : { k: entry.k, p: entry.p || {}, c: c || "" };
     W.hist.unshift(row);
@@ -9610,15 +10070,16 @@ body.tut-focus details.panel {
   function handOptions(W, P, rng) {
     const exp = LOCS[P.loc].exp;
     const tut = !P.played ? tutorialHandOptions(P) : null;
+    const handRng = rng || (P.daily ? dailyHandRng(P.daily.date, P.daily.handIndex || 0) : void 0);
     return {
       dealer: tut ? tut.dealer : P.dealer,
       ...tut ? { deal: tut.deal } : {},
       names: seatNames(P.loc),
       rules: P.rules,
       specials: P.specials,
-      rng,
+      rng: handRng,
       temper: { 2: W.ferdl || "treu" },
-      exp: { 1: exp, 2: ferdlExp(W), 3: exp }
+      exp: { 1: exp, 2: partieFerdlExp(W, P), 3: exp }
     };
   }
   function idleNote(P, def, lang) {
@@ -9629,6 +10090,10 @@ body.tut-focus details.panel {
     const r = P.hand.result;
     P.counted = true;
     P.score[r.winTeam] += r.points;
+    if (P.daily) {
+      recordDailyHand(P);
+      return;
+    }
     if (P.lesson) P.played = (P.played || 0) + 1;
     if (P.practice) return;
     const lv = levelOf(P.loc);
@@ -9647,6 +10112,7 @@ body.tut-focus details.panel {
     return null;
   }
   function endPartie(W, P, won) {
+    if (P.daily) return;
     const k = P.loc;
     const l = LOCS[k];
     if (P.lesson && won && !W.lessons[P.lesson]) {
@@ -9893,7 +10359,7 @@ body.tut-focus details.panel {
       json = JSON.stringify(partie);
     }
     if (json.length > MAX_STATE) partie.hand = null;
-    return { view: P.lesson ? "lesson" : "table", world, partie };
+    return { view: P.daily ? "daily" : P.lesson ? "lesson" : "table", world, partie };
   }
   function buildReport({ reason, comment, withState, W, P, env = {}, now = Date.now(), id }) {
     if (!REASONS.includes(reason)) reason = "Sonstiges";
@@ -9908,7 +10374,7 @@ body.tut-focus details.panel {
       settings: env.settings || {},
       device: { ua: clip(env.ua, 200), screen: clip(env.screen, 20) },
       errors: (env.errors || []).slice(-5).map((e) => clip(e, 300)),
-      game: withState ? gameSnapshot(W, P) : { view: P ? P.lesson ? "lesson" : "table" : "map" }
+      game: withState ? gameSnapshot(W, P) : { view: P ? P.daily ? "daily" : P.lesson ? "lesson" : "table" : "map" }
     };
   }
   function readQueue(storage) {
@@ -10044,9 +10510,9 @@ body.tut-focus details.panel {
     const sa = suitOf(a, trump), sb = suitOf(b, trump);
     return (sb === trump) - (sa === trump) || sa - sb || a.r - b.r;
   });
-  function ruleHTML(l, locKey) {
+  function ruleHTML(l, locKey, rulesOverride) {
     const D = t().ui.dom;
-    const r = l.rules, parts = [];
+    const r = rulesOverride || l.rules, parts = [];
     const rt = locKey && locText(locKey) ? locText(locKey).ruleText : l.ruleText;
     if (rt) parts.push(rt);
     parts.push(r.klopfen ? D.knockAllowed : D.knockForbidden);
@@ -10101,6 +10567,7 @@ body.tut-focus details.panel {
   var coachBox = (lines, extra) => `<div class="coach"><b>${t().ui.dom.coachTitle}</b>${lines.map((x) => `<div>${x}</div>`).join("")}${extra || ""}</div>`;
 
   // src/ui/storage.js
+  var DAILY_KEY = "schnapsertal-daily";
   function loadWorld() {
     try {
       const s = localStorage.getItem("schnapsertal");
@@ -10139,6 +10606,35 @@ body.tut-focus details.panel {
       return null;
     }
   }
+  function saveDaily(D) {
+    try {
+      if (!D) {
+        localStorage.removeItem(DAILY_KEY);
+        return;
+      }
+      const active = D.active ? Object.assign({}, D.active, {
+        hand: D.active.hand ? Object.assign({}, D.active.hand, { rng: null }) : null
+      }) : null;
+      localStorage.setItem(DAILY_KEY, JSON.stringify(Object.assign({}, D, { active })));
+    } catch {
+    }
+  }
+  function loadDaily() {
+    try {
+      const s = localStorage.getItem(DAILY_KEY);
+      if (!s) return null;
+      const D = migrateDaily(JSON.parse(s));
+      if (D.active) {
+        D.active = migratePartie(D.active);
+        if (D.active && D.active.hand) {
+          D.active.hand.rng = dailyHandRng(D.active.daily.date, D.active.daily.handIndex || 0);
+        }
+      }
+      return D;
+    } catch {
+      return null;
+    }
+  }
   function meleeOn() {
     try {
       return localStorage.getItem("schnapsertal-melee") !== "off";
@@ -10167,6 +10663,7 @@ body.tut-focus details.panel {
   }
   function coachOn(P) {
     if (P && P.lesson) return true;
+    if (P && P.daily) return false;
     try {
       return localStorage.getItem("schnapsertal-coach") === "on";
     } catch {
@@ -10194,13 +10691,18 @@ body.tut-focus details.panel {
 
   // src/ui/state.js
   var { TEMPER: TEMPER2 } = world_exports;
-  function createState(W = freshWorld(), P = null) {
+  function createState(W = freshWorld(), P = null, D = freshDaily()) {
     return {
       W,
       P,
+      D,
       sel: null,
       selLesson: null,
       // lesson whose intro is open on the map (false = explicitly collapsed)
+      dailyOpen: false,
+      // daily challenge 2-of-3 draft panel expanded on the map
+      dailyPicks: [],
+      // selected special keys for the daily challenge
       busy: false,
       // AI animation running
       showTrick: null,
@@ -10241,7 +10743,12 @@ body.tut-focus details.panel {
     clearHandUI(ui2);
   }
   function endPartie2(ui2, won) {
-    endPartie(ui2.W, ui2.P, won);
+    if (ui2.P && ui2.P.daily) {
+      recordDailyResult(ui2.D, ui2.P, won, false);
+      ui2.D.active = null;
+    } else {
+      endPartie(ui2.W, ui2.P, won);
+    }
     ui2.P = null;
     ui2.sel = null;
     clearHandUI(ui2);
@@ -10252,8 +10759,35 @@ body.tut-focus details.panel {
     return nx;
   }
   function leavePartie(ui2) {
+    if (ui2.P && ui2.P.daily) {
+      recordDailyResult(ui2.D, ui2.P, false, true);
+      ui2.D.active = null;
+      ui2.P = null;
+      ui2.sel = null;
+      clearHandUI(ui2);
+      return;
+    }
     if (!ui2.P.practice) note2(ui2.W, { k: "hist.leave", p: { loc: ui2.P.loc } }, "bad");
     endPartie2(ui2, false);
+  }
+  function toggleDailyOpen(ui2) {
+    ui2.dailyOpen = !ui2.dailyOpen;
+  }
+  function toggleDailyPick(ui2, key, setup) {
+    if (!setup || !setup.offer.includes(key)) return false;
+    const cur = (ui2.dailyPicks || []).filter((k) => setup.offer.includes(k));
+    if (cur.includes(key)) ui2.dailyPicks = cur.filter((k) => k !== key);
+    else if (cur.length < DAILY_PICK_COUNT) ui2.dailyPicks = [...cur, key];
+    else return false;
+    return true;
+  }
+  function startDaily(ui2, dateKey) {
+    const setup = dailySetup(dateKey);
+    const picks = (ui2.dailyPicks || []).filter((k) => setup.offer.includes(k));
+    ui2.P = newDailyPartie(ui2.D, dateKey, picks);
+    ui2.D.active = ui2.P;
+    ui2.dailyOpen = false;
+    clearHandUI(ui2);
   }
   function pickTrump(ui2, choice) {
     const chk = checkTutorialTrump(ui2.P, choice);
@@ -10306,7 +10840,7 @@ body.tut-focus details.panel {
       lessons: ui2.W.lessons || {},
       ...ui2.W.welcomeDismissed ? { welcomeDismissed: true } : {}
     });
-    ui2.P = null;
+    if (!(ui2.P && ui2.P.daily)) ui2.P = null;
     ui2.sel = null;
     clearHandUI(ui2);
   }
@@ -10408,6 +10942,112 @@ body.tut-focus details.panel {
   </div>`;
   }
 
+  // src/ui/daily.js
+  var todayKey = () => globalThis.SCHNAPSERTAL_DAILY_DATE || localDateKey();
+  function dailyCardHTML(ui2, dateKey = todayKey()) {
+    const D = ui2.D || freshDaily();
+    const setup = dailySetup(dateKey);
+    const l = LOCS[setup.loc];
+    const lt = locText(setup.loc);
+    const day = D.days && D.days[dateKey];
+    const streak = currentStreak(D, dateKey);
+    const T = t().ui.daily;
+    const M = t().ui.map;
+    const picks = (ui2.dailyPicks || []).filter((k) => setup.offer.includes(k));
+    const statusPill = !day ? `<span class="daily-status open">${T.statusOpen}</span>` : day.won ? `<span class="daily-status won">${T.statusWon(day.score[0], day.score[1], day.schneider)}</span>` : `<span class="daily-status lost">${T.statusLost(day.score[0], day.score[1], day.abandoned)}</span>`;
+    const grid = day && day.hands && day.hands.length ? `<div class="daily-grid" aria-hidden="true">${dailyEmojiGrid(day.hands)}</div>` : "";
+    const draft = ui2.dailyOpen ? `<div class="daily-draft">
+        ${ruleHTML(l, setup.loc, setup.rules)}
+        ${setup.oppSpecials.map((x) => specHTML(x, M.oppSpecialPrefix, true)).join("")}
+        <div class="daily-draft-head">
+          <b>${T.draftHeading}</b>
+          <span class="small muted">${T.draftCount(picks.length, DAILY_PICK_COUNT)}</span>
+        </div>
+        <div class="small muted">${T.draftHint(partnerName())}</div>
+        <div class="daily-picks">${setup.offer.map((key) => {
+      const sp = specialText(key);
+      const picked = picks.includes(key);
+      return `<button type="button" class="daily-pick" data-daily-pick="${key}" aria-pressed="${picked}">
+              ${cardHTML(spCard(key), { small: true })}
+              <span class="small"><b>${sp.name}</b><br>${sp.text}</span>
+            </button>`;
+    }).join("")}</div>
+        <div class="row">
+          <button type="button" class="primary" id="dailyStart"${picks.length === DAILY_PICK_COUNT ? "" : " disabled"}>${T.startBtn}</button>
+        </div>
+      </div>` : "";
+    return `<section class="daily-card" id="daily-card" aria-label="${T.title}">
+    <div class="daily-head">
+      <div class="daily-info">
+        <div class="daily-title-row">
+          <h2>${T.title}</h2>
+          <span class="daily-date">${dateKey}</span>
+          ${statusPill}
+        </div>
+        <div class="small"><b>${lt.name}</b> \xB7 ${T.subtitle(lt.opp[0], lt.opp[1])}</div>
+        <div class="small muted">${T.streak(streak, D.played || 0, D.won || 0)}</div>
+        ${grid}
+      </div>
+      <div class="row daily-actions">
+        ${day ? `<button type="button" id="dailyCopy">${T.copyBtn}</button>
+               <button type="button" class="primary" id="dailyReplay" aria-expanded="${!!ui2.dailyOpen}">${ui2.dailyOpen ? T.draftToggleClose : T.replayBtn}</button>` : `<button type="button" class="primary" id="dailyToggle" aria-expanded="${!!ui2.dailyOpen}">${ui2.dailyOpen ? T.draftToggleClose : T.draftToggleOpen}</button>`}
+      </div>
+    </div>
+    ${draft}
+  </section>`;
+  }
+  function dailyEndHTML(P, D) {
+    const T = t().ui.daily;
+    const A = t().ui.actions;
+    const d = P.daily;
+    const won = P.score[0] >= P.target;
+    const schneider = won && P.score[1] === 0;
+    const grid = dailyEmojiGrid(d.hands);
+    const day = D && D.days && D.days[d.date];
+    return `<div class="msg"><b>${won ? T.tableResultWon(P.score[0], P.score[1], schneider) : T.tableResultLost(P.score[0], P.score[1])}</b></div>
+    <div class="small muted">${d.official ? T.tableOfficialNote : T.tableReplayNote}</div>
+    ${grid ? `<div class="daily-grid">${grid}</div>` : ""}
+    <div class="row" style="justify-content:center">
+      ${day ? `<button type="button" id="dailyCopyTable">${T.copyBtn}</button>` : ""}
+      <button class="primary" id="next" type="button">${A.backToMap}</button>
+    </div>`;
+  }
+  async function copyDailyShare(dateKey, entry, streak, btn) {
+    if (!entry) return "";
+    const text = formatDailyShare(dateKey, entry, streak);
+    let ok = false;
+    try {
+      if (globalThis.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      }
+    } catch {
+      ok = false;
+    }
+    if (!ok && globalThis.document) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      } catch {
+      }
+    }
+    if (btn) {
+      const T = t().ui.daily;
+      btn.textContent = T.copiedBtn;
+      setTimeout(() => {
+        if (btn.isConnected) btn.textContent = t().ui.daily.copyBtn;
+      }, 1800);
+    }
+    return text;
+  }
+
   // src/ui/map.js
   var { LOCS: LOCS2, ROUTES: ROUTES2 } = world_exports;
   function lessonHTML(W, activeLesson) {
@@ -10501,7 +11141,8 @@ body.tut-focus details.panel {
     const lessons = l.home && lessonsShown(W) ? lessonHTML(W, activeLesson) : "";
     const bag = bagSize(W);
     const mate = partnerName();
-    $("view").innerHTML = `${welcomeHTML(W)}<div class="mapgrid">
+    const dateKey = todayKey();
+    $("view").innerHTML = `${welcomeHTML(W)}${dailyCardHTML(ui2, dateKey)}<div class="mapgrid">
     <div class="mapbox"><svg viewBox="0 0 620 400" role="img" aria-label="${M.mapAria(lv.name)}">${terrain}${routes}${locs}</svg></div>
     <div class="panel">
       <h2>${lt.name}</h2>
@@ -10553,6 +11194,13 @@ body.tut-focus details.panel {
     if (ws) ws.onclick = () => ctl2.startLesson(levelLessons[0].id);
     const wd = $("welcomeDismiss");
     if (wd) wd.onclick = () => ctl2.dismissWelcome();
+    const dt = $("dailyToggle") || $("dailyReplay");
+    if (dt) dt.onclick = () => ctl2.toggleDaily();
+    document.querySelectorAll("[data-daily-pick]").forEach((b) => b.onclick = () => ctl2.toggleDailyPick(b.dataset.dailyPick, dateKey));
+    const ds = $("dailyStart");
+    if (ds) ds.onclick = () => ctl2.startDaily(dateKey);
+    const dc = $("dailyCopy");
+    if (dc) dc.onclick = () => ctl2.copyDaily(dateKey, dc);
   }
 
   // src/ui/table.js
@@ -10762,16 +11410,22 @@ body.tut-focus details.panel {
       <ul>${LT.intro.map((line) => `<li>${line}</li>`).join("")}</ul>
       ${LT.tips.map((tip2) => `<div><b>${T.rememberLabel}</b> ${tip2}</div>`).join("")}</details>` : "";
     const mate = partnerName();
+    const isDaily = !!P.daily;
+    const dailyOfficial = !!(P.daily && P.daily.official);
+    const panelTitle = lesson ? T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title) : isDaily ? lt.name + T.dailySuffix + (dailyOfficial ? "" : T.dailyReplaySuffix) : lt.name + (P.practice ? T.practiceSuffix : "");
+    const leaveLabel = P.practice || isDaily && !dailyOfficial ? T.leavePractice : T.leaveMatch;
+    const leaveTip = isDaily ? dailyOfficial ? T.leaveDailyTip : T.leavePracticeTip : P.practice ? T.leavePracticeTip : T.leaveMatchTip;
+    const leaveArmed = isDaily ? dailyOfficial ? T.leaveDailyArmed : T.leavePracticeArmed : P.practice ? T.leavePracticeArmed : T.leaveMatchArmed(lt.lose);
     const side = focusMode ? `<div class="panel focus-panel">
     <div class="ptitle"><h2>${T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title)}</h2>
     <button type="button" id="leave" class="leave" title="${T.leavePracticeTip}">${T.leavePractice}</button></div>
     <div class="small muted">${T.lessonSummary(Math.min(P.played + 1, lesson.hands), lesson.hands, LT.goal)}</div>
   </div>` : `<div class="panel">
-    <div class="ptitle"><h2>${lesson ? T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title) : lt.name + (P.practice ? T.practiceSuffix : "")}</h2>
-    <button type="button" id="leave" class="leave" title="${P.practice ? T.leavePracticeTip : T.leaveMatchTip}">${P.practice ? T.leavePractice : T.leaveMatch}</button></div>
+    <div class="ptitle"><h2>${panelTitle}</h2>
+    <button type="button" id="leave" class="leave" title="${leaveTip}">${leaveLabel}</button></div>
     ${lessonBox}
-    ${l.home ? "" : ruleHTML(l, P.loc)}
-    ${lesson || !coachOn(P) ? "" : tipHTML(P.loc)}
+    ${l.home ? "" : ruleHTML(l, P.loc, P.rules)}
+    ${lesson || isDaily || !coachOn(P) ? "" : tipHTML(P.loc)}
     ${P.specials.map((x) => specHTML(x.key, x.team ? T.oppPrefix : T.ourPrefix, true, P)).join("")}
     <div class="score">
       <span class="h">${lesson ? T.scoreLesson : T.scoreTo(P.target)}</span><span class="h">${T.scorePoints}</span><span class="h">${T.scoreCardPts}</span>
@@ -10782,7 +11436,7 @@ body.tut-focus details.panel {
     ${lesson ? "" : `<div class="bar"><i style="width:${pct(0)}%;background:var(--you)"></i></div>
     <div class="bar"><i style="width:${pct(1)}%;background:var(--them)"></i></div>`}
     <div class="small">${T.gameLabel} <b>${contract}</b></div>
-    ${P.rules.klopfen ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(ferdlExp(W)), pct100(l.exp))}</div>` : ""}
+    ${P.rules.klopfen ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(partieFerdlExp(W, P)), pct100(l.exp))}</div>` : ""}
     ${sigHTML(st, P.loc)}
     ${tricksHTML(P)}
     <div class="log" id="log">${st.log.map((x) => `<div>${formatLog(x, st, P.loc)}</div>`).join("")}</div>
@@ -10821,11 +11475,11 @@ body.tut-focus details.panel {
       const b = $("leave");
       if (!b.dataset.armed) {
         b.dataset.armed = "1";
-        b.textContent = P.practice ? T.leavePracticeArmed : T.leaveMatchArmed(lt.lose);
+        b.textContent = leaveArmed;
         setTimeout(() => {
           if (b.isConnected) {
             delete b.dataset.armed;
-            b.textContent = P.practice ? T.leavePractice : T.leaveMatch;
+            b.textContent = leaveLabel;
           }
         }, 4e3);
         return;
@@ -10873,10 +11527,19 @@ body.tut-focus details.panel {
         const nx = nextLesson(P.lesson);
         return `<div class="msg"><b>${A.lessonDone}</b> ${nx ? A.lessonNextPrompt(lessonText(nx.id).title) : A.lessonAllDone}</div>
         <div class="row" style="justify-content:center">${nx ? `<button class="primary" id="nextLesson" type="button">${A.nextLessonBtn}</button>` : ""}<button${nx ? "" : ' class="primary"'} id="next" type="button">${A.backToMap}</button></div>`;
-      })() : over ? `<div class="msg"><b>${P.score[0] >= P.target ? A.partieWon : A.partieLost}</b></div>
+      })() : over && P.daily ? dailyEndHTML(P, ui2.D) : over ? `<div class="msg"><b>${P.score[0] >= P.target ? A.partieWon : A.partieLost}</b></div>
         <button class="primary" id="next" type="button">${A.backToMap}</button>` : `<button class="primary" id="next" type="button">${A.nextHand}</button>`}`;
       $("fb-hand").onclick = () => ctl2.openFeedback("Regel stimmt nicht");
-      $("next").onclick = () => over ? ctl2.endPartie(partieResult(P)) : (P.dealer = (P.dealer + 1) % 4, ctl2.newDeal());
+      if ($("dailyCopyTable")) $("dailyCopyTable").onclick = () => ctl2.copyDaily(P.daily.date, $("dailyCopyTable"));
+      $("next").onclick = () => {
+        if (over) {
+          ctl2.endPartie(partieResult(P));
+          return;
+        }
+        P.dealer = (P.dealer + 1) % 4;
+        if (P.daily) P.daily.handIndex = (P.daily.handIndex || 0) + 1;
+        ctl2.newDeal();
+      };
       if ($("nextLesson"))
         $("nextLesson").onclick = () => {
           const nx = nextLesson(P.lesson);
@@ -11093,12 +11756,24 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "5e1bf5053c" : "dev";
+  var BUILD = true ? "3f5340e7aa" : "dev";
   var ENGINE = true ? "2ddd7865ee" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
-  var ui = createState(migrateWorld(loadWorld() || freshWorld()));
+  var ui = createState(
+    migrateWorld(loadWorld() || freshWorld()),
+    null,
+    migrateDaily(loadDaily() || freshDaily())
+  );
   var save = () => saveWorld(ui.W);
-  var saveP = () => savePartie(ui.P);
+  var saveD = () => saveDaily(ui.D);
+  var saveP = () => {
+    if (ui.P && ui.P.daily) {
+      ui.D.active = ui.P;
+      saveD();
+      return;
+    }
+    savePartie(ui.P);
+  };
   function newDeal() {
     dealHand(ui);
     saveP();
@@ -11137,8 +11812,14 @@ body.tut-focus details.panel {
   function after() {
     if (ui.P.hand.phase === "done" && !ui.P.counted) {
       countHand(ui.W, ui.P);
-      save();
-      sendStats();
+      if (ui.P.daily) {
+        const res = partieResult(ui.P);
+        if (res !== null) recordDailyResult(ui.D, ui.P, res, false);
+        saveD();
+      } else {
+        save();
+        sendStats();
+      }
     }
     saveP();
     render();
@@ -11167,7 +11848,7 @@ body.tut-focus details.panel {
     );
   }
   function sendStats() {
-    if (ui.P.lesson || !statsOn(localStorage)) return;
+    if (ui.P.lesson || ui.P.daily || !statsOn(localStorage)) return;
     sendRecord(statsUrl(fbUrl), handRecord({ P: ui.P, build: BUILD, engine: ENGINE, coach: coachOn(ui.P) }));
   }
   var menuBtn = $("menu-btn");
@@ -11267,9 +11948,13 @@ body.tut-focus details.panel {
       newDeal();
     },
     endPartie(won) {
+      const wasDaily = !!(ui.P && ui.P.daily);
       endPartie2(ui, won);
-      save();
-      saveP();
+      if (wasDaily) saveD();
+      else {
+        save();
+        saveP();
+      }
       render();
     },
     skipLesson() {
@@ -11280,9 +11965,13 @@ body.tut-focus details.panel {
       else render();
     },
     leave() {
+      const wasDaily = !!(ui.P && ui.P.daily);
       leavePartie(ui);
-      save();
-      saveP();
+      if (wasDaily) saveD();
+      else {
+        save();
+        saveP();
+      }
       render();
     },
     travel(loc) {
@@ -11334,6 +12023,22 @@ body.tut-focus details.panel {
       saveP();
       render();
       pump();
+    },
+    toggleDaily() {
+      toggleDailyOpen(ui);
+      render();
+    },
+    toggleDailyPick(key, dateKey) {
+      if (toggleDailyPick(ui, key, dailySetup(dateKey))) render();
+    },
+    startDaily(dateKey) {
+      startDaily(ui, dateKey);
+      saveD();
+      newDeal();
+    },
+    copyDaily(dateKey, btn) {
+      const entry = ui.D && ui.D.days && ui.D.days[dateKey];
+      copyDailyShare(dateKey, entry, currentStreak(ui.D, dateKey), btn);
     }
   };
   function render() {
@@ -11344,7 +12049,7 @@ body.tut-focus details.panel {
       if (tut) hideBubble();
       else talk(ui.P, ui.W);
     }
-    $("where").textContent = locText(ui.P ? ui.P.loc : ui.W.loc).name;
+    $("where").textContent = ui.P && ui.P.daily ? `${t().ui.daily.shortLabel} \xB7 ${locText(ui.P.loc).name}` : locText(ui.P ? ui.P.loc : ui.W.loc).name;
     if (ui.P) {
       renderTable(ui, ctl);
       renderActions(ui, ctl);
@@ -11369,12 +12074,14 @@ body.tut-focus details.panel {
   function coachButton() {
     const on = coachOn(ui.P);
     const H = t().ui.header;
+    const locked = !!(ui.P && (ui.P.lesson || ui.P.daily));
     $("coach").textContent = H.coach(on);
     $("coach").setAttribute("aria-pressed", on);
-    $("coach").disabled = !!(ui.P && ui.P.lesson);
-    $("coach").title = ui.P && ui.P.lesson ? H.coachLessonTip : H.coachTip;
+    $("coach").disabled = locked;
+    $("coach").title = ui.P && ui.P.daily ? H.coachDailyTip : ui.P && ui.P.lesson ? H.coachLessonTip : H.coachTip;
   }
   $("coach").onclick = () => {
+    if (ui.P && (ui.P.lesson || ui.P.daily)) return;
     setCoach(!coachOn(ui.P));
     coachButton();
     if (ui.P) render();
@@ -11533,7 +12240,7 @@ body.tut-focus details.panel {
     })
   );
   initPWA(BUILD);
-  ui.P = loadPartie();
+  ui.P = ui.D.active || loadPartie();
   applyStaticI18n();
   render();
   if (ui.P) pump();
