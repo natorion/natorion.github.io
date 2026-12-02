@@ -2460,7 +2460,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 0545047434 · 02.12.2026, 09:59</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 7e7e260881 · 02.12.2026, 13:42</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -3215,6 +3215,7 @@ body.tut-focus details.panel {
       names: (o.names || DEFAULT_NAMES).slice(),
       rules: o.rules || {},
       rng,
+      aiSeed: Math.floor(rng() * 2147483647),
       trump: null,
       bidTrump: null,
       upcard: null,
@@ -3251,8 +3252,60 @@ body.tut-focus details.panel {
     return { phase: st.phase, seat: st.turn };
   }
 
+  // src/engine/ai/temper.js
+  var TEMPER_AI = {
+    treu: {
+      aufBelow: 14,
+      bidDelta: 0,
+      takeOverDiff: 2,
+      spritzMax: 0.3,
+      kontraMax: 0.25,
+      reMin: 0.8,
+      schmier: "normal",
+      schmierFlex: 0,
+      trumpTakePts: 10,
+      leadTrump: 0,
+      leadAlt: 0.2
+    },
+    stur: {
+      aufBelow: 13,
+      bidDelta: -0.02,
+      takeOverDiff: 0,
+      spritzMax: 0.34,
+      kontraMax: 0.29,
+      reMin: 0.55,
+      schmier: "cautious",
+      schmierFlex: 0,
+      trumpTakePts: 8,
+      leadTrump: 0.25,
+      leadAlt: 0
+    },
+    schlitzohr: {
+      aufBelow: 21,
+      bidDelta: -0.1,
+      takeOverDiff: 2,
+      spritzMax: 0.34,
+      kontraMax: 0.3,
+      reMin: 0.72,
+      schmier: "bold",
+      schmierFlex: 0.45,
+      trumpTakePts: 10,
+      leadTrump: 0.15,
+      leadAlt: 0.35
+    }
+  };
+  var temperProfile = (st, seat) => TEMPER_AI[st.temper && st.temper[seat] || "treu"] || TEMPER_AI.treu;
+  function aiNoise(st, seat, salt = 0) {
+    if (st.aiSeed == null) return 0.99;
+    let h = (st.aiSeed ^ (seat + 1) * 2654435761 ^ (st.done.length + 1) * 2246822507 ^ (st.trick.length + 1) * 3266489909 ^ salt * 668265263) >>> 0;
+    h = Math.imul(h ^ h >>> 16, 2246822507) >>> 0;
+    h = Math.imul(h ^ h >>> 13, 3266489909) >>> 0;
+    return ((h ^ h >>> 16) >>> 0) / 4294967296;
+  }
+
   // src/engine/ai/play.js
   function aiTrump(st) {
+    const prof = temperProfile(st, st.fh);
     const h = st.hands[st.fh].slice(0, 3);
     let best = null;
     let bs = -1;
@@ -3264,7 +3317,7 @@ body.tut-focus details.panel {
         best = s;
       }
     }
-    if (bs < 14) return { auf: 3 + Math.floor(st.rng() * 2) };
+    if (bs < prof.aufBelow) return { auf: 3 + Math.floor(st.rng() * 2) };
     return best;
   }
   function aiPlay(st, seat) {
@@ -3514,6 +3567,7 @@ body.tut-focus details.panel {
       }
       return lowDiscard(L);
     }
+    const prof = temperProfile(st, seat);
     if (!st.trick.length) {
       const ms = L.filter((c) => marriageFor(st, seat, c)).sort((a, b) => isTr(b) - isTr(a));
       if (ms.length) {
@@ -3529,26 +3583,41 @@ body.tut-focus details.panel {
       if (aces.length) return R(aces[0], "lead-ace");
       const tA = L.find((c) => isTr(c) && c.r === 0);
       if (tA && L.filter(isTr).length >= 2) return R(tA, "lead-trump-ace");
+      if (prof.leadTrump > 0 && trump != null && !sv.avoid.includes(trump)) {
+        const trs = L.filter((c) => isTr(c) && !keep(c));
+        if (trs.length >= 2 && aiNoise(st, seat, 1) < prof.leadTrump) return R(low(trs), "lead-trump");
+      }
       const ok = L.filter((c) => !sv.avoid.includes(suitOf(c, trump)));
-      return ok.length && ok.length < L.length ? R(low(ok), "lead-low-avoid") : R(low(L), "lead-low");
+      const avoid = ok.length && ok.length < L.length;
+      const pool = avoid ? ok : L;
+      const why = avoid ? "lead-low-avoid" : "lead-low";
+      const first = low(pool);
+      if (prof.leadAlt > 0 && !isTr(first) && P(first) <= 4 && !keep(first)) {
+        const alt = pool.filter((c) => !isTr(c) && suitOf(c, trump) !== suitOf(first, trump) && P(c) <= 4 && !keep(c));
+        if (alt.length && aiNoise(st, seat, 2) < prof.leadAlt) return R(low(alt), why);
+      }
+      return R(first, why);
     }
     const wt = trickWinner(st.trick, trump, ten, st.done.length);
     const partnerWins = team(wt.seat) === team(seat);
-    const strongCard = ["top", "blessed", "max"].some((f) => on(wt.card, f)) || (isTr(wt.card) ? wt.card.r <= 1 : wt.card.r === 0);
+    const lockedCard = ["top", "blessed", "max"].some((f) => on(wt.card, f)) || isTr(wt.card) && wt.card.r === 0;
+    const strongCard = lockedCard || (isTr(wt.card) ? wt.card.r <= 1 : wt.card.r === 0);
     const trickPts = st.trick.reduce((a, t2) => a + P(t2.card), 0);
     const own = (f) => L.find((c) => on(c, f));
     const W = winners();
     if (own("steal") && !partnerWins && trickPts >= 10 && !W.length) return R(own("steal"), "sp-steal");
     if (own("dbl") && (partnerWins && (lastToPlay || strongCard) || W.includes(own("dbl")) && (lastToPlay || trickPts >= 8)))
       return R(own("dbl"), "sp-dbl");
-    if (partnerWins && (lastToPlay || strongCard)) {
+    const boldSmear = prof.schmierFlex > 0 && wt.card.r <= 2 && L.some((c) => !isTr(c) && P(c) >= 10) && aiNoise(st, seat, 3) < prof.schmierFlex;
+    const canSmear = prof.schmier === "cautious" ? lastToPlay || lockedCard : lastToPlay || strongCard || boldSmear;
+    if (partnerWins && canSmear) {
       const nonTr = L.filter((c) => !isTr(c));
       const pool = nonTr.length ? nonTr : L;
       return R(pool.slice().sort((a, b) => P(b) - P(a))[0], "schmier");
     }
     if (W.length) {
       const cheap = W[0];
-      if (lastToPlay || trickPts >= 10 || !isTr(cheap) || cheap.r >= 2) {
+      if (lastToPlay || trickPts >= prof.trumpTakePts || !isTr(cheap) || cheap.r >= 2) {
         const cs = suitOf(cheap, trump);
         const ownIds2 = new Set(st.hands[seat].map((x) => x.id));
         const unseen = [0, 1, 2, 3, 4].map((r) => ({ s: cs, r, id: cs * 5 + r })).filter((u) => !ownIds2.has(u.id) && !isGone(st, u.id));
@@ -3655,15 +3724,17 @@ body.tut-focus details.panel {
     return used ? ok / used : 0.5;
   }
   function aiBid(st, seat) {
+    const prof = temperProfile(st, seat);
     const opts = bidOptions(st, seat).filter((k) => k !== "normal");
-    const thr = typeof st.rules.aggressive === "number" ? st.rules.aggressive : st.rules.aggressive ? 0.5 : 0.7;
+    const baseThr = typeof st.rules.aggressive === "number" ? st.rules.aggressive : st.rules.aggressive ? 0.5 : 0.7;
+    const thr = Math.max(0.45, Math.min(0.85, baseThr + prof.bidDelta));
     let best = null;
     let bestEv = 0;
     for (const k of opts) {
       if (k === "spritzer") {
         const p2 = estimate(st, seat, "normal", st.auction.holder, 24);
         const keep = st.auction.cur === "bettler" ? value(st, "bettler") * (1 - 2 * estimate(st, seat, "bettler", st.auction.holder, 24)) : -Infinity;
-        if (p2 < 0.3 && 3 > bestEv && 3 * (1 - 2 * p2) > keep) {
+        if (p2 < prof.spritzMax && 3 > bestEv && 3 * (1 - 2 * p2) > keep) {
           best = k;
           bestEv = 3;
         }
@@ -3674,7 +3745,7 @@ body.tut-focus details.panel {
         bestEv = 99;
         continue;
       }
-      if (st.auction.holder != null && team(st.auction.holder) === team(seat) && value(st, k) <= value(st, st.auction.cur) + 2)
+      if (st.auction.holder != null && team(st.auction.holder) === team(seat) && value(st, k) <= value(st, st.auction.cur) + prof.takeOverDiff)
         continue;
       const p = estimate(st, seat, k, seat, 24);
       const kThr = C[k].openDef ? Math.min(0.9, thr + 0.1) : thr;
@@ -3687,9 +3758,10 @@ body.tut-focus details.panel {
     return canPass(st, seat) ? null : "normal";
   }
   function aiKontra(st, seat) {
+    const prof = temperProfile(st, seat);
     const q = st.kontraQ[0];
     const p = estimate(st, seat, st.contract.key, st.contract.declarer, 30, true);
-    return q.kind === "kontra" ? p < 0.25 : p > 0.8;
+    return q.kind === "kontra" ? p < prof.kontraMax : p > prof.reMin;
   }
 
   // src/engine/ai/index.js
@@ -4353,7 +4425,10 @@ body.tut-focus details.panel {
           loseBig: ["Weiter geht\u2019s.", "Des hol ma uns wieder."],
           callYou: ["I bin dabei!", "Des schaff ma."],
           callMine: ["Vertrau ma, Partner.", "Jetzt gilt\u2019s!"],
+          takeOver: ["Entschuldige, meins is st\xE4rker!", "Hab was Besseres, Partner."],
           kontraOwn: ["Recht hast!", "Denen zeig ma\u2019s."],
+          kontraMine: ["Kontra! Des kriagn s\u2019 ned.", "Da halt ma dagegen!"],
+          reOwn: ["Re! Des pack ma schon.", "Re \u2013 i vertrau uns!"],
           kontraThem: ["Lass di ned einsch\xFCchtern.", "Nur ka Angst."],
           win: ["Mia zwa san a Team!", "Prost, Partner!"],
           lose: ["N\xE4chstes Mal, Partner.", "Kopf hoch, des wird scho."]
@@ -4365,7 +4440,10 @@ body.tut-focus details.panel {
           loseBig: ["Typisch.", "Des h\xE4tt ned sein m\xFCssen."],
           callYou: ["Wenn\u2019st moanst.", "Auf dei Verantwortung."],
           callMine: ["Red ma ned drein.", "I woa\xDF, was i tu."],
+          takeOver: ["Lass mi, i mach des.", "I \xFCbernehm des lieber."],
           kontraOwn: ["Scho wieder Kontra \u2026", "Na guat."],
+          kontraMine: ["Kontra! Bei mir ned.", "Des g\u2019winnens ma ned!"],
+          reOwn: ["Re! Jetzt erst recht!", "Mir gibt keiner Kontra!"],
           kontraThem: ["Hab i ma denkt.", "Jetzt hamma den Salat."],
           win: ["War eh klar.", "Wegen mir, eh."],
           lose: ["H\xE4tt\u2019st auf mi g\u2019h\xF6rt.", "Des war ned i."]
@@ -4377,7 +4455,10 @@ body.tut-focus details.panel {
           loseBig: ["Na, g\xF6nn ma\u2019s eana.", "Des war a Falle. Eh kloar."],
           callYou: ["Uiui, mutig!", "Des wird a Gaudi."],
           callMine: ["Jetzt werd\u2019s lustig.", "Schauts amoi her."],
+          takeOver: ["Meins is fetter, schau her!", "Sorry, des muss i spielen!"],
           kontraOwn: ["Kontra, weil\u2019s so sch\xF6n is.", "Jetzt zahl\u2019n s\u2019 doppelt."],
+          kontraMine: ["Kontra! Des wird a Spa\xDF.", "Hehe, doppelt h\xE4lt besser."],
+          reOwn: ["Re! Vierfach schmeckt\u2019s besser.", "Gern, zahlt\u2019s vierfach!"],
           kontraThem: ["Kontra? Ah geh.", "Die bluffen nur."],
           win: ["Abkassiert!", "Sch\xF6ne Gr\xFC\xDF an d\u2019 Verlierer!"],
           lose: ["Na guat, sie d\xFCrfen a amoi.", "Mia ham\u2019s ihna g\u2019schenkt."]
@@ -4492,6 +4573,7 @@ body.tut-focus details.panel {
         meld: ({ pts, isOber }) => `Damit meldest du ${pts} Augen. Die zweite Karte des Paars bleibt auf deiner Hand, sie wird nur hergezeigt.${isOber ? " Gemeldet wird meist mit dem Ober: Der K\xF6nig ist st\xE4rker und bleibt dir." : ""}`,
         "lead-ace": () => "Ein Ass ist die h\xF6chste Karte seiner Farbe. Gleich ausspielen, dann geh\xF6ren dir 11 Augen, solange niemand trumpft.",
         "lead-trump-ace": () => "Mit dem Trumpf-Ass holst du den Gegnern Tr\xFCmpfe heraus. Du hast noch einen Trumpf dahinter.",
+        "lead-trump": () => "Einen kleinen Trumpf ausspielen zieht gegnerische Tr\xFCmpfe heraus und h\xE4lt die Kontrolle.",
         "lead-low": () => "Eine kleine Karte ausspielen und schauen, was die anderen tun. Hohe Karten hebst du dir auf.",
         "lead-low-avoid": () => "Eine kleine Karte, aber nicht in einer Farbe, in der dein Partner schwach ist oder die Gegner stark sind.",
         "want-signal": ({ suitName: suitName2 }) => `Dein Partner hat auf ${suitName2} geklopft: Er hat die Farbe nicht mehr. Spiel sie nach.`,
@@ -4562,7 +4644,7 @@ body.tut-focus details.panel {
         coachLessonTip: "In den Lektionen ist der Coach immer an",
         coachDailyTip: "Im T\xE4glichen Bummerl ist der Coach gesperrt",
         ferdl: (temper) => "Ferdl: " + temper,
-        ferdlTip: "Wie Ferdl mit Zeichen umgeht",
+        ferdlTip: "Ferdls Spielstil und Umgang mit Zeichen",
         melee: (on) => "Stichkampf: " + (on ? "an" : "aus"),
         banter: (on) => "Spr\xFCche: " + (on ? "an" : "aus"),
         banterTip: "Ferdl und die Gegner kommentieren das Spiel",
@@ -4591,7 +4673,7 @@ body.tut-focus details.panel {
           "<b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, sp\xE4testens im dritten Stich), Plauderer 7 (wie Bettler, aber ab dem 2. Stich schauen die Gegner einander in die Karten), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner h\xF6chste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. \u201EKontra\u201C-Ansagen d\xFCrfen nur die Gegner der Vorhand machen. Bei Bettler und Plauderer sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.",
           "<b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit \u201Eda hab ich nichts\u201C. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, h\xF6chstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Bei <i>Bettler und Plauderer</i> klopfen die zwei Gegner des Ansagers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> hei\xDFt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch h\xF6ren das Klopfen.",
           "<b>Coach:</b> Oben im Men\xFC einschalten. Er erkl\xE4rt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen w\xFCrde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.",
-          "<b>Ferdl:</b> Im Men\xFC stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, h\xE4ngt von seiner Erfahrung ab: Die Stammtischler \xFCbersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).",
+          "<b>Ferdl:</b> Im Men\xFC stellst du den Spielstil deines Partners ein. <i>Treu</i> spielt ausgewogen, klopft ehrlich und folgt deinen Zeichen. <i>Stur</i> klopft nie, ignoriert deine Zeichen, \xFCbernimmt eher eigene Spiele und schmiert nur bei sicheren Stichen \u2013 h\xE4lt daf\xFCr im Gegenspiel eisern dagegen (h\xE4ufiger Kontra, Spritzer und Trotz-Re) und zieht \xF6fter Trumpf. <i>Schlitzohr</i> bietet mutiger, schl\xE4gt \xF6fter auf, schmiert frecher, folgt deinen Zeichen und blufft manchmal beim Klopfen. Ob jemand ein Zeichen bemerkt, h\xE4ngt von seiner Erfahrung ab: Die Stammtischler \xFCbersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).",
           "<b>Spritzen:</b> Hat jemand Normalspiel angesagt, kann ein Gegner schon beim Ansagen spritzen. Das geht auch, wenn die Vorhand gleich Bettler ansagt: Dann muss sie stattdessen ein Normalspiel spielen. Das Normalspiel z\xE4hlt dann doppelt (2 bis 6 Punkte) und kann nicht mehr mit einem Bettler \xFCberboten werden, nur mit Schnapser oder h\xF6her. Das Team des Ansagers kann danach noch Re sagen.",
           "<b>Kontra / Re:</b> verdoppeln jeweils. Subkontra ist im Prototyp weggelassen.",
           "<b>Hausregeln:</b> Jeder Ort verbietet einzelne Ansagen oder schr\xE4nkt sie ein (zum Beispiel kein Bettler) oder \xE4ndert, was sie z\xE4hlen.",
@@ -5522,7 +5604,10 @@ body.tut-focus details.panel {
           loseBig: ["Keep going.", "We\u2019ll win that back."],
           callYou: ["I\u2019m with you!", "We\u2019ve got this."],
           callMine: ["Trust me, partner.", "Here we go!"],
+          takeOver: ["Sorry, mine is stronger!", "Got a better hand, partner."],
           kontraOwn: ["Darn right!", "Let\u2019s show them."],
+          kontraMine: ["Double! They won\u2019t make it.", "Let\u2019s push back!"],
+          reOwn: ["Redouble! We\u2019ve got this.", "Redouble\u2014I trust our hand!"],
           kontraThem: ["Don\u2019t let them rattle you.", "No need to worry."],
           win: ["What a team we make!", "Cheers, partner!"],
           lose: ["Next time, partner.", "Chin up, we\u2019ll get \u2019em."]
@@ -5534,7 +5619,10 @@ body.tut-focus details.panel {
           loseBig: ["Typical.", "That didn\u2019t need to happen."],
           callYou: ["If you say so.", "On your head be it."],
           callMine: ["Don\u2019t interfere.", "I know what I\u2019m doing."],
+          takeOver: ["Step aside, I\u2019ve got this.", "I\u2019ll take over here."],
           kontraOwn: ["Doubling again\u2026", "Fine by me."],
+          kontraMine: ["Double! Not on my watch.", "No way they make this!"],
+          reOwn: ["Redouble! Watch me now!", "Nobody doubles me!"],
           kontraThem: ["Thought so.", "Now we\u2019re in a mess."],
           win: ["Obviously.", "Thanks to me, naturally."],
           lose: ["Should\u2019ve listened to me.", "Wasn\u2019t my fault."]
@@ -5546,7 +5634,10 @@ body.tut-focus details.panel {
           loseBig: ["Let them have one.", "All part of my trap. Honest."],
           callYou: ["Whoa, bold!", "This is gonna be fun."],
           callMine: ["Watch this.", "Now it gets interesting."],
+          takeOver: ["Mine pays bigger, watch!", "Sorry, gotta play this one!"],
           kontraOwn: ["Double, just for the thrill.", "Now they pay double."],
+          kontraMine: ["Double! Now it gets fun.", "Hehe, double the stakes."],
+          reOwn: ["Redouble! Four times the fun.", "Sure, pay quadruple!"],
           kontraThem: ["Double? Come on.", "They\u2019re just bluffing."],
           win: ["Cashed in!", "Regards to the losers!"],
           lose: ["Fine, they can win one too.", "We went easy on them."]
@@ -5661,6 +5752,7 @@ body.tut-focus details.panel {
         meld: ({ pts, isOber }) => `Melds ${pts} card points. The other card of the marriage stays in your hand and is just shown.${isOber ? " Usually you lead the Queen so you keep the stronger King." : ""}`,
         "lead-ace": () => "An Ace is the highest card of its suit. Lead it right away to grab 11 card points unless trumped.",
         "lead-trump-ace": () => "Leading the Ace of Trumps pulls trumps from the opponents while you still hold another trump.",
+        "lead-trump": () => "Leading a low trump draws enemy trumps out and keeps control of the hand.",
         "lead-low": () => "Lead a low card and see what the others do. Save your high cards.",
         "lead-low-avoid": () => "Lead a low card, avoiding suits where your partner is weak or the opponents are strong.",
         "want-signal": ({ suitName: suitName2 }) => `Your partner knocked on ${suitName2}: they are void in it. Lead it again.`,
@@ -5731,7 +5823,7 @@ body.tut-focus details.panel {
         coachLessonTip: "Coach is always on during lessons",
         coachDailyTip: "Coach is disabled in the Daily Bummerl",
         ferdl: (temper) => "Ferdl: " + temper,
-        ferdlTip: "How Ferdl reacts to table signals",
+        ferdlTip: "Ferdl\u2019s playstyle and table signals",
         melee: (on) => "Clash FX: " + (on ? "on" : "off"),
         banter: (on) => "Banter: " + (on ? "on" : "off"),
         banterTip: "Ferdl and opponents comment on the game",
@@ -5760,7 +5852,7 @@ body.tut-focus details.panel {
           "<b>Contracts:</b> Beggar 4 (no tricks), 3-Trick 66 6 (win every trick until 66, at most 3 tricks), Chatty Beggar 7 (like Beggar, but from trick 2 the two opponents look at each other\u2019s cards), No-Trump Slam 9 (all 5 tricks, no trump), Ten-High Slam 10 (like No-Trump Slam, Ten highest, Ace lowest), Counter 3-Trick 66 12, Trump Slam 12 (all 5 tricks with trump), One-Suit Slam 18, Counter Trump Slam 24, All-Trump Slam 24. \u201CCounter\u201D contracts may only be called by the forehand\u2019s opponents. In Beggar and Chatty Beggar the declarer\u2019s partner sits out; in Slam contracts the partner plays along but must not win a trick.",
           "<b>Signals:</b> Talking is forbidden; partners signal indirectly. <i>Discarding:</i> Discarding a Queen or Jack of a side suit when void means \u201CI have nothing there.\u201D <i>Knocking</i> (only where house rules allow it, at most once per trick): knock on the card you play. Against <i>Beggar and Chatty Beggar</i>, defenders knock to say \u201CI\u2019m void in this suit, keep leading it.\u201D In <i>all other contracts</i>, knocking means \u201CI\u2019m strong in this suit, you don\u2019t need to hold it.\u201D Everyone hears a knock.",
           "<b>Coach:</b> Toggle in the menu. Explains legal moves, shows what Ferdl would play, estimates win chances during bidding, and gives up to three review tips after each hand.",
-          "<b>Ferdl:</b> Set your partner\u2019s temperament in the menu. <i>Loyal</i> knocks honestly and follows your signals. <i>Stubborn</i> never knocks and ignores signals. <i>Rascal</i> follows signals but occasionally bluffs. Noticing a signal depends on experience: tavern regulars miss many, the Count almost none. Ferdl improves with every match (50% up to 95%).",
+          "<b>Ferdl:</b> Set your partner\u2019s playstyle in the menu. <i>Loyal</i> plays balanced, knocks honestly and follows your signals. <i>Stubborn</i> never knocks, ignores signals, takes over bids more readily and only smears on locked tricks\u2014but pushes back hard on defense (more Doubles, Early Doubles and defiant Redoubles) and draws trump more often. <i>Rascal</i> bids bolder, turns up trump more often, smears cheekier, follows signals and occasionally bluffs. Noticing a signal depends on experience: tavern regulars miss many, the Count almost none. Ferdl improves with every match (50% up to 95%).",
           "<b>Early Double:</b> Against a standing Normal Game\u2014or a forehand opening straight with Beggar\u2014an opponent can call Early Double during bidding. Forehand then plays Normal Game doubled (2\u20136 points), which can no longer be overbid by Beggar (only 3-Trick 66 or higher). Forehand\u2019s team may still Redouble.",
           "<b>Double / Redouble:</b> Each doubles the game points. Sub-redouble is omitted in this prototype.",
           "<b>House rules:</b> Each location bans or restricts specific contracts (e.g. no Beggar) or changes how many points they score.",
@@ -6728,7 +6820,10 @@ body.tut-focus details.panel {
           loseBig: ["Weiter, n\xE4chster Zugriff.", "Das drehen wir noch."],
           callYou: ["Ich decke dich!", "Das ziehen wir durch."],
           callMine: ["Vertrau meinem Signal.", "Jetzt z\xE4hlt\u2019s!"],
+          takeOver: ["Sorry, mein Run bringt mehr!", "\xDCbernehme mit besserem Deck."],
           kontraOwn: ["Guter Konter!", "Zeigen wir ihnen unser ICE."],
+          kontraMine: ["ICE! Das halten die nie.", "Konter-ICE steht!"],
+          reOwn: ["Overclock! Das ziehen wir.", "Overclock \u2013 volles Vertrauen!"],
           kontraThem: ["Kein Grund zur Panik.", "Ruhig bleiben, das h\xE4lt."],
           win: ["Perfekt synchron!", "Stark gelaufen, Partner!"],
           lose: ["N\xE4chster Zyklus geh\xF6rt uns.", "Kopf hoch, Leitung bleibt stabil."]
@@ -6740,7 +6835,10 @@ body.tut-focus details.panel {
           loseBig: ["Typisch.", "H\xE4tte nicht passieren m\xFCssen."],
           callYou: ["Wenn du meinst.", "Auf dein Risiko."],
           callMine: ["Funk mir nicht rein.", "Ich wei\xDF, was ich tue."],
+          takeOver: ["Weg da, ich \xFCbernehme.", "Den Run fahr ich selbst."],
           kontraOwn: ["Schon wieder ICE \u2026", "Na meinetwegen."],
+          kontraMine: ["ICE! Nicht auf meinem Knoten.", "Hier kommt keiner durch!"],
+          reOwn: ["Overclock! Jetzt erst recht!", "Mein Kanal bleibt offen!"],
           kontraThem: ["Hab ich vorausgesagt.", "Jetzt h\xE4ngt der Prozess."],
           win: ["War absehbar.", "Haupts\xE4chlich meine Arbeit."],
           lose: ["H\xE4ttest auf mich h\xF6ren sollen.", "Lag nicht an mir."]
@@ -6752,7 +6850,10 @@ body.tut-focus details.panel {
           loseBig: ["G\xF6nnen wir ihnen mal.", "Alles nur Tarnung, klar."],
           callYou: ["Oh, mutig!", "Das wird ein Spa\xDF."],
           callMine: ["Jetzt wird\u2019s wild.", "Achtung, Trick-Route!"],
+          takeOver: ["Meiner zahlt fetter, schau!", "Sorry, den Trick spiel ich!"],
           kontraOwn: ["ICE, weil\u2019s so sch\xF6n blinkt.", "Jetzt zahlen sie doppelt."],
+          kontraMine: ["ICE! Mal sehen, wer zuckt.", "Hehe, doppelter Einsatz."],
+          reOwn: ["Overclock! Vierfache Creds!", "Gern, vierfach abkassieren!"],
           kontraThem: ["ICE? Ach komm.", "Die bluffen nur im Kanal."],
           win: ["Abkassiert!", "Sch\xF6ne Gr\xFC\xDFe ans Backup!"],
           lose: ["Na gut, einmal d\xFCrfen sie.", "War quasi ein Geschenk."]
@@ -6867,6 +6968,7 @@ body.tut-focus details.panel {
         meld: ({ pts, isOber }) => `Damit koppelst du ${pts} Daten per Handshake. Die zweite Paarkarte bleibt auf deiner Hand und wird nur gezeigt.${isOber ? " Meist spielt man den Proxy aus, damit der st\xE4rkere Host bleibt." : ""}`,
         "lead-ace": () => "Ein Alpha ist die st\xE4rkste Karte seines Bus. Sofort ausspielen sichert 11 Daten, solange kein Override dazwischengeht.",
         "lead-trump-ace": () => "Mit dem Override-Alpha ziehst du gegnerische Overrides heraus und beh\xE4ltst selbst noch einen.",
+        "lead-trump": () => "Ein kleiner Override zieht gegnerische Overrides heraus und h\xE4lt die Leitung unter Kontrolle.",
         "lead-low": () => "Niedrig anspielen und das Feld lesen. Hohe Karten bleiben in Reserve.",
         "lead-low-avoid": () => "Eine kleine Karte, aber nicht auf einem Bus, auf dem dein Partner leer oder die Gegenseite stark ist.",
         "want-signal": ({ suitName: suitName2 }) => `Dein Partner hat auf ${suitName2} gepingt: Er ist dort leer. Spiel den Bus nach.`,
@@ -6937,7 +7039,7 @@ body.tut-focus details.panel {
         coachLessonTip: "In den Lektionen ist der Coach immer aktiv",
         coachDailyTip: "Im Tages-Run ist der Coach gesperrt",
         ferdl: (temper) => "Nix: " + temper,
-        ferdlTip: "Wie Nix auf Netz-Signale reagiert",
+        ferdlTip: "Nix\u2019 Spielstil und Signal-Modus",
         melee: (on) => "Clash-FX: " + (on ? "an" : "aus"),
         banter: (on) => "Funk: " + (on ? "an" : "aus"),
         banterTip: "Nix und die Gegenseite funken Kommentare",
@@ -6966,7 +7068,7 @@ body.tut-focus details.panel {
           "<b>Ansagen:</b> Ghost-Run 4 (0 Zugriffe, Partner setzt aus), Zero-Day 6 (66 Daten in max. 3 Zugriffen, jeden gewinnen), Mesh-Ghost 7 (wie Ghost-Run, aber ab Zugriff 2 teilen die J\xE4ger ihre Handkarten im Mesh), Blind-Run 9 (alle 5 ohne Override), Kernel-Flip 10 (ohne Override, 10 > H > P > N > A), Counter-Zero-Day 12, Full-Breach 12 (alle 5 mit Override), Mono-Bus 18, Counter-Breach 24, Root-Takeover 24. Counter-Runs darf nur das Gegnerteam der Vorhand ansagen. Bei Ghost-Run und Mesh-Ghost setzt der Partner aus; bei allen 5-Zugriff-Runs und Zero-Day spielt er mit, darf aber keinen Zugriff nehmen.",
           "<b>Signale:</b> Sprachfunk ist gesperrt. <i>Drop-Signal:</i> Kannst du nicht bedienen und wirfst einen Proxy oder Node ab, meldest du \u201Eauf diesem Bus leer\u201C. <i>Ping</i> (wo erlaubt, max. einmal pro Zugriff): Du pingst auf die gespielte Karte. Im <i>Ghost-Run und Mesh-Ghost</i> pingen die J\xE4ger untereinander: \u201EBus leer, nachspielen\u201C. In <i>allen anderen Runs</i> hei\xDFt Ping: \u201EAuf diesem Bus bin ich stark, du kannst ihn abwerfen.\u201C Alle am Knoten sehen den Ping.",
           "<b>Coach:</b> Oben im Men\xFC aktivieren. Erkl\xE4rt legale Z\xFCge, zeigt auf Wunsch Nix\u2019 Zug, sch\xE4tzt Gewinnchancen beim Bieten und gibt nach jedem Run bis zu drei Hinweise.",
-          "<b>Nix:</b> Im Men\xFC w\xE4hlst du Nix\u2019 Signal-Modus: <i>synchron</i> pingt ehrlich und folgt deinen Signalen, <i>autonom</i> ignoriert Signale, <i>Spoofer</i> folgt Signalen und blufft gelegentlich. Trefferquote h\xE4ngt von der Erfahrung ab; Nix lernt mit jedem Knoten dazu (50 % bis 95 %).",
+          "<b>Nix:</b> Im Men\xFC w\xE4hlst du Nix\u2019 Spielstil: <i>synchron</i> spielt ausgewogen, pingt ehrlich und folgt deinen Signalen. <i>autonom</i> pingt nie, ignoriert Signale, \xFCbernimmt eher Runs und f\xFCttert nur sichere Zugriffe \u2013 kontert daf\xFCr hart (h\xE4ufiger ICE, Trace und Trotz-Overclock) und zieht \xF6fter Override. <i>Spoofer</i> bietet mutiger, scannt h\xE4ufiger blind, f\xFCttert frecher, folgt Signalen und blufft gelegentlich. Trefferquote h\xE4ngt von der Erfahrung ab; Nix lernt mit jedem Knoten dazu (50 % bis 95 %).",
           "<b>Trace:</b> Gegen einen Standard-Run (oder Ghost-Run-Er\xF6ffnung der Vorhand) kann ein Gegner beim Bieten sofort verdoppeln (2\u20136 Creds). Ein Ghost-Run kann nicht mehr \xFCberbieten, erst Zero-Day oder h\xF6her. Das Ansager-Team darf noch Overclock rufen.",
           "<b>ICE / Overclock:</b> verdoppeln jeweils (\xD72 / \xD74).",
           "<b>Knotenregeln:</b> Jeder Knoten sperrt einzelne Runs oder \xE4ndert Werte und Ping-Freigabe.",
@@ -7899,7 +8001,10 @@ body.tut-focus details.panel {
           loseBig: ["Next breach.", "We\u2019ll swing it back."],
           callYou: ["Got your six!", "Let\u2019s push it through."],
           callMine: ["Trust my ping.", "Showtime!"],
+          takeOver: ["Sorry, my run pays more!", "Taking over with stronger code."],
           kontraOwn: ["Sharp counter!", "Let\u2019s test their shields."],
+          kontraMine: ["ICE! They won\u2019t clear this.", "Counter-ICE is up!"],
+          reOwn: ["Overclock! We\u2019ve got this.", "Overclock\u2014full trust!"],
           kontraThem: ["Stay cool.", "No panic, we hold."],
           win: ["Perfect sync!", "Solid run, partner!"],
           lose: ["Next cycle is ours.", "Keep the line steady."]
@@ -7911,7 +8016,10 @@ body.tut-focus details.panel {
           loseBig: ["Typical.", "Didn\u2019t need to happen."],
           callYou: ["If you say so.", "On your tab."],
           callMine: ["Stay off my channel.", "I know my code."],
+          takeOver: ["Move aside, I\u2019ll run it.", "I\u2019m taking this route myself."],
           kontraOwn: ["ICE again \u2026", "Fine by me."],
+          kontraMine: ["ICE! Not on my node.", "Nobody clears my firewall!"],
+          reOwn: ["Overclock! Try me now!", "Nobody locks my line!"],
           kontraThem: ["Called it.", "Now the thread\u2019s hung."],
           win: ["Predictable.", "Mostly my routing."],
           lose: ["Should\u2019ve listened to me.", "Not on my log."]
@@ -7923,7 +8031,10 @@ body.tut-focus details.panel {
           loseBig: ["Let them have one.", "Pure misdirection, obviously."],
           callYou: ["Whoa, gutsy!", "This\u2019ll be fun."],
           callMine: ["Watch this trick route.", "Here comes the spoof!"],
+          takeOver: ["Mine pays bigger, watch!", "Sorry, gotta run this spoof!"],
           kontraOwn: ["ICE, just to watch it blink.", "Double creds coming up."],
+          kontraMine: ["ICE! Let\u2019s see who blinks.", "Hehe, double the creds."],
+          reOwn: ["Overclock! Quadruple creds!", "Sure, pay fourfold!"],
           kontraThem: ["ICE? Please.", "They\u2019re bluffing on open comms."],
           win: ["Cashed out!", "Regards to your backup!"],
           lose: ["Alright, they get one.", "Consider it a free sample."]
@@ -8035,6 +8146,7 @@ body.tut-focus details.panel {
         meld: ({ pts, isOber }) => `Syncs a ${pts}-data Handshake. The matching card stays in hand and is just shown.${isOber ? " Usually lead Proxy so the stronger Host stays in hand." : ""}`,
         "lead-ace": () => "Alpha tops its bus. Leading it secures 11 data unless someone plays Override.",
         "lead-trump-ace": () => "Leading Override Alpha draws enemy Overrides out while keeping another in reserve.",
+        "lead-trump": () => "Leading a low Override pulls enemy Overrides out and keeps control of the grid.",
         "lead-low": () => "Lead low to probe the grid. Save heavy cards for later.",
         "lead-low-avoid": () => "Lead low, avoiding buses where your partner is weak or enemies are strong.",
         "want-signal": ({ suitName: suitName2 }) => `Your partner pinged ${suitName2}: they are out of it. Lead that bus.`,
@@ -8105,7 +8217,7 @@ body.tut-focus details.panel {
         coachLessonTip: "Coach stays on during lessons",
         coachDailyTip: "Coach is locked off during the Daily Run",
         ferdl: (temper) => "Nix: " + temper,
-        ferdlTip: "How Nix reacts to grid signals",
+        ferdlTip: "Nix\u2019s playstyle and signal mode",
         melee: (on) => "Clash FX: " + (on ? "on" : "off"),
         banter: (on) => "Comms: " + (on ? "on" : "off"),
         banterTip: "Nix and opponents exchange banter",
@@ -8134,7 +8246,7 @@ body.tut-focus details.panel {
           "<b>Protocols:</b> Ghost Run 4 (0 breaches, partner offline), Zero-Day 6 (66 data in max 3 breaches, win each), Mesh Ghost 7 (like Ghost Run, but from breach 2 the two hunters share hands over the mesh), Blind Run 9 (all 5, no Override), Kernel Flip 10 (no Override, 10 > H > P > N > A), Counter Zero-Day 12, Full Breach 12 (all 5 with Override), Mono Bus 18, Counter Breach 24, Root Takeover 24. Only forehand\u2019s opponents may call Counter protocols. Partner sits out Ghost Run and Mesh Ghost; in sweeps and Zero-Day they play along but must not take a breach.",
           "<b>Signals:</b> Voice comms are jammed. <i>Drop Signal:</i> Discarding a Proxy or Node off-bus signals \u201Cempty here\u201D. <i>Ping</i> (where allowed, max once per breach): ping the card you play. In <i>Ghost Run and Mesh Ghost</i>, hunters ping \u201Cempty\u2014lead this bus\u201D. In <i>all other runs</i>, ping means \u201Cstrong on this bus\u2014safe to drop\u201D. Everyone sees it.",
           "<b>Coach:</b> Toggle in the menu for legal-move explanations, Nix\u2019s move hint, live bid odds and post-run review.",
-          "<b>Nix:</b> Set Nix\u2019s signal mode in the menu: <i>synced</i> pings honestly and follows signals, <i>rogue</i> ignores signals, <i>spoofer</i> follows signals and bluffs occasionally. Signal reading scales with experience (50% to 95%).",
+          "<b>Nix:</b> Set Nix\u2019s playstyle in the menu: <i>synced</i> plays balanced, pings honestly and follows signals. <i>rogue</i> never pings, ignores signals, takes over runs more readily and only feeds locked breaches\u2014but counters hard (more ICE, Trace and defiant Overclock) and leads Override more often. <i>spoofer</i> bids bolder, runs Blind Scans more often, feeds cheekier, follows signals and bluffs occasionally. Signal reading scales with experience (50% to 95%).",
           "<b>Trace:</b> Double an opponent\u2019s Standard Run (or forehand Ghost Run) during bidding (2\u20136 creds). Cannot be outbid by Ghost Run\u2014needs Zero-Day or higher. Callers may answer with Overclock.",
           "<b>ICE / Overclock:</b> Each doubles the stakes (\xD72 / \xD74).",
           "<b>Node rules:</b> Each node bans specific protocols, adjusts values or toggles Pings.",
@@ -9518,6 +9630,7 @@ body.tut-focus details.panel {
     "meld",
     "lead-ace",
     "lead-trump-ace",
+    "lead-trump",
     "lead-low",
     "lead-low-avoid",
     "want-signal",
@@ -10457,7 +10570,7 @@ body.tut-focus details.panel {
       done: st.done.length,
       meld: st.marriages.length,
       called: !!(st.contract && st.phase !== "bid" && st.phase !== "trump"),
-      kontra: Object.keys(st.kontraSaid || {}).length,
+      kontraSeen: Object.keys(st.kontraSaid || {}),
       over: st.phase === "done",
       spoke: -9,
       // trick index of the last line, for a short cool-down
@@ -10521,28 +10634,52 @@ body.tut-focus details.panel {
           v,
           2
         ]);
-      else if (d === 2)
+      else if (d === 2) {
+        const tookOver = big && (st.log || []).some((e) => e.k === "bidCall" && e.p && e.p.seat === 0 && e.p.key !== "normal");
         out.push([
-          0.55 * big,
+          (tookOver ? 0.85 : 0.55) * big,
           [
-            [2, fer.callMine, 2],
+            [2, tookOver && fer.takeOver ? fer.takeOver : fer.callMine, tookOver ? 3 : 2],
             [anyOpp(), opp.callYou.filter((t2) => !t2.includes("{c}")), 0.5]
           ],
           v,
-          2
+          tookOver ? 2.2 : 2
         ]);
-      else out.push([0.5 * big, [[d, opp.callOwn, 2]], v, 2]);
+      } else out.push([0.5 * big, [[d, opp.callOwn, 2]], v, 2]);
     }
     const k = Object.keys(st.kontraSaid || {});
-    if (k.length > mem.kontra) {
-      const seat = Number(k[k.length - 1]);
-      mem.kontra = k.length;
+    const seen = mem.kontraSeen || (mem.kontraSeen = []);
+    const added = k.filter((s) => !seen.includes(s));
+    if (added.length) {
+      seen.push(...added);
+      const seat = Number(added[added.length - 1]);
+      const kind = st.kontraSaid[seat];
       if (seat % 2 === 1)
         out.push([
           0.6,
           [
             [seat, opp.kontraOwn, 2],
             [2, fer.kontraThem, 1]
+          ],
+          {},
+          2
+        ]);
+      else if (seat === 2 && kind === "re")
+        out.push([
+          0.85,
+          [
+            [2, fer.reOwn || fer.kontraOwn, 3],
+            [anyOpp(), opp.kontraYou, 1]
+          ],
+          {},
+          2.5
+        ]);
+      else if (seat === 2)
+        out.push([
+          0.75,
+          [
+            [2, fer.kontraMine || fer.kontraOwn, 2],
+            [anyOpp(), opp.kontraYou, 1]
           ],
           {},
           2
@@ -12087,8 +12224,8 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "0545047434" : "dev";
-  var ENGINE = true ? "dac088d927" : "dev";
+  var BUILD = true ? "7e7e260881" : "dev";
+  var ENGINE = true ? "459f3ce987" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(
     migrateWorld(loadWorld() || freshWorld()),
