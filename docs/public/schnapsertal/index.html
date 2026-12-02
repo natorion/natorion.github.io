@@ -2421,8 +2421,8 @@ body.tut-focus details.panel {
       <li><b>Stichregeln:</b> Farbe bedienen, wenn möglich überstechen (auch den Partner), ohne Farbe mit Trumpf stechen.</li>
       <li><b>Normalspiel (1–3):</b> Das Team mit zuerst 66 Augen dreht automatisch zu. 1 Punkt, 2 wenn die Gegner unter 33 haben, 3 wenn sie stichlos sind. Erreicht keiner 66, bekommt der letzte Stich 1 Punkt.</li>
       <li><b>20er/40er:</b> König oder Ober ausspielen und das Gegenstück halten (Trumpf 40). Erst nach einem Stich deines Teams, Vorhand schon im ersten Stich. Wird beim Ausspielen automatisch gemeldet.</li>
-      <li><b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, spätestens im dritten Stich), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner höchste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. „Kontra“-Ansagen dürfen nur die Gegner der Vorhand machen. Beim Bettler sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.</li>
-      <li><b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit „da hab ich nichts“. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, höchstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Beim <i>Bettler</i> klopfen die zwei Gegner des Bettlers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> heißt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch hören das Klopfen.</li>
+      <li><b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, spätestens im dritten Stich), Plauderer 7 (wie Bettler, aber ab dem 2. Stich schauen die Gegner einander in die Karten), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner höchste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. „Kontra“-Ansagen dürfen nur die Gegner der Vorhand machen. Bei Bettler und Plauderer sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.</li>
+      <li><b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit „da hab ich nichts“. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, höchstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Bei <i>Bettler und Plauderer</i> klopfen die zwei Gegner des Ansagers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> heißt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch hören das Klopfen.</li>
       <li><b>Coach:</b> Oben im Menü einschalten. Er erklärt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen würde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.</li>
       <li><b>Ferdl:</b> Im Menü stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, hängt von seiner Erfahrung ab: Die Stammtischler übersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).</li>
       <li><b>Spritzen:</b> Hat jemand Normalspiel angesagt, kann ein Gegner schon beim Ansagen spritzen. Das geht auch, wenn die Vorhand gleich Bettler ansagt: Dann muss sie stattdessen ein Normalspiel spielen. Das Normalspiel zählt dann doppelt (2 bis 6 Punkte) und kann nicht mehr mit einem Bettler überboten werden, nur mit Schnapser oder höher. Das Team des Ansagers kann danach noch Re sagen.</li>
@@ -2460,7 +2460,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 2e73599c37 · 01.12.2026, 21:21</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 0545047434 · 02.12.2026, 09:59</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -2546,6 +2546,17 @@ body.tut-focus details.panel {
     spritzer: { key: "spritzer", name: "Spritzer", val: 6, rank: 1.5, who: "any", trump: true, goal: "normal", bid: true },
     bettler: { key: "bettler", name: "Bettler", val: 4, rank: 1, who: "any", trump: false, out: true, goal: "none" },
     schnapser: { key: "schnapser", name: "Schnapser", val: 6, rank: 2, who: "FT", trump: true, goal: "three" },
+    plauderer: {
+      key: "plauderer",
+      name: "Plauderer",
+      val: 7,
+      rank: 2.5,
+      who: "any",
+      trump: false,
+      out: true,
+      goal: "none",
+      openDef: true
+    },
     gang: { key: "gang", name: "Gang", val: 9, rank: 3, who: "any", trump: false, goal: "all" },
     zehnergang: { key: "zehnergang", name: "Zehnerloch", val: 10, rank: 4, who: "any", trump: false, goal: "all", ten: true },
     kschnapser: { key: "kschnapser", name: "Kontraschnapser", val: 12, rank: 5, who: "OT", trump: true, goal: "three" },
@@ -2561,11 +2572,13 @@ body.tut-focus details.panel {
     return key === "bettler" && st.rules.bettlerValue ? st.rules.bettlerValue : C[key].val;
   }
   var isTen = (st) => !!(st.contract && C[st.contract.key].ten);
+  var openDefense = (st) => !!(st && st.phase === "play" && st.contract && C[st.contract.key].openDef && st.done.length >= 1);
   var GOALS = {
     normal: "Mit dem Partner zuerst 66 Augen sammeln.",
     spritzer: "Das Normalspiel der Gegner verdoppeln (auch gegen einen Bettler der Vorhand): Ihr glaubt, sie schaffen keine 66.",
     bettler: "Allein spielen und keinen einzigen Stich machen.",
     schnapser: "In den ersten drei Stichen 66 Augen holen und dabei jeden Stich machen. Mit 66 ist er sofort gewonnen.",
+    plauderer: "Allein spielen und keinen einzigen Stich machen \u2013 ab dem 2. Stich schauen die Gegner einander in die Karten.",
     gang: "Alle f\xFCnf Stiche machen, ohne Trumpf.",
     zehnergang: "Alle f\xFCnf Stiche ohne Trumpf, der Zehner ist die h\xF6chste Karte, das Ass die niedrigste.",
     kschnapser: "Wie Schnapser, aber als Gegner der Vorhand.",
@@ -2930,7 +2943,9 @@ body.tut-focus details.panel {
       return;
     }
     resolveTrick(st);
-    checkEnd(st);
+    if (!checkEnd(st) && st.done.length === 1 && openDefense(st)) {
+      st.log.push({ k: "plauderOpen", p: { team: 1 - team(st.contract.declarer) } });
+    }
   }
   function recordDiscardSignal(st, seat, c) {
     if (!st.trick.length || st.contract.key !== "normal" || !st.signals) return;
@@ -3010,8 +3025,8 @@ body.tut-focus details.panel {
     if (!last) return false;
     const fin = (ok, msg) => finish(ok, msg, ok ? dt : 1 - dt, value(st, k));
     if (g === "none") {
-      if (last.winner === decl) return fin(false, { k: "res.bettlerLost", p: { seat: decl } });
-      if (n === 5) return fin(true, { k: "res.bettlerWon", p: { seat: decl } });
+      if (last.winner === decl) return fin(false, { k: "res.bettlerLost", p: { seat: decl, contract: k } });
+      if (n === 5) return fin(true, { k: "res.bettlerWon", p: { seat: decl, contract: k } });
       return false;
     }
     if (last.winner !== decl) return fin(false, { k: "res.broken", p: { winner: last.winner, decl, contract: k } });
@@ -3255,6 +3270,100 @@ body.tut-focus details.panel {
   function aiPlay(st, seat) {
     return aiChoose(st, seat).id;
   }
+  function chooseOpenDefense(st, seat, L, R) {
+    const decl = st.contract.declarer;
+    const pSeat = partnerOf(seat);
+    const n = st.done.length;
+    const S = (x) => str(x, false, null, n);
+    const known = new Set([...st.hands[seat], ...st.hands[pSeat]].map((c) => c.id));
+    for (const d of st.done) for (const t2 of d.cards) known.add(t2.card.id);
+    for (const t2 of st.trick) known.add(t2.card.id);
+    const unseenBySuit = [0, 1, 2, 3].map((s) => {
+      const out = [];
+      for (let r = 0; r < 5; r++) {
+        const id = s * 5 + r;
+        if (!known.has(id)) out.push({ s, r, id });
+      }
+      return out;
+    });
+    const leadScore = (actor2, mate, c) => {
+      const s = c.s;
+      const pSuit = st.hands[mate].filter((x) => x.s === s);
+      const unseen = unseenBySuit[s];
+      if (nextSeat(st, actor2) === decl) {
+        const pMax = pSuit.length ? Math.max(...pSuit.map(S)) : -Infinity;
+        const bar2 = Math.max(S(c), pMax);
+        return {
+          traps: unseen.filter((u) => S(u) > bar2).length,
+          passLead: pMax > S(c) && unseen.every((u) => S(u) < pMax),
+          unseen: unseen.length,
+          partnerVoid: !pSuit.length
+        };
+      }
+      const pBeats = pSuit.filter((x) => S(x) > S(c)).sort((a, b) => S(a) - S(b));
+      const bar = pBeats.length ? S(pBeats[0]) : S(c);
+      return {
+        traps: unseen.filter((u) => S(u) > bar).length,
+        passLead: pBeats.length > 0 && unseen.every((u) => S(u) < bar),
+        unseen: unseen.length,
+        partnerVoid: !pSuit.length
+      };
+    };
+    const bestPot = (actor2, mate) => Math.max(0, ...st.hands[actor2].map((c) => leadScore(actor2, mate, c).traps));
+    if (!st.trick.length) {
+      const pPot = bestPot(pSeat, seat);
+      let best = L[0];
+      let bestVal = -Infinity;
+      for (const c of L) {
+        const sc = leadScore(seat, pSeat, c);
+        let v = sc.traps * 20;
+        if (sc.partnerVoid && sc.traps > 0) v += 6;
+        if (sc.passLead && pPot > sc.traps) v += pPot * 14;
+        v -= S(c) * 0.5;
+        if (sc.unseen === 0 && !sc.passLead) v -= 8;
+        if (v > bestVal) {
+          bestVal = v;
+          best = c;
+        }
+      }
+      return R(best, "plauder-lead", best.s);
+    }
+    const led = st.trick[0].card.s;
+    if (!L.some((c) => c.s === led)) {
+      let best = L[0];
+      let bestVal = -Infinity;
+      for (const c of L) {
+        const s = c.s;
+        const myCount = st.hands[seat].filter((x) => x.s === s).length;
+        const pSuit = st.hands[pSeat].filter((x) => x.s === s);
+        const unseen = unseenBySuit[s];
+        let v = S(c) * 2;
+        if (myCount === 1 && pSuit.length > 0 && unseen.length > 0) {
+          const pMin = Math.min(...pSuit.map(S));
+          v += unseen.filter((u) => S(u) > pMin).length * 12;
+        }
+        if (pSuit.length === 0 && unseen.some((u) => S(u) > S(c))) v -= 15;
+        if (unseen.length === 0) v += 3;
+        if (v > bestVal) {
+          bestVal = v;
+          best = c;
+        }
+      }
+      return R(best, "plauder-discard");
+    }
+    const w = trickWinner(st.trick, null, false, n);
+    const W = L.filter((c) => beats(c, w.card, null, false, n)).sort((a, b) => S(a) - S(b));
+    const highest = () => L.slice().sort((a, b) => S(b) - S(a))[0];
+    if (st.trick.length === 1) {
+      if (st.trick[0].seat === decl) {
+        if (!W.length) return R(highest(), "plauder-under");
+        return bestPot(pSeat, seat) > bestPot(seat, pSeat) ? R(W[0], "plauder-low") : R(W[W.length - 1], "plauder-discard");
+      }
+      return W.length ? R(W[0], "plauder-low") : R(highest(), "plauder-under");
+    }
+    if (w.seat === decl) return W.length ? R(W[W.length - 1], "plauder-discard") : R(L[0], "plauder-under");
+    return W.length ? R(W[W.length - 1], "plauder-discard") : R(highest(), "plauder-under");
+  }
   function aiChoose(st, seat) {
     const L = legal(st, seat);
     const R = (c, why, suit) => ({ id: c.id, why, ...suit != null ? { suit } : {} });
@@ -3335,6 +3444,7 @@ body.tut-focus details.panel {
         const under = L.filter((c) => !beats(c, w, trump, ten, st.done.length));
         return under.length ? R(high(under), "bettler-under") : R(low(L), "bettler-forced");
       }
+      if (openDefense(st)) return chooseOpenDefense(st, seat, L, R);
       if (!st.trick.length) {
         for (const s of sv.want) {
           const cs = L.filter((c) => c.s === s);
@@ -3470,7 +3580,7 @@ body.tut-focus details.panel {
     if ((st.signals || []).some((x) => x.seat === seat && x.kind === "klopf" && x.suit === s)) return false;
     let honest;
     if (g === "none") {
-      if (seat === st.contract.declarer) return false;
+      if (seat === st.contract.declarer || openDefense(st)) return false;
       const seen = st.done.reduce((n, d) => n + d.cards.filter((t2) => t2.card.s === s).length, 0) + st.trick.filter((t2) => t2.card.s === s).length;
       honest = st.hands[seat].filter((x) => x.s === s).length === 1 && seen + 1 < 5;
     } else if (g !== "normal" && team(seat) === team(st.contract.declarer)) {
@@ -3567,7 +3677,8 @@ body.tut-focus details.panel {
       if (st.auction.holder != null && team(st.auction.holder) === team(seat) && value(st, k) <= value(st, st.auction.cur) + 2)
         continue;
       const p = estimate(st, seat, k, seat, 24);
-      if (p >= thr && value(st, k) * (2 * p - 1) > bestEv) {
+      const kThr = C[k].openDef ? Math.min(0.9, thr + 0.1) : thr;
+      if (p >= kThr && value(st, k) * (2 * p - 1) > bestEv) {
         best = k;
         bestEv = value(st, k) * (2 * p - 1);
       }
@@ -3642,6 +3753,7 @@ body.tut-focus details.panel {
         spritzer: "Spritzer",
         bettler: "Bettler",
         schnapser: "Schnapser",
+        plauderer: "Plauderer",
         gang: "Gang",
         zehnergang: "Zehnerloch",
         kschnapser: "Kontraschnapser",
@@ -3655,6 +3767,7 @@ body.tut-focus details.panel {
         spritzer: "Das Normalspiel der Gegner verdoppeln (auch gegen einen Bettler der Vorhand): Ihr glaubt, sie schaffen keine 66.",
         bettler: "Allein spielen und keinen einzigen Stich machen.",
         schnapser: "In den ersten drei Stichen 66 Augen holen und dabei jeden Stich machen. Mit 66 ist er sofort gewonnen.",
+        plauderer: "Allein spielen und keinen einzigen Stich machen \u2013 ab dem 2. Stich schauen die Gegner einander in die Karten.",
         gang: "Alle f\xFCnf Stiche machen, ohne Trumpf.",
         zehnergang: "Alle f\xFCnf Stiche ohne Trumpf, der Zehner ist die h\xF6chste Karte, das Ass die niedrigste.",
         kschnapser: "Wie Schnapser, aber als Gegner der Vorhand.",
@@ -3835,7 +3948,7 @@ body.tut-focus details.panel {
         at: "bei der M\xFChle",
         opp: ["M\xFCller Sepp", "M\xFCllerin Resi"],
         text: "Die M\xFCllersleut sind sparsam: Augen z\xE4hlen hier wenig, der M\xFChlstein mahlt sie weg. Wer alle Stiche holt, braucht keine Augen.",
-        ruleText: "Gang z\xE4hlt hier 12. Gebettelt wird beim M\xFCller nicht.",
+        ruleText: "Gang z\xE4hlt hier 12. Kein Bettler (Plauderer erlaubt).",
         lose: "Der M\xFCller lacht und mahlt weiter.",
         tip: "Spiel Gang (z\xE4hlt 12 = ganze Partie): Da z\xE4hlen nur Stiche, der M\xFChlstein nimmt dir keine Augen weg. Im Normalspiel hilft dir ein eigener Schellen-Unter, damit der M\xFCller ihn nicht hat."
       },
@@ -3871,7 +3984,7 @@ body.tut-focus details.panel {
         at: "im Schloss",
         opp: ["Graf Ferdinand", "Gr\xE4fin Adele"],
         text: "Wer den Grafen schl\xE4gt, ist Schnapsk\xF6nig des Tals. Der Graf spielt mit drei Spezialkarten.",
-        ruleText: "Ein ganzes Bummerl.",
+        ruleText: "Ein ganzes Bummerl, kein Plauderer.",
         lose: "Der Graf lacht. Du darfst es wieder versuchen.",
         tip: "Bettler umgeht Grafenwappen, Siegelring und Zepter komplett. Im Normalspiel brauchst du eigene Beutekarten und das Trumpf-Ass gegen das Grafenwappen."
       },
@@ -3906,7 +4019,7 @@ body.tut-focus details.panel {
         at: "in der Oper",
         opp: ["Tenor Amadeo", "Primadonna Gloria"],
         text: "In der Garderobe sticht die Primadonna in Trumpfspielen fast alles und holt doppelte Augen. Ohne Trumpf und im Zehnerloch singt sie falsch.",
-        ruleText: "Zehnerloch z\xE4hlt hier 15. Kein Bettler in der Garderobe.",
+        ruleText: "Zehnerloch z\xE4hlt hier 15. Kein Bettler (Plauderer erlaubt).",
         lose: "Die Primadonna erz\xE4hlt es der ganzen Stadt.",
         tip: "Spiel Zehnerloch (z\xE4hlt 15 = ganze Partie) oder Gang: Ohne Trumpf ist die Primadonna ein gew\xF6hnlicher Herz-K\xF6nig. In Trumpfspielen verdoppelt sie ihre Stiche."
       },
@@ -3915,7 +4028,7 @@ body.tut-focus details.panel {
         at: "in der Residenz",
         opp: ["F\xFCrstin Theodora", "Hofrat Pichler"],
         text: "Die F\xFCrstin spielt mit zwei Spezialkarten: \xFCber beide sticht kein Trumpf, die Krone verdoppelt, der F\xE4cher holt die Augen. Ohne gute eigene Karten kommst du hier nicht durch.",
-        ruleText: "Ein ganzes Bummerl, kein Bettler.",
+        ruleText: "Ein ganzes Bummerl, kein Bettler (Plauderer erlaubt).",
         lose: "Die F\xFCrstin l\xE4chelt. Du darfst es wieder versuchen.",
         tip: "Meist Normalspiel mit starken eigenen Beutekarten: \xDCber F\xFCrstenkrone und F\xE4cher sticht kein Trumpf; bediene Pik und Eichel hoch und schmiere keine Augen in den F\xE4cher."
       },
@@ -3959,7 +4072,7 @@ body.tut-focus details.panel {
         at: "im Seeschloss Ort",
         opp: ["Erzherzog Salvator", "Hofdame Josepha"],
         text: "Der Erzherzog verbringt den Sommer im Seeschloss. Seine zwei Spezialkarten wirken nur gegen Spiele, die du ansagst. Lass ihn ansagen und halte dagegen.",
-        ruleText: "Ein ganzes Bummerl, kein Bettler.",
+        ruleText: "Ein ganzes Bummerl, kein Bettler (Plauderer erlaubt).",
         lose: "Der Erzherzog nickt huldvoll. Du darfst es wieder versuchen.",
         tip: "Lass den Erzherzog ansagen und halte mit Kontra dagegen: Doppeladler und Jagdhorn ruhen in seinen eigenen Spielen und strafen nur deine Ansagen."
       },
@@ -3976,7 +4089,7 @@ body.tut-focus details.panel {
         at: "in der Krampush\xF6hle",
         opp: ["Krampus Ruprecht", "Krampus Gangerl"],
         text: "Die Krampusse schwingen ab dem vierten Stich die Rute. Wer seine 66 Augen schon nach drei Stichen hat, kommt ungeschoren davon.",
-        ruleText: "Kein Bettler.",
+        ruleText: "Kein Bettler, kein Plauderer.",
         lose: "Die Krampusse rasseln mit den Ketten.",
         tip: "Spiel Schnapser, sobald du 66 Augen in den ersten drei Stichen siehst: So entkommst du der Krampusrute, die erst ab dem vierten Stich Augen holt und verdoppelt."
       },
@@ -3985,7 +4098,7 @@ body.tut-focus details.panel {
         at: "in der Perchtenstube",
         opp: ["Schiachpercht Lenz", "Sch\xF6nperchtin Hulda"],
         text: "Hinter der Larve holt die Percht in Spielen mit Trumpf die Augen jedes Stichs, doppelt, wenn sie ihn auch sticht. Ohne Trumpf ist sie ein gew\xF6hnlicher Ober. Im Normalspiel hei\xDFt das: keine Augen in ihren Stich schmieren; hast du alle Stiche ohne Trumpf sicher, entgehst du ihr mit einem Gang.",
-        ruleText: "Kein Bettler.",
+        ruleText: "Kein Bettler (Plauderer erlaubt).",
         lose: "Die Perchten tanzen um dich herum.",
         tip: "Im Normalspiel keine Augen in den Stich der Perchtenlarve schmieren; hast du alle Stiche ohne Trumpf sicher, entgehst du ihr mit einem Gang."
       },
@@ -3994,7 +4107,7 @@ body.tut-focus details.panel {
         at: "im Hexenhaus",
         opp: ["Hexe Rauhgret", "Kr\xE4uterweib Walburga"],
         text: "Die Hexen lesen jedes Zeichen. Ihr Besen fliegt erst ab dem dritten Stich. Hier gewinnt, wer mit Ferdl klopft, Tr\xFCmpfe aufhebt und mitz\xE4hlt.",
-        ruleText: "Nur Spiele mit Trumpf, kein Bettler.",
+        ruleText: "Nur Spiele mit Trumpf.",
         lose: "Die Hexe kichert und r\xFChrt im Kessel.",
         tip: "Normalspiel mit Zeichen: Lock den Hexenbesen in den ersten zwei Stichen heraus, da sticht er nie. Ab Stich 3 sticht kein Trumpf mehr \xFCber das Eichel-Ass."
       },
@@ -4108,6 +4221,7 @@ body.tut-focus details.panel {
         title: "Gro\xDFe Spiele und Kontra",
         goal: "Spiel mit allen Ansagen, Kontra und Re.",
         intro: [
+          "Der <b>Plauderer</b> (7 Punkte, ohne Trumpf) ist wie ein Bettler, aber ab dem zweiten Stich schauen die beiden Gegner einander offen in die Karten.",
           "Bei <b>Gang</b> (9 Punkte, ohne Trumpf) und <b>Bauernschnapser</b> (12, mit Trumpf) musst du alle Stiche machen. <b>Zehnerloch</b> ist wie Gang, nur ist der Zehner die h\xF6chste und das Ass die niedrigste Karte.",
           "Noch h\xF6her: Farbengang (alle f\xFCnf Karten einer Farbe), Herrenschnapser (alle f\xFCnf Tr\xFCmpfe) und die Kontra-Spiele, die nur die Gegner der Vorhand ansagen d\xFCrfen.",
           "Glaubst du, der Ansager schafft sein Spiel nicht, sag <b>Kontra</b>: Die Punkte verdoppeln sich. Er kann mit <b>Re</b> noch einmal verdoppeln.",
@@ -4291,7 +4405,8 @@ body.tut-focus details.panel {
       knock: ({ name, seat, card: card2 }) => `${subj(name, seat, "klopfst", "klopft")} auf ${card2}.`,
       meld: ({ name, seat, pts, suitName: suitName2 }) => `${subj(name, seat, "meldest", "meldet")} ${pts}er (${suitName2}).`,
       aiDumpSignal: ({ name, seat, suitName: suitName2 }) => `${subj(name, seat, "wirfst", "wirft")} ${suitName2} ab, weil der Partner dort stark ist.`,
-      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj(name, seat, "verstehst", "versteht")} das Klopfen und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`
+      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj(name, seat, "verstehst", "versteht")} das Klopfen und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`,
+      plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Plauderer: Ab dem 2. Stich schauen du und ${mate} einander in die Karten.` : "Plauderer: Ab dem 2. Stich schauen die Gegner einander in die Karten."
     },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: Augen verdoppelt (${pts} \u2192 ${pts * 2})`,
@@ -4305,8 +4420,8 @@ body.tut-focus details.panel {
     result: {
       close: ({ team: team2, pts }) => `${teamSubj(team2, "habt", "haben")} ${pts} Augen und ${team2 === 0 ? "dreht" : "drehen"} zu`,
       lastTrick: ({ team: team2 }) => `Keiner hat 66 \u2013 letzter Stich an ${teamAcc(team2)}`,
-      bettlerLost: ({ declName, decl }) => `${subj(declName, decl, "musst", "muss")} einen Stich nehmen \u2013 Bettler verloren`,
-      bettlerWon: ({ declName, decl }) => `${subj(declName, decl, "bleibst", "bleibt")} stichlos \u2013 Bettler gewonnen`,
+      bettlerLost: ({ declName, decl, contract = "Bettler" }) => `${subj(declName, decl, "musst", "muss")} einen Stich nehmen \u2013 ${contract} verloren`,
+      bettlerWon: ({ declName, decl, contract = "Bettler" }) => `${subj(declName, decl, "bleibst", "bleibt")} stichlos \u2013 ${contract} gewonnen`,
       broken: ({ winnerName, winner, contract, declName, decl }) => `${subj(winnerName, winner, "stichst", "sticht")} \u2013 ${contract} von ${seatDat(declName, decl)} verloren`,
       schnapserWon: ({ declName, decl, n, pts, contract }) => {
         const nach = n === 1 ? "einem Stich" : n === 2 ? "zwei Stichen" : "drei Stichen";
@@ -4354,8 +4469,8 @@ body.tut-focus details.panel {
     },
     coach: {
       explain: {
-        bettlerSelf: () => "Du spielst Bettler: Du darfst keinen einzigen Stich machen. Bleib immer unter der h\xF6chsten Karte im Stich.",
-        bettlerOther: ({ declName }) => `${declName} spielt Bettler. Euer Ziel: ihn zu einem Stich zwingen. Spielt Farben, in denen er hohe Karten haben k\xF6nnte.`,
+        bettlerSelf: ({ contract = "Bettler", openDef, openNow } = {}) => `Du spielst ${contract}: Du darfst keinen einzigen Stich machen. Bleib immer unter der h\xF6chsten Karte im Stich.${openDef ? openNow ? " Die Gegner sehen jetzt gegenseitig ihre Karten." : " Ab dem 2. Stich schauen die Gegner einander in die Karten." : ""}`,
+        bettlerOther: ({ declName, contract = "Bettler", openDef, openNow, mate = partner } = {}) => `${declName} spielt ${contract}. Euer Ziel: ihn zu einem Stich zwingen.${openDef ? openNow ? ` Du siehst jetzt ${mate}s Karten \u2013 spielt Farben an, in denen einer von euch blank ist.` : ` Ab dem 2. Stich siehst du ${mate}s Karten.` : " Spielt Farben, in denen er hohe Karten haben k\xF6nnte."}`,
         mateDecl: ({ contract, three }) => `Dein Partner spielt ${contract}. Du darfst keinen Stich machen${three ? ", aber gib ihm m\xF6glichst viele Augen" : ""}.`,
         selfSchnapser: () => "Du spielst Schnapser: Mach alle Stiche, bis du 66 Augen hast, sp\xE4testens nach dem dritten Stich.",
         selfAll: ({ contract }) => `Du spielst ${contract}: Du musst jeden Stich machen.`,
@@ -4394,6 +4509,10 @@ body.tut-focus details.panel {
         "bettler-forced": () => "Leider musst du hier stechen. Nimm wenigstens die kleinste Karte.",
         "bettler-def-lead": () => "Spiel eine kleine Karte aus. Der Bettler muss dann mit etwas H\xF6herem dr\xFCber, wenn er bedienen kann.",
         "bettler-def-low": () => "Bleib tief. Je kleiner eure Karten, desto eher muss der Bettler einen Stich nehmen.",
+        "plauder-lead": ({ suitName: suitName2 }) => `Spiel ${suitName2} tief an: Mit den offenen Partnerkarten zwingt diese Farbe den Ansager am ehesten zum Stich.`,
+        "plauder-discard": () => "Entsorge diese hohe Karte \u2013 so bist du ungef\xE4hrlicher oder wirst f\xFCr deinen Partner blank.",
+        "plauder-low": () => "Du musst stechen: Nimm die kleinste stechende Karte, damit die H\xFCrde tief bleibt oder dein Partner \xFCbernimmt.",
+        "plauder-under": () => "Bleib unter dem Stich und wirf dabei die h\xF6chste ungef\xE4hrliche Karte ab.",
         "decl-lead-high": () => "Spiel deine st\xE4rkste Karte aus, damit dir keiner den Stich nimmt.",
         "decl-lost": () => "Den Stich holst du nicht mehr. Gib die kleinste Karte ab.",
         "mate-lead-low": () => "Die kleinste Karte, damit du deinem Partner nicht den Stich wegnimmst.",
@@ -4469,8 +4588,8 @@ body.tut-focus details.panel {
           "<b>Stichregeln:</b> Farbe bedienen, wenn m\xF6glich \xFCberstechen (auch den Partner), ohne Farbe mit Trumpf stechen.",
           "<b>Normalspiel (1\u20133):</b> Das Team mit zuerst 66 Augen dreht automatisch zu. 1 Punkt, 2 wenn die Gegner unter 33 haben, 3 wenn sie stichlos sind. Erreicht keiner 66, bekommt der letzte Stich 1 Punkt.",
           "<b>20er/40er:</b> K\xF6nig oder Ober ausspielen und das Gegenst\xFCck halten (Trumpf 40). Erst nach einem Stich deines Teams, Vorhand schon im ersten Stich. Wird beim Ausspielen automatisch gemeldet.",
-          "<b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, sp\xE4testens im dritten Stich), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner h\xF6chste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. \u201EKontra\u201C-Ansagen d\xFCrfen nur die Gegner der Vorhand machen. Beim Bettler sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.",
-          "<b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit \u201Eda hab ich nichts\u201C. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, h\xF6chstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Beim <i>Bettler</i> klopfen die zwei Gegner des Bettlers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> hei\xDFt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch h\xF6ren das Klopfen.",
+          "<b>Ansagen:</b> Bettler 4 (keinen Stich), Schnapser 6 (alle Stiche, bis 66 Augen erreicht sind, sp\xE4testens im dritten Stich), Plauderer 7 (wie Bettler, aber ab dem 2. Stich schauen die Gegner einander in die Karten), Gang 9 (alle Stiche, ohne Trumpf), Zehnerloch 10 (wie Gang, Zehner h\xF6chste Karte, Ass niedrigste), Kontraschnapser 12, Bauernschnapser 12 (alle Stiche mit Trumpf), Farbengang 18, Kontra-Bauernschnapser 24, Herrenschnapser 24. \u201EKontra\u201C-Ansagen d\xFCrfen nur die Gegner der Vorhand machen. Bei Bettler und Plauderer sitzt der Partner des Ansagers aus. Bei den Gang-Spielen spielt er mit, darf aber keinen Stich machen.",
+          "<b>Zeichen:</b> Reden ist verboten, gedeutet wird indirekt. <i>Abwerfen:</i> Wer nicht bedienen kann und einen Ober oder Unter einer Nebenfarbe abwirft, sagt damit \u201Eda hab ich nichts\u201C. <i>Klopfen</i> (nur wo die Hausregel es erlaubt, h\xF6chstens einmal pro Stich): Du klopfst auf die Karte, die du gerade spielst, egal ob du ausspielst oder zugibst. Bei <i>Bettler und Plauderer</i> klopfen die zwei Gegner des Ansagers untereinander: Die geklopfte Farbe hat man nicht mehr, der Partner soll sie nachspielen. In <i>allen anderen Spielen</i> hei\xDFt Klopfen: In dieser Farbe bin ich stark, du musst sie nicht halten und kannst sie abwerfen. Alle am Tisch h\xF6ren das Klopfen.",
           "<b>Coach:</b> Oben im Men\xFC einschalten. Er erkl\xE4rt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen w\xFCrde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.",
           "<b>Ferdl:</b> Im Men\xFC stellst du ein, wie dein Partner mit Zeichen umgeht. <i>Treu</i> klopft nur mit Grund und folgt deinen Zeichen. <i>Stur</i> klopft nie und ignoriert deine Zeichen. <i>Schlitzohr</i> folgt deinen Zeichen, klopft aber manchmal auch zum Bluff. Ob jemand ein Zeichen bemerkt, h\xE4ngt von seiner Erfahrung ab: Die Stammtischler \xFCbersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).",
           "<b>Spritzen:</b> Hat jemand Normalspiel angesagt, kann ein Gegner schon beim Ansagen spritzen. Das geht auch, wenn die Vorhand gleich Bettler ansagt: Dann muss sie stattdessen ein Normalspiel spielen. Das Normalspiel z\xE4hlt dann doppelt (2 bis 6 Punkte) und kann nicht mehr mit einem Bettler \xFCberboten werden, nur mit Schnapser oder h\xF6her. Das Team des Ansagers kann danach noch Re sagen.",
@@ -4583,6 +4702,8 @@ body.tut-focus details.panel {
         tagDealer: "Geber",
         tagForehand: "Vorhand",
         tagTurn: "am Zug",
+        tagOpenHand: "Karten offen",
+        tagPlaudern: "plaudern",
         tagKnock: (suit) => `klopft \xB7 ${suit}`,
         knockTipBlank: "Hat die Farbe nicht mehr: nachspielen",
         knockTipStrong: "Stark in der Farbe: Partner muss sie nicht halten",
@@ -4806,6 +4927,7 @@ body.tut-focus details.panel {
         spritzer: "Early Double",
         bettler: "Beggar",
         schnapser: "3-Trick 66",
+        plauderer: "Chatty Beggar",
         gang: "No-Trump Slam",
         zehnergang: "Ten-High Slam",
         kschnapser: "Counter 3-Trick 66",
@@ -4819,6 +4941,7 @@ body.tut-focus details.panel {
         spritzer: "Double the opponents\u2019 Normal Game right during bidding (also against a forehand Beggar): you bet they won\u2019t make 66.",
         bettler: "Play solo and do not take a single trick.",
         schnapser: "Reach 66 card points within the first three tricks while winning every trick. Won immediately at 66.",
+        plauderer: "Play solo and take no tricks\u2014from trick 2, the two opponents may look at each other\u2019s cards.",
         gang: "Win all five tricks with no trump suit.",
         zehnergang: "Win all five tricks with no trump; Ten is the highest card and Ace is the lowest.",
         kschnapser: "Like 3-Trick 66, but called by the opposing team.",
@@ -4999,7 +5122,7 @@ body.tut-focus details.panel {
         at: "at The Mill",
         opp: ["Miller Sepp", "Miller Resi"],
         text: "The millers are thrifty: card points mean little here while the Millstone grinds them away. Win all tricks and you need no points.",
-        ruleText: "No-Trump Slam scores 12 here. No Beggar at the Mill.",
+        ruleText: "No-Trump Slam scores 12 here. No Beggar (Chatty Beggar allowed).",
         lose: "The Miller laughs and keeps grinding.",
         tip: "Play No-Trump Slam (worth 12 = whole match): only tricks count, so the Millstone cannot steal card points. In a Normal Game, holding the Jack of Bells keeps it out of their hands."
       },
@@ -5035,7 +5158,7 @@ body.tut-focus details.panel {
         at: "at The Castle",
         opp: ["Count Ferdinand", "Countess Adele"],
         text: "Beat the Count to become Schnaps King of the Valley. The Count plays with three special cards.",
-        ruleText: "A full match to 24 points.",
+        ruleText: "A full match to 24 points, no Chatty Beggar.",
         lose: "The Count laughs. You may try again.",
         tip: "Beggar sidesteps Count\u2019s Crest, Signet Ring and Scepter completely. In a Normal Game, bring strong loot and hold the Ace of Trumps against Count\u2019s Crest."
       },
@@ -5070,7 +5193,7 @@ body.tut-focus details.panel {
         at: "at the Opera House",
         opp: ["Tenor Amadeo", "Prima Donna Gloria"],
         text: "Backstage the Prima Donna beats almost everything in trump games for double points. Without trump and in Ten-High Slam she sings off-key.",
-        ruleText: "Ten-High Slam scores 15 here. No Beggar backstage.",
+        ruleText: "Ten-High Slam scores 15 here. No Beggar (Chatty Beggar allowed).",
         lose: "The Prima Donna tells the whole city.",
         tip: "Play Ten-High Slam (worth 15 = whole match) or No-Trump Slam: without trump, the Prima Donna is an ordinary King of Hearts. In trump games she doubles her tricks."
       },
@@ -5079,7 +5202,7 @@ body.tut-focus details.panel {
         at: "at The Residence",
         opp: ["Princess Theodora", "Counselor Pichler"],
         text: "The Princess plays with two special cards: no trump beats either of them\u2014the Crown doubles the points, the Fan takes them. You\u2019ll need strong loot of your own to break through.",
-        ruleText: "A full match to 24 points, no Beggar.",
+        ruleText: "A full match to 24 points, no Beggar (Chatty Beggar allowed).",
         lose: "The Princess smiles. You may try again.",
         tip: "Usually Normal Game with strong loot of your own: no trump beats Princess\u2019s Crown or Hand Fan; follow Leaves and Acorns high and keep points out of the Hand Fan\u2019s trick."
       },
@@ -5123,7 +5246,7 @@ body.tut-focus details.panel {
         at: "at Ort Lake Castle",
         opp: ["Archduke Salvator", "Lady-in-Waiting Josepha"],
         text: "The Archduke spends his summers at the lake castle. His two special cards only work against contracts you declare. Let him declare and defend.",
-        ruleText: "A full match to 24 points, no Beggar.",
+        ruleText: "A full match to 24 points, no Beggar (Chatty Beggar allowed).",
         lose: "The Archduke nods graciously. You may try again.",
         tip: "Let the Archduke declare and defend with Double: Double Eagle and Hunting Horn sit idle in his own contracts and only punish yours."
       },
@@ -5140,7 +5263,7 @@ body.tut-focus details.panel {
         at: "in the Krampus Cave",
         opp: ["Krampus Ruprecht", "Krampus Gangerl"],
         text: "From trick 4 the Krampuses swing the switch. Whoever has 66 points after three tricks gets away unscathed.",
-        ruleText: "No Beggar.",
+        ruleText: "No Beggar, no Chatty Beggar.",
         lose: "The Krampuses rattle their chains.",
         tip: "Call 3-Trick 66 whenever you see 66 points in the first three tricks: you escape the Krampus Switch, which only steals and doubles points from trick 4."
       },
@@ -5149,7 +5272,7 @@ body.tut-focus details.panel {
         at: "in the Perchta Parlour",
         opp: ["Ugly Percht Lenz", "Fair Perchta Hulda"],
         text: "Behind the mask the Percht takes the card points of her trick in trump games, doubled if her team wins it too. Without trump she is an ordinary Queen. In the Normal Game that means: don\u2019t smear points into her trick; if you are sure of every trick without trump, a No-Trump Slam escapes her.",
-        ruleText: "No Beggar.",
+        ruleText: "No Beggar (Chatty Beggar allowed).",
         lose: "The Perchten dance around you.",
         tip: "In a Normal Game, keep points out of the Perchta Mask\u2019s trick; if you hold every trick without trump, a No-Trump Slam escapes it."
       },
@@ -5158,7 +5281,7 @@ body.tut-focus details.panel {
         at: "at the Witch\u2019s Cottage",
         opp: ["Witch Rauhgret", "Herb Woman Walburga"],
         text: "The witches read every signal. Their broom only flies from trick 3. You win here by knocking with Ferdl, saving trumps and counting points.",
-        ruleText: "Trump games only, no Beggar.",
+        ruleText: "Trump games only.",
         lose: "The witch giggles and stirs her cauldron.",
         tip: "Normal Game with signals: draw out the Witch\u2019s Broom in the first two tricks, when it never wins. From trick 3 onward no trump beats the Ace of Acorns."
       },
@@ -5272,6 +5395,7 @@ body.tut-focus details.panel {
         title: "Big Contracts & Doubles",
         goal: "Play with all contracts, Doubles, and Redoubles.",
         intro: [
+          "<b>Chatty Beggar</b> (7 points, no trump) works like Beggar, except from trick 2 onward the two opponents look at each other\u2019s cards.",
           "In <b>No-Trump Slam</b> (9 points, no trump) and <b>Trump Slam</b> (12, with trump) you must win all five tricks. <b>Ten-High Slam</b> is like No-Trump Slam, except Ten is highest and Ace is lowest.",
           "Even higher: One-Suit Slam (all five cards of one suit), All-Trump Slam (all five trumps), and Counter contracts, which only the forehand\u2019s opponents may call.",
           "Think the declarer will fail? Call <b>Double</b> to double the stakes. The declarer\u2019s team may answer with <b>Redouble</b>.",
@@ -5450,7 +5574,8 @@ body.tut-focus details.panel {
       knock: ({ name, seat, card: card2 }) => `${subj2(name, seat, "knock", "knocks")} on ${card2}.`,
       meld: ({ name, seat, pts, suitName: suitName2 }) => `${subj2(name, seat, "meld", "melds")} ${pts} (${suitName2}).`,
       aiDumpSignal: ({ name, seat, suitName: suitName2 }) => `${subj2(name, seat, "discard", "discards")} ${suitName2} because partner is strong there.`,
-      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj2(name, seat, "read", "reads")} the knock and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`
+      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj2(name, seat, "read", "reads")} the knock and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`,
+      plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Chatty Beggar: from trick 2, you and ${mate} see each other\u2019s cards.` : "Chatty Beggar: from trick 2, the opponents see each other\u2019s cards."
     },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: card points doubled (${pts} \u2192 ${pts * 2})`,
@@ -5464,8 +5589,8 @@ body.tut-focus details.panel {
     result: {
       close: ({ team: team2, pts }) => `${teamName2(team2)} reach ${pts} card points and close`,
       lastTrick: ({ team: team2 }) => `Nobody reached 66 \u2013 last trick goes to ${teamAcc2(team2)}`,
-      bettlerLost: ({ declName, decl }) => `${subj2(declName, decl, "have", "has")} to take a trick \u2013 Beggar lost`,
-      bettlerWon: ({ declName, decl }) => `${subj2(declName, decl, "stay", "stays")} trickless \u2013 Beggar won`,
+      bettlerLost: ({ declName, decl, contract = "Beggar" }) => `${subj2(declName, decl, "have", "has")} to take a trick \u2013 ${contract} lost`,
+      bettlerWon: ({ declName, decl, contract = "Beggar" }) => `${subj2(declName, decl, "stay", "stays")} trickless \u2013 ${contract} won`,
       broken: ({ winnerName, winner, contract, declName, decl }) => `${subj2(winnerName, winner, "win", "wins")} a trick \u2013 ${contract} by ${seatDat2(declName, decl)} lost`,
       schnapserWon: ({ declName, decl, n, pts, contract }) => {
         const after2 = n === 1 ? "one trick" : n === 2 ? "two tricks" : "three tricks";
@@ -5513,8 +5638,8 @@ body.tut-focus details.panel {
     },
     coach: {
       explain: {
-        bettlerSelf: () => "You are playing Beggar: do not take a single trick. Always stay under the highest card in the trick.",
-        bettlerOther: ({ declName }) => `${declName} is playing Beggar. Your goal: force them to take a trick. Lead suits where they might hold high cards.`,
+        bettlerSelf: ({ contract = "Beggar", openDef, openNow } = {}) => `You are playing ${contract}: do not take a single trick. Always stay under the highest card in the trick.${openDef ? openNow ? " The opponents can now see each other\u2019s cards." : " From trick 2, the opponents can look at each other\u2019s cards." : ""}`,
+        bettlerOther: ({ declName, contract = "Beggar", openDef, openNow, mate = partner2 } = {}) => `${declName} is playing ${contract}. Your goal: force them to take a trick.${openDef ? openNow ? ` You can now see ${mate}\u2019s cards\u2014lead suits where one of you is void.` : ` From trick 2, you will see ${mate}\u2019s cards.` : " Lead suits where they might hold high cards."}`,
         mateDecl: ({ contract, three }) => `Your partner is playing ${contract}. You must not take a trick${three ? ", so feed them as many card points as possible" : ""}.`,
         selfSchnapser: () => "You are playing 3-Trick 66: win every trick until you reach 66 card points, within three tricks at most.",
         selfAll: ({ contract }) => `You are playing ${contract}: you must win every trick.`,
@@ -5553,6 +5678,10 @@ body.tut-focus details.panel {
         "bettler-forced": () => "Unfortunately you are forced to win this trick. At least spend the smallest card.",
         "bettler-def-lead": () => "Lead a low card. The Beggar player must beat it if they can follow suit.",
         "bettler-def-low": () => "Stay low. The smaller your cards, the likelier the Beggar is forced to take a trick.",
+        "plauder-lead": ({ suitName: suitName2 }) => `Lead low in ${suitName2}: with your partner\u2019s open cards, this suit is best at forcing the declarer to win a trick.`,
+        "plauder-discard": () => "Shed this high card so you are less likely to rescue the declarer\u2014or to create a void for your partner.",
+        "plauder-low": () => "You are forced to win: use the lowest winning card to keep the bar low or let your partner take over.",
+        "plauder-under": () => "Stay underneath the winning card while shedding your highest safe card.",
         "decl-lead-high": () => "Lead your strongest card so nobody can steal the trick.",
         "decl-lost": () => "You can\u2019t win this trick anymore. Shed your lowest card.",
         "mate-lead-low": () => "Play your lowest card so you don\u2019t accidentally take the trick from your partner.",
@@ -5628,8 +5757,8 @@ body.tut-focus details.panel {
           "<b>Trick rules:</b> Follow suit and beat the current winning card if able (even your partner); if void, you must play trump.",
           "<b>Normal Game (1\u20133):</b> The first team to reach 66 card points closes automatically. 1 game point, 2 if opponents are under 33, 3 if they took no tricks. If nobody reaches 66, the last trick wins 1 point.",
           "<b>Marriages (20/40):</b> Lead King or Queen while holding the mate (40 in trump, 20 in side suits). Allowed once your team has a trick (forehand may meld on trick 1). Melded automatically on lead.",
-          "<b>Contracts:</b> Beggar 4 (no tricks), 3-Trick 66 6 (win every trick until 66, at most 3 tricks), No-Trump Slam 9 (all 5 tricks, no trump), Ten-High Slam 10 (like No-Trump Slam, Ten highest, Ace lowest), Counter 3-Trick 66 12, Trump Slam 12 (all 5 tricks with trump), One-Suit Slam 18, Counter Trump Slam 24, All-Trump Slam 24. \u201CCounter\u201D contracts may only be called by the forehand\u2019s opponents. In Beggar the declarer\u2019s partner sits out; in Slam contracts the partner plays along but must not win a trick.",
-          "<b>Signals:</b> Talking is forbidden; partners signal indirectly. <i>Discarding:</i> Discarding a Queen or Jack of a side suit when void means \u201CI have nothing there.\u201D <i>Knocking</i> (only where house rules allow it, at most once per trick): knock on the card you play. Against <i>Beggar</i>, defenders knock to say \u201CI\u2019m void in this suit, keep leading it.\u201D In <i>all other contracts</i>, knocking means \u201CI\u2019m strong in this suit, you don\u2019t need to hold it.\u201D Everyone hears a knock.",
+          "<b>Contracts:</b> Beggar 4 (no tricks), 3-Trick 66 6 (win every trick until 66, at most 3 tricks), Chatty Beggar 7 (like Beggar, but from trick 2 the two opponents look at each other\u2019s cards), No-Trump Slam 9 (all 5 tricks, no trump), Ten-High Slam 10 (like No-Trump Slam, Ten highest, Ace lowest), Counter 3-Trick 66 12, Trump Slam 12 (all 5 tricks with trump), One-Suit Slam 18, Counter Trump Slam 24, All-Trump Slam 24. \u201CCounter\u201D contracts may only be called by the forehand\u2019s opponents. In Beggar and Chatty Beggar the declarer\u2019s partner sits out; in Slam contracts the partner plays along but must not win a trick.",
+          "<b>Signals:</b> Talking is forbidden; partners signal indirectly. <i>Discarding:</i> Discarding a Queen or Jack of a side suit when void means \u201CI have nothing there.\u201D <i>Knocking</i> (only where house rules allow it, at most once per trick): knock on the card you play. Against <i>Beggar and Chatty Beggar</i>, defenders knock to say \u201CI\u2019m void in this suit, keep leading it.\u201D In <i>all other contracts</i>, knocking means \u201CI\u2019m strong in this suit, you don\u2019t need to hold it.\u201D Everyone hears a knock.",
           "<b>Coach:</b> Toggle in the menu. Explains legal moves, shows what Ferdl would play, estimates win chances during bidding, and gives up to three review tips after each hand.",
           "<b>Ferdl:</b> Set your partner\u2019s temperament in the menu. <i>Loyal</i> knocks honestly and follows your signals. <i>Stubborn</i> never knocks and ignores signals. <i>Rascal</i> follows signals but occasionally bluffs. Noticing a signal depends on experience: tavern regulars miss many, the Count almost none. Ferdl improves with every match (50% up to 95%).",
           "<b>Early Double:</b> Against a standing Normal Game\u2014or a forehand opening straight with Beggar\u2014an opponent can call Early Double during bidding. Forehand then plays Normal Game doubled (2\u20136 points), which can no longer be overbid by Beggar (only 3-Trick 66 or higher). Forehand\u2019s team may still Redouble.",
@@ -5742,6 +5871,8 @@ body.tut-focus details.panel {
         tagDealer: "Dealer",
         tagForehand: "Forehand",
         tagTurn: "turn",
+        tagOpenHand: "cards open",
+        tagPlaudern: "open defense",
         tagKnock: (suit) => `knocks \xB7 ${suit}`,
         knockTipBlank: "Void in this suit: keep leading it",
         knockTipStrong: "Strong in this suit: partner need not hold it",
@@ -6000,6 +6131,7 @@ body.tut-focus details.panel {
         spritzer: "Trace",
         bettler: "Ghost-Run",
         schnapser: "Zero-Day",
+        plauderer: "Mesh-Ghost",
         gang: "Blind-Run",
         zehnergang: "Kernel-Flip",
         kschnapser: "Counter-Zero-Day",
@@ -6013,6 +6145,7 @@ body.tut-focus details.panel {
         spritzer: "Den Standard-Run der Gegenseite beim Bieten verdoppeln (auch gegen einen Ghost-Run der Vorhand): Ihr wettet gegen ihre 66 Daten.",
         bettler: "Allein laufen und keinen einzigen Zugriff abbekommen.",
         schnapser: "In den ersten drei Zugriffen 66 Daten holen und jeden Zugriff gewinnen. Bei 66 sofort gewonnen.",
+        plauderer: "Allein laufen und keinen Zugriff nehmen \u2013 ab Zugriff 2 teilen die J\xE4ger ihre Handkarten im Mesh.",
         gang: "Alle f\xFCnf Zugriffe holen, ohne Override.",
         zehnergang: "Alle f\xFCnf Zugriffe ohne Override, der Kernel (10) ist die st\xE4rkste Karte, Alpha die schw\xE4chste.",
         kschnapser: "Wie Zero-Day, aber vom Gegnerteam der Vorhand.",
@@ -6193,7 +6326,7 @@ body.tut-focus details.panel {
         at: "in der Miner-Farm",
         opp: ["Miner Knox", "Miner Sora"],
         text: "Die Miner lassen keinen Datenblock liegen: Ihr Daten-Siphon saugt Punkte weg. Wer alle Zugriffe holt, braucht keine Daten zu z\xE4hlen.",
-        ruleText: "Blind-Run z\xE4hlt hier 12. Ghost-Run ist in der Farm gesperrt.",
+        ruleText: "Blind-Run z\xE4hlt hier 12. Kein Ghost-Run (Mesh-Ghost erlaubt).",
         lose: "Knox grinst und l\xE4sst die L\xFCfter hochdrehen.",
         tip: "Spiel Blind-Run (z\xE4hlt 12 = ganzer Knoten): Dort z\xE4hlen nur Zugriffe, der Daten-Siphon greift ins Leere. Im Standard-Run hilft dir ein eigener Volt-Node, damit Knox ihn nicht h\xE4lt."
       },
@@ -6229,7 +6362,7 @@ body.tut-focus details.panel {
         at: "in der Konzern-Zitadelle",
         opp: ["Direktor Valerius", "Assistentin Vera"],
         text: "Wer die Zitadelle knackt, beherrscht das Subnetz. Der Direktor verteidigt sich mit drei Spezialprogrammen.",
-        ruleText: "Voller Knoten bis 24 Creds.",
+        ruleText: "Voller Knoten bis 24 Creds, kein Mesh-Ghost.",
         lose: "Der Direktor l\xE4chelt k\xFChl. Versuch es wieder.",
         tip: "Ghost-Run umgeht Konzern-Rootkit, AES-Tresor und Signal-Verst\xE4rker komplett. Im Standard-Run brauchst du eigene erbeutete Programme und das Override-Alpha gegen das Konzern-Rootkit."
       },
@@ -6264,7 +6397,7 @@ body.tut-focus details.panel {
         at: "in der Holo-Arena",
         opp: ["Star Amadeo", "Diva Nova"],
         text: "Auf der B\xFChne dominiert der Holo-Doppelg\xE4nger jeden Override-Run mit doppelten Daten. Ohne Override und im Kernel-Flip verliert er das Signal.",
-        ruleText: "Kernel-Flip z\xE4hlt hier 15. Kein Ghost-Run in der Arena.",
+        ruleText: "Kernel-Flip z\xE4hlt hier 15. Kein Ghost-Run (Mesh-Ghost erlaubt).",
         lose: "Diva Nova streamt deine Pleite stadtweit.",
         tip: "Spiel Kernel-Flip (z\xE4hlt 15 = ganzer Knoten) oder Blind-Run: Ohne Override ist der Holo-Doppelg\xE4nger nur ein gew\xF6hnlicher Puls-Host. Mit Override verdoppelt er seine Zugriffe."
       },
@@ -6273,7 +6406,7 @@ body.tut-focus details.panel {
         at: "im Vorstandsturm",
         opp: ["CEO Theodora", "Justiziar Pike"],
         text: "Die CEO f\xE4hrt zwei Top-Programme auf: \xDCber beide sticht kein Override \u2013 der Master-Key verdoppelt, die Spiegel-Firewall saugt Daten ab. Ohne eigene starke Module kommst du nicht durch.",
-        ruleText: "Voller Knoten bis 24, kein Ghost-Run.",
+        ruleText: "Voller Knoten bis 24, kein Ghost-Run (Mesh-Ghost erlaubt).",
         lose: "Die CEO nickt gelangweilt. Du darfst es wieder versuchen.",
         tip: "Meist Standard-Run mit eigenen Beuteprogrammen: Master-Key und Spiegel-Firewall sind override-sicher; bediene Code und Chrom hoch und f\xFCttere die Spiegel-Firewall nicht."
       },
@@ -6317,7 +6450,7 @@ body.tut-focus details.panel {
         at: "auf Plattform \u201EOrt-0\u201C",
         opp: ["Kommandant Salvator", "Sicherheitsrat Jo"],
         text: "Die Kommandoplattform im Datenmeer. Beide Spezialprogramme wirken nur gegen Runs, die du ansagst. Lass den Kommandanten vorlegen und kontere.",
-        ruleText: "Voller Knoten bis 24, kein Ghost-Run.",
+        ruleText: "Voller Knoten bis 24, kein Ghost-Run (Mesh-Ghost erlaubt).",
         lose: "Kommandant Salvator winkt ab. Versuch es erneut.",
         tip: "Lass den Kommandanten ansagen und kontere mit ICE: Dual-Firewall und Tracer-Drohne schlafen in seinen eigenen Runs und strafen nur deine Ansagen."
       },
@@ -6334,7 +6467,7 @@ body.tut-focus details.panel {
         at: "im Quarant\xE4ne-Sektor",
         opp: ["W\xE4chter-Bot R-01", "W\xE4chter-Bot G-02"],
         text: "Ab dem vierten Zugriff schnappt die Quarant\xE4ne-Sperre zu. Wer seine 66 Daten nach drei Zugriffen zusammenhat, rutscht durch.",
-        ruleText: "Kein Ghost-Run.",
+        ruleText: "Kein Ghost-Run, kein Mesh-Ghost.",
         lose: "Die W\xE4chter-Bots verriegeln das Tor mit einem schrillen Alarm.",
         tip: "Spiel Zero-Day, sobald du 66 Daten in den ersten drei Zugriffen siehst: So entkommst du der Quarant\xE4ne-Sperre, die erst ab Zugriff 4 doppelt absaugt."
       },
@@ -6343,7 +6476,7 @@ body.tut-focus details.panel {
         at: "im Masken-Node",
         opp: ["Mimik-KI Lenz", "T\xE4usch-KI Hulda"],
         text: "Hinter der Spoof-Maske saugt die KI bei Override jeden Zugriff leer \u2013 doppelt bei eigenem Gewinn. Ohne Override ist sie nur ein normaler Proxy. Im Standard-Run keine Daten f\xFCttern; mit sicheren Zugriffen entkommst du im Blind-Run.",
-        ruleText: "Kein Ghost-Run.",
+        ruleText: "Kein Ghost-Run (Mesh-Ghost erlaubt).",
         lose: "Die Masken-KIs flackern sp\xF6ttisch \xFCber deinen Schirm.",
         tip: "Im Standard-Run keine Daten in den Zugriff der Spoof-Maske werfen; hast du alle Zugriffe ohne Override sicher, umgehst du sie im Blind-Run."
       },
@@ -6352,7 +6485,7 @@ body.tut-focus details.panel {
         at: "im Orakel-Cluster",
         opp: ["Orakel Gret", "Kryptologin Val"],
         text: "Das Orakel liest jeden Ping. Seine Boot-Sequenz f\xE4hrt erst ab dem dritten Zugriff hoch. Hier gewinnt, wer mit Nix pingt, Overrides aufhebt und Daten mitz\xE4hlt.",
-        ruleText: "Nur Runs mit Override, kein Ghost-Run.",
+        ruleText: "Nur Runs mit Override.",
         lose: "Orakel Gret kichert durch den Sprachkanal.",
         tip: "Standard-Run mit Pings: Lock die Boot-Sequenz in Zugriff 1\u20132 heraus, dort ist sie offline. Ab Zugriff 3 durchbricht kein Override mehr das Chrom-Alpha."
       },
@@ -6466,6 +6599,7 @@ body.tut-focus details.panel {
         title: "Gro\xDFe Runs und ICE",
         goal: "Spiel mit allen Ansagen, ICE und Overclock.",
         intro: [
+          "<b>Mesh-Ghost</b> (7 Creds, ohne Override) l\xE4uft wie Ghost-Run, aber ab Zugriff 2 sehen die beiden J\xE4ger gegenseitig ihre Handkarten.",
           "Bei <b>Blind-Run</b> (9 Creds, ohne Override) und <b>Full-Breach</b> (12, mit Override) musst du alle f\xFCnf Zugriffe holen. <b>Kernel-Flip</b> ist wie Blind-Run, aber der Kernel (10) ist die h\xF6chste und Alpha die niedrigste Karte.",
           "Noch h\xF6her: Mono-Bus (alle f\xFCnf Karten eines Bus), Root-Takeover (alle f\xFCnf Overrides) und die Counter-Runs f\xFCr das Gegnerteam der Vorhand.",
           "Glaubst du, der Ansager scheitert, ruf <b>ICE</b>: Die Creds verdoppeln sich. Mit <b>Overclock</b> verdoppelt er noch einmal.",
@@ -6646,7 +6780,8 @@ body.tut-focus details.panel {
       knock: ({ name, seat, card: card2 }) => `${subj3(name, seat, "pingst", "pingt")} auf ${card2}.`,
       meld: ({ name, seat, pts, suitName: suitName2 }) => `${subj3(name, seat, "koppelst", "koppelt")} Handshake +${pts} (${suitName2}).`,
       aiDumpSignal: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "wirfst", "wirft")} ${suitName2} ab, weil der Partner dort stark ist.`,
-      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "erkennst", "erkennt")} den Ping und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`
+      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "erkennst", "erkennt")} den Ping und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`,
+      plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Mesh-Ghost: Ab Zugriff 2 synchronisieren du und ${mate} eure Handkarten.` : "Mesh-Ghost: Ab Zugriff 2 synchronisiert die Gegenseite ihre Handkarten."
     },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: Daten verdoppelt (${pts} \u2192 ${pts * 2})`,
@@ -6660,8 +6795,8 @@ body.tut-focus details.panel {
     result: {
       close: ({ team: team2, pts }) => `${teamSubj2(team2, "habt", "haben")} ${pts} Daten und ${team2 === 0 ? "schlie\xDFt" : "schlie\xDFen"} ab`,
       lastTrick: ({ team: team2 }) => `Keiner hat 66 \u2013 letzter Zugriff an ${teamAcc3(team2)}`,
-      bettlerLost: ({ declName, decl }) => `${subj3(declName, decl, "musst", "muss")} einen Zugriff nehmen \u2013 Ghost-Run verloren`,
-      bettlerWon: ({ declName, decl }) => `${subj3(declName, decl, "bleibst", "bleibt")} unentdeckt \u2013 Ghost-Run gewonnen`,
+      bettlerLost: ({ declName, decl, contract = "Ghost-Run" }) => `${subj3(declName, decl, "musst", "muss")} einen Zugriff nehmen \u2013 ${contract} verloren`,
+      bettlerWon: ({ declName, decl, contract = "Ghost-Run" }) => `${subj3(declName, decl, "bleibst", "bleibt")} unentdeckt \u2013 ${contract} gewonnen`,
       broken: ({ winnerName, winner, contract, declName, decl }) => `${subj3(winnerName, winner, "gewinnst", "gewinnt")} \u2013 ${contract} von ${seatDat3(declName, decl)} gebrochen`,
       schnapserWon: ({ declName, decl, n, pts, contract }) => {
         const nach = n === 1 ? "einem Zugriff" : n === 2 ? "zwei Zugriffen" : "drei Zugriffen";
@@ -6709,8 +6844,8 @@ body.tut-focus details.panel {
     },
     coach: {
       explain: {
-        bettlerSelf: () => "Du l\xE4ufst Ghost-Run: Du darfst keinen einzigen Zugriff nehmen. Bleib immer unter der st\xE4rksten Karte.",
-        bettlerOther: ({ declName }) => `${declName} l\xE4uft Ghost-Run. Euer Ziel: einen Zugriff erzwingen. Spielt Busse an, in denen hohe Karten sitzen k\xF6nnten.`,
+        bettlerSelf: ({ contract = "Ghost-Run", openDef, openNow } = {}) => `Du l\xE4ufst ${contract}: Du darfst keinen einzigen Zugriff nehmen. Bleib immer unter der st\xE4rksten Karte.${openDef ? openNow ? " Die J\xE4ger sehen jetzt gegenseitig ihre Handkarten." : " Ab Zugriff 2 teilen die J\xE4ger ihre Handkarten im Mesh." : ""}`,
+        bettlerOther: ({ declName, contract = "Ghost-Run", openDef, openNow, mate = partner3 } = {}) => `${declName} l\xE4uft ${contract}. Euer Ziel: einen Zugriff erzwingen.${openDef ? openNow ? ` Du siehst jetzt ${mate}\u2019 Karten \u2013 spielt Busse an, auf denen einer von euch leer ist.` : ` Ab Zugriff 2 siehst du ${mate}\u2019 Karten.` : " Spielt Busse an, in denen hohe Karten sitzen k\xF6nnten."}`,
         mateDecl: ({ contract, three }) => `Dein Partner l\xE4uft ${contract}. Du darfst keinen Zugriff nehmen${three ? ", aber liefere ihm m\xF6glichst viele Daten" : ""}.`,
         selfSchnapser: () => "Du l\xE4ufst Zero-Day: Hol jeden Zugriff, bis 66 Daten stehen, sp\xE4testens nach Zugriff 3.",
         selfAll: ({ contract }) => `Du l\xE4ufst ${contract}: Du musst jeden Zugriff holen.`,
@@ -6749,6 +6884,10 @@ body.tut-focus details.panel {
         "bettler-forced": () => "Leider musst du \xFCbernehmen. Nimm wenigstens die kleinste Karte.",
         "bettler-def-lead": () => "Spiel niedrig an. Der Ghost-Runner muss dann h\xF6her bedienen, wenn er den Bus hat.",
         "bettler-def-low": () => "Bleib tief. Je kleiner eure Karten, desto eher l\xE4uft der Ghost-Runner rein.",
+        "plauder-lead": ({ suitName: suitName2 }) => `Spiel ${suitName2} niedrig an: Mit den synchronisierten Partnerkarten f\xE4ngt dieser Bus den Runner am ehesten.`,
+        "plauder-discard": () => "Wirf diese hohe Karte ab \u2013 so entsch\xE4rfst du sie oder r\xE4umst einen Bus f\xFCr deinen Partner frei.",
+        "plauder-low": () => "Du musst \xFCbernehmen: Nimm die kleinste stechende Karte, damit die Schwelle niedrig bleibt oder dein Partner \xFCbernimmt.",
+        "plauder-under": () => "Bleib unter der F\xFChrung und entsorge dabei die h\xF6chste sichere Karte.",
         "decl-lead-high": () => "Spiel deine st\xE4rkste Karte aus, damit niemand den Zugriff abf\xE4ngt.",
         "decl-lost": () => "Den Zugriff holst du nicht mehr. Gib die kleinste Karte ab.",
         "mate-lead-low": () => "Die kleinste Karte, damit du deinem Partner nicht den Zugriff wegnimmst.",
@@ -6824,8 +6963,8 @@ body.tut-focus details.panel {
           "<b>Zugriffsregeln:</b> Bus bedienen, wenn m\xF6glich \xFCberbieten (auch den eigenen Partner), ohne passenden Bus mit Override \xFCbernehmen.",
           "<b>Standard-Run (1\u20133 Creds):</b> Das Team mit zuerst 66 Daten schlie\xDFt automatisch ab. 1 Cred, 2 wenn die Gegenseite unter 33 bleibt, 3 wenn sie keinen Zugriff holt. Erreicht niemand 66, geht 1 Cred an den letzten Zugriff.",
           "<b>Handshake (20/40):</b> Host oder Proxy ausspielen und das Gegenst\xFCck halten (Override 40). Erst nach einem eigenen Zugriff (Vorhand schon im ersten). L\xF6st beim Ausspielen automatisch aus.",
-          "<b>Ansagen:</b> Ghost-Run 4 (0 Zugriffe, Partner setzt aus), Zero-Day 6 (66 Daten in max. 3 Zugriffen, jeden gewinnen), Blind-Run 9 (alle 5 ohne Override), Kernel-Flip 10 (ohne Override, 10 > H > P > N > A), Counter-Zero-Day 12, Full-Breach 12 (alle 5 mit Override), Mono-Bus 18, Counter-Breach 24, Root-Takeover 24. Counter-Runs darf nur das Gegnerteam der Vorhand ansagen. Bei allen 5-Zugriff-Runs und Zero-Day spielt der Partner mit, darf aber keinen Zugriff nehmen.",
-          "<b>Signale:</b> Sprachfunk ist gesperrt. <i>Drop-Signal:</i> Kannst du nicht bedienen und wirfst einen Proxy oder Node ab, meldest du \u201Eauf diesem Bus leer\u201C. <i>Ping</i> (wo erlaubt, max. einmal pro Zugriff): Du pingst auf die gespielte Karte. Im <i>Ghost-Run</i> pingen die J\xE4ger untereinander: \u201EBus leer, nachspielen\u201C. In <i>allen anderen Runs</i> hei\xDFt Ping: \u201EAuf diesem Bus bin ich stark, du kannst ihn abwerfen.\u201C Alle am Knoten sehen den Ping.",
+          "<b>Ansagen:</b> Ghost-Run 4 (0 Zugriffe, Partner setzt aus), Zero-Day 6 (66 Daten in max. 3 Zugriffen, jeden gewinnen), Mesh-Ghost 7 (wie Ghost-Run, aber ab Zugriff 2 teilen die J\xE4ger ihre Handkarten im Mesh), Blind-Run 9 (alle 5 ohne Override), Kernel-Flip 10 (ohne Override, 10 > H > P > N > A), Counter-Zero-Day 12, Full-Breach 12 (alle 5 mit Override), Mono-Bus 18, Counter-Breach 24, Root-Takeover 24. Counter-Runs darf nur das Gegnerteam der Vorhand ansagen. Bei Ghost-Run und Mesh-Ghost setzt der Partner aus; bei allen 5-Zugriff-Runs und Zero-Day spielt er mit, darf aber keinen Zugriff nehmen.",
+          "<b>Signale:</b> Sprachfunk ist gesperrt. <i>Drop-Signal:</i> Kannst du nicht bedienen und wirfst einen Proxy oder Node ab, meldest du \u201Eauf diesem Bus leer\u201C. <i>Ping</i> (wo erlaubt, max. einmal pro Zugriff): Du pingst auf die gespielte Karte. Im <i>Ghost-Run und Mesh-Ghost</i> pingen die J\xE4ger untereinander: \u201EBus leer, nachspielen\u201C. In <i>allen anderen Runs</i> hei\xDFt Ping: \u201EAuf diesem Bus bin ich stark, du kannst ihn abwerfen.\u201C Alle am Knoten sehen den Ping.",
           "<b>Coach:</b> Oben im Men\xFC aktivieren. Erkl\xE4rt legale Z\xFCge, zeigt auf Wunsch Nix\u2019 Zug, sch\xE4tzt Gewinnchancen beim Bieten und gibt nach jedem Run bis zu drei Hinweise.",
           "<b>Nix:</b> Im Men\xFC w\xE4hlst du Nix\u2019 Signal-Modus: <i>synchron</i> pingt ehrlich und folgt deinen Signalen, <i>autonom</i> ignoriert Signale, <i>Spoofer</i> folgt Signalen und blufft gelegentlich. Trefferquote h\xE4ngt von der Erfahrung ab; Nix lernt mit jedem Knoten dazu (50 % bis 95 %).",
           "<b>Trace:</b> Gegen einen Standard-Run (oder Ghost-Run-Er\xF6ffnung der Vorhand) kann ein Gegner beim Bieten sofort verdoppeln (2\u20136 Creds). Ein Ghost-Run kann nicht mehr \xFCberbieten, erst Zero-Day oder h\xF6her. Das Ansager-Team darf noch Overclock rufen.",
@@ -6938,6 +7077,8 @@ body.tut-focus details.panel {
         tagDealer: "Geber",
         tagForehand: "Vorhand",
         tagTurn: "aktiv",
+        tagOpenHand: "RAM offen",
+        tagPlaudern: "Mesh-Sync",
         tagKnock: (suit) => `Ping \xB7 ${suit}`,
         knockTipBlank: "Bus leer: nachspielen",
         knockTipStrong: "Stark auf dem Bus: Partner kann abwerfen",
@@ -7161,6 +7302,7 @@ body.tut-focus details.panel {
         spritzer: "Trace",
         bettler: "Ghost Run",
         schnapser: "Zero-Day",
+        plauderer: "Mesh Ghost",
         gang: "Blind Run",
         zehnergang: "Kernel Flip",
         kschnapser: "Counter Zero-Day",
@@ -7174,6 +7316,7 @@ body.tut-focus details.panel {
         spritzer: "Double the opponents\u2019 Standard Run right during bidding (also against a forehand Ghost Run): you bet they won\u2019t hit 66.",
         bettler: "Run solo and do not take a single breach.",
         schnapser: "Reach 66 data within the first three breaches while winning every breach. Won immediately at 66.",
+        plauderer: "Run solo and take zero breaches\u2014from breach 2, the two hunters share their hands over the mesh.",
         gang: "Win all five breaches with no Override bus.",
         zehnergang: "Win all five breaches with no Override; Kernel (10) is highest and Alpha is lowest.",
         kschnapser: "Like Zero-Day, but called by the team opposing forehand.",
@@ -7354,7 +7497,7 @@ body.tut-focus details.panel {
         at: "at the Mining Rig",
         opp: ["Miner Knox", "Miner Sora"],
         text: "The miners waste no cycle: their Data Siphon drains points straight out of your breach. Sweep every breach and data stops mattering.",
-        ruleText: "Blind Run pays 12 here. No Ghost Runs on the rig.",
+        ruleText: "Blind Run pays 12 here. No Ghost Run (Mesh Ghost allowed).",
         lose: "Knox grins and cranks the cooling fans higher.",
         tip: "Call Blind Run (pays 12 = full node): only breaches count, so Data Siphon steals nothing. In Standard Run, holding a Volt Node denies it to Knox."
       },
@@ -7390,7 +7533,7 @@ body.tut-focus details.panel {
         at: "at the Corp Citadel",
         opp: ["Director Valerius", "Aide Vera"],
         text: "Crack the Citadel to own the Fringe Grid. The Director defends with three custom modules.",
-        ruleText: "Full node to 24 creds.",
+        ruleText: "Full node to 24 creds, no Mesh Ghost.",
         lose: "The Director smiles coldly. Try again.",
         tip: "Ghost Run sidesteps Corp Rootkit, Cipher Lock and Amplifier completely. In Standard Run bring looted modules and the Override Alpha against Corp Rootkit."
       },
@@ -7425,7 +7568,7 @@ body.tut-focus details.panel {
         at: "at the Holo Arena",
         opp: ["Star Amadeo", "Diva Nova"],
         text: "On stage Holo Decoy crushes Override runs for double data. Without Override or in Kernel Flip its projection glitches.",
-        ruleText: "Kernel Flip pays 15 here. No Ghost Runs in the arena.",
+        ruleText: "Kernel Flip pays 15 here. No Ghost Run (Mesh Ghost allowed).",
         lose: "Diva Nova streams your crash citywide.",
         tip: "Call Kernel Flip (pays 15 = full node) or Blind Run: without Override, Holo Decoy is just a plain Pulse Host. In Override runs it doubles its breaches."
       },
@@ -7434,7 +7577,7 @@ body.tut-focus details.panel {
         at: "at the Executive Spire",
         opp: ["CEO Theodora", "Counsel Pike"],
         text: "The CEO deploys two elite modules: both are Override-proof, Master Key doubles data and Mirror Shield siphons it. You need strong modules of your own.",
-        ruleText: "Full node to 24, no Ghost Run.",
+        ruleText: "Full node to 24, no Ghost Run (Mesh Ghost allowed).",
         lose: "The CEO nods politely. You may retry.",
         tip: "Mostly Standard Run backed by looted modules: Master Key and Mirror Shield cannot be trumped by Override; follow Code and Chrome high and never feed Mirror Shield."
       },
@@ -7478,7 +7621,7 @@ body.tut-focus details.panel {
         at: "on Rig Ort-0",
         opp: ["Commander Salvator", "Officer Jo"],
         text: "Command platform of the Subsea Ring. Both enemy modules stay dormant unless you declare. Let the Commander bid and counter.",
-        ruleText: "Full node to 24, no Ghost Run.",
+        ruleText: "Full node to 24, no Ghost Run (Mesh Ghost allowed).",
         lose: "Commander Salvator waves you off. Try again.",
         tip: "Let the Commander bid and counter with ICE: Twin Firewall and Hunter Drone stay idle in his own runs and only punish your calls."
       },
@@ -7495,7 +7638,7 @@ body.tut-focus details.panel {
         at: "in the Quarantine Vault",
         opp: ["Sentinel R-01", "Sentinel G-02"],
         text: "From breach 4 onward Lockdown Gate slams shut. Secure 66 data in three breaches and you slip past.",
-        ruleText: "No Ghost Run.",
+        ruleText: "No Ghost Run, no Mesh Ghost.",
         lose: "The sentinels slam the blast doors with a shrill alarm.",
         tip: "Call Zero-Day whenever 66 data lines up in the first three breaches: you dodge Lockdown Gate, which doubles stolen data from breach 4 onward."
       },
@@ -7504,7 +7647,7 @@ body.tut-focus details.panel {
         at: "at the Spoof Node",
         opp: ["Mimic AI Lenz", "Decoy AI Hulda"],
         text: "Behind Spoof Mask the AI siphons every Override breach\u2014doubled on a win. Without Override it is just a plain Proxy. Do not feed it in Standard Run; sweep safely with Blind Run.",
-        ruleText: "No Ghost Run.",
+        ruleText: "No Ghost Run (Mesh Ghost allowed).",
         lose: "The mimic AIs flicker mockingly across your HUD.",
         tip: "In Standard Run never feed data into Spoof Mask\u2019s breach; with five locked-in breaches without Override, bypass it with Blind Run."
       },
@@ -7513,7 +7656,7 @@ body.tut-focus details.panel {
         at: "at the Oracle Cluster",
         opp: ["Oracle Gret", "Cryptographer Val"],
         text: "The cluster decodes every ping. Cold Boot stays offline until breach 3. Win by pinging with Nix, saving Overrides and counting data.",
-        ruleText: "Override runs only, no Ghost Run.",
+        ruleText: "Override runs only.",
         lose: "Oracle Gret laughs over the open channel.",
         tip: "Standard Run with pings: flush Cold Boot in breaches 1\u20132 while it is offline. From breach 3 onward no Override beats that Chrome Alpha."
       },
@@ -7627,6 +7770,7 @@ body.tut-focus details.panel {
         title: "High Runs & ICE",
         goal: "Play with all protocols, ICE and Overclock.",
         intro: [
+          "<b>Mesh Ghost</b> (7 creds, no Override) works like Ghost Run, except from breach 2 onward the two hunters see each other\u2019s hands.",
           "<b>Blind Run</b> (9 creds, no Override) and <b>Full Breach</b> (12, with Override) require all five breaches. <b>Kernel Flip</b> is like Blind Run, but Kernel (10) is highest and Alpha is lowest.",
           "Higher still: Mono Bus (all five cards of one bus), Root Takeover (all five Overrides) and Counter runs for the team opposing forehand.",
           "Think the caller will fail? Fire <b>ICE</b> to double the creds. They can fire <b>Overclock</b> to double again.",
@@ -7807,7 +7951,8 @@ body.tut-focus details.panel {
       knock: ({ name, seat, card: card2 }) => `${subj4(name, seat, "ping", "pings")} ${card2}.`,
       meld: ({ name, seat, pts, suitName: suitName2 }) => `${subj4(name, seat, "sync", "syncs")} Handshake +${pts} (${suitName2}).`,
       aiDumpSignal: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "drop", "drops")} ${suitName2} because partner is strong there.`,
-      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "read", "reads")} the ping and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`
+      aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "read", "reads")} the ping and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`,
+      plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Mesh Ghost: from breach 2, you and ${mate} sync your hands.` : "Mesh Ghost: from breach 2, the opposition syncs its hands."
     },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: data doubled (${pts} \u2192 ${pts * 2})`,
@@ -7821,8 +7966,8 @@ body.tut-focus details.panel {
     result: {
       close: ({ team: team2, pts }) => `${teamName4(team2)} ${team2 === 0 ? "hit" : "hits"} ${pts} data and ${team2 === 0 ? "close" : "closes"} out`,
       lastTrick: ({ team: team2 }) => `Nobody hit 66 \u2013 last breach goes to ${teamAcc4(team2)}`,
-      bettlerLost: ({ declName, decl }) => `${subj4(declName, decl, "take", "takes")} a breach \u2013 Ghost Run lost`,
-      bettlerWon: ({ declName, decl }) => `${subj4(declName, decl, "stay", "stays")} undetected \u2013 Ghost Run won`,
+      bettlerLost: ({ declName, decl, contract = "Ghost Run" }) => `${subj4(declName, decl, "take", "takes")} a breach \u2013 ${contract} lost`,
+      bettlerWon: ({ declName, decl, contract = "Ghost Run" }) => `${subj4(declName, decl, "stay", "stays")} undetected \u2013 ${contract} won`,
       broken: ({ winnerName, winner, contract, declName, decl }) => `${subj4(winnerName, winner, "win", "wins")} the breach \u2013 ${seatDat4(declName, decl)}\u2019s ${contract} broken`,
       schnapserWon: ({ declName, decl, n, pts, contract }) => `${subj4(declName, decl, "hit", "hits")} ${pts} data in ${stichCount4(n)} \u2013 ${contract} won`,
       schnapserLost: ({ pts, contract }) => `Only ${pts} data after three breaches \u2013 ${contract} lost`,
@@ -7867,8 +8012,8 @@ body.tut-focus details.panel {
     },
     coach: {
       explain: {
-        bettlerSelf: () => "You are running Ghost Run: take zero breaches. Stay underneath the leading card.",
-        bettlerOther: ({ declName }) => `${declName} is running Ghost Run. Goal: force a breach. Attack buses where they may hold high cards.`,
+        bettlerSelf: ({ contract = "Ghost Run", openDef, openNow } = {}) => `You are running ${contract}: take zero breaches. Stay underneath the leading card.${openDef ? openNow ? " The hunters can now see each other\u2019s hands." : " From breach 2, the hunters share their hands over the mesh." : ""}`,
+        bettlerOther: ({ declName, contract = "Ghost Run", openDef, openNow, mate = partner4 } = {}) => `${declName} is running ${contract}. Goal: force a breach.${openDef ? openNow ? ` You can now see ${mate}\u2019s hand\u2014attack buses where one of you is empty.` : ` From breach 2, you will see ${mate}\u2019s hand.` : " Attack buses where they may hold high cards."}`,
         mateDecl: ({ contract, three }) => `Your partner is running ${contract}. Do not win any breach${three ? ", and feed them maximum data" : ""}.`,
         selfSchnapser: () => "You are running Zero-Day: win every breach until you reach 66 data, within three breaches.",
         selfAll: ({ contract }) => `You are running ${contract}: you must win every breach.`,
@@ -7907,6 +8052,10 @@ body.tut-focus details.panel {
         "bettler-forced": () => "Forced to win here. At least take it with the lowest card.",
         "bettler-def-lead": () => "Lead low so the Ghost Runner is forced over if they hold the bus.",
         "bettler-def-low": () => "Stay low. Smaller cards make it harder for the Ghost Runner to duck.",
+        "plauder-lead": ({ suitName: suitName2 }) => `Lead low on ${suitName2}: with your partner\u2019s synced hand, this bus is best at trapping the runner.`,
+        "plauder-discard": () => "Dump this high card so you cannot rescue the runner\u2014or to clear a bus for your partner.",
+        "plauder-low": () => "Forced to take it: spend the lowest winning card to keep the bar low or hand lead to your partner.",
+        "plauder-under": () => "Stay beneath the lead while shedding your highest safe card.",
         "decl-lead-high": () => "Lead your strongest card so nobody steals the breach.",
         "decl-lost": () => "Cannot win this breach. Drop your lowest card.",
         "mate-lead-low": () => "Lowest card so you do not steal the breach from your partner.",
@@ -7982,8 +8131,8 @@ body.tut-focus details.panel {
           "<b>Breach rules:</b> Follow the led bus and beat the leading card if able (even your partner); if out of that bus, play Override.",
           "<b>Standard Run (1\u20133 creds):</b> First team to 66 data closes automatically. 1 cred, 2 if opponents have under 33, 3 if they took zero breaches. If neither hits 66, last breach scores 1 cred.",
           "<b>Handshake (20/40):</b> Lead Host or Proxy while holding its match (Override 40). Requires one won breach (forehand may sync on breach 1). Triggers automatically on lead.",
-          "<b>Protocols:</b> Ghost Run 4 (0 breaches, partner offline), Zero-Day 6 (66 data in max 3 breaches, win each), Blind Run 9 (all 5, no Override), Kernel Flip 10 (no Override, 10 > H > P > N > A), Counter Zero-Day 12, Full Breach 12 (all 5 with Override), Mono Bus 18, Counter Breach 24, Root Takeover 24. Only forehand\u2019s opponents may call Counter protocols. Partner plays along in sweeps and Zero-Day but must not take a breach.",
-          "<b>Signals:</b> Voice comms are jammed. <i>Drop Signal:</i> Discarding a Proxy or Node off-bus signals \u201Cempty here\u201D. <i>Ping</i> (where allowed, max once per breach): ping the card you play. In <i>Ghost Run</i>, hunters ping \u201Cempty\u2014lead this bus\u201D. In <i>all other runs</i>, ping means \u201Cstrong on this bus\u2014safe to drop\u201D. Everyone sees it.",
+          "<b>Protocols:</b> Ghost Run 4 (0 breaches, partner offline), Zero-Day 6 (66 data in max 3 breaches, win each), Mesh Ghost 7 (like Ghost Run, but from breach 2 the two hunters share hands over the mesh), Blind Run 9 (all 5, no Override), Kernel Flip 10 (no Override, 10 > H > P > N > A), Counter Zero-Day 12, Full Breach 12 (all 5 with Override), Mono Bus 18, Counter Breach 24, Root Takeover 24. Only forehand\u2019s opponents may call Counter protocols. Partner sits out Ghost Run and Mesh Ghost; in sweeps and Zero-Day they play along but must not take a breach.",
+          "<b>Signals:</b> Voice comms are jammed. <i>Drop Signal:</i> Discarding a Proxy or Node off-bus signals \u201Cempty here\u201D. <i>Ping</i> (where allowed, max once per breach): ping the card you play. In <i>Ghost Run and Mesh Ghost</i>, hunters ping \u201Cempty\u2014lead this bus\u201D. In <i>all other runs</i>, ping means \u201Cstrong on this bus\u2014safe to drop\u201D. Everyone sees it.",
           "<b>Coach:</b> Toggle in the menu for legal-move explanations, Nix\u2019s move hint, live bid odds and post-run review.",
           "<b>Nix:</b> Set Nix\u2019s signal mode in the menu: <i>synced</i> pings honestly and follows signals, <i>rogue</i> ignores signals, <i>spoofer</i> follows signals and bluffs occasionally. Signal reading scales with experience (50% to 95%).",
           "<b>Trace:</b> Double an opponent\u2019s Standard Run (or forehand Ghost Run) during bidding (2\u20136 creds). Cannot be outbid by Ghost Run\u2014needs Zero-Day or higher. Callers may answer with Overclock.",
@@ -8096,6 +8245,8 @@ body.tut-focus details.panel {
         tagDealer: "Dealer",
         tagForehand: "Forehand",
         tagTurn: "active",
+        tagOpenHand: "RAM open",
+        tagPlaudern: "Mesh-Sync",
         tagKnock: (suit) => `Ping \xB7 ${suit}`,
         knockTipBlank: "Empty on this bus: lead it",
         knockTipStrong: "Strong on this bus: partner may drop it",
@@ -8492,7 +8643,7 @@ body.tut-focus details.panel {
       text: "Die M\xFCllersleut sind sparsam: Augen z\xE4hlen hier wenig, der M\xFChlstein mahlt sie weg. Wer alle Stiche holt, braucht keine Augen.",
       special: "muehlstein",
       rules: { target: 12, banned: ["bettler", "zehnergang", "farbengang"], values: { gang: 12 } },
-      ruleText: "Gang z\xE4hlt hier 12. Gebettelt wird beim M\xFCller nicht.",
+      ruleText: "Gang z\xE4hlt hier 12. Kein Bettler (Plauderer erlaubt).",
       lose: "Der M\xFCller lacht und mahlt weiter."
     },
     kirche: {
@@ -8506,7 +8657,7 @@ body.tut-focus details.panel {
       text: "Nach der Messe wird gekartelt, aber gesittet. Gebettelt wird drau\xDFen vor der Kirche. Der Mesner und die K\xF6chin heben sich ihre Karten f\xFCr den Schluss auf.",
       special: "weihwasser",
       extra: ["klingelbeutel"],
-      rules: { target: 15, noKontra: true, banned: ["bettler"] },
+      rules: { target: 15, noKontra: true, banned: ["bettler", "plauderer"] },
       ruleText: "Kein Kontra am Kirchtisch.",
       lose: "Der Mesner erz\xE4hlt im ganzen Tal von deiner Niederlage."
     },
@@ -8520,7 +8671,7 @@ body.tut-focus details.panel {
       exp: 0.8,
       text: "Die Viehh\xE4ndler reizen frech und lieben den Bettler. Wer selbst ansagt, dem nimmt die Kuhglocke die Augen. Wer gut dagegenh\xE4lt, verdient am Kontra.",
       special: "kuhglocke",
-      rules: { target: 15, klopfen: true, bettlerValue: 8, aggressive: true, banned: ["schnapser", "kschnapser"] },
+      rules: { target: 15, klopfen: true, bettlerValue: 8, aggressive: true, banned: ["plauderer", "schnapser", "kschnapser"] },
       ruleText: "Bettler z\xE4hlt 8. Die H\xE4ndler sagen \xF6fter an.",
       lose: "Die H\xE4ndler z\xE4hlen grinsend ihr Geld."
     },
@@ -8534,7 +8685,7 @@ body.tut-focus details.panel {
       exp: 0.7,
       text: "Oben am Berg gelten eigene Gesetze: Es wird nur mit Trumpf gespielt. Wer gleich zu Beginn alles will, verbrennt sich am Enzian.",
       special: "enzian",
-      rules: { target: 10, klopfen: true, fixedTrump: 0, banned: ["bettler", "gang", "zehnergang", "farbengang"] },
+      rules: { target: 10, klopfen: true, fixedTrump: 0, banned: ["bettler", "plauderer", "gang", "zehnergang", "farbengang"] },
       ruleText: "Herz ist immer Trumpf.",
       lose: "Die Sennerin hat Mitleid und packt dir Speck ein: deine n\xE4chste Partie beginnt mit 2 Punkten Vorsprung.",
       consolation: true
@@ -8551,8 +8702,8 @@ body.tut-focus details.panel {
       final: true,
       special: "wappen",
       extra: ["siegelring", "zepter"],
-      rules: { target: 24 },
-      ruleText: "Ein ganzes Bummerl.",
+      rules: { target: 24, banned: ["plauderer"] },
+      ruleText: "Ein ganzes Bummerl, kein Plauderer.",
       lose: "Der Graf lacht. Du darfst es wieder versuchen."
     },
     // ---------- level 2: Die Stadt ----------
@@ -8596,7 +8747,7 @@ body.tut-focus details.panel {
       exp: 0.7,
       text: "Beim Br\xE4u wird mit Trumpf gespielt und nicht gebettelt. Wer Augen z\xE4hlt, verliert sie an den Ma\xDFkrug.",
       special: "masskrug",
-      rules: { target: 15, banned: ["bettler", "gang", "zehnergang", "farbengang"] },
+      rules: { target: 15, banned: ["bettler", "plauderer", "gang", "zehnergang", "farbengang"] },
       ruleText: "Nur Spiele mit Trumpf.",
       lose: "Der Br\xE4u schenkt dir zum Trost noch eins ein."
     },
@@ -8612,7 +8763,7 @@ body.tut-focus details.panel {
       text: "In der Garderobe sticht die Primadonna in Trumpfspielen fast alles und holt doppelte Augen. Ohne Trumpf und im Zehnerloch singt sie falsch.",
       special: "primadonna",
       rules: { target: 15, klopfen: true, banned: ["bettler"], values: { zehnergang: 15 } },
-      ruleText: "Zehnerloch z\xE4hlt hier 15. Kein Bettler in der Garderobe.",
+      ruleText: "Zehnerloch z\xE4hlt hier 15. Kein Bettler (Plauderer erlaubt).",
       lose: "Die Primadonna erz\xE4hlt es der ganzen Stadt."
     },
     residenz: {
@@ -8628,7 +8779,7 @@ body.tut-focus details.panel {
       special: "krone",
       extra: ["faecher"],
       rules: { target: 24, klopfen: true, banned: ["bettler"] },
-      ruleText: "Ein ganzes Bummerl, kein Bettler.",
+      ruleText: "Ein ganzes Bummerl, kein Bettler (Plauderer erlaubt).",
       lose: "Die F\xFCrstin l\xE4chelt. Du darfst es wieder versuchen."
     },
     // ---------- level 3: Traunsee (Gegenspiel) ----------
@@ -8674,7 +8825,18 @@ body.tut-focus details.panel {
       rules: {
         target: 12,
         klopfen: true,
-        banned: ["bettler", "schnapser", "gang", "zehnergang", "kschnapser", "bauern", "farbengang", "kbauern", "herren"]
+        banned: [
+          "bettler",
+          "plauderer",
+          "schnapser",
+          "gang",
+          "zehnergang",
+          "kschnapser",
+          "bauern",
+          "farbengang",
+          "kbauern",
+          "herren"
+        ]
       },
       ruleText: "Nur Normalspiel und Spritzer.",
       lose: "Die Zahlmeisterin hat Mitleid und schenkt dir ein Kipferl: deine n\xE4chste Partie beginnt mit 2 Punkten Vorsprung.",
@@ -8709,7 +8871,7 @@ body.tut-focus details.panel {
       special: "doppeladler",
       extra: ["jagdhorn"],
       rules: { target: 24, klopfen: true, banned: ["bettler"] },
-      ruleText: "Ein ganzes Bummerl, kein Bettler.",
+      ruleText: "Ein ganzes Bummerl, kein Bettler (Plauderer erlaubt).",
       lose: "Der Erzherzog nickt huldvoll. Du darfst es wieder versuchen."
     },
     // ---------- level 4: Höllental (Meisterstück) ----------
@@ -8737,8 +8899,8 @@ body.tut-focus details.panel {
       exp: 0.8,
       text: "Die Krampusse schwingen ab dem vierten Stich die Rute. Wer seine 66 Augen schon nach drei Stichen hat, kommt ungeschoren davon.",
       special: "rute",
-      rules: { target: 15, banned: ["bettler"] },
-      ruleText: "Kein Bettler.",
+      rules: { target: 15, banned: ["bettler", "plauderer"] },
+      ruleText: "Kein Bettler, kein Plauderer.",
       lose: "Die Krampusse rasseln mit den Ketten."
     },
     perchtenstube: {
@@ -8753,7 +8915,7 @@ body.tut-focus details.panel {
       text: "Hinter der Larve holt die Percht in Spielen mit Trumpf die Augen jedes Stichs, doppelt, wenn sie ihn auch sticht. Ohne Trumpf ist sie ein gew\xF6hnlicher Ober. Im Normalspiel hei\xDFt das: keine Augen in ihren Stich schmieren; hast du alle Stiche ohne Trumpf sicher, entgehst du ihr mit einem Gang.",
       special: "larve",
       rules: { target: 12, banned: ["bettler"] },
-      ruleText: "Kein Bettler.",
+      ruleText: "Kein Bettler (Plauderer erlaubt).",
       lose: "Die Perchten tanzen um dich herum."
     },
     hexenhaus: {
@@ -8767,8 +8929,8 @@ body.tut-focus details.panel {
       exp: 0.95,
       text: "Die Hexen lesen jedes Zeichen. Ihr Besen fliegt erst ab dem dritten Stich. Hier gewinnt, wer mit Ferdl klopft, Tr\xFCmpfe aufhebt und mitz\xE4hlt.",
       special: "besen",
-      rules: { target: 10, klopfen: true, banned: ["bettler", "gang", "zehnergang", "farbengang"] },
-      ruleText: "Nur Spiele mit Trumpf, kein Bettler.",
+      rules: { target: 10, klopfen: true, banned: ["bettler", "plauderer", "gang", "zehnergang", "farbengang"] },
+      ruleText: "Nur Spiele mit Trumpf.",
       lose: "Die Hexe kichert und r\xFChrt im Kessel."
     },
     hoellentor: {
@@ -9103,10 +9265,18 @@ body.tut-focus details.panel {
         outcome = d.result.lastTrick({ team: p.team });
         break;
       case "res.bettlerLost":
-        outcome = d.result.bettlerLost({ declName: seatLabel(st, p.seat, loc, lang), decl: p.seat });
+        outcome = d.result.bettlerLost({
+          declName: seatLabel(st, p.seat, loc, lang),
+          decl: p.seat,
+          contract: contractName(p.contract || "bettler", lang)
+        });
         break;
       case "res.bettlerWon":
-        outcome = d.result.bettlerWon({ declName: seatLabel(st, p.seat, loc, lang), decl: p.seat });
+        outcome = d.result.bettlerWon({
+          declName: seatLabel(st, p.seat, loc, lang),
+          decl: p.seat,
+          contract: contractName(p.contract || "bettler", lang)
+        });
         break;
       case "res.broken":
         outcome = d.result.broken({
@@ -9188,6 +9358,8 @@ body.tut-focus details.panel {
         return d.log.aiDumpSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
       case "aiWantSignal":
         return d.log.aiWantSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+      case "plauderOpen":
+        return d.log.plauderOpen({ team: p.team, mate: partnerName(lang) });
       default:
         return String(entry.k);
     }
@@ -9267,8 +9439,18 @@ body.tut-focus details.panel {
     const ten = isTen(st);
     const sf = (c) => suitOf(c, trump);
     const out = [];
-    if (g === "none" && seat === decl) out.push(E.bettlerSelf());
-    else if (g === "none") out.push(E.bettlerOther({ declName: seatLabel(st, decl, loc) }));
+    if (g === "none" && seat === decl)
+      out.push(E.bettlerSelf({ contract: contractName(k), openDef: !!C[k].openDef, openNow: openDefense(st) }));
+    else if (g === "none")
+      out.push(
+        E.bettlerOther({
+          declName: seatLabel(st, decl, loc),
+          contract: contractName(k),
+          openDef: !!C[k].openDef,
+          openNow: openDefense(st),
+          mate: partnerName()
+        })
+      );
     else if ((g === "all" || g === "three") && seat !== decl && team(seat) === team(decl))
       out.push(E.mateDecl({ contract: contractName(k), three: g === "three" }));
     else if ((g === "all" || g === "three") && seat === decl)
@@ -9353,6 +9535,10 @@ body.tut-focus details.panel {
     "bettler-forced",
     "bettler-def-lead",
     "bettler-def-low",
+    "plauder-lead",
+    "plauder-discard",
+    "plauder-low",
+    "plauder-under",
     "decl-lead-high",
     "decl-lost",
     "mate-lead-low",
@@ -9627,6 +9813,7 @@ body.tut-focus details.panel {
       hands: 4,
       rules: {},
       intro: [
+        "Der <b>Plauderer</b> (7 Punkte, ohne Trumpf) ist wie ein Bettler, aber ab dem zweiten Stich schauen die beiden Gegner einander offen in die Karten.",
         "Bei <b>Gang</b> (9 Punkte, ohne Trumpf) und <b>Bauernschnapser</b> (12, mit Trumpf) musst du alle Stiche machen. <b>Zehnerloch</b> ist wie Gang, nur ist der Zehner die h\xF6chste und das Ass die niedrigste Karte.",
         "Noch h\xF6her: Farbengang (alle f\xFCnf Karten einer Farbe), Herrenschnapser (alle f\xFCnf Tr\xFCmpfe) und die Kontra-Spiele, die nur die Gegner der Vorhand ansagen d\xFCrfen.",
         "Glaubst du, der Ansager schafft sein Spiel nicht, sag <b>Kontra</b>: Die Punkte verdoppeln sich. Er kann mit <b>Re</b> noch einmal verdoppeln.",
@@ -11480,10 +11667,15 @@ body.tut-focus details.panel {
     const seatBox = (seat) => {
       const pos = SEATPOS[seat];
       const glow = seat === 2 && tutStep && tutStep.highlightZone === "partner" ? " tut-glow" : "";
+      const openDef = openDefense(st);
+      const partnerOpen = openDef && seat === 2 && team(decl) !== 0;
+      const oppOpen = openDef && team(seat) === 1 && team(decl) === 0;
       const tags = [];
       if (seat === st.dealer) tags.push(`<span class="tag">${T.tagDealer}</span>`);
       if (seat === st.fh) tags.push(`<span class="tag">${T.tagForehand}</span>`);
       if (a.seat === seat && st.phase !== "done") tags.push(`<span class="tag turn">${T.tagTurn}</span>`);
+      if (partnerOpen) tags.push(`<span class="tag turn">${T.tagOpenHand}</span>`);
+      else if (oppOpen) tags.push(`<span class="tag">${T.tagPlaudern}</span>`);
       const kn = (st.signals || []).filter((x) => x.seat === seat && x.kind === "klopf").pop();
       if (kn)
         tags.push(
@@ -11503,7 +11695,7 @@ body.tut-focus details.panel {
       const n = st.hands[seat].length;
       let body;
       if (st.outSeat === seat) body = `<div class="small">${T.sitsOut}</div>`;
-      else if (st.phase === "done")
+      else if (st.phase === "done" || partnerOpen)
         body = `<div class="hand">${sortHand(st.hands[seat], st.trump, st.trump ?? st.bidTrump ?? null).map((c) => cardHTML(c, { small: true }, P)).join("")}</div>`;
       else
         body = `<div class="backs">${Array.from(
@@ -11895,8 +12087,8 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "2e73599c37" : "dev";
-  var ENGINE = true ? "fadf8aea5f" : "dev";
+  var BUILD = true ? "0545047434" : "dev";
+  var ENGINE = true ? "dac088d927" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(
     migrateWorld(loadWorld() || freshWorld()),
