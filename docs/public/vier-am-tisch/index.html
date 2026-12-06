@@ -1,0 +1,1657 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <title>Vier am Tisch</title>
+    <meta name="description" content="Partyspiel für 2–4 Personen auf einem Handy." />
+    <meta name="theme-color" content="#15131c" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <style>
+/* Self-hosted Rubik fonts (SIL OFL 1.1, see fonts/OFL-Rubik.txt), latin subset from Fontsource.
+   The build copies them to dist/fonts/, so the page makes no requests to Google. */
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('fonts/rubik-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Rubik';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('fonts/rubik-latin-800-normal.woff2') format('woff2');
+}
+
+/* VOICE: lautes Partyspiel am Küchentisch, schnell, klar, kein Lesen nötig
+   IDEA: ein Spieltisch-Brett mit vier Farbfeldern, jedes zu seinem Spieler gedreht
+   PICTURE: das Brett selbst füllt den ganzen Bildschirm, Mitte ist der Würfel/Knopf
+   COLOUR and TYPE: dunkler Filz #15131c, vier Spielfarben, Rubik 800
+   LAYOUT: 2x2-Raster, obere Felder um 180° gedreht, runder Mittelknopf */
+
+:root {
+  color-scheme: dark;
+  --bg: #15131c;
+  --ink: #f6f3ee;
+  --felt: #211e2b;
+  --muted: #b5b1bd;
+  --dark-ink: #16131a;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 16px / 1.3 Rubik,
+    system-ui,
+    sans-serif;
+  font-size-adjust: from-font;
+  touch-action: none;
+}
+
+#board {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+}
+
+.zone {
+  position: relative;
+  container-type: size;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--felt);
+  border: 3px solid var(--player-color);
+  transition:
+    background 0.15s,
+    transform 0.1s,
+    opacity 0.2s;
+  touch-action: none;
+}
+
+.zone-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  text-align: center;
+}
+
+.zone.top .zone-inner {
+  transform: rotate(180deg);
+}
+
+.zone.off {
+  background: color-mix(in srgb, var(--player-color) 18%, var(--felt));
+}
+
+.zone.on {
+  background: var(--player-color);
+  color: var(--dark-ink);
+}
+
+.zone.out {
+  background: #2a2830;
+  border-color: #47444f;
+  color: #8b8794;
+}
+
+.zone.idle {
+  opacity: 0.35;
+  border-style: dashed;
+}
+
+.zone.win {
+  background: var(--player-color);
+  color: var(--dark-ink);
+  animation: pop 0.5s;
+}
+
+.zone.press {
+  transform: scale(0.97);
+}
+
+.big {
+  font-weight: 800;
+  font-size: clamp(22px, 17cqi, 72px);
+  overflow-wrap: anywhere;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.zone.intro .big {
+  font-size: clamp(20px, 15cqi, 52px);
+}
+
+.zone.dots-flash .big {
+  font-size: clamp(18px, 11cqi, 40px);
+}
+
+.sub {
+  font-size: clamp(14px, 4vw, 18px);
+  max-width: 24ch;
+  text-wrap: balance;
+  opacity: 0.92;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  opacity: 0.55;
+}
+
+.dots i.filled {
+  background: currentColor;
+  opacity: 1;
+}
+
+.tag {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+#arena-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+#center-action {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 112px;
+  height: 112px;
+  margin: -56px 0 0 -56px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--dark-ink);
+  border: 6px solid var(--bg);
+  font:
+    800 20px / 1 Rubik,
+    system-ui,
+    sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+  box-shadow: 0 8px 24px #0008;
+  padding: 0;
+}
+
+#center-action:disabled {
+  background: #3a3744;
+  color: #9b97a4;
+}
+
+#center-action.count {
+  font-size: 46px;
+}
+
+#center-action:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 3px;
+}
+
+#lobby-tools[hidden] {
+  display: none;
+}
+
+#lobby-tools {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + 68px);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+#lobby-tools button {
+  background: var(--bg);
+  border: 2px solid #47444f;
+  border-radius: 22px;
+  color: var(--ink);
+  font:
+    500 14px Rubik,
+    system-ui,
+    sans-serif;
+  padding: 0 14px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.menu-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink);
+  width: min(calc(100% - 32px), 380px);
+  max-width: none;
+  overflow: visible;
+}
+
+.menu-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.menu-dialog::backdrop {
+  background: #0009;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.menu-card {
+  background: var(--felt);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 16px 40px #000a;
+}
+
+.menu-card h1 {
+  margin: 0 0 4px;
+  font:
+    800 26px / 1.1 Rubik,
+    system-ui,
+    sans-serif;
+}
+
+.menu-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.game-option {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: #2c2836;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  color: var(--ink);
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font: inherit;
+  min-height: 56px;
+}
+
+.game-option b {
+  display: block;
+  font:
+    800 17px Rubik,
+    system-ui,
+    sans-serif;
+}
+
+.game-option .game-rule {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.game-option .check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid #6b6776;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: var(--dark-ink);
+}
+
+.game-option.selected {
+  border-color: var(--ink);
+}
+
+.game-option.selected .check {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.menu-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.menu-actions button {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 0;
+  font:
+    800 16px Rubik,
+    system-ui,
+    sans-serif;
+}
+
+#menu-all {
+  background: #3a3744;
+  color: var(--ink);
+}
+
+#menu-done {
+  background: var(--ink);
+  color: var(--dark-ink);
+}
+
+.menu-footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #332f3d;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.menu-footer a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.menu-footer a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.game-option:focus-visible,
+.menu-actions button:focus-visible,
+#lobby-tools button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zone {
+    transition: none;
+  }
+  .zone.win {
+    animation: none;
+  }
+}
+  </style>
+  </head>
+  <body>
+    <main id="board" aria-label="Spielfeld"></main>
+    <canvas id="arena-canvas" aria-hidden="true"></canvas>
+
+    <button id="center-action" type="button" disabled>Start</button>
+
+    <div id="lobby-tools">
+      <button id="select-games" type="button">Spiele</button>
+      <button id="fullscreen-btn" type="button">Vollbild</button>
+    </div>
+
+    <dialog id="game-menu" class="menu-dialog" closedby="any" aria-labelledby="menu-title">
+      <div class="menu-card">
+        <h1 id="menu-title">Spielauswahl</h1>
+        <p>Welche Spiele kommen dran? Nur eins anhaken, um nur dieses zu spielen.</p>
+        <div id="game-list"></div>
+        <div class="menu-actions">
+          <button id="menu-all" type="button">Alle</button>
+          <button id="menu-done" type="button" autofocus>Fertig</button>
+        </div>
+        <footer class="menu-footer">
+          <a href="https://hablich.dev/impressum">Impressum</a> ·
+          <a href="https://hablich.dev/datenschutz">Datenschutz</a> ·
+          <span class="build">Version 04dcbd40e0 · 06.12.2026, 17:37</span>
+        </footer>
+      </div>
+    </dialog>
+
+    <script>
+(() => {
+  // src/audio.js
+  function defaultCreateContext() {
+    const AudioCtx = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!AudioCtx) {
+      return null;
+    }
+    return new AudioCtx();
+  }
+  function createAudio({
+    createContext = defaultCreateContext,
+    schedule = (ms, fn) => setTimeout(fn, ms)
+  } = {}) {
+    let audioContext = null;
+    function ensureContext() {
+      if (!audioContext) {
+        audioContext = createContext();
+      }
+      if (audioContext && audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+      return audioContext;
+    }
+    function beep(frequency, duration = 0.12, type = "square", volume = 0.06) {
+      try {
+        const ctx = ensureContext();
+        if (!ctx) {
+          return;
+        }
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+        gain.gain.value = volume;
+        gain.gain.exponentialRampToValueAtTime(1e-4, ctx.currentTime + duration);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start();
+        oscillator.stop(ctx.currentTime + duration);
+      } catch {
+      }
+    }
+    return {
+      beep,
+      unlock() {
+        beep(1, 1e-3, "sine", 0);
+      },
+      playJoin(joined) {
+        beep(joined ? 600 : 300, 0.08, "triangle");
+      },
+      playCountdown(step) {
+        beep(step === 1 ? 660 : 440, 0.08, "triangle");
+      },
+      playWin() {
+        beep(880, 0.12, "triangle");
+        schedule(110, () => beep(1320, 0.18, "triangle"));
+      },
+      playFinale() {
+        beep(523, 0.15, "triangle");
+        schedule(150, () => beep(659, 0.15, "triangle"));
+        schedule(300, () => beep(784, 0.3, "triangle"));
+      }
+    };
+  }
+
+  // src/config.js
+  var PLAYERS = [
+    { color: "#ff5a4e", name: "Rot" },
+    { color: "#3f86ff", name: "Blau" },
+    { color: "#ffc527", name: "Gelb" },
+    { color: "#20c77f", name: "Gr\xFCn" }
+  ];
+  var WINNING_SCORE = 5;
+  var MIN_PLAYERS = 2;
+  var STORAGE_KEY = "vat-sel";
+  var TIMING = {
+    introHoldMs: 1800,
+    countdownStepMs: 900,
+    resultHoldMs: 2600
+  };
+
+  // src/random.js
+  function randomInt(max, rng = Math.random) {
+    return Math.floor(rng() * max);
+  }
+  function randomOtherIndex(excluded, count, rng = Math.random) {
+    const offset = 1 + randomInt(count - 1, rng);
+    return (excluded + offset) % count;
+  }
+  function shuffle(items, rng = Math.random) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = randomInt(i + 1, rng);
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  // src/engine.js
+  var PLAYER_INDICES = PLAYERS.map((_, index) => index);
+  function createGameEngine({
+    games,
+    enabledGameIds,
+    ui,
+    audio,
+    rng = Math.random,
+    now = () => performance.now(),
+    schedule = (ms, fn) => setTimeout(fn, ms),
+    requestFrame = (fn) => requestAnimationFrame(fn)
+  }) {
+    const joined = PLAYERS.map(() => false);
+    let scores = PLAYERS.map(() => 0);
+    let phase = "lobby";
+    let token = 0;
+    let round = 0;
+    let bag = [];
+    let currentGame = null;
+    let session = null;
+    let pool = [...enabledGameIds];
+    function activePlayers() {
+      return PLAYER_INDICES.filter((index) => joined[index]);
+    }
+    function forEachActive(fn) {
+      activePlayers().forEach(fn);
+    }
+    function later(ms, fn) {
+      const capturedToken = token;
+      schedule(ms, () => {
+        if (capturedToken === token) {
+          fn();
+        }
+      });
+    }
+    function tick(fn) {
+      const capturedToken = token;
+      const stepFrame = () => {
+        if (capturedToken === token && fn()) {
+          requestFrame(stepFrame);
+        }
+      };
+      requestFrame(stepFrame);
+    }
+    function updateDots() {
+      ui.renderDots({
+        phase,
+        joined: [...joined],
+        scores: [...scores],
+        winningScore: WINNING_SCORE
+      });
+    }
+    function createSessionContext() {
+      return {
+        players: PLAYERS,
+        activePlayers,
+        forEachActive,
+        show: (playerIndex, big, sub = "", mode = "", color = "") => {
+          ui.showZone(playerIndex, big, sub, mode, color);
+        },
+        setMidText: (text) => {
+          ui.setMidButton({ text: String(text), disabled: true, isCountdown: false });
+        },
+        beep: (...args) => audio.beep(...args),
+        later,
+        tick,
+        finish: finishRound,
+        now,
+        rng,
+        getBoardMetrics: () => ui.getBoardMetrics(),
+        getCanvasContext: () => ui.getCanvasContext(),
+        resizeCanvas: () => ui.resizeCanvas()
+      };
+    }
+    function enterLobby() {
+      token++;
+      phase = "lobby";
+      currentGame = null;
+      session = null;
+      scores = PLAYERS.map(() => 0);
+      ui.clearCanvas();
+      PLAYER_INDICES.forEach((index) => {
+        if (joined[index]) {
+          ui.showZone(index, "Dabei!", "nochmal tippen zum Aussteigen", "on", "");
+        } else {
+          ui.showZone(index, "Tippen", "zum Mitspielen", "off", "");
+        }
+      });
+      const activeCount = activePlayers().length;
+      ui.setMidButton({
+        text: activeCount < MIN_PLAYERS ? "2\u20134 Spieler" : "Start",
+        disabled: activeCount < MIN_PLAYERS,
+        isCountdown: false
+      });
+      ui.setToolsVisible(true);
+      updateDots();
+    }
+    function startRoundPlay() {
+      token++;
+      phase = "play";
+      ui.setMidButton({
+        text: `Runde ${round}`,
+        disabled: true,
+        isCountdown: false
+      });
+      session = currentGame.createSession(createSessionContext());
+      session.start();
+    }
+    function nextRound() {
+      if (bag.length === 0) {
+        bag = shuffle(pool, rng);
+      }
+      const nextGameId = bag.pop();
+      currentGame = games[nextGameId];
+      session = null;
+      round++;
+      token++;
+      phase = "intro";
+      ui.setToolsVisible(false);
+      ui.setMidButton({ text: "", disabled: true, isCountdown: true });
+      PLAYER_INDICES.forEach((index) => {
+        if (joined[index]) {
+          ui.showZone(index, currentGame.name, currentGame.rule, "off intro", "");
+        } else {
+          ui.showZone(index, "", "", "idle", "");
+        }
+      });
+      updateDots();
+      let countdown = 3;
+      const runCountdownStep = () => {
+        if (countdown === 0) {
+          startRoundPlay();
+          return;
+        }
+        ui.setMidButton({
+          text: String(countdown),
+          disabled: true,
+          isCountdown: true
+        });
+        audio.playCountdown(countdown);
+        countdown--;
+        later(TIMING.countdownStepMs, runCountdownStep);
+      };
+      later(TIMING.introHoldMs, runCountdownStep);
+    }
+    function finishRound(winners, message = null, notes = {}) {
+      token++;
+      phase = "result";
+      session = null;
+      ui.clearCanvas();
+      ui.setMidButton({ text: "", disabled: true, isCountdown: false });
+      winners.forEach((index) => {
+        scores[index]++;
+      });
+      if (winners.length > 0) {
+        audio.playWin();
+      }
+      forEachActive((index) => {
+        if (winners.includes(index)) {
+          ui.showZone(index, "+1", notes[index] || "", "win", "");
+        } else {
+          ui.showZone(index, "\u2013", notes[index] || message || "", "out", "");
+        }
+      });
+      updateDots();
+      const highestScore = Math.max(...scores);
+      later(TIMING.resultHoldMs, () => {
+        if (highestScore >= WINNING_SCORE) {
+          enterFinale();
+        } else {
+          nextRound();
+        }
+      });
+    }
+    function enterFinale() {
+      token++;
+      phase = "end";
+      session = null;
+      const highestScore = Math.max(...scores);
+      forEachActive((index) => {
+        if (scores[index] === highestScore) {
+          ui.showZone(index, "Sieg!", `${scores[index]} Punkte`, "win", "");
+        } else {
+          ui.showZone(index, `${scores[index]} Pkt.`, "knapp daneben", "out", "");
+        }
+      });
+      audio.playFinale();
+      updateDots();
+      ui.setMidButton({ text: "Nochmal", disabled: false, isCountdown: false });
+    }
+    function startMatch() {
+      if (phase !== "lobby" || activePlayers().length < MIN_PLAYERS) {
+        return;
+      }
+      scores = PLAYERS.map(() => 0);
+      round = 0;
+      bag = [];
+      nextRound();
+    }
+    function handleZonePointerDown(playerIndex, event) {
+      if (phase === "lobby") {
+        joined[playerIndex] = !joined[playerIndex];
+        audio.playJoin(joined[playerIndex]);
+        enterLobby();
+        return;
+      }
+      if (phase === "play" && joined[playerIndex] && session?.tap) {
+        session.tap(playerIndex, event);
+      }
+    }
+    function handlePointerMove(event) {
+      if (phase === "play" && session?.move) {
+        session.move(event);
+      }
+    }
+    function handlePointerUp(event) {
+      if (phase === "play" && session?.up) {
+        session.up(event);
+      }
+    }
+    function handleCenterAction() {
+      if (phase === "lobby") {
+        startMatch();
+      } else if (phase === "end") {
+        enterLobby();
+      }
+    }
+    function setEnabledGameIds(nextIds) {
+      pool = [...nextIds];
+      bag = [];
+    }
+    function getState() {
+      return {
+        phase,
+        joined: [...joined],
+        activePlayers: activePlayers(),
+        scores: [...scores],
+        round,
+        currentGameId: currentGame?.id ?? null
+      };
+    }
+    return {
+      enterLobby,
+      startMatch,
+      handleZonePointerDown,
+      handlePointerMove,
+      handlePointerUp,
+      handleCenterAction,
+      setEnabledGameIds,
+      getState
+    };
+  }
+
+  // src/games/count.js
+  var MIN_DOTS = 3;
+  var DOT_VARIANCE = 6;
+  var FLASH_DURATION_MS = 1100;
+  var ROUND_DURATION_MS = 5100;
+  var countGame = {
+    id: "count",
+    name: "Z\xE4hlblitz",
+    rule: "Punkte blitzen auf. Tippe so oft, wie es Punkte waren.",
+    createSession(ctx) {
+      const counts = [0, 0, 0, 0];
+      let targetDots = 0;
+      let isAcceptingTaps = false;
+      return {
+        start() {
+          targetDots = MIN_DOTS + randomInt(DOT_VARIANCE, ctx.rng);
+          isAcceptingTaps = false;
+          const dotsText = Array.from({ length: targetDots }, () => "\u25CF").join(" ");
+          ctx.forEachActive((playerIndex) => {
+            ctx.show(playerIndex, dotsText, "", "off dots-flash");
+          });
+          ctx.later(FLASH_DURATION_MS, () => {
+            isAcceptingTaps = true;
+            ctx.forEachActive((playerIndex) => {
+              ctx.show(playerIndex, "0", "jetzt tippen", "off");
+            });
+          });
+          ctx.later(ROUND_DURATION_MS, () => {
+            const notes = {};
+            ctx.forEachActive((playerIndex) => {
+              notes[playerIndex] = `${counts[playerIndex]} getippt`;
+            });
+            const winners = ctx.activePlayers().filter((playerIndex) => counts[playerIndex] === targetDots);
+            ctx.finish(winners, `Es waren ${targetDots}.`, notes);
+          });
+        },
+        tap(playerIndex) {
+          if (!isAcceptingTaps) {
+            return;
+          }
+          counts[playerIndex]++;
+          ctx.show(playerIndex, String(counts[playerIndex]), "jetzt tippen", "off");
+          ctx.beep(420, 0.04, "triangle", 0.03);
+        }
+      };
+    }
+  };
+
+  // src/games/react.js
+  var MIN_DELAY_MS = 1600;
+  var EXTRA_DELAY_MS = 3800;
+  var reactGame = {
+    id: "react",
+    name: "Blitz",
+    rule: "Tippe, sobald dein Feld aufleuchtet. Zu fr\xFCh hei\xDFt raus.",
+    createSession(ctx) {
+      const eliminated = /* @__PURE__ */ new Set();
+      let liveAt = 0;
+      return {
+        start() {
+          ctx.forEachActive((playerIndex) => {
+            ctx.show(playerIndex, "Warten \u2026", "nicht tippen", "off");
+          });
+          const delayMs = MIN_DELAY_MS + ctx.rng() * EXTRA_DELAY_MS;
+          ctx.later(delayMs, () => {
+            liveAt = ctx.now();
+            ctx.beep(1040, 0.15);
+            ctx.forEachActive((playerIndex) => {
+              if (!eliminated.has(playerIndex)) {
+                ctx.show(playerIndex, "JETZT!", "", "on");
+              }
+            });
+          });
+        },
+        tap(playerIndex) {
+          if (eliminated.has(playerIndex)) {
+            return;
+          }
+          if (!liveAt) {
+            eliminated.add(playerIndex);
+            ctx.beep(160, 0.25, "sawtooth");
+            ctx.show(playerIndex, "Zu fr\xFCh!", "raus", "out");
+            if (ctx.activePlayers().every((id) => eliminated.has(id))) {
+              ctx.finish([], "Alle zu fr\xFCh.");
+            }
+            return;
+          }
+          const reactionMs = Math.round(ctx.now() - liveAt);
+          ctx.finish([playerIndex], null, { [playerIndex]: `${reactionMs} ms` });
+        }
+      };
+    }
+  };
+
+  // src/games/stopp.js
+  var TARGET_SECONDS = 5;
+  var HIDE_THRESHOLD_SECONDS = 3;
+  var TIMEOUT_REMAINING_SECONDS = -3;
+  function formatDeltaNote(deltaSeconds) {
+    if (deltaSeconds == null) {
+      return "nicht getippt";
+    }
+    const sign = deltaSeconds >= 0 ? "+" : "";
+    return `${sign}${deltaSeconds.toFixed(2)} s`;
+  }
+  var stoppGame = {
+    id: "stopp",
+    name: "Blind-Stopp",
+    rule: "Die Uhr l\xE4uft von 5 runter und verschwindet. Tippe genau bei 0.",
+    createSession(ctx) {
+      const deltas = /* @__PURE__ */ new Map();
+      let startedAt = 0;
+      function finishRound() {
+        const active = ctx.activePlayers();
+        const notes = {};
+        for (const playerIndex of active) {
+          notes[playerIndex] = formatDeltaNote(deltas.get(playerIndex));
+        }
+        const participants = active.filter((playerIndex) => deltas.has(playerIndex));
+        if (participants.length === 0) {
+          ctx.finish([], "Keiner hat getippt.", notes);
+          return;
+        }
+        const bestDistance = Math.min(
+          ...participants.map((playerIndex) => Math.abs(deltas.get(playerIndex)))
+        );
+        const winners = participants.filter(
+          (playerIndex) => Math.abs(deltas.get(playerIndex)) === bestDistance
+        );
+        ctx.finish(winners, null, notes);
+      }
+      return {
+        start() {
+          startedAt = ctx.now();
+          ctx.tick(() => {
+            const remaining = TARGET_SECONDS - (ctx.now() - startedAt) / 1e3;
+            const visible = remaining > HIDE_THRESHOLD_SECONDS;
+            ctx.forEachActive((playerIndex) => {
+              if (!deltas.has(playerIndex)) {
+                ctx.show(
+                  playerIndex,
+                  visible ? remaining.toFixed(1) : "?.?",
+                  visible ? "" : "im Kopf weiterz\xE4hlen",
+                  "off"
+                );
+              }
+            });
+            const allStopped = ctx.activePlayers().every((playerIndex) => deltas.has(playerIndex));
+            if (remaining < TIMEOUT_REMAINING_SECONDS || allStopped) {
+              finishRound();
+              return false;
+            }
+            return true;
+          });
+        },
+        tap(playerIndex) {
+          if (deltas.has(playerIndex)) {
+            return;
+          }
+          const elapsedSeconds = (ctx.now() - startedAt) / 1e3;
+          deltas.set(playerIndex, elapsedSeconds - TARGET_SECONDS);
+          ctx.beep(700, 0.06, "triangle");
+          ctx.show(playerIndex, "Gestoppt", "warte auf die anderen", "out");
+        }
+      };
+    }
+  };
+
+  // src/games/tower.js
+  var MAX_HP = 3;
+  var ROUND_SECONDS = 40;
+  var MAX_DELTA_SECONDS = 0.05;
+  var MIN_DRAG_DISTANCE = 18;
+  var MAX_DRAG_DISTANCE = 150;
+  var SHOT_COOLDOWN_MS = 550;
+  var MIN_BULLET_SPEED = 260;
+  var EXTRA_BULLET_SPEED = 950;
+  var BULLET_DRAG_RATE = 1.1;
+  var BULLET_RADIUS = 8;
+  var WALL_MARGIN = 9;
+  var WALL_BOUNCE_DAMPING = 0.8;
+  var BULLET_MAX_AGE_SECONDS = 3.5;
+  var BULLET_STOP_SPEED = 45;
+  var TOWER_HIT_RADIUS = 32;
+  var BULLET_INTERCEPT_RADIUS = 18;
+  var HIT_FLASH_MS = 140;
+  var IMPACT_RING_MS = 350;
+  var FULL_CIRCLE = Math.PI * 2;
+  var RUBBLE_CIRCLES = [
+    [-14, 18, 9],
+    [6, 20, 11],
+    [16, 14, 7],
+    [-2, 10, 8]
+  ];
+  function createTowerForZone(playerIndex, rect) {
+    const isLeft = playerIndex % 2 === 0;
+    const isTop = playerIndex < 2;
+    return {
+      x: isLeft ? rect.left + rect.width * 0.32 : rect.right - rect.width * 0.32,
+      y: isTop ? rect.top + rect.height * 0.2 : rect.bottom - rect.height * 0.2,
+      hp: MAX_HP,
+      hitAt: -Infinity,
+      cooldownUntil: 0
+    };
+  }
+  function clampAndBounce(bullet, width, height) {
+    if (bullet.x < WALL_MARGIN || bullet.x > width - WALL_MARGIN) {
+      bullet.vx *= -WALL_BOUNCE_DAMPING;
+      bullet.x = Math.max(WALL_MARGIN, Math.min(width - WALL_MARGIN, bullet.x));
+    }
+    if (bullet.y < WALL_MARGIN || bullet.y > height - WALL_MARGIN) {
+      bullet.vy *= -WALL_BOUNCE_DAMPING;
+      bullet.y = Math.max(WALL_MARGIN, Math.min(height - WALL_MARGIN, bullet.y));
+    }
+  }
+  function drawTower(canvasCtx, tower, color, now) {
+    const { x, y } = tower;
+    canvasCtx.fillStyle = "#0006";
+    canvasCtx.beginPath();
+    canvasCtx.ellipse(x, y + 26, 30, 9, 0, 0, FULL_CIRCLE);
+    canvasCtx.fill();
+    if (tower.hp <= 0) {
+      canvasCtx.fillStyle = "#4a4652";
+      for (const [offsetX, offsetY, radius] of RUBBLE_CIRCLES) {
+        canvasCtx.beginPath();
+        canvasCtx.arc(x + offsetX, y + offsetY - 6, radius, 0, FULL_CIRCLE);
+        canvasCtx.fill();
+      }
+      return;
+    }
+    const isFlashing = now - tower.hitAt < HIT_FLASH_MS;
+    const height = 14 + tower.hp * 12;
+    const topY = y + 24 - height;
+    canvasCtx.fillStyle = isFlashing ? "#fff" : color;
+    canvasCtx.fillRect(x - 20, topY, 40, height);
+    for (let battlement = 0; battlement < 3; battlement++) {
+      canvasCtx.fillRect(x - 20 + battlement * 15, topY - 9, 10, 9);
+    }
+    canvasCtx.fillStyle = "#0003";
+    canvasCtx.fillRect(x + 8, topY, 12, height);
+    canvasCtx.fillStyle = "#fff5";
+    canvasCtx.fillRect(x - 20, topY, 4, height);
+    canvasCtx.fillStyle = "#16131a";
+    canvasCtx.fillRect(x - 5, y + 10, 10, 14);
+    for (let pip = 0; pip < tower.hp; pip++) {
+      canvasCtx.fillRect(x - 17 + pip * 13, topY + 5, 8, 4);
+    }
+  }
+  function drawAimGuide(canvasCtx, tower, drag, color) {
+    const dx = drag.startX - drag.x;
+    const dy = drag.startY - drag.y;
+    const distance = Math.hypot(dx, dy);
+    if (distance < 4) {
+      return;
+    }
+    const power = Math.min(distance, MAX_DRAG_DISTANCE) / MAX_DRAG_DISTANCE;
+    const dirX = dx / distance;
+    const dirY = dy / distance;
+    const pullX = tower.x - dirX * power * 40;
+    const pullY = tower.y - dirY * power * 40;
+    canvasCtx.strokeStyle = color;
+    canvasCtx.lineWidth = 3;
+    canvasCtx.setLineDash([6, 8]);
+    canvasCtx.beginPath();
+    canvasCtx.moveTo(tower.x, tower.y);
+    canvasCtx.lineTo(tower.x + dirX * (40 + power * 170), tower.y + dirY * (40 + power * 170));
+    canvasCtx.stroke();
+    canvasCtx.setLineDash([]);
+    canvasCtx.lineWidth = 2;
+    canvasCtx.beginPath();
+    canvasCtx.moveTo(tower.x - 14, tower.y);
+    canvasCtx.lineTo(pullX, pullY);
+    canvasCtx.lineTo(tower.x + 14, tower.y);
+    canvasCtx.stroke();
+    canvasCtx.fillStyle = color;
+    canvasCtx.beginPath();
+    canvasCtx.arc(pullX, pullY, BULLET_RADIUS, 0, FULL_CIRCLE);
+    canvasCtx.fill();
+  }
+  var towerGame = {
+    id: "tower",
+    name: "Turmschlacht",
+    rule: "Finger auf dein Feld, zur\xFCckziehen, loslassen. Schie\xDF die anderen T\xFCrme ab, oder schie\xDF ihre Kugeln in der Luft ab.",
+    createSession(ctx) {
+      const towers = [];
+      let bullets = [];
+      let flashes = [];
+      const drags = /* @__PURE__ */ new Map();
+      let startedAt = 0;
+      let lastStepAt = 0;
+      function buildNotes() {
+        const notes = {};
+        ctx.forEachActive((playerIndex) => {
+          notes[playerIndex] = `${towers[playerIndex].hp} von ${MAX_HP} Bl\xF6cken`;
+        });
+        return notes;
+      }
+      function drawFrame(now, width, height) {
+        const canvasCtx = ctx.getCanvasContext();
+        if (!canvasCtx) {
+          return;
+        }
+        canvasCtx.clearRect(0, 0, width, height);
+        for (const playerIndex of ctx.activePlayers()) {
+          drawTower(canvasCtx, towers[playerIndex], ctx.players[playerIndex].color, now);
+        }
+        for (const drag of drags.values()) {
+          const tower = towers[drag.playerIndex];
+          if (tower && tower.hp > 0) {
+            drawAimGuide(canvasCtx, tower, drag, ctx.players[drag.playerIndex].color);
+          }
+        }
+        for (const bullet of bullets) {
+          canvasCtx.fillStyle = ctx.players[bullet.owner].color;
+          canvasCtx.strokeStyle = "#16131a";
+          canvasCtx.lineWidth = 2;
+          canvasCtx.beginPath();
+          canvasCtx.arc(bullet.x, bullet.y, BULLET_RADIUS, 0, FULL_CIRCLE);
+          canvasCtx.fill();
+          canvasCtx.stroke();
+        }
+        flashes = flashes.filter((flash) => {
+          const progress = (now - flash.createdAt) / IMPACT_RING_MS;
+          if (progress > 1) {
+            return false;
+          }
+          canvasCtx.strokeStyle = flash.color;
+          canvasCtx.globalAlpha = 1 - progress;
+          canvasCtx.lineWidth = 4;
+          canvasCtx.beginPath();
+          canvasCtx.arc(flash.x, flash.y, BULLET_RADIUS + progress * 30, 0, FULL_CIRCLE);
+          canvasCtx.stroke();
+          canvasCtx.globalAlpha = 1;
+          return true;
+        });
+      }
+      function step() {
+        const now = ctx.now();
+        const dt = Math.min(MAX_DELTA_SECONDS, Math.max(0, (now - lastStepAt) / 1e3));
+        lastStepAt = now;
+        const { width, height } = ctx.getBoardMetrics();
+        const remainingSeconds = ROUND_SECONDS - (now - startedAt) / 1e3;
+        const active = ctx.activePlayers();
+        const dragFactor = Math.exp(-BULLET_DRAG_RATE * dt);
+        bullets = bullets.filter((bullet) => {
+          bullet.age += dt;
+          bullet.x += bullet.vx * dt;
+          bullet.y += bullet.vy * dt;
+          bullet.vx *= dragFactor;
+          bullet.vy *= dragFactor;
+          clampAndBounce(bullet, width, height);
+          for (const targetIndex of active) {
+            const tower = towers[targetIndex];
+            if (targetIndex === bullet.owner || tower.hp <= 0) {
+              continue;
+            }
+            if (Math.hypot(bullet.x - tower.x, bullet.y - tower.y) < TOWER_HIT_RADIUS) {
+              tower.hp--;
+              tower.hitAt = now;
+              flashes.push({
+                x: bullet.x,
+                y: bullet.y,
+                createdAt: now,
+                color: ctx.players[bullet.owner].color
+              });
+              if (tower.hp <= 0) {
+                ctx.beep(110, 0.45, "sawtooth", 0.08);
+                ctx.show(targetIndex, "Zerst\xF6rt", "", "out");
+              } else {
+                ctx.beep(180, 0.15, "square");
+              }
+              return false;
+            }
+          }
+          return bullet.age < BULLET_MAX_AGE_SECONDS && Math.hypot(bullet.vx, bullet.vy) > BULLET_STOP_SPEED;
+        });
+        for (let i = 0; i < bullets.length; i++) {
+          for (let j = i + 1; j < bullets.length; j++) {
+            const first = bullets[i];
+            const second = bullets[j];
+            if (!first.destroyed && !second.destroyed && first.owner !== second.owner && Math.hypot(first.x - second.x, first.y - second.y) < BULLET_INTERCEPT_RADIUS) {
+              first.destroyed = true;
+              second.destroyed = true;
+              flashes.push({
+                x: (first.x + second.x) / 2,
+                y: (first.y + second.y) / 2,
+                createdAt: now,
+                color: "#fff"
+              });
+              ctx.beep(900, 0.07, "square", 0.04);
+            }
+          }
+        }
+        bullets = bullets.filter((bullet) => !bullet.destroyed);
+        const alive = active.filter((playerIndex) => towers[playerIndex].hp > 0);
+        if (alive.length <= 1) {
+          ctx.finish(alive, null, buildNotes());
+          return false;
+        }
+        if (remainingSeconds <= 0) {
+          const bestHp = Math.max(...alive.map((playerIndex) => towers[playerIndex].hp));
+          const winners = alive.filter((playerIndex) => towers[playerIndex].hp === bestHp);
+          ctx.finish(winners, null, buildNotes());
+          return false;
+        }
+        ctx.setMidText(Math.ceil(remainingSeconds));
+        drawFrame(now, width, height);
+        return true;
+      }
+      return {
+        start() {
+          ctx.resizeCanvas();
+          const { zones } = ctx.getBoardMetrics();
+          ctx.forEachActive((playerIndex) => {
+            towers[playerIndex] = createTowerForZone(playerIndex, zones[playerIndex]);
+          });
+          startedAt = ctx.now();
+          lastStepAt = startedAt;
+          ctx.forEachActive((playerIndex) => {
+            ctx.show(playerIndex, "", "ziehen und loslassen", "off");
+          });
+          ctx.tick(step);
+        },
+        tap(playerIndex, event) {
+          const tower = towers[playerIndex];
+          if (!tower || tower.hp <= 0 || !event) {
+            return;
+          }
+          drags.set(event.pointerId, {
+            playerIndex,
+            startX: event.clientX,
+            startY: event.clientY,
+            x: event.clientX,
+            y: event.clientY
+          });
+        },
+        move(event) {
+          const drag = drags.get(event.pointerId);
+          if (drag) {
+            drag.x = event.clientX;
+            drag.y = event.clientY;
+          }
+        },
+        up(event) {
+          const drag = drags.get(event.pointerId);
+          if (!drag) {
+            return;
+          }
+          drags.delete(event.pointerId);
+          const tower = towers[drag.playerIndex];
+          if (!tower || tower.hp <= 0) {
+            return;
+          }
+          const dx = drag.startX - drag.x;
+          const dy = drag.startY - drag.y;
+          const distance = Math.hypot(dx, dy);
+          const now = ctx.now();
+          if (distance < MIN_DRAG_DISTANCE || now < tower.cooldownUntil) {
+            return;
+          }
+          tower.cooldownUntil = now + SHOT_COOLDOWN_MS;
+          const power = Math.min(distance, MAX_DRAG_DISTANCE) / MAX_DRAG_DISTANCE;
+          const speed = MIN_BULLET_SPEED + power * EXTRA_BULLET_SPEED;
+          bullets.push({
+            owner: drag.playerIndex,
+            x: tower.x,
+            y: tower.y,
+            vx: dx / distance * speed,
+            vy: dy / distance * speed,
+            age: 0,
+            destroyed: false
+          });
+          ctx.beep(260 + power * 320, 0.09, "triangle");
+        },
+        getState() {
+          return { towers, bullets, flashes };
+        }
+      };
+    }
+  };
+
+  // src/games/trap.js
+  var MAX_PROMPTS = 16;
+  var SAFE_OPENING_PROMPTS = 2;
+  var MATCH_PROBABILITY = 0.33;
+  var MATCH_HOLD_MS = 1400;
+  var MISMATCH_MIN_MS = 850;
+  var MISMATCH_EXTRA_MS = 450;
+  var trapGame = {
+    id: "trap",
+    name: "Farbfalle",
+    rule: "Tippe nur, wenn Wort und Farbe zusammenpassen. Falsch hei\xDFt raus.",
+    createSession(ctx) {
+      const eliminated = /* @__PURE__ */ new Set();
+      let promptCount = 0;
+      let isMatch = false;
+      function showNextPrompt() {
+        promptCount++;
+        if (promptCount > MAX_PROMPTS) {
+          ctx.finish([], "Keiner hat zugeschlagen.");
+          return;
+        }
+        const playerCount = ctx.players.length;
+        const wordIndex = randomInt(playerCount, ctx.rng);
+        isMatch = promptCount > SAFE_OPENING_PROMPTS && ctx.rng() < MATCH_PROBABILITY;
+        const colorIndex = isMatch ? wordIndex : randomOtherIndex(wordIndex, playerCount, ctx.rng);
+        const word = ctx.players[wordIndex].name.toUpperCase();
+        const color = ctx.players[colorIndex].color;
+        ctx.forEachActive((playerIndex) => {
+          if (!eliminated.has(playerIndex)) {
+            ctx.show(playerIndex, word, "", "", color);
+          }
+        });
+        ctx.beep(520, 0.05, "triangle");
+        const nextDelayMs = isMatch ? MATCH_HOLD_MS : MISMATCH_MIN_MS + ctx.rng() * MISMATCH_EXTRA_MS;
+        ctx.later(nextDelayMs, showNextPrompt);
+      }
+      return {
+        start() {
+          showNextPrompt();
+        },
+        tap(playerIndex) {
+          if (eliminated.has(playerIndex)) {
+            return;
+          }
+          if (isMatch) {
+            ctx.finish([playerIndex]);
+            return;
+          }
+          eliminated.add(playerIndex);
+          ctx.beep(160, 0.25, "sawtooth");
+          ctx.show(playerIndex, "Falle!", "raus", "out");
+          if (ctx.activePlayers().every((id) => eliminated.has(id))) {
+            ctx.finish([], "Alle reingefallen.");
+          }
+        }
+      };
+    }
+  };
+
+  // src/games/index.js
+  var GAME_LIST = [reactGame, trapGame, towerGame, stoppGame, countGame];
+  var GAME_IDS = GAME_LIST.map((game) => game.id);
+  var GAMES = Object.fromEntries(GAME_LIST.map((game) => [game.id, game]));
+
+  // src/selection.js
+  function selectAllGames(gameIds) {
+    return Object.fromEntries(gameIds.map((id) => [id, true]));
+  }
+  function normalizeSelection(raw, gameIds) {
+    const source = raw && typeof raw === "object" ? raw : {};
+    const selection = {};
+    for (const id of gameIds) {
+      selection[id] = typeof source[id] === "boolean" ? source[id] : true;
+    }
+    if (!Object.values(selection).some(Boolean)) {
+      return selectAllGames(gameIds);
+    }
+    return selection;
+  }
+  function getEnabledGameIds(selection, gameIds) {
+    return gameIds.filter((id) => Boolean(selection[id]));
+  }
+  function toggleGameSelection(selection, gameId, gameIds) {
+    const enabledCount = getEnabledGameIds(selection, gameIds).length;
+    if (selection[gameId] && enabledCount <= 1) {
+      return { ...selection };
+    }
+    return {
+      ...selection,
+      [gameId]: !selection[gameId]
+    };
+  }
+  function formatSelectionLabel(selection, games, gameIds) {
+    const enabledIds = getEnabledGameIds(selection, gameIds);
+    const total = gameIds.length;
+    if (enabledIds.length === total) {
+      return "Spiele: alle";
+    }
+    if (enabledIds.length === 1) {
+      return `Spiel: ${games[enabledIds[0]].name}`;
+    }
+    return `Spiele: ${enabledIds.length} von ${total}`;
+  }
+  function loadSelection(storage, gameIds, key = STORAGE_KEY) {
+    try {
+      const raw = storage?.getItem(key);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return normalizeSelection(parsed, gameIds);
+    } catch {
+      return selectAllGames(gameIds);
+    }
+  }
+  function saveSelection(storage, selection, key = STORAGE_KEY) {
+    try {
+      storage?.setItem(key, JSON.stringify(selection));
+    } catch {
+    }
+  }
+
+  // src/dom.js
+  function createZoneElement(doc, player, index) {
+    const el = doc.createElement("div");
+    el.className = index < 2 ? "zone top" : "zone";
+    el.style.setProperty("--player-color", player.color);
+    const inner = doc.createElement("div");
+    inner.className = "zone-inner";
+    const tag = doc.createElement("div");
+    tag.className = "tag";
+    const big = doc.createElement("div");
+    big.className = "big";
+    const sub = doc.createElement("div");
+    sub.className = "sub";
+    const dots = doc.createElement("div");
+    dots.className = "dots";
+    inner.append(tag, big, sub, dots);
+    el.append(inner);
+    return { el, tag, big, sub, dots };
+  }
+  function isOutsideDialog(event, dialog) {
+    const rect = dialog.getBoundingClientRect();
+    return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  }
+  function attachClosedByFallback(dialog, win) {
+    const hasNativeClosedBy = typeof win.HTMLDialogElement !== "undefined" && "closedBy" in win.HTMLDialogElement.prototype;
+    if (hasNativeClosedBy) {
+      return;
+    }
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (event) => {
+      pressedOutside = isOutsideDialog(event, dialog);
+    });
+    dialog.addEventListener("pointerup", (event) => {
+      if (pressedOutside && isOutsideDialog(event, dialog)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    });
+  }
+  function createApp(doc = document, win = window) {
+    const board = doc.getElementById("board");
+    const canvas = doc.getElementById("arena-canvas");
+    const canvasCtx = canvas.getContext("2d");
+    const midButton = doc.getElementById("center-action");
+    const lobbyTools = doc.getElementById("lobby-tools");
+    const selectButton = doc.getElementById("select-games");
+    const fullscreenButton = doc.getElementById("fullscreen-btn");
+    const menuDialog = doc.getElementById("game-menu");
+    const gameList = doc.getElementById("game-list");
+    const selectAllButton = doc.getElementById("menu-all");
+    const doneButton = doc.getElementById("menu-done");
+    board.replaceChildren();
+    const zones = PLAYERS.map((player, index) => {
+      const zone = createZoneElement(doc, player, index);
+      board.append(zone.el);
+      return zone;
+    });
+    function resizeCanvas() {
+      const dpr = win.devicePixelRatio || 1;
+      canvas.width = win.innerWidth * dpr;
+      canvas.height = win.innerHeight * dpr;
+      canvasCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function clearCanvas() {
+      canvasCtx?.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    const audio = createAudio({
+      createContext: () => {
+        const AudioCtx = win.AudioContext || win.webkitAudioContext;
+        return AudioCtx ? new AudioCtx() : null;
+      },
+      schedule: (ms, fn) => win.setTimeout(fn, ms)
+    });
+    const ui = {
+      showZone(index, bigText, subText, mode, color) {
+        const zone = zones[index];
+        zone.big.textContent = bigText;
+        zone.sub.textContent = subText || "";
+        zone.big.style.color = color || "";
+        zone.el.className = (index < 2 ? "zone top" : "zone") + (mode ? ` ${mode}` : "");
+      },
+      renderDots({ phase, joined, scores, winningScore }) {
+        zones.forEach((zone, index) => {
+          zone.dots.replaceChildren();
+          if (phase !== "lobby" && joined[index]) {
+            for (let point = 0; point < winningScore; point++) {
+              const dot = doc.createElement("i");
+              if (point < scores[index]) {
+                dot.className = "filled";
+              }
+              zone.dots.append(dot);
+            }
+          }
+          zone.tag.textContent = joined[index] || phase === "lobby" ? PLAYERS[index].name : "";
+        });
+      },
+      setMidButton({ text, disabled, isCountdown }) {
+        midButton.textContent = text;
+        midButton.disabled = disabled;
+        midButton.className = isCountdown ? "count" : "";
+      },
+      setToolsVisible(visible) {
+        lobbyTools.hidden = !visible;
+      },
+      clearCanvas,
+      resizeCanvas,
+      getBoardMetrics() {
+        return {
+          width: win.innerWidth,
+          height: win.innerHeight,
+          zones: zones.map((zone) => zone.el.getBoundingClientRect())
+        };
+      },
+      getCanvasContext() {
+        return canvasCtx;
+      }
+    };
+    let selection = loadSelection(win.localStorage, GAME_IDS);
+    const engine = createGameEngine({
+      games: GAMES,
+      enabledGameIds: getEnabledGameIds(selection, GAME_IDS),
+      ui,
+      audio,
+      now: () => win.performance.now(),
+      schedule: (ms, fn) => win.setTimeout(fn, ms),
+      requestFrame: (fn) => win.requestAnimationFrame(fn)
+    });
+    function updateSelectionButton() {
+      selectButton.textContent = formatSelectionLabel(selection, GAMES, GAME_IDS);
+    }
+    const gameOptions = /* @__PURE__ */ new Map();
+    gameList.replaceChildren();
+    for (const id of GAME_IDS) {
+      const game = GAMES[id];
+      const button = doc.createElement("button");
+      button.type = "button";
+      button.dataset.gameId = id;
+      const check = doc.createElement("span");
+      check.className = "check";
+      const details = doc.createElement("span");
+      const title = doc.createElement("b");
+      title.textContent = game.name;
+      const rule = doc.createElement("span");
+      rule.className = "game-rule";
+      rule.textContent = game.rule;
+      details.append(title, rule);
+      button.append(check, details);
+      gameList.append(button);
+      gameOptions.set(id, { button, check });
+    }
+    function renderGameMenu() {
+      for (const id of GAME_IDS) {
+        const enabled = Boolean(selection[id]);
+        const { button, check } = gameOptions.get(id);
+        button.className = enabled ? "game-option selected" : "game-option";
+        button.setAttribute("aria-pressed", String(enabled));
+        check.textContent = enabled ? "\u2713" : "";
+      }
+    }
+    function persistSelection(nextSelection) {
+      selection = nextSelection;
+      saveSelection(win.localStorage, selection);
+      engine.setEnabledGameIds(getEnabledGameIds(selection, GAME_IDS));
+      updateSelectionButton();
+    }
+    zones.forEach((zone, index) => {
+      zone.el.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        audio.unlock();
+        zone.el.classList.add("press");
+        win.setTimeout(() => zone.el.classList.remove("press"), 90);
+        engine.handleZonePointerDown(index, event);
+      });
+    });
+    win.addEventListener("pointermove", (event) => engine.handlePointerMove(event));
+    win.addEventListener("pointerup", (event) => engine.handlePointerUp(event));
+    win.addEventListener("pointercancel", (event) => engine.handlePointerUp(event));
+    win.addEventListener("resize", resizeCanvas);
+    midButton.addEventListener("click", () => engine.handleCenterAction());
+    fullscreenButton.addEventListener("click", () => {
+      try {
+        const root = doc.documentElement;
+        const request = root.requestFullscreen || root.webkitRequestFullscreen;
+        request?.call(root)?.catch?.(() => {
+        });
+      } catch {
+      }
+    });
+    gameList.addEventListener("click", (event) => {
+      const option = event.target.closest(".game-option");
+      if (!option) {
+        return;
+      }
+      const gameId = option.dataset.gameId;
+      persistSelection(toggleGameSelection(selection, gameId, GAME_IDS));
+      renderGameMenu();
+    });
+    selectButton.addEventListener("click", () => {
+      renderGameMenu();
+      menuDialog.showModal();
+    });
+    selectAllButton.addEventListener("click", () => {
+      persistSelection(selectAllGames(GAME_IDS));
+      renderGameMenu();
+    });
+    doneButton.addEventListener("click", () => {
+      menuDialog.close();
+    });
+    attachClosedByFallback(menuDialog, win);
+    doc.addEventListener("contextmenu", (event) => event.preventDefault());
+    if (win.navigator?.serviceWorker && /^https?:$/.test(win.location?.protocol || "")) {
+      win.navigator.serviceWorker.register("sw.js").then((reg) => {
+        doc.addEventListener("visibilitychange", () => {
+          if (doc.visibilityState === "visible") {
+            reg.update().catch(() => {
+            });
+          }
+        });
+      }).catch(() => {
+      });
+    }
+    updateSelectionButton();
+    engine.enterLobby();
+    return { engine, resizeCanvas };
+  }
+
+  // src/main.js
+  createApp(document, window);
+})();
+  </script>
+  </body>
+</html>
