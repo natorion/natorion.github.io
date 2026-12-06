@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-udCDe9naj8eB6AZ33EiDWFMwxlsFIywbV3P30CUNV3I='; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schnapsertal</title>
 <meta name="description" id="meta-desc" content="Bauernschnapsen mit Landkarte">
@@ -2460,7 +2461,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 5a59c3a628 · 06.12.2026, 08:38</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 5d3b0719b7 · 06.12.2026, 17:49</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -8655,7 +8656,7 @@ body.tut-focus details.panel {
   var curSkin = DEFAULT_SKIN;
   var getSkin = () => curSkin;
   function setSkin(id) {
-    if (THEMES[id]) curSkin = id;
+    if (Object.hasOwn(THEMES, id)) curSkin = id;
     return curSkin;
   }
   function detectSkin({ search = "", storage = null } = {}) {
@@ -8663,18 +8664,18 @@ body.tut-focus details.panel {
       const q = new URLSearchParams(search).get("skin");
       if (q) {
         const norm = q.trim().toLowerCase();
-        if (THEMES[norm]) return norm;
+        if (Object.hasOwn(THEMES, norm)) return norm;
       }
     } catch {
     }
     try {
       const saved = storage && storage.getItem(SKIN_KEY);
-      if (saved && THEMES[saved]) return saved;
+      if (saved && Object.hasOwn(THEMES, saved)) return saved;
     } catch {
     }
     return DEFAULT_SKIN;
   }
-  var theme = (id = curSkin) => THEMES[id] || THEMES[DEFAULT_SKIN];
+  var theme = (id = curSkin) => Object.hasOwn(THEMES, id) ? THEMES[id] : THEMES[DEFAULT_SKIN];
   var suitSvg = (s, id = curSkin) => theme(id).suits[s] || "";
   var terrainSvg = (kind, id = curSkin) => {
     const t2 = theme(id).terrain;
@@ -9280,7 +9281,7 @@ body.tut-focus details.panel {
   var curLang = "de";
   var getLang = () => curLang;
   function setLang(lang) {
-    if (theme().dicts[lang]) curLang = lang;
+    if (Object.hasOwn(theme().dicts, lang)) curLang = lang;
     return curLang;
   }
   function detectLang({ search = "", storage = null, languages = null, language = "" } = {}) {
@@ -9289,13 +9290,13 @@ body.tut-focus details.panel {
       const q = new URLSearchParams(search).get("lang");
       if (q) {
         const norm = q.toLowerCase().slice(0, 2);
-        if (dicts[norm]) return norm;
+        if (Object.hasOwn(dicts, norm)) return norm;
       }
     } catch {
     }
     try {
       const saved = storage && storage.getItem(LANG_KEY);
-      if (saved && dicts[saved]) return saved;
+      if (saved && Object.hasOwn(dicts, saved)) return saved;
     } catch {
     }
     const list = Array.isArray(languages) && languages.length ? languages : language ? [language] : [];
@@ -9304,7 +9305,7 @@ body.tut-focus details.panel {
   }
   var dict = (lang = curLang, skin = getSkin()) => {
     const dicts = theme(skin).dicts;
-    return dicts[lang] || dicts.de;
+    return Object.hasOwn(dicts, lang) ? dicts[lang] : dicts.de;
   };
   var t = (lang = curLang, skin = getSkin()) => dict(lang, skin);
   var appTitle = (lang, skin) => dict(lang, skin).meta.title;
@@ -10856,7 +10857,7 @@ body.tut-focus details.panel {
       if (!ok) break;
       writeQueue(
         storage,
-        readQueue(storage).map((x) => x.id === r.id ? Object.assign({}, x, { sent: true }) : x)
+        readQueue(storage).map((x) => x.id === r.id ? { id: x.id, sent: true } : x)
       );
       sent++;
     }
@@ -10958,6 +10959,8 @@ body.tut-focus details.panel {
 
   // src/ui/dom.js
   var $ = (id) => document.getElementById(id);
+  var HTML_ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  var escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => HTML_ESC[c]);
   var SEATPOS = ["s", "w", "n", "e"];
   var SUITSVG = theme("schnapsertal").suits;
   var SUIT_CSS_VAR = ["var(--herz)", "var(--schellen)", "var(--eichel)", "var(--laub)"];
@@ -11016,8 +11019,8 @@ body.tut-focus details.panel {
     const lbl = cardName(c), idle = c.spIdle && P && idleNote(P, c.spIdle), dormantSuffix = opts.dormant ? ` (${t().ui.table.spDormantNote})` : "", baseTip = spInfo ? `${lbl}: ${spInfo.text}${dormantSuffix}` : idle ? `${spIdleInfo.name}: ${idle.tip}` : lbl, tip2 = opts.why ? `${opts.why} (${baseTip})` : baseTip;
     const rk = rankShort(c.r);
     const suitStyle = art ? ` style="--bus:${SUIT_CSS_VAR[c.s]}"` : "";
-    const body = art ? `<img class="art" src="${art.src}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
-    return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${opts.why ? ` data-why="${opts.why}"` : ""}${idle ? ` data-idle="${idle.stamp}"` : ""} aria-label="${tip2}" title="${tip2}">
+    const body = art ? `<img class="art" src="${escHtml(art.src)}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
+    return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${opts.why ? ` data-why="${escHtml(opts.why)}"` : ""}${idle ? ` data-idle="${escHtml(idle.stamp)}"` : ""} aria-label="${escHtml(tip2)}" title="${escHtml(tip2)}">
     ${body}${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.ptsBadge ? `<span class="pts" aria-hidden="true">${ptsOf(c)}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
   }
   function specHTML(key, ownerLabel, small, P = null) {
@@ -11621,7 +11624,7 @@ body.tut-focus details.panel {
       ${W.speck ? `<div class="small">${M.backpack(speckName(W))}</div>` : ""}
       <div class="small muted">${M.passageHint(W.level)}</div>
       <h2 style="font-size:1.05rem">${M.diaryHeading}</h2>
-      <div class="hist">${W.hist.map((h) => `<div class="${h.c}">${formatHist(h)}</div>`).join("")}</div>
+      <div class="hist">${W.hist.map((h) => `<div class="${h.c === "good" || h.c === "bad" ? h.c : ""}">${escHtml(formatHist(h))}</div>`).join("")}</div>
     </div></div>`;
     document.querySelectorAll(".loc").forEach((g) => {
       const pick2 = () => {
@@ -11697,8 +11700,8 @@ body.tut-focus details.panel {
   function trickRow(P, d, big) {
     const T = t().ui.table;
     const st = P.hand;
-    const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => formatFx(x, st, P.loc)).join(" \xB7 ")}</div>` : "";
-    return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${d.cards.map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${who(st, d.winner, P.loc)}<br><b>${d.pts}</b> ${T.trickPts}</span>${fx}</div>`;
+    const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => escHtml(formatFx(x, st, P.loc))).join(" \xB7 ")}</div>` : "";
+    return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${d.cards.map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${escHtml(who(st, d.winner, P.loc))}<br><b>${d.pts}</b> ${T.trickPts}</span>${fx}</div>`;
   }
   function trickListHTML(P, side) {
     const T = t().ui.table;
@@ -11837,7 +11840,7 @@ body.tut-focus details.panel {
           said === "pass" ? `<span class="call pass">${T.callPass}</span>` : `<span class="call">${contractName(said)}</span>`
         );
       if (st.kontraSaid && st.kontraSaid[seat]) calls.push(`<span class="call kontra">${kontraLabel(st.kontraSaid[seat])}!</span>`);
-      const name = `<div class="seatname"><b>${seatLabel(st, seat, P.loc)}</b>${tags.join("")}${bubbleHTML(seat)}</div>${calls.length ? `<div class="calls">${calls.join("")}</div>` : ""}`;
+      const name = `<div class="seatname"><b>${escHtml(seatLabel(st, seat, P.loc))}</b>${tags.join("")}${bubbleHTML(seat)}</div>${calls.length ? `<div class="calls">${calls.join("")}</div>` : ""}`;
       if (seat === 0)
         return `<div class="seat s">${st.done.length ? `<div class="srow">${pilesHTML(st, "us")}<div>${name}</div>${pilesHTML(st, "them")}</div>` : name}<div class="hand" id="myhand"></div><div class="dimwhy small" id="dimwhy" role="status" aria-live="polite"></div></div>`;
       const n = st.hands[seat].length;
@@ -11864,9 +11867,9 @@ body.tut-focus details.panel {
     const meld = st.marriages.find((m) => m.t === trickIdx);
     const shownTrick = activeShow || (trick === lastDone ? lastDone : null);
     const liveSp = !shownTrick && st.trick.filter((tr) => tr.card.sp);
-    const fxText = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => formatFx(x, st, P.loc)).join(" \xB7 ") : liveSp && liveSp.length ? liveSp.map((tr) => {
+    const fxText = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => escHtml(formatFx(x, st, P.loc))).join(" \xB7 ") : liveSp && liveSp.length ? liveSp.map((tr) => {
       const sp = specialText(tr.card.sp.key);
-      return T.liveSpBanner(sp.name, tr.seat, who(st, tr.seat, P.loc), sp.short);
+      return escHtml(T.liveSpBanner(sp.name, tr.seat, who(st, tr.seat, P.loc), sp.short));
     }).join(" \xB7 ") : "";
     const fxBanner = fxText && !meld ? `<div class="fxbanner">${fxText}</div>` : "";
     const meldBanner = meld ? `<div class="meldbanner"><b>${T.meldBanner(meld.seat, who(st, meld.seat, P.loc), meld.pts)}</b><span>${T.meldShows}</span>${cardHTML({ s: meld.suit, r: meld.led === 2 ? 3 : 2 }, { small: true })}</div>` : "";
@@ -11918,7 +11921,7 @@ body.tut-focus details.panel {
     ${P.rules.klopfen ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(partieFerdlExp(W, P)), pct100(l.exp))}</div>` : ""}
     ${sigHTML(st, P.loc)}
     ${tricksHTML(P)}
-    <div class="log" id="log">${st.log.map((x) => `<div>${formatLog(x, st, P.loc)}</div>`).join("")}</div>
+    <div class="log" id="log">${st.log.map((x) => `<div>${escHtml(formatLog(x, st, P.loc))}</div>`).join("")}</div>
   </div>`;
     const hr = [];
     if (!l.home) {
@@ -11995,7 +11998,7 @@ body.tut-focus details.panel {
     if (st.phase === "done") {
       const r = st.result, ours = r.winTeam === 0;
       const over = partieResult(P) !== null;
-      el.innerHTML = `<div class="msg">${formatResult(st, P.loc)}</div>
+      el.innerHTML = `<div class="msg">${escHtml(formatResult(st, P.loc))}</div>
       <div class="msg"><b>${A.pointsAwarded(ours, r.points)}</b></div>
       <div><button class="link" id="fb-hand" type="button">${A.fbHand}</button></div>
       ${coach && P.notes && P.notes.length ? (() => {
@@ -12127,8 +12130,12 @@ body.tut-focus details.panel {
 
   // src/ui/feedback-ui.js
   var recentErrors = [];
-  addEventListener("error", (e) => recentErrors.push(`${e.message} @ ${e.filename}:${e.lineno}`.slice(0, 300)));
-  addEventListener("unhandledrejection", (e) => recentErrors.push(String(e.reason).slice(0, 300)));
+  var recordError = (msg) => {
+    recentErrors.push(String(msg).slice(0, 300));
+    if (recentErrors.length > 20) recentErrors.shift();
+  };
+  addEventListener("error", (e) => recordError(`${e.message} @ ${e.filename}:${e.lineno}`));
+  addEventListener("unhandledrejection", (e) => recordError(e.reason));
   function fbWhere(W, P) {
     const F = t().feedback.where;
     if (!P) return F.map(locText(W.loc).name);
@@ -12235,7 +12242,7 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "5a59c3a628" : "dev";
+  var BUILD = true ? "5d3b0719b7" : "dev";
   var ENGINE = true ? "61d738ff62" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(
