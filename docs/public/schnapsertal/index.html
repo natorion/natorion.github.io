@@ -2460,7 +2460,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 7e7e260881 · 02.12.2026, 13:42</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version ea0c6d283e · 05.12.2026, 08:54</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -2630,13 +2630,13 @@ body.tut-focus details.panel {
     },
     enzian: {
       key: "enzian",
-      short: "Stich 1\u20133: schl\xE4gt fast alles",
+      short: "mit Trumpf, Stich 1\u20133: schl\xE4gt fast alles",
       name: "Enzian",
       s: 2,
       r: 4,
       wild: true,
       when: [{ to: 3, top: true }],
-      text: "Eichel-Unter, gilt als Trumpf. In den ersten drei Stichen schl\xE4gt er jede Karte au\xDFer dem Trumpf-Ass, danach ist er der niedrigste Trumpf. Wer schnell alle Stiche will, scheitert an ihm."
+      text: "Eichel-Unter. Gilt in Trumpfspielen als Trumpf: In den ersten drei Stichen schl\xE4gt er jede Karte au\xDFer dem Trumpf-Ass, danach ist er der niedrigste Trumpf. Ohne Trumpf ein gew\xF6hnlicher Unter."
     },
     siegelring: {
       key: "siegelring",
@@ -3490,6 +3490,18 @@ body.tut-focus details.panel {
       }
       return R(low(arr), "discard-low");
     };
+    const isSuitMaster = (c) => {
+      if (on(c, "nil")) return false;
+      if (on(c, "max")) return true;
+      if (on(c, "top") && trump != null) return !isUnseen(trump * 5);
+      const cs = suitOf(c, trump);
+      const cStr = S(c);
+      for (let r = 0; r < 5; r++) {
+        const cid = cs * 5 + r;
+        if (isUnseen(cid) && str({ s: cs, r, id: cid }, ten, trump, n) > cStr) return false;
+      }
+      return true;
+    };
     if (g === "none") {
       if (seat === decl) {
         if (!st.trick.length) return R(low(L), "bettler-lead-low");
@@ -3521,18 +3533,6 @@ body.tut-focus details.panel {
             if (tA) return R(tA, "decl-lead-high");
             return R(ms[0], "meld");
           }
-          const isSuitMaster = (c) => {
-            if (on(c, "nil")) return false;
-            if (on(c, "max")) return true;
-            if (on(c, "top") && trump != null) return !isUnseen(trump * 5);
-            const cs = suitOf(c, trump);
-            const cStr = S(c);
-            for (let r = 0; r < 5; r++) {
-              const cid = cs * 5 + r;
-              if (isUnseen(cid) && str({ s: cs, r, id: cid }, ten, trump, n) > cStr) return false;
-            }
-            return true;
-          };
           const upBeaten = (c) => !!(st.upcard && seat !== st.fh && !isGone(st, st.upcard.id) && suitOf(st.upcard, trump) === suitOf(c, trump) && beats(st.upcard, c, trump, ten, n));
           const rankLead = (c) => {
             if (on(c, "nil") || upBeaten(c)) return 0;
@@ -3554,11 +3554,20 @@ body.tut-focus details.panel {
         const w = trickWinner(st.trick, trump, ten, st.done.length);
         const safe = L.filter((c) => !beats(c, w.card, trump, ten, st.done.length));
         if (!safe.length) return R(lowest, "mate-forced");
-        if (w.seat === decl || g === "three") return R(safe.slice().sort((a, b) => P(b) - P(a) || S(a) - S(b))[0], "mate-feed");
-        return R(safe.slice().sort((a, b) => S(a) - S(b))[0], "mate-under");
+        if (g === "three") return R(safe.slice().sort((a, b) => P(b) - P(a) || isTr(b) - isTr(a) || S(b) - S(a))[0], "mate-feed");
+        const suitCount = (c) => hand.filter((x) => suitOf(x, trump) === suitOf(c, trump)).length;
+        return R(safe.slice().sort((a, b) => isTr(b) - isTr(a) || S(b) - S(a) || suitCount(a) - suitCount(b))[0], "mate-under");
       }
       const W2 = winners();
-      if (!st.trick.length) return R(high(L), "def-lead-high");
+      if (!st.trick.length) {
+        if (trump == null) return R(high(L), "def-lead-high");
+        const sure = L.filter((c) => (isTr(c) || on(c, "top") || on(c, "max")) && isSuitMaster(c));
+        if (sure.length) return R(high(sure), "def-lead-high");
+        const side = L.filter((c) => !isTr(c));
+        const sideMaster = side.filter(isSuitMaster);
+        if (sideMaster.length) return R(high(sideMaster), "def-lead-high");
+        return R(low(side.length ? side : L), "lead-low");
+      }
       if (W2.length) return R(W2[W2.length - 1], "def-break");
       if (g === "three") {
         const wt2 = trickWinner(st.trick, trump, ten, n);
@@ -3600,8 +3609,9 @@ body.tut-focus details.panel {
     }
     const wt = trickWinner(st.trick, trump, ten, st.done.length);
     const partnerWins = team(wt.seat) === team(seat);
-    const lockedCard = ["top", "blessed", "max"].some((f) => on(wt.card, f)) || isTr(wt.card) && wt.card.r === 0;
-    const strongCard = lockedCard || (isTr(wt.card) ? wt.card.r <= 1 : wt.card.r === 0);
+    const trumpsOut = trump != null && [0, 1, 2, 3, 4].some((r) => isUnseen(trump * 5 + r));
+    const lockedCard = ["top", "blessed", "max"].some((f) => on(wt.card, f)) || isSuitMaster(wt.card) && (isTr(wt.card) || !trumpsOut);
+    const strongCard = lockedCard || (isTr(wt.card) ? wt.card.r <= 1 : isSuitMaster(wt.card));
     const trickPts = st.trick.reduce((a, t2) => a + P(t2.card), 0);
     const own = (f) => L.find((c) => on(c, f));
     const W = winners();
@@ -3877,8 +3887,8 @@ body.tut-focus details.panel {
       },
       enzian: {
         name: "Enzian",
-        short: "Stich 1\u20133: schl\xE4gt fast alles",
-        text: "Eichel-Unter, gilt als Trumpf. In den ersten drei Stichen schl\xE4gt er jede Karte au\xDFer dem Trumpf-Ass, danach ist er der niedrigste Trumpf. Wer schnell alle Stiche will, scheitert an ihm."
+        short: "mit Trumpf, Stich 1\u20133: schl\xE4gt fast alles",
+        text: "Eichel-Unter. Gilt in Trumpfspielen als Trumpf: In den ersten drei Stichen schl\xE4gt er jede Karte au\xDFer dem Trumpf-Ass, danach ist er der niedrigste Trumpf. Ohne Trumpf ein gew\xF6hnlicher Unter."
       },
       siegelring: {
         name: "Siegelring",
@@ -5061,8 +5071,8 @@ body.tut-focus details.panel {
       },
       enzian: {
         name: "Gentian",
-        short: "tricks 1\u20133: beats almost all",
-        text: "Jack of Acorns, counts as trump. Beats every card except the trump Ace in the first three tricks, then becomes the lowest trump. Stops anyone trying to sweep early tricks."
+        short: "w/ trump, tricks 1\u20133: beats almost all",
+        text: "Jack of Acorns. In trump games it counts as trump: beats every card except the trump Ace in the first three tricks, then becomes the lowest trump. Ordinary Jack without trump."
       },
       siegelring: {
         name: "Signet Ring",
@@ -6275,8 +6285,8 @@ body.tut-focus details.panel {
       },
       enzian: {
         name: "St\xF6rsender",
-        short: "Z1\u20133: schl\xE4gt fast alles",
-        text: "Chrom-Node, gilt als Override. In den ersten drei Zugriffen schl\xE4gt er alles au\xDFer dem Override-Alpha, danach ist er der niedrigste Override. Wer schnell alle Zugriffe will, prallt an ihm ab."
+        short: "mit Override, Z1\u20133: schl\xE4gt fast alles",
+        text: "Chrom-Node. Gilt in Runs mit Override als Override: In den ersten drei Zugriffen schl\xE4gt er alles au\xDFer dem Override-Alpha, danach ist er der niedrigste Override. Ohne Override ein gew\xF6hnlicher Node."
       },
       siegelring: {
         name: "AES-Tresor",
@@ -7456,8 +7466,8 @@ body.tut-focus details.panel {
       },
       enzian: {
         name: "Early Jammer",
-        short: "breaches 1\u20133: beats almost all",
-        text: "Chrome Node, counts as Override. Beats everything except the Override Alpha in the first three breaches, then becomes the lowest Override. Shuts down rushed sweeps."
+        short: "w/ Override, breaches 1\u20133: beats almost all",
+        text: "Chrome Node. In Override runs it counts as Override: beats everything except the Override Alpha in the first three breaches, then becomes the lowest Override. Ordinary Node without Override."
       },
       siegelring: {
         name: "Cipher Lock",
@@ -12224,8 +12234,8 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "7e7e260881" : "dev";
-  var ENGINE = true ? "459f3ce987" : "dev";
+  var BUILD = true ? "ea0c6d283e" : "dev";
+  var ENGINE = true ? "61d738ff62" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var ui = createState(
     migrateWorld(loadWorld() || freshWorld()),
