@@ -1,7 +1,7 @@
 // Service worker: precaches every file of dist/ so the game runs fully offline once installed.
 // The build replaces VERSION (content hash of all files) and ASSETS (file list); a new hash means a new
 // cache, the old one is dropped on activation.
-const VERSION = 'c65422f4fe85';
+const VERSION = '41715566b789';
 const ASSETS = ["./","manifest.webmanifest","fonts/rubik-latin-500-normal.woff2","fonts/rubik-latin-800-normal.woff2","icons/apple-touch-icon.png","icons/icon-192.png","icons/icon-512.png","icons/icon-maskable-512.png","icons/icon.svg"];
 const CACHE = `vier-am-tisch-${VERSION}`;
 

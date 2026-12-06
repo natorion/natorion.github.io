@@ -466,7 +466,7 @@ body {
         <footer class="menu-footer">
           <a href="https://hablich.dev/impressum">Impressum</a> ·
           <a href="https://hablich.dev/datenschutz">Datenschutz</a> ·
-          <span class="build">Version 04dcbd40e0 · 06.12.2026, 17:37</span>
+          <span class="build">Version 7d1335dd7c · 06.12.2026, 18:02</span>
         </footer>
       </div>
     </dialog>
@@ -1011,12 +1011,204 @@ body {
   var HIT_FLASH_MS = 140;
   var IMPACT_RING_MS = 350;
   var FULL_CIRCLE = Math.PI * 2;
+  var CENTER_BUTTON_RADIUS = 56;
+  var FEATURE_SPAWN_FADE_SECONDS = 0.75;
+  var FEATURE_DESPAWN_FADE_SECONDS = 0.35;
+  var FEATURE_WARN_SECONDS = 1.3;
+  var FEATURE_MIN_DURATION_SECONDS = 6;
+  var FEATURE_EXTRA_DURATION_SECONDS = 3.5;
+  var MAX_ACTIVE_WALLS = 2;
+  var MAX_ACTIVE_SPEED_GATES = 2;
+  var FIRST_WALL_DELAY_MS = 1400;
+  var FIRST_GATE_DELAY_MS = 2100;
+  var MIN_SPAWN_INTERVAL_MS = 3200;
+  var EXTRA_SPAWN_INTERVAL_MS = 2200;
+  var SPAWN_MAX_ATTEMPTS = 28;
+  var FEATURE_BORDER_MARGIN = 24;
+  var FEATURE_CENTER_CLEARANCE = CENTER_BUTTON_RADIUS + 22;
+  var FEATURE_TOWER_CLEARANCE = 66;
+  var FEATURE_PAIR_CLEARANCE = 42;
+  var WALL_HALF_THICKNESS = 7;
+  var WALL_HIT_RADIUS = BULLET_RADIUS + WALL_HALF_THICKNESS;
+  var WALL_RESTITUTION = 0.85;
+  var WALL_FLASH_MS = 110;
+  var GATE_HALF_THICKNESS = 6;
+  var GATE_HIT_RADIUS = BULLET_RADIUS + GATE_HALF_THICKNESS;
+  var GATE_BOOST_MULTIPLIER = 1.75;
+  var GATE_MIN_BOOST_SPEED = 760;
+  var GATE_MAX_BOOST_SPEED = 1850;
+  var GATE_AGE_REFUND_SECONDS = 1.2;
+  var GATE_RETRIGGER_COOLDOWN_MS = 300;
+  var BOOST_TRAIL_MS = 900;
+  var GATE_FLASH_MS = 140;
+  var MAX_SUBSTEP_DISTANCE = 7;
+  var MAX_SUBSTEPS = 32;
   var RUBBLE_CIRCLES = [
     [-14, 18, 9],
     [6, 20, 11],
     [16, 14, 7],
     [-2, 10, 8]
   ];
+  function closestPointOnSegment(x, y, angle, halfLength, px, py) {
+    const tx = Math.cos(angle);
+    const ty = Math.sin(angle);
+    const proj = Math.max(-halfLength, Math.min(halfLength, (px - x) * tx + (py - y) * ty));
+    const qx = x + tx * proj;
+    const qy = y + ty * proj;
+    const dx = px - qx;
+    const dy = py - qy;
+    return { qx, qy, dx, dy, dist: Math.hypot(dx, dy) };
+  }
+  function segmentDistance(first, second) {
+    const ax = Math.cos(first.angle) * first.halfLength;
+    const ay = Math.sin(first.angle) * first.halfLength;
+    const bx = Math.cos(second.angle) * second.halfLength;
+    const by = Math.sin(second.angle) * second.halfLength;
+    const p1x = first.x - ax;
+    const p1y = first.y - ay;
+    const p2x = first.x + ax;
+    const p2y = first.y + ay;
+    const q1x = second.x - bx;
+    const q1y = second.y - by;
+    const q2x = second.x + bx;
+    const q2y = second.y + by;
+    const ccw = (ux, uy, vx, vy, wx, wy) => (wy - uy) * (vx - ux) - (vy - uy) * (wx - ux);
+    const crosses = ccw(p1x, p1y, q1x, q1y, q2x, q2y) * ccw(p2x, p2y, q1x, q1y, q2x, q2y) < 0 && ccw(p1x, p1y, p2x, p2y, q1x, q1y) * ccw(p1x, p1y, p2x, p2y, q2x, q2y) < 0;
+    if (crosses) {
+      return 0;
+    }
+    return Math.min(
+      closestPointOnSegment(first.x, first.y, first.angle, first.halfLength, q1x, q1y).dist,
+      closestPointOnSegment(first.x, first.y, first.angle, first.halfLength, q2x, q2y).dist,
+      closestPointOnSegment(second.x, second.y, second.angle, second.halfLength, p1x, p1y).dist,
+      closestPointOnSegment(second.x, second.y, second.angle, second.halfLength, p2x, p2y).dist
+    );
+  }
+  function getFeatureLifecycle(item, now) {
+    const age = (now - item.createdAt) / 1e3;
+    if (age >= item.duration) {
+      return null;
+    }
+    if (age < FEATURE_SPAWN_FADE_SECONDS) {
+      const progress = Math.max(0, age / FEATURE_SPAWN_FADE_SECONDS);
+      return { active: false, alpha: 0.15 + 0.35 * progress, progress };
+    }
+    if (age > item.duration - FEATURE_DESPAWN_FADE_SECONDS) {
+      return {
+        active: false,
+        alpha: Math.max(0, (item.duration - age) / FEATURE_DESPAWN_FADE_SECONDS),
+        progress: 1
+      };
+    }
+    const remaining = item.duration - FEATURE_DESPAWN_FADE_SECONDS - age;
+    const alpha = remaining < FEATURE_WARN_SECONDS ? 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now * 0.025)) : 1;
+    return { active: true, alpha, progress: 1 };
+  }
+  function drawWall(canvasCtx, wall, lifecycle, now) {
+    canvasCtx.save();
+    canvasCtx.translate(wall.x, wall.y);
+    canvasCtx.rotate(wall.angle);
+    canvasCtx.globalAlpha = lifecycle.alpha;
+    if (!lifecycle.active) {
+      const halfLength = wall.halfLength * (0.7 + 0.3 * lifecycle.progress);
+      canvasCtx.strokeStyle = "#c8c3d4";
+      canvasCtx.fillStyle = "#9d98aa33";
+      canvasCtx.lineWidth = 2;
+      canvasCtx.setLineDash([6, 5]);
+      canvasCtx.fillRect(-halfLength, -WALL_HALF_THICKNESS, halfLength * 2, WALL_HALF_THICKNESS * 2);
+      canvasCtx.strokeRect(
+        -halfLength,
+        -WALL_HALF_THICKNESS,
+        halfLength * 2,
+        WALL_HALF_THICKNESS * 2
+      );
+      canvasCtx.setLineDash([]);
+      canvasCtx.restore();
+      return;
+    }
+    const isFlashing = now - wall.flashAt < WALL_FLASH_MS;
+    const width = wall.halfLength * 2;
+    const height = WALL_HALF_THICKNESS * 2;
+    canvasCtx.fillStyle = "#0006";
+    canvasCtx.fillRect(-wall.halfLength + 2, -3, width, height);
+    canvasCtx.fillStyle = isFlashing ? "#fff" : "#9d98aa";
+    canvasCtx.fillRect(-wall.halfLength, -WALL_HALF_THICKNESS, width, height);
+    canvasCtx.fillStyle = isFlashing ? "#fff" : "#dbd6e6";
+    canvasCtx.fillRect(-wall.halfLength, -WALL_HALF_THICKNESS, width, 3);
+    canvasCtx.strokeStyle = "#16131a";
+    canvasCtx.lineWidth = 2;
+    canvasCtx.strokeRect(-wall.halfLength, -WALL_HALF_THICKNESS, width, height);
+    canvasCtx.beginPath();
+    for (let seamX = -wall.halfLength + 24; seamX < wall.halfLength - 8; seamX += 24) {
+      canvasCtx.moveTo(seamX, -WALL_HALF_THICKNESS);
+      canvasCtx.lineTo(seamX, WALL_HALF_THICKNESS);
+    }
+    canvasCtx.stroke();
+    canvasCtx.restore();
+  }
+  function drawSpeedGate(canvasCtx, gate, lifecycle, now) {
+    canvasCtx.save();
+    canvasCtx.translate(gate.x, gate.y);
+    canvasCtx.rotate(gate.angle);
+    canvasCtx.globalAlpha = lifecycle.alpha;
+    if (!lifecycle.active) {
+      const halfLength = gate.halfLength * (0.7 + 0.3 * lifecycle.progress);
+      canvasCtx.strokeStyle = "#38f2ff";
+      canvasCtx.lineWidth = 2;
+      canvasCtx.setLineDash([5, 5]);
+      canvasCtx.beginPath();
+      canvasCtx.moveTo(-halfLength, 0);
+      canvasCtx.lineTo(halfLength, 0);
+      canvasCtx.stroke();
+      canvasCtx.setLineDash([]);
+      canvasCtx.fillStyle = "#38f2ff";
+      for (const endX of [-halfLength, halfLength]) {
+        canvasCtx.beginPath();
+        canvasCtx.arc(endX, 0, 4, 0, FULL_CIRCLE);
+        canvasCtx.fill();
+      }
+      canvasCtx.restore();
+      return;
+    }
+    const isFlashing = now - gate.flashAt < GATE_FLASH_MS;
+    const pulse = 0.5 + 0.5 * Math.sin(now * 0.012);
+    canvasCtx.strokeStyle = isFlashing ? "#fff" : "#38f2ff";
+    canvasCtx.globalAlpha = lifecycle.alpha * (0.22 + 0.18 * pulse);
+    canvasCtx.lineWidth = 14;
+    canvasCtx.beginPath();
+    canvasCtx.moveTo(-gate.halfLength, 0);
+    canvasCtx.lineTo(gate.halfLength, 0);
+    canvasCtx.stroke();
+    canvasCtx.globalAlpha = lifecycle.alpha;
+    canvasCtx.lineWidth = 4;
+    canvasCtx.beginPath();
+    canvasCtx.moveTo(-gate.halfLength, 0);
+    canvasCtx.lineTo(gate.halfLength, 0);
+    canvasCtx.stroke();
+    const phase = now * 0.05 % 18;
+    canvasCtx.strokeStyle = "#e8feff";
+    canvasCtx.lineWidth = 2;
+    for (let cx = -gate.halfLength + 12; cx < gate.halfLength - 10; cx += 18) {
+      const offset = cx + (phase - 9) * 0.4;
+      if (offset > -gate.halfLength + 6 && offset < gate.halfLength - 6) {
+        canvasCtx.beginPath();
+        canvasCtx.moveTo(offset, -5);
+        canvasCtx.lineTo(offset + 4, 0);
+        canvasCtx.lineTo(offset, 5);
+        canvasCtx.stroke();
+      }
+    }
+    canvasCtx.fillStyle = isFlashing ? "#fff" : "#38f2ff";
+    canvasCtx.strokeStyle = "#16131a";
+    canvasCtx.lineWidth = 2;
+    for (const endX of [-gate.halfLength, gate.halfLength]) {
+      canvasCtx.beginPath();
+      canvasCtx.arc(endX, 0, 6.5, 0, FULL_CIRCLE);
+      canvasCtx.fill();
+      canvasCtx.stroke();
+    }
+    canvasCtx.restore();
+  }
   function createTowerForZone(playerIndex, rect) {
     const isLeft = playerIndex % 2 === 0;
     const isTop = playerIndex < 2;
@@ -1105,14 +1297,19 @@ body {
   var towerGame = {
     id: "tower",
     name: "Turmschlacht",
-    rule: "Finger auf dein Feld, zur\xFCckziehen, loslassen. Schie\xDF die anderen T\xFCrme ab, oder schie\xDF ihre Kugeln in der Luft ab.",
+    rule: "Ziehen und loslassen zum Schie\xDFen. Speed-Gates geben Turbo, Mauern lassen Kugeln abprallen \u2014 beide tauchen auf und verschwinden.",
     createSession(ctx) {
       const towers = [];
       let bullets = [];
       let flashes = [];
+      let walls = [];
+      let speedGates = [];
       const drags = /* @__PURE__ */ new Map();
       let startedAt = 0;
       let lastStepAt = 0;
+      let nextFeatureId = 0;
+      let nextWallAt = 0;
+      let nextGateAt = 0;
       function buildNotes() {
         const notes = {};
         ctx.forEachActive((playerIndex) => {
@@ -1120,12 +1317,67 @@ body {
         });
         return notes;
       }
+      function spawnFeature(list, now, width, height) {
+        const minDim = Math.min(width, height);
+        const halfLength = Math.max(32, Math.min(64, minDim * 0.11));
+        const existing = [...walls, ...speedGates];
+        const active = ctx.activePlayers();
+        const centerX = width / 2;
+        const centerY = height / 2;
+        for (let attempt = 0; attempt < SPAWN_MAX_ATTEMPTS; attempt++) {
+          const angle = ctx.rng() * Math.PI;
+          const marginX = FEATURE_BORDER_MARGIN + Math.abs(Math.cos(angle)) * halfLength;
+          const marginY = FEATURE_BORDER_MARGIN + Math.abs(Math.sin(angle)) * halfLength;
+          if (width <= marginX * 2 || height <= marginY * 2) {
+            continue;
+          }
+          const x = marginX + ctx.rng() * (width - marginX * 2);
+          const y = marginY + ctx.rng() * (height - marginY * 2);
+          if (closestPointOnSegment(x, y, angle, halfLength, centerX, centerY).dist < FEATURE_CENTER_CLEARANCE) {
+            continue;
+          }
+          const tooCloseToTower = active.some((playerIndex) => {
+            const tower = towers[playerIndex];
+            return tower && closestPointOnSegment(x, y, angle, halfLength, tower.x, tower.y).dist < FEATURE_TOWER_CLEARANCE;
+          });
+          if (tooCloseToTower) {
+            continue;
+          }
+          const candidate = { x, y, angle, halfLength };
+          if (existing.some((other) => segmentDistance(candidate, other) < FEATURE_PAIR_CLEARANCE)) {
+            continue;
+          }
+          list.push({
+            id: ++nextFeatureId,
+            x,
+            y,
+            angle,
+            halfLength,
+            createdAt: now,
+            duration: FEATURE_MIN_DURATION_SECONDS + ctx.rng() * FEATURE_EXTRA_DURATION_SECONDS,
+            flashAt: -Infinity
+          });
+          return;
+        }
+      }
       function drawFrame(now, width, height) {
         const canvasCtx = ctx.getCanvasContext();
         if (!canvasCtx) {
           return;
         }
         canvasCtx.clearRect(0, 0, width, height);
+        for (const wall of walls) {
+          const lifecycle = getFeatureLifecycle(wall, now);
+          if (lifecycle) {
+            drawWall(canvasCtx, wall, lifecycle, now);
+          }
+        }
+        for (const gate of speedGates) {
+          const lifecycle = getFeatureLifecycle(gate, now);
+          if (lifecycle) {
+            drawSpeedGate(canvasCtx, gate, lifecycle, now);
+          }
+        }
         for (const playerIndex of ctx.activePlayers()) {
           drawTower(canvasCtx, towers[playerIndex], ctx.players[playerIndex].color, now);
         }
@@ -1136,9 +1388,27 @@ body {
           }
         }
         for (const bullet of bullets) {
+          const isBoosted = bullet.boostUntil > now;
+          if (isBoosted) {
+            const speed = Math.hypot(bullet.vx, bullet.vy) || 1;
+            const trailLength = Math.min(46, speed * 0.035);
+            canvasCtx.save();
+            canvasCtx.strokeStyle = "#38f2ff";
+            canvasCtx.globalAlpha = 0.65;
+            canvasCtx.lineWidth = 8;
+            canvasCtx.lineCap = "round";
+            canvasCtx.beginPath();
+            canvasCtx.moveTo(bullet.x, bullet.y);
+            canvasCtx.lineTo(
+              bullet.x - bullet.vx / speed * trailLength,
+              bullet.y - bullet.vy / speed * trailLength
+            );
+            canvasCtx.stroke();
+            canvasCtx.restore();
+          }
           canvasCtx.fillStyle = ctx.players[bullet.owner].color;
-          canvasCtx.strokeStyle = "#16131a";
-          canvasCtx.lineWidth = 2;
+          canvasCtx.strokeStyle = isBoosted ? "#38f2ff" : "#16131a";
+          canvasCtx.lineWidth = isBoosted ? 3 : 2;
           canvasCtx.beginPath();
           canvasCtx.arc(bullet.x, bullet.y, BULLET_RADIUS, 0, FULL_CIRCLE);
           canvasCtx.fill();
@@ -1167,34 +1437,121 @@ body {
         const remainingSeconds = ROUND_SECONDS - (now - startedAt) / 1e3;
         const active = ctx.activePlayers();
         const dragFactor = Math.exp(-BULLET_DRAG_RATE * dt);
+        walls = walls.filter((wall) => (now - wall.createdAt) / 1e3 < wall.duration);
+        speedGates = speedGates.filter((gate) => (now - gate.createdAt) / 1e3 < gate.duration);
+        if (now >= nextWallAt) {
+          if (walls.length < MAX_ACTIVE_WALLS) {
+            spawnFeature(walls, now, width, height);
+          }
+          nextWallAt = now + MIN_SPAWN_INTERVAL_MS + ctx.rng() * EXTRA_SPAWN_INTERVAL_MS;
+        }
+        if (now >= nextGateAt) {
+          if (speedGates.length < MAX_ACTIVE_SPEED_GATES) {
+            spawnFeature(speedGates, now, width, height);
+          }
+          nextGateAt = now + MIN_SPAWN_INTERVAL_MS + ctx.rng() * EXTRA_SPAWN_INTERVAL_MS;
+        }
+        const activeWalls = walls.filter((wall) => getFeatureLifecycle(wall, now)?.active);
+        const activeGates = speedGates.filter((gate) => getFeatureLifecycle(gate, now)?.active);
         bullets = bullets.filter((bullet) => {
           bullet.age += dt;
-          bullet.x += bullet.vx * dt;
-          bullet.y += bullet.vy * dt;
           bullet.vx *= dragFactor;
           bullet.vy *= dragFactor;
-          clampAndBounce(bullet, width, height);
-          for (const targetIndex of active) {
-            const tower = towers[targetIndex];
-            if (targetIndex === bullet.owner || tower.hp <= 0) {
-              continue;
-            }
-            if (Math.hypot(bullet.x - tower.x, bullet.y - tower.y) < TOWER_HIT_RADIUS) {
-              tower.hp--;
-              tower.hitAt = now;
-              flashes.push({
-                x: bullet.x,
-                y: bullet.y,
-                createdAt: now,
-                color: ctx.players[bullet.owner].color
-              });
-              if (tower.hp <= 0) {
-                ctx.beep(110, 0.45, "sawtooth", 0.08);
-                ctx.show(targetIndex, "Zerst\xF6rt", "", "out");
-              } else {
-                ctx.beep(180, 0.15, "square");
+          let remainingDt = dt;
+          for (let subStep = 0; remainingDt > 1e-6 && subStep < MAX_SUBSTEPS; subStep++) {
+            const speed = Math.hypot(bullet.vx, bullet.vy);
+            const subDt = Math.min(remainingDt, MAX_SUBSTEP_DISTANCE / Math.max(1, speed));
+            remainingDt -= subDt;
+            bullet.x += bullet.vx * subDt;
+            bullet.y += bullet.vy * subDt;
+            clampAndBounce(bullet, width, height);
+            for (const wall of activeWalls) {
+              const hit = closestPointOnSegment(
+                wall.x,
+                wall.y,
+                wall.angle,
+                wall.halfLength,
+                bullet.x,
+                bullet.y
+              );
+              if (hit.dist < WALL_HIT_RADIUS) {
+                const nx = hit.dist > 1e-3 ? hit.dx / hit.dist : -Math.sin(wall.angle);
+                const ny = hit.dist > 1e-3 ? hit.dy / hit.dist : Math.cos(wall.angle);
+                bullet.x = hit.qx + nx * WALL_HIT_RADIUS;
+                bullet.y = hit.qy + ny * WALL_HIT_RADIUS;
+                const normalVelocity = bullet.vx * nx + bullet.vy * ny;
+                if (normalVelocity < 0) {
+                  bullet.vx -= (1 + WALL_RESTITUTION) * normalVelocity * nx;
+                  bullet.vy -= (1 + WALL_RESTITUTION) * normalVelocity * ny;
+                  wall.flashAt = now;
+                  flashes.push({
+                    x: hit.qx,
+                    y: hit.qy,
+                    createdAt: now,
+                    color: "#d8d3e2"
+                  });
+                  ctx.beep(240, 0.05, "square", 0.035);
+                }
               }
-              return false;
+            }
+            for (const gate of activeGates) {
+              const hit = closestPointOnSegment(
+                gate.x,
+                gate.y,
+                gate.angle,
+                gate.halfLength,
+                bullet.x,
+                bullet.y
+              );
+              if (hit.dist < GATE_HIT_RADIUS) {
+                bullet.gateCooldowns = bullet.gateCooldowns || {};
+                if (!(bullet.gateCooldowns[gate.id] > now)) {
+                  bullet.gateCooldowns[gate.id] = now + GATE_RETRIGGER_COOLDOWN_MS;
+                  const currentSpeed = Math.hypot(bullet.vx, bullet.vy);
+                  if (currentSpeed > 1) {
+                    const boostedSpeed = Math.min(
+                      GATE_MAX_BOOST_SPEED,
+                      Math.max(GATE_MIN_BOOST_SPEED, currentSpeed * GATE_BOOST_MULTIPLIER)
+                    );
+                    bullet.vx = bullet.vx / currentSpeed * boostedSpeed;
+                    bullet.vy = bullet.vy / currentSpeed * boostedSpeed;
+                  }
+                  bullet.age = Math.max(0, bullet.age - GATE_AGE_REFUND_SECONDS);
+                  bullet.boostUntil = now + BOOST_TRAIL_MS;
+                  gate.flashAt = now;
+                  flashes.push({
+                    x: bullet.x,
+                    y: bullet.y,
+                    createdAt: now,
+                    color: "#38f2ff"
+                  });
+                  ctx.beep(780, 0.07, "sine", 0.05);
+                  ctx.beep(1180, 0.09, "triangle", 0.04);
+                }
+              }
+            }
+            for (const targetIndex of active) {
+              const tower = towers[targetIndex];
+              if (targetIndex === bullet.owner || tower.hp <= 0) {
+                continue;
+              }
+              if (Math.hypot(bullet.x - tower.x, bullet.y - tower.y) < TOWER_HIT_RADIUS) {
+                tower.hp--;
+                tower.hitAt = now;
+                flashes.push({
+                  x: bullet.x,
+                  y: bullet.y,
+                  createdAt: now,
+                  color: ctx.players[bullet.owner].color
+                });
+                if (tower.hp <= 0) {
+                  ctx.beep(110, 0.45, "sawtooth", 0.08);
+                  ctx.show(targetIndex, "Zerst\xF6rt", "", "out");
+                } else {
+                  ctx.beep(180, 0.15, "square");
+                }
+                return false;
+              }
             }
           }
           return bullet.age < BULLET_MAX_AGE_SECONDS && Math.hypot(bullet.vx, bullet.vy) > BULLET_STOP_SPEED;
@@ -1241,6 +1598,8 @@ body {
           });
           startedAt = ctx.now();
           lastStepAt = startedAt;
+          nextWallAt = startedAt + FIRST_WALL_DELAY_MS;
+          nextGateAt = startedAt + FIRST_GATE_DELAY_MS;
           ctx.forEachActive((playerIndex) => {
             ctx.show(playerIndex, "", "ziehen und loslassen", "off");
           });
@@ -1293,12 +1652,14 @@ body {
             vx: dx / distance * speed,
             vy: dy / distance * speed,
             age: 0,
-            destroyed: false
+            destroyed: false,
+            gateCooldowns: {},
+            boostUntil: 0
           });
           ctx.beep(260 + power * 320, 0.09, "triangle");
         },
         getState() {
-          return { towers, bullets, flashes };
+          return { towers, bullets, flashes, walls, speedGates };
         }
       };
     }
