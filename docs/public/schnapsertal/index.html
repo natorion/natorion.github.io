@@ -2,6 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8jkg3Y+gNsflGdazKVsc7iysjxFLkneqtVsMfxL6xbg=' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schnapsertal</title>
 <meta name="description" id="meta-desc" content="Bauernschnapsen mit Landkarte">
@@ -2363,6 +2364,97 @@ body.tut-focus details.panel {
   border-color: #22e59b;
   box-shadow: 0 0 0 1px #22e59b;
 }
+.coop-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.coop-form input[type='text'] {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  margin-top: 4px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.coop-saved {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.coop-room-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coop-bar {
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.coop-bar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coop-bar-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.coop-pill {
+  font-size: 0.82rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.coop-pill.ok {
+  border-color: var(--you);
+  color: var(--you);
+}
+.coop-pill.warn {
+  border-color: var(--accent);
+}
+.coop-pill.err {
+  border-color: var(--them);
+  color: var(--them);
+}
+.coop-prop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 2px solid var(--accent);
+  background: color-mix(in srgb, var(--panel) 88%, var(--accent) 12%);
+}
+.coop-err,
+.coop-err-row {
+  color: var(--them);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
 </style>
 </head>
 <body>
@@ -2460,7 +2552,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 5a59c3a628 · 06.12.2026, 08:38</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version d59c659f19 · 09.12.2026, 13:04</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -3250,6 +3342,15 @@ body.tut-focus details.panel {
     if (st.phase === "trump") return { phase: "trump", seat: st.fh };
     if (st.phase === "done") return { phase: "done" };
     return { phase: st.phase, seat: st.turn };
+  }
+
+  // src/engine/project.js
+  function isUpcardInHand(st) {
+    if (!st || !st.upcard) return false;
+    const h = st.hands && st.hands[st.fh];
+    if (!h || !h.length) return false;
+    if (h.some((c) => c != null)) return h.some((c) => c && c.id === st.upcard.id);
+    return true;
   }
 
   // src/engine/ai/temper.js
@@ -4653,8 +4754,10 @@ body.tut-focus details.panel {
         coachTip: "Erkl\xE4rt Regeln und gibt Tipps",
         coachLessonTip: "In den Lektionen ist der Coach immer an",
         coachDailyTip: "Im T\xE4glichen Bummerl ist der Coach gesperrt",
+        coachCoopTip: "In der Coop-Kampagne ist der Coach aus",
         ferdl: (temper) => "Ferdl: " + temper,
         ferdlTip: "Ferdls Spielstil und Umgang mit Zeichen",
+        ferdlCoopTip: "In der Coop-Kampagne spielt dein Partner statt Ferdl",
         melee: (on) => "Stichkampf: " + (on ? "an" : "aus"),
         banter: (on) => "Spr\xFCche: " + (on ? "an" : "aus"),
         banterTip: "Ferdl und die Gegner kommentieren das Spiel",
@@ -4987,6 +5090,54 @@ body.tut-focus details.panel {
           t1After: "Geschafft!",
           done: "<b>68 Augen \u2013 gewonnen!</b> 40 gemeldet plus 28 im Stich. Jetzt probier Trumpf ansagen und Melden einmal ganz allein!"
         }
+      },
+      coop: {
+        title: "Coop-Kampagne (2 Spieler)",
+        shortLabel: "Coop",
+        subtitle: "Spielt zu zweit als Team \xFCber Einladungslink durch die 4 Level.",
+        newBtn: "Neue Coop-Kampagne",
+        closeBtn: "Schlie\xDFen",
+        nameLabel: "Dein Name am Tisch",
+        namePlaceholder: "z. B. Michael",
+        createBtn: "Kampagne erstellen",
+        creating: "Wird erstellt \u2026",
+        joinHeading: (code) => `Coop-Kampagne beitreten (${code})`,
+        joinBtn: "Beitreten",
+        cancelBtn: "Abbrechen",
+        savedHeading: "Deine Coop-Kampagnen",
+        resumeBtn: "\xD6ffnen",
+        forgetBtn: "Aus Liste entfernen",
+        savedMeta: (partner5, level, locName) => `Mit <b>${partner5}</b> \xB7 Level ${level} \xB7 ${locName}`,
+        partnerWaiting: "Partner offen",
+        shareBtn: "Link teilen",
+        copiedBtn: "Link kopiert \u2713",
+        exitBtn: "Zur Solo-Reise",
+        statusConnecting: "Verbinde \u2026",
+        statusWaitingPartner: "Warte auf Partner \u2026",
+        statusOnline: (partner5) => `${partner5} online`,
+        statusPaused: (partner5) => `${partner5} pausiert`,
+        statusOffline: "Getrennt",
+        readyBtn: "Bereit",
+        declineBtn: "Ablehnen",
+        cancelPropBtn: "Abbrechen",
+        waitingReady: (partner5) => `Warte auf ${partner5} \u2026`,
+        readyCheck: (name) => `${name}: bereit \u2713`,
+        notReadyYet: (name) => `${name}: wartet noch \u2026`,
+        propChallenge: (by, loc) => `${by} schl\xE4gt vor: <b>${loc}</b> herausfordern.`,
+        propTravel: (by, loc) => `${by} schl\xE4gt vor: nach <b>${loc}</b> weiterziehen.`,
+        propPractice: (by, loc) => `${by} schl\xE4gt vor: \xDCbungspartie in <b>${loc}</b>.`,
+        propRematch: (by, loc) => `${by} schl\xE4gt vor: noch eine Partie in <b>${loc}</b>.`,
+        propPact: (by, loc, sp) => `${by} schl\xE4gt vor: Teufelspakt f\xFCr <b>${loc}</b> (${sp}).`,
+        propNextLevel: (by, level, sp) => `${by} schl\xE4gt vor: weiter zu Level ${level} mit <b>${sp}</b>.`,
+        propLeave: (by) => `${by} m\xF6chte die laufende Partie abbrechen.`,
+        nextHandReadyBtn: "N\xE4chste Hand (Bereit)",
+        backToMapReadyBtn: "Zur Karte (Bereit)",
+        reloadBtn: "Neu laden",
+        errVersion: "Neue Spielversion verf\xFCgbar \u2013 bitte einmal neu laden.",
+        errFull: "Diese Kampagne ist bereits voll besetzt.",
+        errNotFound: "Kampagne nicht gefunden oder abgelaufen.",
+        errTurnstile: "Sicherheitspr\xFCfung fehlgeschlagen \u2013 bitte kurz warten und erneut versuchen.",
+        errGeneric: "Verbindung zur Coop-Kampagne fehlgeschlagen."
       }
     }
   };
@@ -5832,8 +5983,10 @@ body.tut-focus details.panel {
         coachTip: "Explains rules and suggests plays",
         coachLessonTip: "Coach is always on during lessons",
         coachDailyTip: "Coach is disabled in the Daily Bummerl",
+        coachCoopTip: "Coach is disabled in Coop campaigns",
         ferdl: (temper) => "Ferdl: " + temper,
         ferdlTip: "Ferdl\u2019s playstyle and table signals",
+        ferdlCoopTip: "Your friend takes Ferdl\u2019s seat in Coop campaigns",
         melee: (on) => "Clash FX: " + (on ? "on" : "off"),
         banter: (on) => "Banter: " + (on ? "on" : "off"),
         banterTip: "Ferdl and opponents comment on the game",
@@ -6166,6 +6319,54 @@ body.tut-focus details.panel {
           t1After: "Done!",
           done: "<b>68 points\u2014you won!</b> 40 melded plus 28 in the trick. Now try picking trump and melding on your own!"
         }
+      },
+      coop: {
+        title: "Coop Campaign (2 Players)",
+        shortLabel: "Coop",
+        subtitle: "Play all 4 levels together as a team via invite link.",
+        newBtn: "New Coop Campaign",
+        closeBtn: "Close",
+        nameLabel: "Your name at the table",
+        namePlaceholder: "e.g. Michael",
+        createBtn: "Create Campaign",
+        creating: "Creating \u2026",
+        joinHeading: (code) => `Join Coop Campaign (${code})`,
+        joinBtn: "Join",
+        cancelBtn: "Cancel",
+        savedHeading: "Your Coop Campaigns",
+        resumeBtn: "Open",
+        forgetBtn: "Remove from list",
+        savedMeta: (partner5, level, locName) => `With <b>${partner5}</b> \xB7 Level ${level} \xB7 ${locName}`,
+        partnerWaiting: "waiting for partner",
+        shareBtn: "Share Link",
+        copiedBtn: "Link copied \u2713",
+        exitBtn: "Back to Solo",
+        statusConnecting: "Connecting \u2026",
+        statusWaitingPartner: "Waiting for partner \u2026",
+        statusOnline: (partner5) => `${partner5} online`,
+        statusPaused: (partner5) => `${partner5} paused`,
+        statusOffline: "Disconnected",
+        readyBtn: "Ready",
+        declineBtn: "Decline",
+        cancelPropBtn: "Cancel",
+        waitingReady: (partner5) => `Waiting for ${partner5} \u2026`,
+        readyCheck: (name) => `${name}: ready \u2713`,
+        notReadyYet: (name) => `${name}: not ready yet \u2026`,
+        propChallenge: (by, loc) => `${by} proposes challenging <b>${loc}</b>.`,
+        propTravel: (by, loc) => `${by} proposes travelling to <b>${loc}</b>.`,
+        propPractice: (by, loc) => `${by} proposes a practice match at <b>${loc}</b>.`,
+        propRematch: (by, loc) => `${by} proposes another match at <b>${loc}</b>.`,
+        propPact: (by, loc, sp) => `${by} proposes a Devil\u2019s Pact for <b>${loc}</b> (${sp}).`,
+        propNextLevel: (by, level, sp) => `${by} proposes moving to Level ${level} with <b>${sp}</b>.`,
+        propLeave: (by) => `${by} wants to abandon the current match.`,
+        nextHandReadyBtn: "Next Hand (Ready)",
+        backToMapReadyBtn: "Back to Map (Ready)",
+        reloadBtn: "Reload",
+        errVersion: "A newer game version is required\u2014please reload.",
+        errFull: "This campaign already has two players.",
+        errNotFound: "Campaign not found or expired.",
+        errTurnstile: "Verification failed\u2014please wait a moment and try again.",
+        errGeneric: "Could not connect to the Coop campaign."
       }
     }
   };
@@ -7048,8 +7249,10 @@ body.tut-focus details.panel {
         coachTip: "Erkl\xE4rt Protokolle und gibt Taktik-Tipps",
         coachLessonTip: "In den Lektionen ist der Coach immer aktiv",
         coachDailyTip: "Im Tages-Run ist der Coach gesperrt",
+        coachCoopTip: "Im Coop-Run ist der Coach deaktiviert",
         ferdl: (temper) => "Nix: " + temper,
         ferdlTip: "Nix\u2019 Spielstil und Signal-Modus",
+        ferdlCoopTip: "Im Coop-Run \xFCbernimmt dein Partner Nix\u2019 Platz",
         melee: (on) => "Clash-FX: " + (on ? "an" : "aus"),
         banter: (on) => "Funk: " + (on ? "an" : "aus"),
         banterTip: "Nix und die Gegenseite funken Kommentare",
@@ -7382,6 +7585,54 @@ body.tut-focus details.panel {
           t1After: "Geschafft!",
           done: "<b>68 Daten \u2013 Run gewonnen!</b> 40 gemeldet plus 28 im Zugriff. Jetzt teste Override-Wahl und Melden einmal komplett frei!"
         }
+      },
+      coop: {
+        title: "Coop-Run (2 Runner)",
+        shortLabel: "Coop",
+        subtitle: "Knackt alle 4 Sektoren gemeinsam im Team per Invite-Link.",
+        newBtn: "Neuer Coop-Run",
+        closeBtn: "Schlie\xDFen",
+        nameLabel: "Dein Handle am Tisch",
+        namePlaceholder: "z. B. Michael",
+        createBtn: "Run starten",
+        creating: "Initialisiere \u2026",
+        joinHeading: (code) => `Coop-Run beitreten (${code})`,
+        joinBtn: "Verbinden",
+        cancelBtn: "Abbrechen",
+        savedHeading: "Deine Coop-Runs",
+        resumeBtn: "\xD6ffnen",
+        forgetBtn: "Aus Liste entfernen",
+        savedMeta: (partner5, level, locName) => `Mit <b>${partner5}</b> \xB7 Sektor ${level} \xB7 ${locName}`,
+        partnerWaiting: "Partner offen",
+        shareBtn: "Link teilen",
+        copiedBtn: "Link kopiert \u2713",
+        exitBtn: "Zur\xFCck zum Solo-Run",
+        statusConnecting: "Verbinde \u2026",
+        statusWaitingPartner: "Warte auf Partner \u2026",
+        statusOnline: (partner5) => `${partner5} online`,
+        statusPaused: (partner5) => `${partner5} pausiert`,
+        statusOffline: "Getrennt",
+        readyBtn: "Bereit",
+        declineBtn: "Ablehnen",
+        cancelPropBtn: "Abbrechen",
+        waitingReady: (partner5) => `Warte auf ${partner5} \u2026`,
+        readyCheck: (name) => `${name}: bereit \u2713`,
+        notReadyYet: (name) => `${name}: noch nicht bereit \u2026`,
+        propChallenge: (by, loc) => `${by} schl\xE4gt vor: Knoten <b>${loc}</b> angreifen.`,
+        propTravel: (by, loc) => `${by} schl\xE4gt vor: zu <b>${loc}</b> springen.`,
+        propPractice: (by, loc) => `${by} schl\xE4gt vor: Trainings-Run in <b>${loc}</b>.`,
+        propRematch: (by, loc) => `${by} schl\xE4gt vor: erneuter Run in <b>${loc}</b>.`,
+        propPact: (by, loc, sp) => `${by} schl\xE4gt vor: Black-ICE-Deal f\xFCr <b>${loc}</b> (${sp}).`,
+        propNextLevel: (by, level, sp) => `${by} schl\xE4gt vor: weiter zu Sektor ${level} mit <b>${sp}</b>.`,
+        propLeave: (by) => `${by} m\xF6chte den laufenden Run abbrechen.`,
+        nextHandReadyBtn: "N\xE4chste Runde (Bereit)",
+        backToMapReadyBtn: "Zum Netz (Bereit)",
+        reloadBtn: "Neu laden",
+        errVersion: "Neue Client-Version verf\xFCgbar \u2013 bitte neu laden.",
+        errFull: "Dieser Coop-Run ist bereits voll.",
+        errNotFound: "Coop-Run nicht gefunden oder abgelaufen.",
+        errTurnstile: "Sicherheitspr\xFCfung fehlgeschlagen \u2013 bitte kurz warten und erneut versuchen.",
+        errGeneric: "Verbindung zum Coop-Run fehlgeschlagen."
       }
     }
   };
@@ -8226,8 +8477,10 @@ body.tut-focus details.panel {
         coachTip: "Explains protocols and gives tactical advice",
         coachLessonTip: "Coach stays on during lessons",
         coachDailyTip: "Coach is locked off during the Daily Run",
+        coachCoopTip: "Coach is disabled in Coop runs",
         ferdl: (temper) => "Nix: " + temper,
         ferdlTip: "Nix\u2019s playstyle and signal mode",
+        ferdlCoopTip: "Your partner takes Nix\u2019s seat in Coop runs",
         melee: (on) => "Clash FX: " + (on ? "on" : "off"),
         banter: (on) => "Comms: " + (on ? "on" : "off"),
         banterTip: "Nix and opponents exchange banter",
@@ -8560,6 +8813,54 @@ body.tut-focus details.panel {
           t1After: "Done!",
           done: "<b>68 data\u2014run won!</b> 40 melded plus 28 in the access. Now try picking Override and melding on your own!"
         }
+      },
+      coop: {
+        title: "Coop Run (2 Runners)",
+        shortLabel: "Coop",
+        subtitle: "Clear all 4 sectors together as a team via invite link.",
+        newBtn: "New Coop Run",
+        closeBtn: "Close",
+        nameLabel: "Your handle at the table",
+        namePlaceholder: "e.g. Michael",
+        createBtn: "Create Run",
+        creating: "Initializing \u2026",
+        joinHeading: (code) => `Join Coop Run (${code})`,
+        joinBtn: "Connect",
+        cancelBtn: "Cancel",
+        savedHeading: "Your Coop Runs",
+        resumeBtn: "Open",
+        forgetBtn: "Remove from list",
+        savedMeta: (partner5, level, locName) => `With <b>${partner5}</b> \xB7 Sector ${level} \xB7 ${locName}`,
+        partnerWaiting: "waiting for partner",
+        shareBtn: "Share Link",
+        copiedBtn: "Link copied \u2713",
+        exitBtn: "Back to Solo Run",
+        statusConnecting: "Connecting \u2026",
+        statusWaitingPartner: "Waiting for partner \u2026",
+        statusOnline: (partner5) => `${partner5} online`,
+        statusPaused: (partner5) => `${partner5} paused`,
+        statusOffline: "Disconnected",
+        readyBtn: "Ready",
+        declineBtn: "Decline",
+        cancelPropBtn: "Cancel",
+        waitingReady: (partner5) => `Waiting for ${partner5} \u2026`,
+        readyCheck: (name) => `${name}: ready \u2713`,
+        notReadyYet: (name) => `${name}: not ready yet \u2026`,
+        propChallenge: (by, loc) => `${by} proposes breaching <b>${loc}</b>.`,
+        propTravel: (by, loc) => `${by} proposes routing to <b>${loc}</b>.`,
+        propPractice: (by, loc) => `${by} proposes a practice run at <b>${loc}</b>.`,
+        propRematch: (by, loc) => `${by} proposes another run at <b>${loc}</b>.`,
+        propPact: (by, loc, sp) => `${by} proposes a Black-ICE deal for <b>${loc}</b> (${sp}).`,
+        propNextLevel: (by, level, sp) => `${by} proposes advancing to Sector ${level} with <b>${sp}</b>.`,
+        propLeave: (by) => `${by} wants to abort the current run.`,
+        nextHandReadyBtn: "Next Hand (Ready)",
+        backToMapReadyBtn: "Back to Grid (Ready)",
+        reloadBtn: "Reload",
+        errVersion: "A newer client build is required\u2014please reload.",
+        errFull: "This Coop run already has two runners.",
+        errNotFound: "Coop run not found or expired.",
+        errTurnstile: "Verification failed\u2014please wait a moment and try again.",
+        errGeneric: "Could not connect to the Coop run."
       }
     }
   };
@@ -8655,7 +8956,7 @@ body.tut-focus details.panel {
   var curSkin = DEFAULT_SKIN;
   var getSkin = () => curSkin;
   function setSkin(id) {
-    if (THEMES[id]) curSkin = id;
+    if (Object.hasOwn(THEMES, id)) curSkin = id;
     return curSkin;
   }
   function detectSkin({ search = "", storage = null } = {}) {
@@ -8663,18 +8964,18 @@ body.tut-focus details.panel {
       const q = new URLSearchParams(search).get("skin");
       if (q) {
         const norm = q.trim().toLowerCase();
-        if (THEMES[norm]) return norm;
+        if (Object.hasOwn(THEMES, norm)) return norm;
       }
     } catch {
     }
     try {
       const saved = storage && storage.getItem(SKIN_KEY);
-      if (saved && THEMES[saved]) return saved;
+      if (saved && Object.hasOwn(THEMES, saved)) return saved;
     } catch {
     }
     return DEFAULT_SKIN;
   }
-  var theme = (id = curSkin) => THEMES[id] || THEMES[DEFAULT_SKIN];
+  var theme = (id = curSkin) => Object.hasOwn(THEMES, id) ? THEMES[id] : THEMES[DEFAULT_SKIN];
   var suitSvg = (s, id = curSkin) => theme(id).suits[s] || "";
   var terrainSvg = (kind, id = curSkin) => {
     const t2 = theme(id).terrain;
@@ -9280,7 +9581,7 @@ body.tut-focus details.panel {
   var curLang = "de";
   var getLang = () => curLang;
   function setLang(lang) {
-    if (theme().dicts[lang]) curLang = lang;
+    if (Object.hasOwn(theme().dicts, lang)) curLang = lang;
     return curLang;
   }
   function detectLang({ search = "", storage = null, languages = null, language = "" } = {}) {
@@ -9289,13 +9590,13 @@ body.tut-focus details.panel {
       const q = new URLSearchParams(search).get("lang");
       if (q) {
         const norm = q.toLowerCase().slice(0, 2);
-        if (dicts[norm]) return norm;
+        if (Object.hasOwn(dicts, norm)) return norm;
       }
     } catch {
     }
     try {
       const saved = storage && storage.getItem(LANG_KEY);
-      if (saved && dicts[saved]) return saved;
+      if (saved && Object.hasOwn(dicts, saved)) return saved;
     } catch {
     }
     const list = Array.isArray(languages) && languages.length ? languages : language ? [language] : [];
@@ -9304,7 +9605,7 @@ body.tut-focus details.panel {
   }
   var dict = (lang = curLang, skin = getSkin()) => {
     const dicts = theme(skin).dicts;
-    return dicts[lang] || dicts.de;
+    return Object.hasOwn(dicts, lang) ? dicts[lang] : dicts.de;
   };
   var t = (lang = curLang, skin = getSkin()) => dict(lang, skin);
   var appTitle = (lang, skin) => dict(lang, skin).meta.title;
@@ -9332,24 +9633,32 @@ body.tut-focus details.panel {
   var lessonText = (id, lang) => dict(lang).lessons[id];
   var banterPools = (lang) => dict(lang).banter;
   var feedbackReasonLabel = (reason, lang) => dict(lang).feedback.reasons[reason] || reason;
-  function seatLabel(st, seat, loc, lang) {
+  var DEFAULT_SEAT_NAMES = /* @__PURE__ */ new Set(["Du", "You", "Ferdl", "Nyx", "Nord", "S\xFCd", "Ost", "West"]);
+  var relSeat = (seat, mySeat = 0) => (seat - mySeat + 4) % 4;
+  var relTeam = (tm, mySeat = 0) => tm === mySeat % 2 ? 0 : 1;
+  function seatLabel(st, seat, loc, lang, mySeat = 0) {
     const d = dict(lang);
-    if (loc && d.locs[loc]) {
-      if (seat === 0) return d.names.you;
-      if (seat === 2) return d.names.partner;
-      return d.locs[loc].opp[seat === 1 ? 0 : 1];
-    }
+    if (seat === mySeat) return d.names.you;
     const raw = st && st.names && st.names[seat];
-    if (seat === 0 && (!raw || raw === "Du" || raw === "You")) return d.names.you;
+    const partnerSeat = (mySeat + 2) % 4;
+    if (loc && d.locs[loc]) {
+      if (seat === partnerSeat) return raw && !DEFAULT_SEAT_NAMES.has(raw) ? raw : d.names.partner;
+      if (seat === 1 || seat === 3) return d.locs[loc].opp[seat === 1 ? 0 : 1];
+      return raw && !DEFAULT_SEAT_NAMES.has(raw) ? raw : d.names.defaultSeats[seat];
+    }
     return raw || d.names.defaultSeats[seat];
   }
-  function shortSeat(st, seat, loc, lang) {
-    const d = dict(lang);
-    if (seat === 0) return d.names.you;
-    if (seat === 2) return d.names.partner;
-    return seatLabel(st, seat, loc, lang).split(" ").pop();
+  function partnerLabel(st, loc, lang, mySeat = 0) {
+    if (!st) return partnerName(lang);
+    return seatLabel(st, (mySeat + 2) % 4, loc, lang, mySeat);
   }
-  function formatFx(entry, st, loc, lang) {
+  function shortSeat(st, seat, loc, lang, mySeat = 0) {
+    const d = dict(lang);
+    if (seat === mySeat) return d.names.you;
+    if (seat === (mySeat + 2) % 4) return seatLabel(st, seat, loc, lang, mySeat);
+    return seatLabel(st, seat, loc, lang, mySeat).split(" ").pop();
+  }
+  function formatFx(entry, st, loc, lang, mySeat = 0) {
     if (typeof entry === "string") return entry;
     const d = dict(lang);
     const p = entry.p || {};
@@ -9358,7 +9667,13 @@ body.tut-focus details.panel {
       case "fx.dbl":
         return d.fx.dbl({ spName, pts: p.pts });
       case "fx.steal":
-        return d.fx.steal({ spName, pts: p.pts, to: p.to, winnerName: seatLabel(st, p.winner, loc, lang), winner: p.winner });
+        return d.fx.steal({
+          spName,
+          pts: p.pts,
+          to: relTeam(p.to, mySeat),
+          winnerName: seatLabel(st, p.winner, loc, lang, mySeat),
+          winner: relSeat(p.winner, mySeat)
+        });
       case "fx.wild":
         return d.fx.wild({ spName, won: p.won });
       case "fx.blessed":
@@ -9373,7 +9688,7 @@ body.tut-focus details.panel {
         return String(entry.k || "");
     }
   }
-  function formatResultObj(r, st, loc, lang) {
+  function formatResultObj(r, st, loc, lang, mySeat = 0) {
     if (!r) return "";
     if (!r.msg) return r.why || "";
     const d = dict(lang);
@@ -9381,38 +9696,38 @@ body.tut-focus details.panel {
     let outcome;
     switch (r.msg.k) {
       case "res.close":
-        outcome = d.result.close({ team: p.team, pts: p.pts });
+        outcome = d.result.close({ team: relTeam(p.team, mySeat), pts: p.pts });
         break;
       case "res.lastTrick":
-        outcome = d.result.lastTrick({ team: p.team });
+        outcome = d.result.lastTrick({ team: relTeam(p.team, mySeat) });
         break;
       case "res.bettlerLost":
         outcome = d.result.bettlerLost({
-          declName: seatLabel(st, p.seat, loc, lang),
-          decl: p.seat,
+          declName: seatLabel(st, p.seat, loc, lang, mySeat),
+          decl: relSeat(p.seat, mySeat),
           contract: contractName(p.contract || "bettler", lang)
         });
         break;
       case "res.bettlerWon":
         outcome = d.result.bettlerWon({
-          declName: seatLabel(st, p.seat, loc, lang),
-          decl: p.seat,
+          declName: seatLabel(st, p.seat, loc, lang, mySeat),
+          decl: relSeat(p.seat, mySeat),
           contract: contractName(p.contract || "bettler", lang)
         });
         break;
       case "res.broken":
         outcome = d.result.broken({
-          winnerName: seatLabel(st, p.winner, loc, lang),
-          winner: p.winner,
+          winnerName: seatLabel(st, p.winner, loc, lang, mySeat),
+          winner: relSeat(p.winner, mySeat),
           contract: contractName(p.contract, lang),
-          declName: seatLabel(st, p.decl, loc, lang),
-          decl: p.decl
+          declName: seatLabel(st, p.decl, loc, lang, mySeat),
+          decl: relSeat(p.decl, mySeat)
         });
         break;
       case "res.schnapserWon":
         outcome = d.result.schnapserWon({
-          declName: seatLabel(st, p.decl, loc, lang),
-          decl: p.decl,
+          declName: seatLabel(st, p.decl, loc, lang, mySeat),
+          decl: relSeat(p.decl, mySeat),
           n: p.n,
           pts: p.pts,
           contract: contractName(p.contract, lang)
@@ -9423,8 +9738,8 @@ body.tut-focus details.panel {
         break;
       case "res.allWon":
         outcome = d.result.allWon({
-          declName: seatLabel(st, p.decl, loc, lang),
-          decl: p.decl,
+          declName: seatLabel(st, p.decl, loc, lang, mySeat),
+          decl: relSeat(p.decl, mySeat),
           contract: contractName(p.contract, lang)
         });
         break;
@@ -9433,12 +9748,12 @@ body.tut-focus details.panel {
     }
     return d.result.format(outcome, r.base, r.mult, r.points);
   }
-  var formatResult = (st, loc, lang) => formatResultObj(st && st.result, st, loc, lang);
-  function formatLog(entry, st, loc, lang) {
+  var formatResult = (st, loc, lang, mySeat = 0) => formatResultObj(st && st.result, st, loc, lang, mySeat);
+  function formatLog(entry, st, loc, lang, mySeat = 0) {
     if (typeof entry === "string") return entry;
     if (!entry || !entry.k) return "";
-    if (entry.k.startsWith("fx.")) return formatFx(entry, st, loc, lang) + ".";
-    if (entry.k === "result") return formatResultObj(entry.p, st, loc, lang);
+    if (entry.k.startsWith("fx.")) return formatFx(entry, st, loc, lang, mySeat) + ".";
+    if (entry.k === "result") return formatResultObj(entry.p, st, loc, lang, mySeat);
     const d = dict(lang);
     const p = entry.p || {};
     switch (entry.k) {
@@ -9446,42 +9761,59 @@ body.tut-focus details.panel {
         return d.log.fixedTrump({ suitName: suitName(p.suit, lang), lesson: p.lesson });
       case "trumpAuf":
         return d.log.trumpAuf({
-          name: seatLabel(st, p.seat, loc, lang),
-          seat: p.seat,
+          name: seatLabel(st, p.seat, loc, lang, mySeat),
+          seat: relSeat(p.seat, mySeat),
           card: cardName({ s: p.s, r: p.r, sp: p.sp }, lang),
           suitName: suitName(p.s, lang)
         });
       case "trumpSet":
-        return d.log.trumpSet({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+        return d.log.trumpSet({
+          name: seatLabel(st, p.seat, loc, lang, mySeat),
+          seat: relSeat(p.seat, mySeat),
+          suitName: suitName(p.suit, lang)
+        });
       case "bidPass":
-        return d.log.bidPass({ name: seatLabel(st, p.seat, loc, lang) });
+        return d.log.bidPass({ name: seatLabel(st, p.seat, loc, lang, mySeat) });
       case "bidCall":
-        return d.log.bidCall({ name: seatLabel(st, p.seat, loc, lang), contract: contractName(p.key, lang) });
+        return d.log.bidCall({ name: seatLabel(st, p.seat, loc, lang, mySeat), contract: contractName(p.key, lang) });
       case "spritzerStands":
         return d.log.spritzerStands({
-          seatName: seatLabel(st, p.seat, loc, lang),
-          callerName: seatLabel(st, p.caller, loc, lang),
-          caller: p.caller,
+          seatName: seatLabel(st, p.seat, loc, lang, mySeat),
+          callerName: seatLabel(st, p.caller, loc, lang, mySeat),
+          caller: relSeat(p.caller, mySeat),
           from: p.from
         });
       case "noKontra":
         return d.log.noKontra({ lesson: p.lesson });
       case "kontraCall":
-        return d.log.kontraCall({ name: seatLabel(st, p.seat, loc, lang), label: kontraLabel(p.kind, lang) });
+        return d.log.kontraCall({ name: seatLabel(st, p.seat, loc, lang, mySeat), label: kontraLabel(p.kind, lang) });
       case "knock":
         return d.log.knock({
-          name: seatLabel(st, p.seat, loc, lang),
-          seat: p.seat,
+          name: seatLabel(st, p.seat, loc, lang, mySeat),
+          seat: relSeat(p.seat, mySeat),
           card: cardName({ s: p.s, r: p.r, sp: p.sp }, lang)
         });
       case "meld":
-        return d.log.meld({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, pts: p.pts, suitName: suitName(p.suit, lang) });
+        return d.log.meld({
+          name: seatLabel(st, p.seat, loc, lang, mySeat),
+          seat: relSeat(p.seat, mySeat),
+          pts: p.pts,
+          suitName: suitName(p.suit, lang)
+        });
       case "aiDumpSignal":
-        return d.log.aiDumpSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+        return d.log.aiDumpSignal({
+          name: seatLabel(st, p.seat, loc, lang, mySeat),
+          seat: relSeat(p.seat, mySeat),
+          suitName: suitName(p.suit, lang)
+        });
       case "aiWantSignal":
-        return d.log.aiWantSignal({ name: seatLabel(st, p.seat, loc, lang), seat: p.seat, suitName: suitName(p.suit, lang) });
+        return d.log.aiWantSignal({
+          name: seatLabel(st, p.seat, loc, lang, mySeat),
+          seat: relSeat(p.seat, mySeat),
+          suitName: suitName(p.suit, lang)
+        });
       case "plauderOpen":
-        return d.log.plauderOpen({ team: p.team, mate: partnerName(lang) });
+        return d.log.plauderOpen({ team: relTeam(p.team, mySeat), mate: partnerLabel(st, loc, lang, mySeat) });
       default:
         return String(entry.k);
     }
@@ -10599,7 +10931,7 @@ body.tut-focus details.panel {
     const fill = (t2, v) => t2.replace("{c}", v.c || "").replace("{p}", v.p || "").replace("{sp}", v.sp || "");
     const say = (chance, cands, v = {}) => {
       if (rng() >= chance) return null;
-      const live = cands.filter((x) => x && x[1] && x[1].length);
+      const live = cands.filter((x) => x && x[1] && x[1].length && !(ctx.noPartner && x[0] === 2));
       const total = live.reduce((a, x) => a + x[2], 0);
       let r = rng() * total;
       for (const [seat, pool, w] of live) {
@@ -10856,7 +11188,7 @@ body.tut-focus details.panel {
       if (!ok) break;
       writeQueue(
         storage,
-        readQueue(storage).map((x) => x.id === r.id ? Object.assign({}, x, { sent: true }) : x)
+        readQueue(storage).map((x) => x.id === r.id ? { id: x.id, sent: true } : x)
       );
       sent++;
     }
@@ -10956,13 +11288,302 @@ body.tut-focus details.panel {
     }
   }
 
+  // src/ui/coop.js
+  var COOP_URL = "https://schnapsertal-coop.michael-hablich.workers.dev";
+  var TURNSTILE_SITE_KEY = "0x4AAAAAAGnfiaJgDPR_ZPjf";
+  var COOP_KEY = "schnapsertal-coop";
+  var CODE_RE = /^[A-HJ-NP-Z2-9]{12}$/;
+  var FATAL_CODES = /* @__PURE__ */ new Set(["version_mismatch", "room_full", "room_not_found", "invalid_token"]);
+  function parseCoopCode(search = "") {
+    try {
+      const raw = new URLSearchParams(search).get("coop");
+      if (!raw) return null;
+      const norm = raw.trim().toUpperCase();
+      return CODE_RE.test(norm) ? norm : null;
+    } catch {
+      return null;
+    }
+  }
+  function coopInviteUrl(code, baseHref = "") {
+    const u = new URL(baseHref || "https://hablich.dev/schnapsertal/");
+    u.search = `?coop=${encodeURIComponent(code)}`;
+    u.hash = "";
+    return u.toString();
+  }
+  function wsUrlFor(baseUrl, code) {
+    const clean = String(baseUrl || "").replace(/\/+$/, "");
+    const wsBase = clean.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:");
+    return `${wsBase}/api/coop/${encodeURIComponent(code)}/ws`;
+  }
+  function loadCoopStore(storage = globalThis.localStorage) {
+    try {
+      const raw = storage && storage.getItem(COOP_KEY);
+      if (!raw) return { name: "", rooms: {} };
+      const parsed = JSON.parse(raw);
+      return {
+        name: typeof parsed.name === "string" ? parsed.name : "",
+        rooms: parsed.rooms && typeof parsed.rooms === "object" ? parsed.rooms : {}
+      };
+    } catch {
+      return { name: "", rooms: {} };
+    }
+  }
+  function saveCoopStore(store, storage = globalThis.localStorage) {
+    try {
+      if (storage) storage.setItem(COOP_KEY, JSON.stringify(store));
+    } catch {
+    }
+  }
+  function rememberCoop(entry, storage = globalThis.localStorage, playerName = null) {
+    const store = loadCoopStore(storage);
+    if (playerName) store.name = String(playerName).slice(0, 24);
+    if (entry && entry.code) {
+      const prev = store.rooms[entry.code] || {};
+      store.rooms[entry.code] = { ...prev, ...entry, updatedAt: Date.now() };
+    }
+    saveCoopStore(store, storage);
+    return store;
+  }
+  function forgetCoop(code, storage = globalThis.localStorage) {
+    const store = loadCoopStore(storage);
+    delete store.rooms[code];
+    saveCoopStore(store, storage);
+    return store;
+  }
+  async function createCampaign({ baseUrl, name, turnstileToken: turnstileToken2 = "", fetchImpl = globalThis.fetch }) {
+    const clean = String(baseUrl || "").replace(/\/+$/, "");
+    const res = await fetchImpl(`${clean}/api/coop`, {
+      method: "POST",
+      credentials: "omit",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: String(name || "").slice(0, 24), ...turnstileToken2 ? { turnstileToken: turnstileToken2 } : {} })
+    });
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      data = null;
+    }
+    if (!res.ok) {
+      const err = new Error(data && data.error || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.code = data && data.error || "http_error";
+      throw err;
+    }
+    return data;
+  }
+  function loadTurnstileScript() {
+    if (typeof document === "undefined") return Promise.resolve(null);
+    if (globalThis.turnstile) return Promise.resolve(globalThis.turnstile);
+    const existing = document.querySelector("script[data-turnstile]");
+    if (existing) {
+      return new Promise((resolve) => {
+        existing.addEventListener("load", () => resolve(globalThis.turnstile || null), { once: true });
+        existing.addEventListener("error", () => resolve(null), { once: true });
+      });
+    }
+    return new Promise((resolve) => {
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.async = true;
+      s.defer = true;
+      s.dataset.turnstile = "1";
+      s.onload = () => resolve(globalThis.turnstile || null);
+      s.onerror = () => resolve(null);
+      document.head.appendChild(s);
+    });
+  }
+  async function shareInviteLink(code, title, btn, copiedText, origText) {
+    const url = coopInviteUrl(code, typeof location !== "undefined" ? location.href : "");
+    try {
+      if (globalThis.navigator && navigator.share) {
+        await navigator.share({ title, url });
+        return url;
+      }
+    } catch {
+    }
+    try {
+      if (globalThis.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else if (globalThis.document) {
+        const ta = document.createElement("textarea");
+        ta.value = url;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+    } catch {
+    }
+    if (btn) {
+      btn.textContent = copiedText;
+      setTimeout(() => {
+        if (btn.isConnected) btn.textContent = origText;
+      }, 1800);
+    }
+    return url;
+  }
+  var CoopClient = class {
+    constructor({
+      baseUrl,
+      engineId,
+      code,
+      name,
+      seatToken = null,
+      WebSocketImpl = globalThis.WebSocket,
+      storage = globalThis.localStorage,
+      onState = () => {
+      },
+      onStep = () => {
+      },
+      onError = () => {
+      },
+      onStatus = () => {
+      }
+    }) {
+      this.baseUrl = baseUrl;
+      this.engineId = engineId;
+      this.code = code;
+      this.name = String(name || "").slice(0, 24);
+      this.seatToken = seatToken;
+      this.WebSocketImpl = WebSocketImpl;
+      this.storage = storage;
+      this.onState = onState;
+      this.onStep = onStep;
+      this.onError = onError;
+      this.onStatus = onStatus;
+      this.seat = null;
+      this.seq = 0;
+      this.ws = null;
+      this.closedByUser = false;
+      this.fatal = false;
+      this.backoff = 1e3;
+      this.retryTimer = 0;
+      this.status = "idle";
+    }
+    _setStatus(st) {
+      this.status = st;
+      this.onStatus(st);
+    }
+    connect() {
+      this.closedByUser = false;
+      this.fatal = false;
+      clearTimeout(this.retryTimer);
+      this._setStatus("connecting");
+      const ws = new this.WebSocketImpl(wsUrlFor(this.baseUrl, this.code));
+      this.ws = ws;
+      ws.addEventListener("open", () => {
+        if (this.ws !== ws) return;
+        this.backoff = 1e3;
+        this._send({
+          type: "join",
+          name: this.name,
+          ...this.seatToken ? { seatToken: this.seatToken } : {},
+          engineId: this.engineId
+        });
+      });
+      ws.addEventListener("message", (ev) => {
+        if (this.ws !== ws) return;
+        let msg;
+        try {
+          msg = JSON.parse(ev.data);
+        } catch {
+          return;
+        }
+        if (msg.type === "welcome") {
+          this.seat = msg.seat;
+          if (msg.seatToken) this.seatToken = msg.seatToken;
+          rememberCoop({ code: this.code, seat: this.seat, seatToken: this.seatToken }, this.storage, this.name);
+          this._setStatus("connected");
+        } else if (msg.type === "step") {
+          this.onStep(msg.frames || [], msg.seq);
+        } else if (msg.type === "sync") {
+          this.seq = msg.seq;
+          const partnerSeat = this.seat === 2 ? 0 : 2;
+          const partner5 = msg.players && msg.players[partnerSeat];
+          rememberCoop(
+            {
+              code: this.code,
+              seat: this.seat,
+              seatToken: this.seatToken,
+              partnerName: partner5 ? partner5.name : "",
+              level: msg.W ? msg.W.level : 1,
+              loc: msg.W ? msg.W.loc : "dorf",
+              W: msg.W || null
+            },
+            this.storage,
+            this.name
+          );
+          this.onState(msg);
+        } else if (msg.type === "error") {
+          if (FATAL_CODES.has(msg.code)) this.fatal = true;
+          this.onError(msg);
+        }
+      });
+      ws.addEventListener("close", () => {
+        if (this.ws !== ws) return;
+        this.ws = null;
+        if (this.closedByUser || this.fatal) {
+          this._setStatus("closed");
+          return;
+        }
+        this._setStatus("reconnecting");
+        const delay = this.backoff;
+        this.backoff = Math.min(1e4, this.backoff * 2);
+        this.retryTimer = setTimeout(() => {
+          if (!this.closedByUser && !this.fatal) this.connect();
+        }, delay);
+      });
+    }
+    _send(obj) {
+      if (!this.ws || this.ws.readyState !== 1) return false;
+      this.ws.send(JSON.stringify(obj));
+      return true;
+    }
+    rename(name) {
+      this.name = String(name || "").slice(0, 24);
+      return this._send({ type: "rename", name: this.name });
+    }
+    bagToggle(key) {
+      return this._send({ type: "bagToggle", key });
+    }
+    propose(kind, payload = {}) {
+      return this._send({ type: "propose", kind, payload });
+    }
+    respond(id, ok) {
+      return this._send({ type: "respond", id, ok: !!ok });
+    }
+    act(action) {
+      return this._send({ type: "act", seq: this.seq, action });
+    }
+    disconnect() {
+      this.closedByUser = true;
+      clearTimeout(this.retryTimer);
+      if (this.ws) {
+        const ws = this.ws;
+        this.ws = null;
+        try {
+          ws.close(1e3);
+        } catch {
+        }
+      }
+      this._setStatus("closed");
+    }
+  };
+
   // src/ui/dom.js
   var $ = (id) => document.getElementById(id);
+  var HTML_ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  var escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => HTML_ESC[c]);
   var SEATPOS = ["s", "w", "n", "e"];
+  var seatPos = (seat, mySeat = 0) => SEATPOS[(seat - mySeat + 4) % 4];
   var SUITSVG = theme("schnapsertal").suits;
   var SUIT_CSS_VAR = ["var(--herz)", "var(--schellen)", "var(--eichel)", "var(--laub)"];
   var pct100 = (x) => Math.round(x * 100) + "%";
-  var who = (st, seat, loc) => shortSeat(st, seat, loc);
+  var who = (st, seat, loc, mySeat = 0) => shortSeat(st, seat, loc, void 0, mySeat);
   var sortHand = (h, trump, firstSuit = trump) => h.slice().sort((a, b) => {
     const sa = suitOf(a, trump), sb = suitOf(b, trump);
     return (sb === firstSuit) - (sa === firstSuit) || sa - sb || a.r - b.r;
@@ -11016,8 +11637,8 @@ body.tut-focus details.panel {
     const lbl = cardName(c), idle = c.spIdle && P && idleNote(P, c.spIdle), dormantSuffix = opts.dormant ? ` (${t().ui.table.spDormantNote})` : "", baseTip = spInfo ? `${lbl}: ${spInfo.text}${dormantSuffix}` : idle ? `${spIdleInfo.name}: ${idle.tip}` : lbl, tip2 = opts.why ? `${opts.why} (${baseTip})` : baseTip;
     const rk = rankShort(c.r);
     const suitStyle = art ? ` style="--bus:${SUIT_CSS_VAR[c.s]}"` : "";
-    const body = art ? `<img class="art" src="${art.src}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
-    return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${opts.why ? ` data-why="${opts.why}"` : ""}${idle ? ` data-idle="${idle.stamp}"` : ""} aria-label="${tip2}" title="${tip2}">
+    const body = art ? `<img class="art" src="${escHtml(art.src)}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
+    return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${opts.why ? ` data-why="${escHtml(opts.why)}"` : ""}${idle ? ` data-idle="${escHtml(idle.stamp)}"` : ""} aria-label="${escHtml(tip2)}" title="${escHtml(tip2)}">
     ${body}${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.ptsBadge ? `<span class="pts" aria-hidden="true">${ptsOf(c)}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
   }
   function specHTML(key, ownerLabel, small, P = null) {
@@ -11122,6 +11743,7 @@ body.tut-focus details.panel {
     }
   }
   function coachOn(P) {
+    if (P && P.coop) return false;
     if (P && P.lesson) return true;
     if (P && P.daily) return false;
     try {
@@ -11156,6 +11778,13 @@ body.tut-focus details.panel {
       W,
       P,
       D,
+      mySeat: 0,
+      coop: null,
+      coopOpen: false,
+      coopCreating: false,
+      coopCreateErr: null,
+      coopJoin: null,
+      coopStore: null,
       sel: null,
       selLesson: null,
       // lesson whose intro is open on the map (false = explicitly collapsed)
@@ -11268,12 +11897,13 @@ body.tut-focus details.panel {
     }
     setTutorialNudge(ui2.P, null);
     const st = ui2.P.hand;
+    const me = ui2.mySeat || 0;
     const before = st.done.length;
-    if (coachActive) (ui2.P.notes = ui2.P.notes || []).push(coach_exports.note(st, 0, cid));
+    if (coachActive) (ui2.P.notes = ui2.P.notes || []).push(coach_exports.note(st, me, cid));
     ui2.coachHint = null;
-    const k = ui2.knockArmed && canKnock(st, 0);
+    const k = ui2.knockArmed && canKnock(st, me);
     ui2.knockArmed = false;
-    playCard(st, 0, cid, { knock: k });
+    playCard(st, me, cid, { knock: k });
     return before;
   }
   function selectLoc(ui2, loc) {
@@ -11326,7 +11956,7 @@ body.tut-focus details.panel {
       chat.mem = banterMemory(st);
       return;
     }
-    const line = banter(st, chat.mem, { loc: P.loc, temper: W.ferdl || "treu" });
+    const line = banter(st, chat.mem, { loc: P.loc, temper: W.ferdl || "treu", noPartner: !!P.coop });
     if (!line || !banterOn()) return;
     clearTimeout(chat.timer);
     chat.line = line;
@@ -11509,6 +12139,189 @@ body.tut-focus details.panel {
     return text;
   }
 
+  // src/ui/coop-ui.js
+  function partnerInfo(coop, mySeat) {
+    const pSeat = mySeat === 2 ? 0 : 2;
+    const p = coop && coop.players && coop.players[pSeat];
+    return {
+      seat: pSeat,
+      name: p && p.name ? p.name : null,
+      online: !!(coop && coop.online && coop.online[pSeat])
+    };
+  }
+  function errorText(err, C2) {
+    if (!err) return "";
+    if (err.code === "version_mismatch") return C2.errVersion;
+    if (err.code === "room_full") return C2.errFull;
+    if (err.code === "room_not_found" || err.code === "invalid_token") return C2.errNotFound;
+    if (err.code === "turnstile_missing" || err.code === "turnstile_failed" || err.code === "turnstile_unconfigured")
+      return C2.errTurnstile;
+    return err.message || C2.errGeneric;
+  }
+  function coopEntryCardHTML(ui2, enabled) {
+    if (!enabled) return "";
+    const C2 = t().ui.coop;
+    const store = ui2.coopStore || { name: "", rooms: {} };
+    const rooms = Object.values(store.rooms || {}).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    const savedHTML = rooms.length ? `<div class="coop-saved"><div class="small muted"><b>${C2.savedHeading}</b></div>${rooms.map((r) => {
+      const locName = r.loc && locText(r.loc) ? locText(r.loc).name : r.loc || "";
+      const pName = r.partnerName ? escHtml(r.partnerName) : C2.partnerWaiting;
+      return `<div class="coop-room-row">
+            <span class="small">${C2.savedMeta(pName, r.level || 1, escHtml(locName))}</span>
+            <span class="row">
+              <button type="button" class="primary" data-coop-open="${escHtml(r.code)}">${C2.resumeBtn}</button>
+              <button type="button" data-coop-forget="${escHtml(r.code)}" title="${C2.forgetBtn}">\xD7</button>
+            </span>
+          </div>`;
+    }).join("")}</div>` : "";
+    const formHTML = ui2.coopOpen ? `<div class="coop-form">
+        <label class="small">${C2.nameLabel}
+          <input type="text" id="coopName" maxlength="24" value="${escHtml(store.name || "")}" placeholder="${escHtml(C2.namePlaceholder)}">
+        </label>
+        <div id="coop-turnstile"></div>
+        ${ui2.coopCreateErr ? `<div class="small coop-err" role="alert">${escHtml(errorText(ui2.coopCreateErr, C2))}</div>` : ""}
+        <div class="row">
+          <button type="button" class="primary" id="coopCreateBtn"${ui2.coopCreating ? " disabled" : ""}>${ui2.coopCreating ? C2.creating : C2.createBtn}</button>
+        </div>
+      </div>` : "";
+    return `<section class="daily-card coop-card" id="coop-card" aria-label="${C2.title}">
+    <div class="daily-head">
+      <div class="daily-info">
+        <div class="daily-title-row"><h2>${C2.title}</h2></div>
+        <div class="small muted">${C2.subtitle}</div>
+      </div>
+      <div class="row daily-actions">
+        <button type="button" class="primary" id="coopToggle" aria-expanded="${!!ui2.coopOpen}">${ui2.coopOpen ? C2.closeBtn : C2.newBtn}</button>
+      </div>
+    </div>
+    ${formHTML}
+    ${savedHTML}
+  </section>`;
+  }
+  function coopJoinCardHTML(ui2) {
+    if (!ui2.coopJoin) return "";
+    const C2 = t().ui.coop;
+    const store = ui2.coopStore || { name: "" };
+    return `<section class="daily-card coop-card" id="coop-join-card" aria-label="${C2.title}">
+    <h2>${C2.joinHeading(escHtml(ui2.coopJoin.code))}</h2>
+    <div class="coop-form">
+      <label class="small">${C2.nameLabel}
+        <input type="text" id="coopJoinName" maxlength="24" value="${escHtml(store.name || "")}" placeholder="${escHtml(C2.namePlaceholder)}">
+      </label>
+      ${ui2.coopJoin.error ? `<div class="small coop-err" role="alert">${escHtml(errorText(ui2.coopJoin.error, C2))}</div>` : ""}
+      <div class="row">
+        <button type="button" class="primary" id="coopJoinBtn">${C2.joinBtn}</button>
+        <button type="button" id="coopJoinCancel">${C2.cancelBtn}</button>
+      </div>
+    </div>
+  </section>`;
+  }
+  function coopBannerHTML(ui2) {
+    const coop = ui2.coop;
+    if (!coop) return "";
+    const C2 = t().ui.coop;
+    const partner5 = partnerInfo(coop, ui2.mySeat || 0);
+    let pillCls = "coop-pill";
+    let pillTxt;
+    if (coop.status === "connecting" || coop.status === "reconnecting") {
+      pillCls += " warn";
+      pillTxt = C2.statusConnecting;
+    } else if (coop.status === "closed") {
+      pillCls += " err";
+      pillTxt = C2.statusOffline;
+    } else if (!partner5.name) {
+      pillCls += " warn";
+      pillTxt = C2.statusWaitingPartner;
+    } else if (partner5.online) {
+      pillCls += " ok";
+      pillTxt = C2.statusOnline(escHtml(partner5.name));
+    } else {
+      pillCls += " warn";
+      pillTxt = C2.statusPaused(escHtml(partner5.name));
+    }
+    const errBar = coop.error ? `<div class="coop-err-row" role="alert">
+        <span>${escHtml(errorText(coop.error, C2))}</span>
+        ${coop.error.code === "version_mismatch" ? `<button type="button" class="primary" id="coopReload">${C2.reloadBtn}</button>` : ""}
+      </div>` : "";
+    return `<section class="coop-bar" id="coop-bar" aria-label="${C2.title}">
+    <div class="coop-bar-row">
+      <div class="coop-bar-id">
+        <b>${C2.shortLabel}</b>
+        <span class="${pillCls}">${pillTxt}</span>
+      </div>
+      <div class="row">
+        <button type="button" id="coopShare">${C2.shareBtn}</button>
+        <button type="button" id="coopExit">${C2.exitBtn}</button>
+      </div>
+    </div>
+    ${errBar}
+  </section>`;
+  }
+  function describeProposal(prop, coop, C2) {
+    const p = prop.payload || {};
+    const byName = escHtml(coop.players && coop.players[prop.by] && coop.players[prop.by].name || "");
+    const locName = p.loc && locText(p.loc) ? escHtml(locText(p.loc).name) : "";
+    if (prop.kind === "challenge") return C2.propChallenge(byName, locName);
+    if (prop.kind === "travel") return C2.propTravel(byName, locName);
+    if (prop.kind === "practice") return C2.propPractice(byName, locName);
+    if (prop.kind === "rematch") return C2.propRematch(byName, locName);
+    if (prop.kind === "pact") {
+      const spKey = p.price === "pfand" ? p.card : LEVELS[levelOf(p.loc)].pact.card;
+      return C2.propPact(byName, locName, escHtml(specialText(spKey).name));
+    }
+    if (prop.kind === "nextLevel") {
+      const nextLv = (coop.W ? coop.W.level : 1) + 1;
+      return C2.propNextLevel(byName, nextLv, escHtml(specialText(p.carry).name));
+    }
+    if (prop.kind === "leavePartie") return C2.propLeave(byName);
+    return "";
+  }
+  function coopProposalHTML(ui2) {
+    const coop = ui2.coop;
+    const prop = coop && coop.proposal;
+    if (!prop || prop.kind === "nextHand" || prop.kind === "endPartie") return "";
+    const C2 = t().ui.coop;
+    const mySeat = ui2.mySeat || 0;
+    const partner5 = partnerInfo(coop, mySeat);
+    const myReady = !!(prop.ready && prop.ready[mySeat]);
+    const text = describeProposal(prop, coop, C2);
+    const pName = escHtml(partner5.name || C2.partnerWaiting);
+    const controls = myReady ? `<span class="small muted">${C2.waitingReady(pName)}</span>
+       <button type="button" data-coop-respond="no" data-prop="${escHtml(prop.id)}">${C2.cancelPropBtn}</button>` : `<button type="button" class="primary" data-coop-respond="yes" data-prop="${escHtml(prop.id)}">${C2.readyBtn}</button>
+       <button type="button" data-coop-respond="no" data-prop="${escHtml(prop.id)}">${C2.declineBtn}</button>`;
+    return `<div class="coop-prop" id="coop-prop" role="status">
+    <div class="coop-prop-text">${text}</div>
+    <div class="row">${controls}</div>
+  </div>`;
+  }
+  function coopHandEndHTML(ui2) {
+    const P = ui2.P;
+    const st = P.hand;
+    const r = st.result;
+    const mySeat = ui2.mySeat || 0;
+    const myTeam = mySeat % 2;
+    const ours = r.winTeam === myTeam;
+    const over = partieResult(P) !== null;
+    const A = t().ui.actions;
+    const C2 = t().ui.coop;
+    const coop = ui2.coop || {};
+    const prop = coop.proposal;
+    const partner5 = partnerInfo(coop, mySeat);
+    const myReady = !!(prop && prop.ready && prop.ready[mySeat]);
+    const pReady = !!(prop && prop.ready && prop.ready[partner5.seat]);
+    const pName = escHtml(partner5.name || C2.partnerWaiting);
+    const btnLabel = over ? C2.backToMapReadyBtn : C2.nextHandReadyBtn;
+    const readyControls = prop ? `<div class="row" style="justify-content:center">
+        ${myReady ? `<span class="small muted">${C2.waitingReady(pName)}</span>` : `<button class="primary" type="button" data-coop-respond="yes" data-prop="${escHtml(prop.id)}">${btnLabel}</button>`}
+      </div>
+      <div class="small muted">${pReady ? C2.readyCheck(pName) : C2.notReadyYet(pName)}</div>` : "";
+    return `<div class="msg">${escHtml(formatResult(st, P.loc, void 0, mySeat))}</div>
+    <div class="msg"><b>${A.pointsAwarded(ours, r.points)}</b></div>
+    ${over ? `<div class="msg"><b>${P.score[myTeam] >= P.target ? A.partieWon : A.partieLost}</b></div>` : ""}
+    ${readyControls}
+    <div><button class="link" id="fb-hand" type="button">${A.fbHand}</button></div>`;
+  }
+
   // src/ui/map.js
   var { LOCS: LOCS2, ROUTES: ROUTES2 } = world_exports;
   function lessonHTML(W, activeLesson) {
@@ -11582,28 +12395,35 @@ body.tut-focus details.panel {
     const oppSpecials2 = (loc) => oppSpecials(W, loc);
     let action;
     const lv = levelText(W.level);
+    const inCoop = !!ui2.coop;
+    const coopNoPartner = inCoop && !(ui2.coop.players && ui2.coop.players[2]);
+    const dis = coopNoPartner ? " disabled" : "";
     if (W.won && hasNextLevel(W))
       action = `<div class="banner"><h2>${lv.title}</h2><div>${M.nextLevelIntro(levelText(W.level + 1).into)}</div></div>
-      <div class="row carry">${carryOptions(W).map((key) => `<button class="primary" type="button" data-carry="${key}">${M.carryBtn(specialText(key).name)}</button>`).join("")}</div>`;
+      <div class="row carry">${carryOptions(W).map(
+        (key) => `<button class="primary" type="button" data-carry="${key}"${dis}>${M.carryBtn(specialText(key).name)}</button>`
+      ).join("")}</div>`;
     else if (W.won) action = `<div class="banner"><h2>${lv.title}</h2><div>${M.wonRestart(lv.won)}</div></div>`;
     else if (k === W.loc)
-      action = `<div class="row"><button class="primary" id="playHere" type="button">${l.home ? M.playPractice : M.playRematch}</button></div>`;
+      action = `<div class="row"><button class="primary" id="playHere" type="button"${dis}>${l.home ? M.playPractice : M.playRematch}</button></div>`;
     else if (reach.includes(k)) {
       if (W.beaten[k])
-        action = `<div class="row"><button class="primary" id="travel" type="button">${M.travelBtn}</button><span class="muted small">${M.alreadyBeaten}</span></div>`;
+        action = `<div class="row"><button class="primary" id="travel" type="button"${dis}>${M.travelBtn}</button><span class="muted small">${M.alreadyBeaten}</span></div>`;
       else
-        action = `${pactHTML(W, k, M)}<div class="row"><button class="primary" id="travel" type="button">${M.challengeBtn}</button></div>
+        action = `${pactHTML(W, k, M)}<div class="row"><button class="primary" id="travel" type="button"${dis}>${M.challengeBtn}</button></div>
       <div class="muted small">${M.challengeHint(!!oppSpecial2(k), lt.lose)}</div>`;
     } else action = `<div class="muted">${M.noRoute(locText(W.loc).name)}</div>`;
     const done = W.lessons || {};
     const levelLessons = lessonsFor(W.level);
     const nDone = levelLessons.filter((x) => done[x.id]).length;
     const activeLesson = selLesson === null && !nDone && !W.partien && levelLessons.length ? levelLessons[0].id : selLesson;
-    const lessons = l.home && lessonsShown(W) ? lessonHTML(W, activeLesson) : "";
+    const lessons = !inCoop && l.home && lessonsShown(W) ? lessonHTML(W, activeLesson) : "";
     const bag = bagSize(W);
-    const mate = partnerName();
+    const pSeat = (ui2.mySeat || 0) === 2 ? 0 : 2;
+    const mate = inCoop && ui2.coop.players && ui2.coop.players[pSeat] ? escHtml(ui2.coop.players[pSeat].name) : partnerName();
     const dateKey = todayKey();
-    $("view").innerHTML = `${welcomeHTML(W)}${dailyCardHTML(ui2, dateKey)}<div class="mapgrid">
+    const topBlocks = inCoop ? `${coopBannerHTML(ui2)}${coopProposalHTML(ui2)}` : `${welcomeHTML(W)}${ui2.coopJoin ? coopJoinCardHTML(ui2) : `${dailyCardHTML(ui2, dateKey)}${coopEntryCardHTML(ui2, !!ctl2.coopEnabled)}`}`;
+    $("view").innerHTML = `${topBlocks}<div class="mapgrid">
     <div class="mapbox"><svg viewBox="0 0 620 400" role="img" aria-label="${M.mapAria(lv.name)}">${terrain}${routes}${locs}</svg></div>
     <div class="panel">
       <h2>${lt.name}</h2>
@@ -11621,7 +12441,7 @@ body.tut-focus details.panel {
       ${W.speck ? `<div class="small">${M.backpack(speckName(W))}</div>` : ""}
       <div class="small muted">${M.passageHint(W.level)}</div>
       <h2 style="font-size:1.05rem">${M.diaryHeading}</h2>
-      <div class="hist">${W.hist.map((h) => `<div class="${h.c}">${formatHist(h)}</div>`).join("")}</div>
+      <div class="hist">${W.hist.map((h) => `<div class="${h.c === "good" || h.c === "bad" ? h.c : ""}">${escHtml(formatHist(h))}</div>`).join("")}</div>
     </div></div>`;
     document.querySelectorAll(".loc").forEach((g) => {
       const pick2 = () => {
@@ -11662,14 +12482,32 @@ body.tut-focus details.panel {
     if (ds) ds.onclick = () => ctl2.startDaily(dateKey);
     const dc = $("dailyCopy");
     if (dc) dc.onclick = () => ctl2.copyDaily(dateKey, dc);
+    const ct = $("coopToggle");
+    if (ct) ct.onclick = () => ctl2.toggleCoop();
+    const cb = $("coopCreateBtn");
+    if (cb) cb.onclick = () => ctl2.createCoop($("coopName") ? $("coopName").value : "");
+    document.querySelectorAll("[data-coop-open]").forEach((b) => b.onclick = () => ctl2.openCoop(b.dataset.coopOpen));
+    document.querySelectorAll("[data-coop-forget]").forEach((b) => b.onclick = () => ctl2.forgetCoop(b.dataset.coopForget));
+    const cj = $("coopJoinBtn");
+    if (cj) cj.onclick = () => ctl2.confirmJoinCoop($("coopJoinName") ? $("coopJoinName").value : "");
+    const cjc = $("coopJoinCancel");
+    if (cjc) cjc.onclick = () => ctl2.cancelJoinCoop();
+    const cs = $("coopShare");
+    if (cs) cs.onclick = () => ctl2.shareCoop(cs);
+    const ce = $("coopExit");
+    if (ce) ce.onclick = () => ctl2.exitCoop();
+    const cr = $("coopReload");
+    if (cr) cr.onclick = () => location.reload();
+    document.querySelectorAll("[data-coop-respond]").forEach((b) => b.onclick = () => ctl2.coopRespond(b.dataset.prop, b.dataset.coopRespond === "yes"));
   }
 
   // src/ui/table.js
   var { LOCS: LOCS3 } = world_exports;
-  function sigHTML(st, loc) {
+  function sigHTML(st, loc, mySeat = 0) {
     const T = t().ui.table;
     const sig = st.signals || [];
     if (!sig.length) return "";
+    const myTeam = team(mySeat);
     const seen = /* @__PURE__ */ new Set();
     const rows = sig.filter((x) => {
       const k = x.seat + x.kind + x.suit;
@@ -11677,16 +12515,17 @@ body.tut-focus details.panel {
       seen.add(k);
       return true;
     }).map((x) => {
-      const w = who(st, x.seat, loc);
+      const w = escHtml(who(st, x.seat, loc, mySeat));
+      const rs = relSeat(x.seat, mySeat);
       const s = suitName(x.suit);
-      const body = x.kind === "klopf" ? x.mean === "blank" ? T.sigKnockBlank(w, x.seat, s) : T.sigKnockStrong(w, x.seat, s) : T.sigDiscard(w, x.seat, s);
-      return `<div class="${team(x.seat) === 0 ? "us" : "them"}">${body}</div>`;
+      const body = x.kind === "klopf" ? x.mean === "blank" ? T.sigKnockBlank(w, rs, s) : T.sigKnockStrong(w, rs, s) : T.sigDiscard(w, rs, s);
+      return `<div class="${team(x.seat) === myTeam ? "us" : "them"}">${body}</div>`;
     });
     return `<div class="signals small"><b>${T.signalsTitle}</b>${rows.join("")}</div>`;
   }
-  function pilesHTML(st, side) {
+  function pilesHTML(st, side, mySeat = 0) {
     const T = t().ui.table;
-    const v = visibleTricks(st, 0);
+    const v = visibleTricks(st, mySeat);
     const n = side === "us" ? v.ours.length : v.theirs.length + v.hidden;
     const open = side === "us" ? n > 0 : v.theirs.length > 0;
     const label = side === "us" ? T.pileUsLabel : T.pileThemLabel;
@@ -11694,67 +12533,68 @@ body.tut-focus details.panel {
     const inner = `<span class="stack">${backs}</span><span class="txt"><b>${n}</b><span>${side === "us" ? T.pileUsHtml : T.pileThemLabel}</span></span>`;
     return open ? `<button type="button" class="pile ${side}" data-pile="${side}" aria-label="${T.pileAriaOpen(label, n)}" title="${T.pileAriaOpen(label, n)}">${inner}</button>` : `<div class="pile ${side}" aria-label="${T.pileAria(label, n)}">${inner}</div>`;
   }
-  function trickRow(P, d, big) {
+  function trickRow(P, d, big, mySeat = 0) {
     const T = t().ui.table;
     const st = P.hand;
-    const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => formatFx(x, st, P.loc)).join(" \xB7 ")}</div>` : "";
-    return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${d.cards.map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${who(st, d.winner, P.loc)}<br><b>${d.pts}</b> ${T.trickPts}</span>${fx}</div>`;
+    const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => escHtml(formatFx(x, st, P.loc, void 0, mySeat))).join(" \xB7 ")}</div>` : "";
+    return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${(d.cards || []).map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${escHtml(who(st, d.winner, P.loc, mySeat))}<br><b>${d.pts}</b> ${T.trickPts}</span>${fx}</div>`;
   }
-  function trickListHTML(P, side) {
+  function trickListHTML(P, side, mySeat = 0) {
     const T = t().ui.table;
     const st = P.hand;
-    const v = visibleTricks(st, 0);
+    const v = visibleTricks(st, mySeat);
     if (side === "us") {
       const sum = v.ours.reduce((a, d) => a + d.pts, 0);
-      return `<h3>${T.ourTricksTitle}</h3><p class="small muted">${T.ourTricksMeta(v.ours.length, sum)}</p>${v.ours.map((d) => trickRow(P, d, true)).join("")}`;
+      return `<h3>${T.ourTricksTitle}</h3><p class="small muted">${T.ourTricksMeta(v.ours.length, sum)}</p>${v.ours.map((d) => trickRow(P, d, true, mySeat)).join("")}`;
     }
     const done = st.phase === "done";
-    return `<h3>${T.theirTricksTitle}</h3><p class="small muted">${T.theirTricksMeta(done)}</p>${v.theirs.map((d) => trickRow(P, d, true)).join("")}${v.hidden ? `<p class="small muted">${T.hiddenTricks(v.hidden)}</p>` : ""}`;
+    return `<h3>${T.theirTricksTitle}</h3><p class="small muted">${T.theirTricksMeta(done)}</p>${v.theirs.map((d) => trickRow(P, d, true, mySeat)).join("")}${v.hidden ? `<p class="small muted">${T.hiddenTricks(v.hidden)}</p>` : ""}`;
   }
-  function openTricks(P, side) {
-    $("tr-body").innerHTML = trickListHTML(P, side);
+  function openTricks(P, side, mySeat = 0) {
+    $("tr-body").innerHTML = trickListHTML(P, side, mySeat);
     $("tr-dlg").showModal();
   }
-  function tricksHTML(P) {
+  function tricksHTML(P, mySeat = 0) {
     const T = t().ui.table;
     const st = P.hand;
     if (!st.done.length) return "";
-    const v = visibleTricks(st, 0);
+    const v = visibleTricks(st, mySeat);
     return `<details class="tricks small"${st.phase === "done" ? " open" : ""}><summary>${T.tricksSummary(v.ours.length, v.theirs.length + v.hidden)}</summary>
-    ${v.ours.length ? `<div class="muted">${T.ourTricksTitle}</div>${v.ours.map((d) => trickRow(P, d)).join("")}` : ""}
-    ${v.theirs.length ? `<div class="muted">${st.phase === "done" ? T.theirTricksTitle : T.firstOppTrick}</div>${v.theirs.map((d) => trickRow(P, d)).join("")}${v.hidden ? `<div class="muted">${T.hiddenTricks(v.hidden)}</div>` : ""}` : ""}
+    ${v.ours.length ? `<div class="muted">${T.ourTricksTitle}</div>${v.ours.map((d) => trickRow(P, d, false, mySeat)).join("")}` : ""}
+    ${v.theirs.length ? `<div class="muted">${st.phase === "done" ? T.theirTricksTitle : T.firstOppTrick}</div>${v.theirs.map((d) => trickRow(P, d, false, mySeat)).join("")}${v.hidden ? `<div class="muted">${T.hiddenTricks(v.hidden)}</div>` : ""}` : ""}
   </details>`;
   }
-  var hasPair = (h, c) => (c.r === 2 || c.r === 3) && h.some((x) => x.s === c.s && x.r === (c.r === 2 ? 3 : 2));
-  function meldHint(st) {
+  var hasPair = (h, c) => (c.r === 2 || c.r === 3) && h.some((x) => x && x.s === c.s && x.r === (c.r === 2 ? 3 : 2));
+  function meldHint(st, mySeat = 0) {
     const d = t();
     const T = d.ui.table;
-    const h = st.hands[0];
+    const h = (st.hands[mySeat] || []).filter(Boolean);
     const pairs = [0, 1, 2, 3].filter((s) => h.some((c) => c.s === s && c.r === 2) && h.some((c) => c.s === s && c.r === 3));
     if (!pairs.length) return "";
     const name = (s) => suitName(s) + (s === st.trump ? " (40)" : " (20)");
-    const now = pairs.filter((s) => h.some((c) => c.s === s && marriageFor(st, 0, c)));
+    const now = pairs.filter((s) => h.some((c) => c.s === s && marriageFor(st, mySeat, c)));
     if (now.length) return `<div class="msg meldhint">${T.meldNow(d.names.listOr(now.map(name)))}</div>`;
     const k = st.contract && st.contract.key;
-    if (k !== "normal" && !(C[k].goal === "three" && st.contract.declarer === 0))
+    if (k !== "normal" && !(C[k].goal === "three" && st.contract.declarer === mySeat))
       return `<div class="msg small" style="opacity:.8">${T.meldNotAllowed(pairs.map(name).join(", "))}</div>`;
-    return `<div class="msg small" style="opacity:.8">${T.meldLater(pairs.map(name).join(", "), !!st.teamTricks[0])}</div>`;
+    return `<div class="msg small" style="opacity:.8">${T.meldLater(pairs.map(name).join(", "), !!st.teamTricks[team(mySeat)])}</div>`;
   }
   function renderMyHand(ui2, ctl2) {
     const T = t().ui.table;
     const P = ui2.P;
+    const mySeat = ui2.mySeat || 0;
     const st = P.hand, a = actor(st);
-    const h = st.hands[0];
+    const h = st.hands[mySeat];
     const tutStep = tutorialStep(P);
     const paused = !!(tutStep && tutStep.needsContinue);
     const ptsBadge = showPointBadges(P);
     let html;
     let autoWhy = "";
     if (st.phase === "trump") {
-      const mine = actor(st).seat === 0 && !ui2.busy && !paused;
+      const mine = actor(st).seat === mySeat && !ui2.busy && !paused;
       const backArt = cardArt(null);
       html = h.map(
-        (c, i) => i < 3 ? mine ? cardHTML(c, { play: true, ptsBadge }, P).replace(
+        (c, i) => i < 3 && c ? mine ? cardHTML(c, { play: true, ptsBadge }, P).replace(
           "data-cid",
           `data-tr="${c.s}" title="${T.pickTrumpTip(suitName(c.s))}" data-cid`
         ) : cardHTML(c, { ptsBadge }, P) : mine ? `<button type="button" class="card back play${backArt ? " has-art" : ""}" data-auf="${i}" title="${T.turnUpTip}" aria-label="${T.turnUpAria}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</button>` : cardHTML(null)
@@ -11766,14 +12606,14 @@ body.tut-focus details.panel {
         document.querySelectorAll("#myhand [data-auf]").forEach((b) => b.onclick = () => ctl2.setTrump({ auf: +b.dataset.auf }));
       }
       return;
-    } else if (st.outSeat === 0) html = `<div class="small">${T.youSitOut}</div>`;
+    } else if (st.outSeat === mySeat) html = `<div class="small">${T.youSitOut}</div>`;
     else {
-      const myTurn = a.phase === "play" && a.seat === 0 && !ui2.busy && !ui2.showTrick && !paused;
-      const L = myTurn ? legal(st, 0).map((c) => c.id) : [];
-      const hint = myTurn ? coach_exports.blockHint(st, 0) : { text: "", auto: false };
+      const myTurn = a.phase === "play" && a.seat === mySeat && !ui2.busy && !ui2.showTrick && !paused;
+      const L = myTurn ? legal(st, mySeat).map((c) => c.id) : [];
+      const hint = myTurn ? coach_exports.blockHint(st, mySeat) : { text: "", auto: false };
       autoWhy = hint.auto ? hint.text : "";
       const ten = isTen(st);
-      html = sortHand(h, st.trump, st.trump ?? st.bidTrump ?? null).map((c) => {
+      html = sortHand(h.filter(Boolean), st.trump, st.trump ?? st.bidTrump ?? null).map((c) => {
         const dim = myTurn && !L.includes(c.id);
         return cardHTML(
           c,
@@ -11783,7 +12623,7 @@ body.tut-focus details.panel {
             dim,
             why: dim ? hint.text : "",
             dormant: st.phase === "play" && !!c.sp && !spActive(c, st.done.length, st.trump, ten),
-            m: myTurn && L.includes(c.id) ? marriageFor(st, 0, c) : 0,
+            m: myTurn && L.includes(c.id) ? marriageFor(st, mySeat, c) : 0,
             pair: hasPair(h, c),
             ptsBadge,
             tutHi: myTurn && !!(tutStep && tutStep.highlightCards.includes(c.id)),
@@ -11804,6 +12644,9 @@ body.tut-focus details.panel {
   function renderTable(ui2, ctl2) {
     const T = t().ui.table;
     const { W, P, showTrick } = ui2;
+    const mySeat = ui2.mySeat || 0;
+    const myTeam = team(mySeat);
+    const partnerSeat = partnerOf(mySeat);
     const st = P.hand, a = actor(st), l = LOCS3[P.loc], lt = locText(P.loc);
     const trumpKnown = st.phase !== "trump";
     const decl = st.contract ? st.contract.declarer : null;
@@ -11813,11 +12656,11 @@ body.tut-focus details.panel {
     const ptsBadge = showPointBadges(P);
     const tutTrick = tutStep && tutStep.kind === "trick" ? st.done[P.tutorial.trickPause] : null;
     const seatBox = (seat) => {
-      const pos = SEATPOS[seat];
-      const glow = seat === 2 && tutStep && tutStep.highlightZone === "partner" ? " tut-glow" : "";
+      const pos = seatPos(seat, mySeat);
+      const glow = seat === partnerSeat && tutStep && tutStep.highlightZone === "partner" ? " tut-glow" : "";
       const openDef = openDefense(st);
-      const partnerOpen = openDef && seat === 2 && team(decl) !== 0;
-      const oppOpen = openDef && team(seat) === 1 && team(decl) === 0;
+      const partnerOpen = openDef && seat === partnerSeat && team(decl) !== myTeam;
+      const oppOpen = openDef && team(seat) !== myTeam && team(decl) === myTeam;
       const tags = [];
       if (seat === st.dealer) tags.push(`<span class="tag">${T.tagDealer}</span>`);
       if (seat === st.fh) tags.push(`<span class="tag">${T.tagForehand}</span>`);
@@ -11837,20 +12680,21 @@ body.tut-focus details.panel {
           said === "pass" ? `<span class="call pass">${T.callPass}</span>` : `<span class="call">${contractName(said)}</span>`
         );
       if (st.kontraSaid && st.kontraSaid[seat]) calls.push(`<span class="call kontra">${kontraLabel(st.kontraSaid[seat])}!</span>`);
-      const name = `<div class="seatname"><b>${seatLabel(st, seat, P.loc)}</b>${tags.join("")}${bubbleHTML(seat)}</div>${calls.length ? `<div class="calls">${calls.join("")}</div>` : ""}`;
-      if (seat === 0)
-        return `<div class="seat s">${st.done.length ? `<div class="srow">${pilesHTML(st, "us")}<div>${name}</div>${pilesHTML(st, "them")}</div>` : name}<div class="hand" id="myhand"></div><div class="dimwhy small" id="dimwhy" role="status" aria-live="polite"></div></div>`;
+      const name = `<div class="seatname"><b>${escHtml(seatLabel(st, seat, P.loc, void 0, mySeat))}</b>${tags.join("")}${bubbleHTML(seat)}</div>${calls.length ? `<div class="calls">${calls.join("")}</div>` : ""}`;
+      if (seat === mySeat)
+        return `<div class="seat s">${st.done.length ? `<div class="srow">${pilesHTML(st, "us", mySeat)}<div>${name}</div>${pilesHTML(st, "them", mySeat)}</div>` : name}<div class="hand" id="myhand"></div><div class="dimwhy small" id="dimwhy" role="status" aria-live="polite"></div></div>`;
       const n = st.hands[seat].length;
+      const openCards = st.hands[seat].filter(Boolean);
       let body;
       if (st.outSeat === seat) body = `<div class="small">${T.sitsOut}</div>`;
-      else if (st.phase === "done" || partnerOpen)
-        body = `<div class="hand">${sortHand(st.hands[seat], st.trump, st.trump ?? st.bidTrump ?? null).map((c) => cardHTML(c, { small: true }, P)).join("")}</div>`;
+      else if ((st.phase === "done" || partnerOpen) && openCards.length === n)
+        body = `<div class="hand">${sortHand(openCards, st.trump, st.trump ?? st.bidTrump ?? null).map((c) => cardHTML(c, { small: true }, P)).join("")}</div>`;
       else
         body = `<div class="backs">${Array.from(
           { length: n },
           () => `<div class="cb${backArt ? " has-art" : ""}">${backArt ? `<img class="art" src="${backArt.src}" alt="">` : ""}</div>`
         ).join("")}</div>`;
-      const up = st.upcard && seat === st.fh && st.hands[seat].some((c) => c.id === st.upcard.id) ? `<div class="small">${T.turnedUp} ${cardHTML(st.upcard, { small: true }, P)}</div>` : "";
+      const up = seat === st.fh && isUpcardInHand(st) ? `<div class="small">${T.turnedUp} ${cardHTML(st.upcard, { small: true }, P)}</div>` : "";
       return `<div class="seat ${pos}${glow}">${name}${body}${up}</div>`;
     };
     const lastDone = st.done[st.done.length - 1];
@@ -11858,24 +12702,24 @@ body.tut-focus details.panel {
     const trick = activeShow || (st.phase === "done" && !st.trick.length && lastDone ? lastDone : st.trick);
     const live = !activeShow && trick === st.trick && st.trick.length;
     const winSeat = activeShow ? activeShow.winner : trick === lastDone ? lastDone.winner : live ? currentWinner(st).seat : null;
-    const shortWho = (seat) => seat === 0 ? T.whoShortYou : who(st, seat, P.loc);
+    const shortWho = (seat) => seat === mySeat ? T.whoShortYou : escHtml(who(st, seat, P.loc, mySeat));
     const leadTag = (seat) => `<span class="leadtag">${T.leadTag(live, shortWho(seat))}</span>`;
     const trickIdx = activeShow ? st.done.indexOf(activeShow) : trick === lastDone ? st.done.length - 1 : st.done.length;
     const meld = st.marriages.find((m) => m.t === trickIdx);
     const shownTrick = activeShow || (trick === lastDone ? lastDone : null);
     const liveSp = !shownTrick && st.trick.filter((tr) => tr.card.sp);
-    const fxText = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => formatFx(x, st, P.loc)).join(" \xB7 ") : liveSp && liveSp.length ? liveSp.map((tr) => {
+    const fxText = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => escHtml(formatFx(x, st, P.loc, void 0, mySeat))).join(" \xB7 ") : liveSp && liveSp.length ? liveSp.map((tr) => {
       const sp = specialText(tr.card.sp.key);
-      return T.liveSpBanner(sp.name, tr.seat, who(st, tr.seat, P.loc), sp.short);
+      return escHtml(T.liveSpBanner(sp.name, relSeat(tr.seat, mySeat), who(st, tr.seat, P.loc, mySeat), sp.short));
     }).join(" \xB7 ") : "";
     const fxBanner = fxText && !meld ? `<div class="fxbanner">${fxText}</div>` : "";
-    const meldBanner = meld ? `<div class="meldbanner"><b>${T.meldBanner(meld.seat, who(st, meld.seat, P.loc), meld.pts)}</b><span>${T.meldShows}</span>${cardHTML({ s: meld.suit, r: meld.led === 2 ? 3 : 2 }, { small: true })}</div>` : "";
+    const meldBanner = meld ? `<div class="meldbanner"><b>${escHtml(T.meldBanner(relSeat(meld.seat, mySeat), who(st, meld.seat, P.loc, mySeat), meld.pts))}</b><span>${T.meldShows}</span>${cardHTML({ s: meld.suit, r: meld.led === 2 ? 3 : 2 }, { small: true })}</div>` : "";
     const melee = !tutTrick && meleeOn() && (showTrick || ui2.meleeFinal === st.done.length - 1) && trick === (showTrick || lastDone);
     ui2.meleeFinal = -1;
     const center = `${meldBanner}${fxBanner}<div class="center${melee ? " melee" : ""}">${melee ? '<div class="spark"></div>' : ""}${(trick.cards || trick).map(
-      (tr) => `<div class="trickslot ${SEATPOS[tr.seat]} ${team(tr.seat) === 0 ? "us" : "them"} ${winSeat === tr.seat ? "win" : ""}">${winSeat === tr.seat ? leadTag(tr.seat) : ""}${cardHTML(tr.card, { trump: st.trump != null && suitOf(tr.card, st.trump) === st.trump, ptsBadge }, P)}</div>`
+      (tr) => `<div class="trickslot ${seatPos(tr.seat, mySeat)} ${team(tr.seat) === myTeam ? "us" : "them"} ${winSeat === tr.seat ? "win" : ""}">${winSeat === tr.seat ? leadTag(tr.seat) : ""}${cardHTML(tr.card, { trump: st.trump != null && suitOf(tr.card, st.trump) === st.trump, ptsBadge }, P)}</div>`
     ).join("")}</div>`;
-    const contract = st.contract ? T.contractLine(contractName(st.contract.key), seatLabel(st, decl, P.loc), st.mult) : st.auction && st.auction.cur ? T.bidLine(contractName(st.auction.cur), seatLabel(st, st.auction.holder, P.loc)) : T.noBidYet;
+    const contract = st.contract ? T.contractLine(contractName(st.contract.key), escHtml(seatLabel(st, decl, P.loc, void 0, mySeat)), st.mult) : st.auction && st.auction.cur ? T.bidLine(contractName(st.auction.cur), escHtml(seatLabel(st, st.auction.holder, P.loc, void 0, mySeat))) : T.noBidYet;
     const meldSum = (tm) => {
       const x = st.marriages.filter((m) => team(m.seat) === tm).reduce((a2, m) => a2 + m.pts, 0);
       return x ? ` <small class="muted">${T.meldSum(x)}</small>` : "";
@@ -11888,7 +12732,8 @@ body.tut-focus details.panel {
     const lessonBox = lesson ? `<details class="lessonintro small"${P.played ? "" : " open"}><summary>${T.lessonSummary(Math.min(P.played + 1, lesson.hands), lesson.hands, LT.goal)}</summary>
       <ul>${LT.intro.map((line) => `<li>${line}</li>`).join("")}</ul>
       ${LT.tips.map((tip2) => `<div><b>${T.rememberLabel}</b> ${tip2}</div>`).join("")}</details>` : "";
-    const mate = partnerName();
+    const mate = escHtml(partnerLabel(st, P.loc, void 0, mySeat));
+    const oppTeam = 1 - myTeam;
     const isDaily = !!P.daily;
     const dailyOfficial = !!(P.daily && P.daily.official);
     const panelTitle = lesson ? T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title) : isDaily ? lt.name + T.dailySuffix + (dailyOfficial ? "" : T.dailyReplaySuffix) : lt.name + (P.practice ? T.practiceSuffix : "");
@@ -11905,20 +12750,20 @@ body.tut-focus details.panel {
     ${lessonBox}
     ${l.home ? "" : ruleHTML(l, P.loc, P.rules)}
     ${lesson || isDaily || !coachOn(P) ? "" : tipHTML(P.loc)}
-    ${P.specials.map((x) => specHTML(x.key, x.team ? T.oppPrefix : T.ourPrefix, true, P)).join("")}
+    ${P.specials.map((x) => specHTML(x.key, x.team === myTeam ? T.ourPrefix : T.oppPrefix, true, P)).join("")}
     <div class="score">
       <span class="h">${lesson ? T.scoreLesson : T.scoreTo(P.target)}</span><span class="h">${T.scorePoints}</span><span class="h">${T.scoreCardPts}</span>
-      <span style="color:var(--you)">${T.usTeam(mate)}</span><b>${P.score[0]}</b><span>${eyes(0)}</span>
-      <span style="color:var(--them)">${lt.opp[0].split(" ").pop()} & ${lt.opp[1].split(" ").pop()}</span><b>${P.score[1]}</b><span>${eyes(1)}</span>
+      <span style="color:var(--you)">${T.usTeam(mate)}</span><b>${P.score[myTeam]}</b><span>${eyes(myTeam)}</span>
+      <span style="color:var(--them)">${escHtml(who(st, (mySeat + 1) % 4, P.loc, mySeat))} & ${escHtml(who(st, (mySeat + 3) % 4, P.loc, mySeat))}</span><b>${P.score[oppTeam]}</b><span>${eyes(oppTeam)}</span>
     </div>
-    ${hide ? `<details class="count small"><summary>${T.countQuestion}</summary>${T.countReveal(st.teamPts[0], st.teamPts[1])}</details>` : ""}
-    ${lesson ? "" : `<div class="bar"><i style="width:${pct(0)}%;background:var(--you)"></i></div>
-    <div class="bar"><i style="width:${pct(1)}%;background:var(--them)"></i></div>`}
+    ${hide ? `<details class="count small"><summary>${T.countQuestion}</summary>${T.countReveal(st.teamPts[myTeam], st.teamPts[oppTeam])}</details>` : ""}
+    ${lesson ? "" : `<div class="bar"><i style="width:${pct(myTeam)}%;background:var(--you)"></i></div>
+    <div class="bar"><i style="width:${pct(oppTeam)}%;background:var(--them)"></i></div>`}
     <div class="small">${T.gameLabel} <b>${contract}</b></div>
-    ${P.rules.klopfen ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(partieFerdlExp(W, P)), pct100(l.exp))}</div>` : ""}
-    ${sigHTML(st, P.loc)}
-    ${tricksHTML(P)}
-    <div class="log" id="log">${st.log.map((x) => `<div>${formatLog(x, st, P.loc)}</div>`).join("")}</div>
+    ${P.rules.klopfen && !P.coop ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(partieFerdlExp(W, P)), pct100(l.exp))}</div>` : ""}
+    ${sigHTML(st, P.loc, mySeat)}
+    ${tricksHTML(P, mySeat)}
+    <div class="log" id="log">${st.log.map((x) => `<div>${escHtml(formatLog(x, st, P.loc, void 0, mySeat))}</div>`).join("")}</div>
   </div>`;
     const hr = [];
     if (!l.home) {
@@ -11932,25 +12777,29 @@ body.tut-focus details.panel {
       hr.push(T.hrTo(r.target));
     }
     if (P.rules.klopfen) hr.push(T.hrKnockAllowed);
-    const shortContract = st.contract ? T.shortContract(contractName(st.contract.key), decl, who(st, decl, P.loc), st.mult) : st.auction && st.auction.cur ? T.shortBid(contractName(st.auction.cur)) : T.biddingInProgress;
+    const shortContract = st.contract ? T.shortContract(contractName(st.contract.key), relSeat(decl, mySeat), escHtml(who(st, decl, P.loc, mySeat)), st.mult) : st.auction && st.auction.cur ? T.shortBid(contractName(st.auction.cur)) : T.biddingInProgress;
     const trumpBar = `<div class="trumpbar" id="trumpbar" aria-live="polite">
       <div class="trumpbadge${trumpKnown && st.trump != null ? "" : " none"}">${!trumpKnown ? T.trumpOpen : st.trump == null ? T.noTrump : `${T.trumpLabel} ${suitSvg(st.trump)} <b>${suitName(st.trump)}</b>`}</div>
       ${focusMode ? "" : `<div class="gamebadge${st.contract ? "" : " none"}">${shortContract}</div>`}</div>`;
-    $("view").innerHTML = `<div class="tablegrid${focusMode ? " focus-mode" : ""}"><div class="felt">${trumpBar}
+    $("view").innerHTML = `${ui2.coop ? coopBannerHTML(ui2) + coopProposalHTML(ui2) : ""}<div class="tablegrid${focusMode ? " focus-mode" : ""}"><div class="felt">${trumpBar}
     <div class="houserules" aria-label="${T.hrAria}" style="flex-direction:column;align-items:center">
       ${focusMode ? eyesBarHTML(P, tutStep.highlightZone === "bar") : `<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${hr.length ? `<span><b>${T.hrHeading(lt.name)}</b></span>${hr.map((x) => `<span>${x}</span>`).join("")}` : ""}</div>`}
       ${lesson ? `<button type="button" id="skipLesson" class="skiplesson" title="${T.skipLessonTip}">${nextLesson(P.lesson) ? T.skipLessonNext : T.skipLessonEnd}</button>` : ""}
       ${P.specials.length ? `<div class="spchips">${P.specials.map((x) => {
       const sp = specialText(x.key);
       const def = SPECIALS[x.key];
-      return `<span class="${x.team ? "them" : ""}" title="${sp.text}">${T.spChip(sp.name, cardName({ s: def.s, r: def.r }), sp.short, !!x.team, mate)}</span>`;
+      return `<span class="${x.team !== myTeam ? "them" : ""}" title="${sp.text}">${T.spChip(sp.name, cardName({ s: def.s, r: def.r }), sp.short, x.team !== myTeam, mate)}</span>`;
     }).join("")}</div>` : ""}</div>
-    ${seatBox(2)}${seatBox(1)}${center}${seatBox(3)}${seatBox(0)}
+    ${seatBox(partnerSeat)}${seatBox((mySeat + 1) % 4)}${center}${seatBox((mySeat + 3) % 4)}${seatBox(mySeat)}
     <div class="actions" id="actions"></div></div>${side}</div>`;
     const lg = $("log");
     if (lg) lg.scrollTop = lg.scrollHeight;
     if ($("skipLesson")) $("skipLesson").onclick = () => ctl2.skipLesson();
     $("leave").onclick = () => {
+      if (P.coop) {
+        ctl2.leave();
+        return;
+      }
       const b = $("leave");
       if (!b.dataset.armed) {
         b.dataset.armed = "1";
@@ -11965,7 +12814,14 @@ body.tut-focus details.panel {
       }
       ctl2.leave();
     };
-    document.querySelectorAll("[data-pile]").forEach((b) => b.onclick = () => openTricks(P, b.dataset.pile));
+    document.querySelectorAll("[data-pile]").forEach((b) => b.onclick = () => openTricks(P, b.dataset.pile, mySeat));
+    const cs = $("coopShare");
+    if (cs) cs.onclick = () => ctl2.shareCoop(cs);
+    const ce = $("coopExit");
+    if (ce) ce.onclick = () => ctl2.exitCoop();
+    const cr = $("coopReload");
+    if (cr) cr.onclick = () => location.reload();
+    document.querySelectorAll("[data-coop-respond]").forEach((b) => b.onclick = () => ctl2.coopRespond(b.dataset.prop, b.dataset.coopRespond === "yes"));
     renderMyHand(ui2, ctl2);
   }
 
@@ -11973,6 +12829,9 @@ body.tut-focus details.panel {
   function renderActions(ui2, ctl2) {
     const A = t().ui.actions;
     const P = ui2.P;
+    const mySeat = ui2.mySeat || 0;
+    const myTeam = team(mySeat);
+    const partnerSeat = partnerOf(mySeat);
     const st = P.hand, a = actor(st), el = $("actions");
     const coach = coachOn(P);
     const decl = () => st.contract.declarer;
@@ -11993,20 +12852,28 @@ body.tut-focus details.panel {
       return;
     }
     if (st.phase === "done") {
-      const r = st.result, ours = r.winTeam === 0;
+      if (P.coop) {
+        el.innerHTML = coopHandEndHTML(ui2);
+        $("fb-hand").onclick = () => ctl2.openFeedback("Regel stimmt nicht");
+        el.querySelectorAll("[data-coop-respond]").forEach(
+          (b) => b.onclick = () => ctl2.coopRespond(b.dataset.prop, b.dataset.coopRespond === "yes")
+        );
+        return;
+      }
+      const r = st.result, ours = r.winTeam === myTeam;
       const over = partieResult(P) !== null;
-      el.innerHTML = `<div class="msg">${formatResult(st, P.loc)}</div>
+      el.innerHTML = `<div class="msg">${escHtml(formatResult(st, P.loc, void 0, mySeat))}</div>
       <div class="msg"><b>${A.pointsAwarded(ours, r.points)}</b></div>
       <div><button class="link" id="fb-hand" type="button">${A.fbHand}</button></div>
       ${coach && P.notes && P.notes.length ? (() => {
-        const tips = coach_exports.review(st, 0, P.notes);
+        const tips = coach_exports.review(st, mySeat, P.notes);
         return coachBox(tips.length ? [A.reviewHeader, ...tips] : [A.reviewClean]);
       })() : ""}
       ${over && P.lesson ? (() => {
         const nx = nextLesson(P.lesson);
         return `<div class="msg"><b>${A.lessonDone}</b> ${nx ? A.lessonNextPrompt(lessonText(nx.id).title) : A.lessonAllDone}</div>
         <div class="row" style="justify-content:center">${nx ? `<button class="primary" id="nextLesson" type="button">${A.nextLessonBtn}</button>` : ""}<button${nx ? "" : ' class="primary"'} id="next" type="button">${A.backToMap}</button></div>`;
-      })() : over && P.daily ? dailyEndHTML(P, ui2.D) : over ? `<div class="msg"><b>${P.score[0] >= P.target ? A.partieWon : A.partieLost}</b></div>
+      })() : over && P.daily ? dailyEndHTML(P, ui2.D) : over ? `<div class="msg"><b>${P.score[myTeam] >= P.target ? A.partieWon : A.partieLost}</b></div>
         <button class="primary" id="next" type="button">${A.backToMap}</button>` : `<button class="primary" id="next" type="button">${A.nextHand}</button>`}`;
       $("fb-hand").onclick = () => ctl2.openFeedback("Regel stimmt nicht");
       if ($("dailyCopyTable")) $("dailyCopyTable").onclick = () => ctl2.copyDaily(P.daily.date, $("dailyCopyTable"));
@@ -12027,8 +12894,12 @@ body.tut-focus details.panel {
         };
       return;
     }
-    if (ui2.busy || ui2.showTrick || a.seat !== 0) {
-      const msg = ui2.showTrick ? A.trickWonMsg(seatLabel(st, ui2.showTrick.winner, P.loc), ui2.showTrick.winner, ui2.showTrick.pts) : A.waitPhase[a.phase](seatLabel(st, a.seat, P.loc), a.seat);
+    if (ui2.busy || ui2.showTrick || a.seat !== mySeat) {
+      const msg = ui2.showTrick ? A.trickWonMsg(
+        escHtml(seatLabel(st, ui2.showTrick.winner, P.loc, void 0, mySeat)),
+        relSeat(ui2.showTrick.winner, mySeat),
+        ui2.showTrick.pts
+      ) : A.waitPhase[a.phase](escHtml(seatLabel(st, a.seat, P.loc, void 0, mySeat)), relSeat(a.seat, mySeat));
       el.innerHTML = `<div class="msg muted" style="color:var(--felt-ink);opacity:.8">${msg}</div>`;
       return;
     }
@@ -12037,27 +12908,26 @@ body.tut-focus details.panel {
       return;
     }
     if (a.phase === "bid") {
-      const opts = bidOptions(st, 0);
+      const opts = bidOptions(st, mySeat);
       if (P.lesson && opts.every((k) => k === "normal")) {
         el.innerHTML = `<div class="msg muted" style="color:var(--felt-ink);opacity:.8">${A.lessonAutoBid}</div>`;
         setTimeout(() => {
-          if (!ui2.P || ui2.P.hand !== st || st.phase !== "bid" || actor(st).seat !== 0) return;
-          applyBid(st, 0, opts.length ? "normal" : null);
+          if (!ui2.P || ui2.P.hand !== st || st.phase !== "bid" || actor(st).seat !== mySeat) return;
+          applyBid(st, mySeat, opts.length ? "normal" : null);
           ctl2.after();
         }, 700);
         return;
       }
-      el.innerHTML = `<div class="msg">${st.auction.cur ? A.curBid(contractName(st.auction.cur), seatLabel(st, st.auction.holder, P.loc)) : A.openBid}</div>
+      el.innerHTML = `<div class="msg">${st.auction.cur ? A.curBid(contractName(st.auction.cur), escHtml(seatLabel(st, st.auction.holder, P.loc, void 0, mySeat))) : A.openBid}</div>
       <div class="row" style="justify-content:center">${opts.map((k) => `<button type="button" data-bid="${k}"${k === "spritzer" ? ` title="${st.auction.cur === "bettler" ? A.spritzerTipBettler : A.spritzerTipNormal}"` : ""}>${contractName(k)} \xB7 ${k === "spritzer" ? "2\u20136" : value(st, k)}</button>`).join("")}
-      ${(P.lesson ? [] : blockedBids(st, 0)).map(
+      ${(P.lesson ? [] : blockedBids(st, mySeat)).map(
         (b) => b.why === "noNormal" ? `<button type="button" class="blocked" disabled title="${A.blockedNoNormalTip}">${contractName(b.key)}<small>${A.blockedNoNormalSub}</small></button>` : `<button type="button" class="blocked" disabled title="${A.blockedHouseRuleTip}">${contractName(b.key)}<small>${b.why === "ace" ? A.blockedAceSub : A.blockedBannedSub(locText(P.loc).at)}</small></button>`
       ).join("")}
-      ${canPass(st, 0) ? `<button class="primary" type="button" data-bid="">${A.passBtn}</button>` : ""}</div>`;
+      ${canPass(st, mySeat) ? `<button class="primary" type="button" data-bid="">${A.passBtn}</button>` : ""}</div>`;
       el.querySelectorAll("[data-bid]").forEach(
         (b) => b.onclick = () => {
           ui2.coachBidCache = null;
-          applyBid(st, 0, b.dataset.bid || null);
-          ctl2.after();
+          ctl2.bid(b.dataset.bid || null);
         }
       );
       if (coach) {
@@ -12066,7 +12936,7 @@ body.tut-focus details.panel {
           el.insertAdjacentHTML("beforeend", coachBox([A.coachCalcBids]));
           setTimeout(() => {
             if (!ui2.P || ui2.P.hand !== st || st.phase !== "bid") return;
-            ui2.coachBidCache = { key, data: coach_exports.bids(st, 0) };
+            ui2.coachBidCache = { key, data: coach_exports.bids(st, mySeat) };
             renderActions(ui2, ctl2);
           }, 30);
           return;
@@ -12080,43 +12950,40 @@ body.tut-focus details.panel {
     }
     if (a.phase === "kontra") {
       const kind = st.kontraQ[0].kind;
-      el.innerHTML = `<div class="msg">${kind === "kontra" ? A.kontraAsk(seatLabel(st, decl(), P.loc), contractName(st.contract.key)) : st.auction && st.auction.spritz ? A.reAfterSpritz : A.reAfterKontra}</div>
+      el.innerHTML = `<div class="msg">${kind === "kontra" ? A.kontraAsk(escHtml(seatLabel(st, decl(), P.loc, void 0, mySeat)), contractName(st.contract.key)) : st.auction && st.auction.spritz ? A.reAfterSpritz : A.reAfterKontra}</div>
       <div class="row"><button type="button" id="ky">${kontraLabel(kind)} (\xD72)</button><button class="primary" type="button" id="kn">${A.noBtn}</button></div>`;
-      $("ky").onclick = () => {
-        applyKontra(st, 0, true);
-        ctl2.after();
-      };
+      $("ky").onclick = () => ctl2.kontra(true);
       if (coach) {
-        const p = estimate(st, 0, st.contract.key, decl(), 24, true);
+        const p = estimate(st, mySeat, st.contract.key, decl(), 24, true);
         el.insertAdjacentHTML(
           "beforeend",
           coachBox([kind === "kontra" ? A.coachKontra(Math.round(p * 100)) : A.coachRe(Math.round(p * 100))])
         );
       }
-      $("kn").onclick = () => {
-        applyKontra(st, 0, false);
-        ctl2.after();
-      };
+      $("kn").onclick = () => ctl2.kontra(false);
       return;
     }
     if (a.phase === "play") {
       const cw = currentWinner(st);
       const kmean = C[st.contract.key].goal === "none" ? A.knockMeanBlank : A.knockMeanStrong;
-      const kb = canKnock(st, 0) ? `<div class="row" style="justify-content:center"><button type="button" id="knock" class="${ui2.knockArmed ? "armed" : ""}" aria-pressed="${ui2.knockArmed}" title="${kmean}">${ui2.knockArmed ? A.knockArmed : A.knockIdle}</button></div><div class="small" style="text-align:center;opacity:.8">${ui2.knockArmed ? kmean : ""}</div>` : "";
-      const turnMsg = cw ? A.yourTurnFollow(cw.seat === 2 ? A.partnerLeader(partnerName()) : seatLabel(st, cw.seat, P.loc), team(cw.seat) === 0) : A.yourTurnLead;
-      el.innerHTML = `<div class="msg">${turnMsg}</div>${kb}${coach ? "" : meldHint(st)}`;
+      const kb = canKnock(st, mySeat) ? `<div class="row" style="justify-content:center"><button type="button" id="knock" class="${ui2.knockArmed ? "armed" : ""}" aria-pressed="${ui2.knockArmed}" title="${kmean}">${ui2.knockArmed ? A.knockArmed : A.knockIdle}</button></div><div class="small" style="text-align:center;opacity:.8">${ui2.knockArmed ? kmean : ""}</div>` : "";
+      const turnMsg = cw ? A.yourTurnFollow(
+        cw.seat === partnerSeat ? A.partnerLeader(escHtml(partnerLabel(st, P.loc, void 0, mySeat))) : escHtml(seatLabel(st, cw.seat, P.loc, void 0, mySeat)),
+        team(cw.seat) === myTeam
+      ) : A.yourTurnLead;
+      el.innerHTML = `<div class="msg">${turnMsg}</div>${kb}${coach ? "" : meldHint(st, mySeat)}`;
       if (kb)
         $("knock").onclick = () => {
           ui2.knockArmed = !ui2.knockArmed;
           renderActions(ui2, ctl2);
         };
       if (coach) {
-        const n = st.hands[0].length;
-        const tip2 = ui2.coachHint && ui2.coachHint.n === n ? `<div class="tipline">${A.tipLine(cardName(st.hands[0].find((c) => c.id === ui2.coachHint.id)), coach_exports.explainTip(st, 0, ui2.coachHint))}</div>` : `<button type="button" id="tip">${A.tipBtn}</button>`;
-        el.insertAdjacentHTML("beforeend", coachBox(coach_exports.explain(st, 0, P.loc), tip2));
+        const n = st.hands[mySeat].length;
+        const tip2 = ui2.coachHint && ui2.coachHint.n === n ? `<div class="tipline">${A.tipLine(cardName(st.hands[mySeat].find((c) => c.id === ui2.coachHint.id)), coach_exports.explainTip(st, mySeat, ui2.coachHint))}</div>` : `<button type="button" id="tip">${A.tipBtn}</button>`;
+        el.insertAdjacentHTML("beforeend", coachBox(coach_exports.explain(st, mySeat, P.loc), tip2));
         if ($("tip"))
           $("tip").onclick = () => {
-            const tipRes = coach_exports.tip(st, 0);
+            const tipRes = coach_exports.tip(st, mySeat);
             ui2.coachHint = { id: tipRes.id, code: tipRes.code, ...tipRes.suit != null ? { suit: tipRes.suit } : {}, n };
             ctl2.renderHand();
             renderActions(ui2, ctl2);
@@ -12127,8 +12994,12 @@ body.tut-focus details.panel {
 
   // src/ui/feedback-ui.js
   var recentErrors = [];
-  addEventListener("error", (e) => recentErrors.push(`${e.message} @ ${e.filename}:${e.lineno}`.slice(0, 300)));
-  addEventListener("unhandledrejection", (e) => recentErrors.push(String(e.reason).slice(0, 300)));
+  var recordError = (msg) => {
+    recentErrors.push(String(msg).slice(0, 300));
+    if (recentErrors.length > 20) recentErrors.shift();
+  };
+  addEventListener("error", (e) => recordError(`${e.message} @ ${e.filename}:${e.lineno}`));
+  addEventListener("unhandledrejection", (e) => recordError(e.reason));
   function fbWhere(W, P) {
     const F = t().feedback.where;
     if (!P) return F.map(locText(W.loc).name);
@@ -12235,14 +13106,172 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "5a59c3a628" : "dev";
-  var ENGINE = true ? "61d738ff62" : "dev";
+  var BUILD = true ? "d59c659f19" : "dev";
+  var ENGINE = true ? "f397a5675f" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
+  var coopUrl = globalThis.SCHNAPSERTAL_COOP_URL ?? COOP_URL;
+  var turnstileSiteKey = globalThis.SCHNAPSERTAL_TURNSTILE_SITE_KEY ?? TURNSTILE_SITE_KEY;
   var ui = createState(
     migrateWorld(loadWorld() || freshWorld()),
     null,
     migrateDaily(loadDaily() || freshDaily())
   );
+  ui.coopStore = loadCoopStore();
+  var soloBackup = null;
+  var coopClient = null;
+  var coopFrames = [];
+  var coopFrameTimer = 0;
+  var pendingCoopSync = null;
+  var turnstileToken = "";
+  function clearCoopQueue() {
+    clearTimeout(coopFrameTimer);
+    coopFrameTimer = 0;
+    coopFrames = [];
+    pendingCoopSync = null;
+  }
+  function setUrlCoop(code) {
+    try {
+      const u = new URL(location.href);
+      if (code) u.searchParams.set("coop", code);
+      else u.searchParams.delete("coop");
+      history.replaceState(null, "", u.toString());
+    } catch {
+    }
+  }
+  function applyCoopSync(msg) {
+    if (!coopClient) return;
+    ui.W = migrateWorld(msg.W);
+    ui.P = msg.P || null;
+    ui.mySeat = coopClient.seat ?? 0;
+    ui.busy = false;
+    ui.showTrick = null;
+    ui.knockArmed = false;
+    ui.coop = {
+      code: coopClient.code,
+      status: coopClient.status,
+      players: msg.players,
+      online: msg.online,
+      proposal: msg.proposal,
+      W: ui.W,
+      error: ui.coop && ui.coop.error && coopClient.fatal ? ui.coop.error : null
+    };
+    ui.coopStore = loadCoopStore();
+    render();
+  }
+  function drainCoopQueue() {
+    if (!coopClient) return;
+    if (!coopFrames.length) {
+      coopFrameTimer = 0;
+      const next = pendingCoopSync;
+      pendingCoopSync = null;
+      if (next) applyCoopSync(next);
+      return;
+    }
+    const f = coopFrames.shift();
+    if (ui.P && f.hand) {
+      ui.P = { ...ui.P, hand: f.hand };
+      ui.busy = true;
+      ui.showTrick = f.kind === "trick" ? f.trick : null;
+      render();
+    }
+    const delay = f.kind === "trick" ? meleeOn() ? 1900 : 1100 : f.phase === "play" ? 650 : 450;
+    coopFrameTimer = setTimeout(drainCoopQueue, delay);
+  }
+  function startCoopSession(code, name, seatToken = null) {
+    if (!coopUrl) return;
+    if (!soloBackup) soloBackup = { W: ui.W, P: ui.P };
+    if (coopClient) coopClient.disconnect();
+    clearCoopQueue();
+    ui.coopJoin = null;
+    ui.coopOpen = false;
+    ui.coopCreateErr = null;
+    ui.sel = null;
+    clearHandUI(ui);
+    ui.coop = {
+      code,
+      status: "connecting",
+      players: { 0: null, 2: null },
+      online: { 0: false, 2: false },
+      proposal: null,
+      W: ui.W,
+      error: null
+    };
+    setUrlCoop(code);
+    coopClient = new CoopClient({
+      baseUrl: coopUrl,
+      engineId: ENGINE,
+      code,
+      name,
+      seatToken,
+      onStatus(st) {
+        if (!ui.coop) return;
+        ui.coop = { ...ui.coop, status: st };
+        render();
+      },
+      onStep(frames) {
+        if (!frames || !frames.length) return;
+        if (pendingCoopSync) {
+          clearCoopQueue();
+          applyCoopSync(pendingCoopSync);
+        }
+        coopFrames.push(...frames);
+        if (!coopFrameTimer) drainCoopQueue();
+      },
+      onState(msg) {
+        if (coopFrameTimer || coopFrames.length) {
+          pendingCoopSync = msg;
+          return;
+        }
+        applyCoopSync(msg);
+      },
+      onError(err) {
+        if (!ui.coop) return;
+        ui.coop = { ...ui.coop, error: err };
+        render();
+      }
+    });
+    coopClient.connect();
+    render();
+  }
+  function exitCoopSession() {
+    if (coopClient) {
+      coopClient.disconnect();
+      coopClient = null;
+    }
+    clearCoopQueue();
+    ui.coop = null;
+    ui.mySeat = 0;
+    ui.sel = null;
+    clearHandUI(ui);
+    if (soloBackup) {
+      ui.W = soloBackup.W;
+      ui.P = soloBackup.P;
+      soloBackup = null;
+    }
+    ui.coopStore = loadCoopStore();
+    setUrlCoop(null);
+    render();
+    if (ui.P) pump();
+  }
+  function mountTurnstile() {
+    if (!ui.coopOpen || !turnstileSiteKey) return;
+    const host = $("coop-turnstile");
+    if (!host || host.dataset.mounted) return;
+    host.dataset.mounted = "1";
+    turnstileToken = "";
+    loadTurnstileScript().then((ts) => {
+      if (!ts || !host.isConnected) return;
+      ts.render(host, {
+        sitekey: turnstileSiteKey,
+        callback: (tok) => {
+          turnstileToken = tok || "";
+        },
+        "expired-callback": () => {
+          turnstileToken = "";
+        }
+      });
+    });
+  }
   var save = () => saveWorld(ui.W);
   var saveD = () => saveDaily(ui.D);
   var saveP = () => {
@@ -12305,13 +13334,14 @@ body.tut-focus details.panel {
     pump();
   }
   function pump() {
+    if (ui.coop) return;
     const st = ui.P.hand, a = actor(st);
     const tut = isTutorialHand(ui.P);
     if (tut) {
       const step = tutorialStep(ui.P);
       if (step && step.needsContinue) return;
     }
-    if (st.phase === "done" || a.seat === 0 || ui.showTrick || ui.busy) return;
+    if (st.phase === "done" || a.seat === (ui.mySeat || 0) || ui.showTrick || ui.busy) return;
     ui.busy = true;
     render();
     setTimeout(
@@ -12327,7 +13357,7 @@ body.tut-focus details.panel {
     );
   }
   function sendStats() {
-    if (ui.P.lesson || !statsOn(localStorage)) return;
+    if (ui.P.lesson || ui.P.coop || !statsOn(localStorage)) return;
     sendRecord(statsUrl(fbUrl), handRecord({ P: ui.P, build: BUILD, engine: ENGINE, coach: coachOn(ui.P) }));
   }
   var menuBtn = $("menu-btn");
@@ -12411,12 +13441,17 @@ body.tut-focus details.panel {
     })
   });
   var ctl = {
+    coopEnabled: !!coopUrl,
     render,
     renderHand: () => renderMyHand(ui, ctl),
     after,
     newDeal,
     openFeedback,
     startPartie(loc, practice) {
+      if (coopClient) {
+        coopClient.propose(practice && LOCS[loc].home ? "practice" : "rematch", { loc });
+        return;
+      }
       startPartie(ui, loc, practice);
       save();
       newDeal();
@@ -12444,6 +13479,10 @@ body.tut-focus details.panel {
       else render();
     },
     leave() {
+      if (coopClient) {
+        coopClient.propose("leavePartie", {});
+        return;
+      }
       const wasDaily = !!(ui.P && ui.P.daily);
       leavePartie(ui);
       if (wasDaily) saveD();
@@ -12454,27 +13493,47 @@ body.tut-focus details.panel {
       render();
     },
     travel(loc) {
+      if (coopClient) {
+        coopClient.propose(ui.W.beaten[loc] ? "travel" : "challenge", { loc });
+        return;
+      }
       if (travelIfBeaten(ui, loc)) {
         save();
         render();
       } else ctl.startPartie(loc);
     },
     carry(key) {
+      if (coopClient) {
+        coopClient.propose("nextLevel", { carry: key });
+        return;
+      }
       carrySpecial(ui, key);
       save();
       render();
     },
     pact(loc, price, card2) {
+      if (coopClient) {
+        coopClient.propose("pact", { loc, price, ...card2 ? { card: card2 } : {} });
+        return;
+      }
       makePact(ui.W, loc, price, card2);
       save();
       render();
     },
     toggleBag(key) {
+      if (coopClient) {
+        coopClient.bagToggle(key);
+        return;
+      }
       toggleBag(ui.W, key);
       save();
       render();
     },
     setTrump(choice) {
+      if (coopClient) {
+        coopClient.act({ kind: "trump", choice });
+        return;
+      }
       if (!pickTrump(ui, choice)) {
         saveP();
         render();
@@ -12482,7 +13541,29 @@ body.tut-focus details.panel {
       }
       after();
     },
+    bid(key) {
+      if (coopClient) {
+        coopClient.act({ kind: "bid", key });
+        return;
+      }
+      applyBid(ui.P.hand, ui.mySeat || 0, key);
+      after();
+    },
+    kontra(call) {
+      if (coopClient) {
+        coopClient.act({ kind: "kontra", call });
+        return;
+      }
+      applyKontra(ui.P.hand, ui.mySeat || 0, call);
+      after();
+    },
     play(cid) {
+      if (coopClient) {
+        const k = ui.knockArmed && canKnock(ui.P.hand, ui.mySeat || 0);
+        ui.knockArmed = false;
+        coopClient.act({ kind: "play", cid, knock: k });
+        return;
+      }
       const before = playHumanCard(ui, cid, coachOn(ui.P));
       if (before === null) {
         saveP();
@@ -12490,6 +13571,59 @@ body.tut-focus details.panel {
         return;
       }
       afterPlay(before);
+    },
+    toggleCoop() {
+      ui.coopOpen = !ui.coopOpen;
+      ui.coopCreateErr = null;
+      render();
+      mountTurnstile();
+    },
+    async createCoop(name) {
+      if (!coopUrl || ui.coopCreating) return;
+      ui.coopCreating = true;
+      ui.coopCreateErr = null;
+      render();
+      try {
+        const info = await createCampaign({ baseUrl: coopUrl, name, turnstileToken });
+        turnstileToken = "";
+        ui.coopCreating = false;
+        ui.coopStore = rememberCoop({ code: info.code, seat: 0, seatToken: info.seatToken }, localStorage, name);
+        startCoopSession(info.code, name, info.seatToken);
+      } catch (err) {
+        ui.coopCreating = false;
+        ui.coopCreateErr = { code: err.code || "create_failed", message: err.message };
+        render();
+        mountTurnstile();
+      }
+    },
+    openCoop(code) {
+      const store = loadCoopStore();
+      const entry = store.rooms && store.rooms[code];
+      startCoopSession(code, store.name || "", entry ? entry.seatToken : null);
+    },
+    forgetCoop(code) {
+      ui.coopStore = forgetCoop(code);
+      render();
+    },
+    confirmJoinCoop(name) {
+      if (!ui.coopJoin) return;
+      const code = ui.coopJoin.code;
+      ui.coopStore = rememberCoop(null, localStorage, name);
+      startCoopSession(code, name, null);
+    },
+    cancelJoinCoop() {
+      ui.coopJoin = null;
+      setUrlCoop(null);
+      render();
+    },
+    shareCoop(btn) {
+      if (!ui.coop) return;
+      const C2 = t().ui.coop;
+      shareInviteLink(ui.coop.code, appTitle(), btn, C2.copiedBtn, C2.shareBtn);
+    },
+    exitCoop: exitCoopSession,
+    coopRespond(id, ok) {
+      if (coopClient) coopClient.respond(id, ok);
     },
     dismissWelcome() {
       dismissWelcome(ui);
@@ -12522,13 +13656,15 @@ body.tut-focus details.panel {
   };
   function render() {
     coachButton();
+    ferdlButton();
     const tut = !!(ui.P && isTutorialHand(ui.P));
     document.body.classList.toggle("tut-focus", tut);
     if (ui.P) {
       if (tut) hideBubble();
       else talk(ui.P, ui.W);
     }
-    $("where").textContent = ui.P && ui.P.daily ? `${t().ui.daily.shortLabel} \xB7 ${locText(ui.P.loc).name}` : locText(ui.P ? ui.P.loc : ui.W.loc).name;
+    const locName = locText(ui.P ? ui.P.loc : ui.W.loc).name;
+    $("where").textContent = ui.coop ? `${t().ui.coop.shortLabel} \xB7 ${locName}` : ui.P && ui.P.daily ? `${t().ui.daily.shortLabel} \xB7 ${locName}` : locName;
     if (ui.P) {
       renderTable(ui, ctl);
       renderActions(ui, ctl);
@@ -12551,16 +13687,16 @@ body.tut-focus details.panel {
     statsButton();
   };
   function coachButton() {
-    const on = coachOn(ui.P);
+    const on = ui.coop ? false : coachOn(ui.P);
     const H = t().ui.header;
-    const locked = !!(ui.P && (ui.P.lesson || ui.P.daily));
+    const locked = !!(ui.coop || ui.P && (ui.P.lesson || ui.P.daily));
     $("coach").textContent = H.coach(on);
     $("coach").setAttribute("aria-pressed", on);
     $("coach").disabled = locked;
-    $("coach").title = ui.P && ui.P.daily ? H.coachDailyTip : ui.P && ui.P.lesson ? H.coachLessonTip : H.coachTip;
+    $("coach").title = ui.coop ? H.coachCoopTip : ui.P && ui.P.daily ? H.coachDailyTip : ui.P && ui.P.lesson ? H.coachLessonTip : H.coachTip;
   }
   $("coach").onclick = () => {
-    if (ui.P && (ui.P.lesson || ui.P.daily)) return;
+    if (ui.coop || ui.P && (ui.P.lesson || ui.P.daily)) return;
     setCoach(!coachOn(ui.P));
     coachButton();
     if (ui.P) render();
@@ -12590,9 +13726,11 @@ body.tut-focus details.panel {
   function ferdlButton() {
     const H = t().ui.header;
     $("ferdl").textContent = H.ferdl(temperName(ui.W.ferdl || "treu"));
-    $("ferdl").title = H.ferdlTip;
+    $("ferdl").disabled = !!ui.coop;
+    $("ferdl").title = ui.coop ? H.ferdlCoopTip : H.ferdlTip;
   }
   $("ferdl").onclick = () => {
+    if (ui.coop) return;
     cycleFerdl(ui);
     save();
     ferdlButton();
@@ -12721,8 +13859,19 @@ body.tut-focus details.panel {
   initPWA(BUILD);
   ui.P = ui.D.active || loadPartie();
   applyStaticI18n();
-  render();
-  if (ui.P) pump();
+  var urlCoopCode = coopUrl ? parseCoopCode(location.search) : null;
+  if (urlCoopCode) {
+    const savedRoom = ui.coopStore && ui.coopStore.rooms && ui.coopStore.rooms[urlCoopCode];
+    if (savedRoom && savedRoom.seatToken) startCoopSession(urlCoopCode, ui.coopStore.name || "", savedRoom.seatToken);
+    else {
+      ui.coopJoin = { code: urlCoopCode, error: null };
+      ui.P = null;
+      render();
+    }
+  } else {
+    render();
+    if (ui.P) pump();
+  }
 })();
 </script>
 </body>

@@ -72,6 +72,18 @@ Nach jeder gespielten Hand (außer in den Lektionen) schickt Schnapsertal einen 
 
 **Abschalten:** jederzeit im Spiel mit dem Knopf „Statistik: aus“. Die Einstellung wird im localStorage Ihres Browsers gespeichert.
 
+## Coop-Kampagne in Schnapsertal
+
+Wenn Sie in Schnapsertal eine gemeinsame 2er-Coop-Kampagne erstellen oder über einen Einladungslink beitreten, wird Ihr Spielstand über einen eigenen Cloudflare Worker mit Durable Objects (Cloudflare, Inc., wie oben beim Feedback beschrieben) synchronisiert.
+
+**Was übertragen und gespeichert wird:** Ihr selbst gewählter Anzeigename am Tisch, ein zufällig erzeugtes Platz-Token (auf dem Server ausschließlich als SHA-256-Hash gespeichert) sowie der gemeinsame Spielstand der Kampagne (Karte, Beutekarten, laufende Partie). Es werden keine Benutzerkonten, E-Mail-Adressen oder Cookies angelegt. Ihr Browser speichert das Platz-Token und eine Sicherungskopie des Kampagnenstands im localStorage (`schnapsertal-coop`), damit Sie nach einem Neuladen wieder auf Ihren Platz zurückkehren können.
+
+**Missbrauchsschutz und Cloudflare Turnstile:** Beim einmaligen Erstellen einer neuen Kampagne wird zum Schutz vor automatisiertem Missbrauch Cloudflare Turnstile geladen (erst beim Öffnen des Erstell-Formulars, nicht im Solo- oder Offline-Spiel) sowie ein kurzlebiger, verschlüsselter Tageshash Ihrer IP-Adresse (mit geheimem Salt) für Mengenlimits gezählt. Die IP-Adresse selbst wird nicht mit der Kampagne gespeichert; der Tageshash wird am Folgetag gelöscht.
+
+**Zweck und Rechtsgrundlage:** Bereitstellung der von Ihnen gestarteten gemeinsamen Spielsitzung sowie Schutz vor Missbrauch (Art. 6 Abs. 1 lit. b und lit. f DSGVO).
+
+**Speicherdauer:** Unbespielte Lobbys (ohne zweiten Spieler) werden nach 24 Stunden, aktive Kampagnen spätestens 90 Tage nach dem letzten Zug automatisch gelöscht.
+
 ## Ihre Rechte
 
 Sie haben folgende Rechte bezüglich Ihrer personenbezogenen Daten:
@@ -100,4 +112,4 @@ Website: https://www.dsb.gv.at
 
 ## Änderungen
 
-Diese Datenschutzerklärung kann bei Bedarf aktualisiert werden. Stand: November 2026.
+Diese Datenschutzerklärung kann bei Bedarf aktualisiert werden. Stand: Dezember 2026.
