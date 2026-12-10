@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-8jkg3Y+gNsflGdazKVsc7iysjxFLkneqtVsMfxL6xbg=' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1/m0dRfUsBKQC78m9z+AMprEGuCgudygFHIssx58f9Q=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev https://cloudflareinsights.com; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schnapsertal</title>
 <meta name="description" id="meta-desc" content="Bauernschnapsen mit Landkarte">
@@ -2552,7 +2552,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version d59c659f19 · 09.12.2026, 13:04</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 915f8a85fe · 09.12.2026, 21:17</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -5137,7 +5137,16 @@ body.tut-focus details.panel {
         errFull: "Diese Kampagne ist bereits voll besetzt.",
         errNotFound: "Kampagne nicht gefunden oder abgelaufen.",
         errTurnstile: "Sicherheitspr\xFCfung fehlgeschlagen \u2013 bitte kurz warten und erneut versuchen.",
-        errGeneric: "Verbindung zur Coop-Kampagne fehlgeschlagen."
+        errGeneric: "Verbindung zur Coop-Kampagne fehlgeschlagen.",
+        notifyOn: "\u{1F514} Hinweise: an",
+        notifyOff: "\u{1F514} Hinweise: aus",
+        notifyDenied: "\u{1F514} Blockiert",
+        notifyTip: "Benachrichtigung anzeigen, wenn der Tab im Hintergrund ist und du dran bist",
+        notifyDeniedTip: "Benachrichtigungen sind im Browser blockiert (in den Website-Einstellungen freigeben)",
+        titleTurn: "Du bist dran",
+        titleReady: "Partner wartet",
+        notifyTurnBody: (loc) => loc ? `Du bist am Zug (${loc}).` : "Du bist am Zug.",
+        notifyReadyBody: (partner5) => `${partner5} wartet auf dein \u201EBereit\u201C.`
       }
     }
   };
@@ -6366,7 +6375,16 @@ body.tut-focus details.panel {
         errFull: "This campaign already has two players.",
         errNotFound: "Campaign not found or expired.",
         errTurnstile: "Verification failed\u2014please wait a moment and try again.",
-        errGeneric: "Could not connect to the Coop campaign."
+        errGeneric: "Could not connect to the Coop campaign.",
+        notifyOn: "\u{1F514} Alerts: on",
+        notifyOff: "\u{1F514} Alerts: off",
+        notifyDenied: "\u{1F514} Blocked",
+        notifyTip: "Show a browser notification when this tab is in the background and it is your turn",
+        notifyDeniedTip: "Notifications are blocked in your browser (enable them in site settings)",
+        titleTurn: "Your turn",
+        titleReady: "Partner waiting",
+        notifyTurnBody: (loc) => loc ? `It\u2019s your turn (${loc}).` : "It\u2019s your turn.",
+        notifyReadyBody: (partner5) => `${partner5} is waiting for your \u201CReady\u201D.`
       }
     }
   };
@@ -7632,7 +7650,16 @@ body.tut-focus details.panel {
         errFull: "Dieser Coop-Run ist bereits voll.",
         errNotFound: "Coop-Run nicht gefunden oder abgelaufen.",
         errTurnstile: "Sicherheitspr\xFCfung fehlgeschlagen \u2013 bitte kurz warten und erneut versuchen.",
-        errGeneric: "Verbindung zum Coop-Run fehlgeschlagen."
+        errGeneric: "Verbindung zum Coop-Run fehlgeschlagen.",
+        notifyOn: "\u{1F514} Ping: an",
+        notifyOff: "\u{1F514} Ping: aus",
+        notifyDenied: "\u{1F514} Blockiert",
+        notifyTip: "Browser-Ping anzeigen, wenn der Tab im Hintergrund ist und du dran bist",
+        notifyDeniedTip: "Benachrichtigungen sind im Browser blockiert (in den Website-Einstellungen freigeben)",
+        titleTurn: "Du bist dran",
+        titleReady: "Partner wartet",
+        notifyTurnBody: (loc) => loc ? `Dein Zug (${loc}).` : "Dein Zug.",
+        notifyReadyBody: (partner5) => `${partner5} wartet auf dein \u201EBereit\u201C.`
       }
     }
   };
@@ -8860,7 +8887,16 @@ body.tut-focus details.panel {
         errFull: "This Coop run already has two runners.",
         errNotFound: "Coop run not found or expired.",
         errTurnstile: "Verification failed\u2014please wait a moment and try again.",
-        errGeneric: "Could not connect to the Coop run."
+        errGeneric: "Could not connect to the Coop run.",
+        notifyOn: "\u{1F514} Ping: on",
+        notifyOff: "\u{1F514} Ping: off",
+        notifyDenied: "\u{1F514} Blocked",
+        notifyTip: "Show a browser ping when this tab is in the background and it is your turn",
+        notifyDeniedTip: "Notifications are blocked in your browser (enable them in site settings)",
+        titleTurn: "Your turn",
+        titleReady: "Partner waiting",
+        notifyTurnBody: (loc) => loc ? `Your turn (${loc}).` : "Your turn.",
+        notifyReadyBody: (partner5) => `${partner5} is waiting for your \u201CReady\u201D.`
       }
     }
   };
@@ -11292,6 +11328,7 @@ body.tut-focus details.panel {
   var COOP_URL = "https://schnapsertal-coop.michael-hablich.workers.dev";
   var TURNSTILE_SITE_KEY = "0x4AAAAAAGnfiaJgDPR_ZPjf";
   var COOP_KEY = "schnapsertal-coop";
+  var NOTIFY_KEY = "schnapsertal-notify";
   var CODE_RE = /^[A-HJ-NP-Z2-9]{12}$/;
   var FATAL_CODES = /* @__PURE__ */ new Set(["version_mismatch", "room_full", "room_not_found", "invalid_token"]);
   function parseCoopCode(search = "") {
@@ -11573,6 +11610,121 @@ body.tut-focus details.panel {
       this._setStatus("closed");
     }
   };
+  var notifySupported = (win = globalThis) => Boolean(win && typeof win.Notification === "function");
+  function notifyState(storage = globalThis.localStorage, win = globalThis) {
+    if (!notifySupported(win)) return "unsupported";
+    if (win.Notification.permission === "denied") return "denied";
+    let saved;
+    try {
+      saved = storage && storage.getItem(NOTIFY_KEY);
+    } catch {
+      saved = null;
+    }
+    return win.Notification.permission === "granted" && saved === "on" ? "on" : "off";
+  }
+  async function toggleNotify(storage = globalThis.localStorage, win = globalThis) {
+    const cur = notifyState(storage, win);
+    if (cur === "unsupported" || cur === "denied") return cur;
+    if (cur === "on") {
+      try {
+        storage && storage.setItem(NOTIFY_KEY, "off");
+      } catch {
+      }
+      return "off";
+    }
+    let perm = win.Notification.permission;
+    if (perm !== "granted") {
+      try {
+        perm = await win.Notification.requestPermission();
+      } catch {
+        perm = "default";
+      }
+    }
+    const next = perm === "granted" ? "on" : perm === "denied" ? "denied" : "off";
+    try {
+      storage && storage.setItem(NOTIFY_KEY, next === "on" ? "on" : "off");
+    } catch {
+    }
+    return next;
+  }
+  function coopAttention(ui2) {
+    if (!ui2 || !ui2.coop) return null;
+    const me = ui2.mySeat || 0;
+    const st = ui2.P && ui2.P.hand;
+    if (st && st.phase !== "done" && !ui2.busy && actor(st).seat === me) {
+      return {
+        kind: "turn",
+        phase: st.phase,
+        key: `turn:${ui2.coop.seq || 0}:${st.phase}:${(st.done || []).length}:${(st.trick || []).length}`
+      };
+    }
+    const prop = ui2.coop.proposal;
+    if (prop && prop.ready && !prop.ready[me]) {
+      return { kind: "ready", proposalKind: prop.kind, key: `ready:${prop.id}` };
+    }
+    return null;
+  }
+  function createCoopNotifier({
+    doc = globalThis.document,
+    win = globalThis,
+    storage = globalThis.localStorage,
+    getTitle = () => "Schnapsertal",
+    getAlertText = () => ({ tab: "", title: "", body: "" })
+  } = {}) {
+    let lastNotifiedKey = null;
+    let activeNote = null;
+    function closeNote() {
+      if (!activeNote) return;
+      const n = activeNote;
+      activeNote = null;
+      try {
+        n.close();
+      } catch {
+      }
+    }
+    return {
+      sync(ui2) {
+        const baseTitle = getTitle();
+        const att = coopAttention(ui2);
+        if (!att) {
+          lastNotifiedKey = null;
+          closeNote();
+          if (doc) doc.title = baseTitle;
+          return;
+        }
+        if (!doc || !doc.hidden) {
+          closeNote();
+          if (doc) doc.title = baseTitle;
+          return;
+        }
+        const txt = getAlertText(att, ui2);
+        doc.title = txt.tab ? `\u25CF ${txt.tab} \xB7 ${baseTitle}` : baseTitle;
+        if (att.key === lastNotifiedKey || notifyState(storage, win) !== "on") return;
+        lastNotifiedKey = att.key;
+        try {
+          const n = new win.Notification(txt.title || baseTitle, {
+            body: txt.body || "",
+            tag: "schnapsertal-coop",
+            icon: "icons/icon-192.png"
+          });
+          activeNote = n;
+          n.onclick = () => {
+            try {
+              win.focus && win.focus();
+            } catch {
+            }
+            n.close();
+          };
+        } catch {
+        }
+      },
+      clear() {
+        lastNotifiedKey = null;
+        closeNote();
+        if (doc) doc.title = getTitle();
+      }
+    };
+  }
 
   // src/ui/dom.js
   var $ = (id) => document.getElementById(id);
@@ -12243,6 +12395,8 @@ body.tut-focus details.panel {
         <span>${escHtml(errorText(coop.error, C2))}</span>
         ${coop.error.code === "version_mismatch" ? `<button type="button" class="primary" id="coopReload">${C2.reloadBtn}</button>` : ""}
       </div>` : "";
+    const ns = notifyState();
+    const notifyBtn = ns === "unsupported" ? "" : ns === "denied" ? `<button type="button" id="coopNotify" disabled title="${escHtml(C2.notifyDeniedTip)}">${C2.notifyDenied}</button>` : `<button type="button" id="coopNotify" aria-pressed="${ns === "on"}" title="${escHtml(C2.notifyTip)}">${ns === "on" ? C2.notifyOn : C2.notifyOff}</button>`;
     return `<section class="coop-bar" id="coop-bar" aria-label="${C2.title}">
     <div class="coop-bar-row">
       <div class="coop-bar-id">
@@ -12250,6 +12404,7 @@ body.tut-focus details.panel {
         <span class="${pillCls}">${pillTxt}</span>
       </div>
       <div class="row">
+        ${notifyBtn}
         <button type="button" id="coopShare">${C2.shareBtn}</button>
         <button type="button" id="coopExit">${C2.exitBtn}</button>
       </div>
@@ -12492,6 +12647,8 @@ body.tut-focus details.panel {
     if (cj) cj.onclick = () => ctl2.confirmJoinCoop($("coopJoinName") ? $("coopJoinName").value : "");
     const cjc = $("coopJoinCancel");
     if (cjc) cjc.onclick = () => ctl2.cancelJoinCoop();
+    const cn = $("coopNotify");
+    if (cn) cn.onclick = () => ctl2.toggleCoopNotify();
     const cs = $("coopShare");
     if (cs) cs.onclick = () => ctl2.shareCoop(cs);
     const ce = $("coopExit");
@@ -12815,6 +12972,8 @@ body.tut-focus details.panel {
       ctl2.leave();
     };
     document.querySelectorAll("[data-pile]").forEach((b) => b.onclick = () => openTricks(P, b.dataset.pile, mySeat));
+    const cn = $("coopNotify");
+    if (cn) cn.onclick = () => ctl2.toggleCoopNotify();
     const cs = $("coopShare");
     if (cs) cs.onclick = () => ctl2.shareCoop(cs);
     const ce = $("coopExit");
@@ -13106,7 +13265,7 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "d59c659f19" : "dev";
+  var BUILD = true ? "915f8a85fe" : "dev";
   var ENGINE = true ? "f397a5675f" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var coopUrl = globalThis.SCHNAPSERTAL_COOP_URL ?? COOP_URL;
@@ -13123,6 +13282,24 @@ body.tut-focus details.panel {
   var coopFrameTimer = 0;
   var pendingCoopSync = null;
   var turnstileToken = "";
+  var coopNotifier = createCoopNotifier({
+    getTitle: () => appTitle(),
+    getAlertText(att, state) {
+      const C2 = t().ui.coop;
+      const base = appTitle();
+      if (att.kind === "turn") {
+        const locName = state.P && locText(state.P.loc) ? locText(state.P.loc).name : "";
+        return { tab: C2.titleTurn, title: `${base} \u2013 ${C2.titleTurn}`, body: C2.notifyTurnBody(locName) };
+      }
+      const pSeat = (state.mySeat || 0) === 2 ? 0 : 2;
+      const p = state.coop && state.coop.players && state.coop.players[pSeat];
+      return {
+        tab: C2.titleReady,
+        title: `${base} \u2013 ${C2.titleReady}`,
+        body: C2.notifyReadyBody(p && p.name ? p.name : C2.partnerWaiting)
+      };
+    }
+  });
   function clearCoopQueue() {
     clearTimeout(coopFrameTimer);
     coopFrameTimer = 0;
@@ -13148,6 +13325,7 @@ body.tut-focus details.panel {
     ui.knockArmed = false;
     ui.coop = {
       code: coopClient.code,
+      seq: msg.seq,
       status: coopClient.status,
       players: msg.players,
       online: msg.online,
@@ -13249,6 +13427,7 @@ body.tut-focus details.panel {
       soloBackup = null;
     }
     ui.coopStore = loadCoopStore();
+    coopNotifier.clear();
     setUrlCoop(null);
     render();
     if (ui.P) pump();
@@ -13621,6 +13800,10 @@ body.tut-focus details.panel {
       const C2 = t().ui.coop;
       shareInviteLink(ui.coop.code, appTitle(), btn, C2.copiedBtn, C2.shareBtn);
     },
+    async toggleCoopNotify() {
+      await toggleNotify();
+      render();
+    },
     exitCoop: exitCoopSession,
     coopRespond(id, ok) {
       if (coopClient) coopClient.respond(id, ok);
@@ -13671,6 +13854,7 @@ body.tut-focus details.panel {
     } else {
       renderMap(ui, ctl);
     }
+    coopNotifier.sync(ui);
   }
   function statsButton() {
     const on = statsOn(localStorage);
@@ -13857,6 +14041,7 @@ body.tut-focus details.panel {
     })
   );
   initPWA(BUILD);
+  document.addEventListener("visibilitychange", () => coopNotifier.sync(ui));
   ui.P = ui.D.active || loadPartie();
   applyStaticI18n();
   var urlCoopCode = coopUrl ? parseCoopCode(location.search) : null;
