@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sturmhorn</title>
+<style>
+:root{--bg:#0f1720;--bg2:#17222e;--ink:#efe6d2;--dim:#b9ad94;--gold:#d9b24c;--red:#d0584a;--card:#1d2a37;}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#22323f 0%,var(--bg) 60%) fixed}
+#app{max-width:620px;margin:0 auto;padding:18px 18px 120px}
+header{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+header .ch{color:var(--gold)}
+h1{font-weight:normal;font-size:28px;margin:8px 0 18px;line-height:1.2}
+h2{font-weight:normal;font-size:21px;color:var(--gold);margin:22px 0 10px}
+p{font-size:18px;line-height:1.55;margin:0 0 14px}
+.say{color:#fff}
+.do{border:1px solid var(--gold);border-radius:12px;padding:14px 16px;margin:16px 0;background:rgba(217,178,76,.08);font-size:18px}
+.do b{color:var(--gold)}
+.card{background:var(--card);border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.prompt{font-size:17px;color:var(--dim);margin-bottom:10px}
+input[type=text]{width:100%;font-size:22px;padding:12px 14px;border-radius:10px;border:1px solid #445;background:#0c131a;color:#fff;letter-spacing:.08em;font-family:inherit;text-transform:uppercase}
+button{font-family:inherit;font-size:18px;border:0;border-radius:10px;padding:12px 18px;margin:10px 8px 0 0;background:var(--gold);color:#1a1408;cursor:pointer}
+button.sec{background:#2b3a49;color:var(--ink)}
+button.ghost{background:transparent;color:var(--dim);border:1px solid #3a4a5a;font-size:15px;padding:8px 12px}
+button:disabled{opacity:.45}
+.fb{margin-top:12px;font-size:17px;line-height:1.5;min-height:1em}
+.fb.trap{color:#f3c9a0}
+.fb.no{color:var(--dim)}
+.hints{margin-top:14px;border-top:1px solid #2e3d4c;padding-top:10px}
+.hint{background:#14202b;border-left:3px solid var(--gold);padding:10px 12px;margin:8px 0;font-size:16.5px;line-height:1.5;border-radius:4px}
+.unruhe{font-size:26px;letter-spacing:6px;color:var(--red)}
+.center{text-align:center}
+.solved{color:var(--gold);font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.fade{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+/* Signal */
+#sig{width:100%;height:auto;background:linear-gradient(#0b1622,#1b2735 70%,#2a2a24 71%,#1f1d18);border-radius:12px}
+.flame{transition:opacity .15s}
+/* Mischen */
+.mix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.vessel{background:#14202b;border:2px solid #2e3d4c;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;user-select:none;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.vessel.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,178,76,.35)}
+.vessel .lab{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.2}
+.glass{position:relative;width:46px;border:2px solid #9fb3c4;border-top:0;border-radius:0 0 10px 10px;overflow:hidden;background:rgba(255,255,255,.03)}
+.liq{position:absolute;left:0;right:0;bottom:0;transition:height .4s}
+.barrel{width:62px;height:70px;border-radius:14px;background:repeating-linear-gradient(90deg,#6b4a2a 0 10px,#5a3d22 10px 12px);border:2px solid #3a2714;position:relative}
+.barrel .tag{position:absolute;left:2px;right:2px;top:22px;background:#efe6d2;color:#2b1d0e;font-size:8.5px;border-radius:3px;padding:2px 0}
+.kessel{grid-column:span 2}
+.cauldron{width:150px;height:96px;border-radius:0 0 70px 70px;border:3px solid #444;border-top:6px solid #555;background:#111;position:relative;overflow:hidden;display:flex;flex-direction:column-reverse}
+.layer{width:100%;transition:height .4s}
+.ticks{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 calc(100%/12 - 1px),rgba(255,255,255,.18) calc(100%/12 - 1px) calc(100%/12))}
+.sink{grid-column:span 1}
+/* Finale */
+#storm{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.drop{position:absolute;top:-20px;width:1px;height:18px;background:rgba(180,200,220,.35);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.frozen .drop{animation-play-state:paused;background:rgba(240,215,140,.8);box-shadow:0 0 6px rgba(240,215,140,.8)}
+.urkunde{background:#f3ead4;color:#2b1d0e;border-radius:6px;padding:26px 22px;margin:20px 0;border:6px double #b08a2e;text-align:center}
+.urkunde .t1{letter-spacing:.3em;font-size:13px;color:#7a4a12}
+.urkunde .t2{font-size:30px;margin:12px 0 4px}
+.urkunde .t3{font-size:19px;color:#7a4a12;margin-bottom:14px}
+.urkunde p{font-size:16px;color:#2b1d0e}
+.urkunde .sig{display:flex;justify-content:space-between;margin-top:18px;font-size:13px;font-style:italic}
+#gm{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;display:none;padding:20px;overflow:auto}
+#gm .card{max-width:520px;margin:30px auto}
+.small{font-size:14px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="storm"></div>
+<div id="app"></div>
+<div id="gm"><div class="card"><h2>Spielleiter</h2><div id="gmbody"></div><button class="sec" onclick="closeGM()">Schließen</button></div></div>
+<script>
+// ====== Einstellungen ======
+const ACCESS_CODE = "LEUCHTFEUER";   // Zugangscode, beliebig änderbar
+const PLAYER = "Marion";
+// ===========================
+const KEY = "sturmhorn-v1";
+function cyrb53(str, seed = 0) {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+const H = s => cyrb53("sturmhorn:" + s, 7);
+const GREEK = {"Α":"A","Β":"B","Γ":"G","Δ":"D","Ε":"E","Ζ":"Z","Η":"E","Θ":"TH","Ι":"I","Κ":"K","Λ":"L","Μ":"M","Ν":"N","Ξ":"X","Ο":"O","Π":"P","Ρ":"R","Σ":"S","Τ":"T","Υ":"Y","Φ":"PH","Χ":"CH","Ψ":"PS","Ω":"O","Ά":"A","Ί":"I","Ό":"O"};
+function norm(s) {
+  s = (s || "").toUpperCase().replace(/ς/g, "Σ").replace(/Ä/g, "AE").replace(/Ö/g, "OE").replace(/Ü/g, "UE").replace(/ß/g, "SS");
+  s = s.split("").map(c => GREEK[c] || c).join("");
+  return s.replace(/[^A-Z0-9]/g, "");
+}
+function normCards(s) {
+  s = norm(s);
+  if (/K/.test(s)) return "K";
+  return [...new Set(s.replace(/[^0-9]/g, "").split(""))].sort().join("");
+}
+const WRONG = [
+  "Nichts rührt sich. Fennick tut so, als hätte er nichts gesehen.",
+  "Fennick hustet höflich. „Das war es wohl nicht.“",
+  "Ein kleiner Funke, sonst nichts. „Gesundheit“, murmelt Fennick zu sich selbst.",
+  "Fennick legt den Kopf schief. „Hm. Nein. Glaube ich.“",
+  "Stille. Irgendwo draußen heult der Wind. „Noch einmal“, flüstert Fennick."
+];
+
+// ====== Spielablauf ======
+// Typen: story, do, lock, signal, mix, status, pause, finale
+const S = [
+{ch:"Prolog", t:"start"},
+{ch:"Prolog", t:"story", title:"Die Sturmmondnacht", p:[
+ "Der Sturm hat dich die ganze Küste entlang gejagt. Jetzt, kurz vor Mitternacht, siehst du endlich Lichter: Sturmhorn, die Leuchtturmstadt auf den Klippen. Über dem Meer hängt ein Mond, der nur einmal in hundert Jahren so tief steht.",
+ "In den Gassen hasten Menschen mit Laternen an dir vorbei. Niemand bleibt stehen.",
+ "Dann kracht es über dir. Etwas Kleines trudelt durch die Luft, schlägt gegen einen Fensterladen und landet in einem Haufen Schriftrollen im Schlamm. Ein Drache, kaum größer als eine Katze, mit Tintenflecken auf den Schuppen und einer verbogenen Brille.",
+ "Die Leute laufen weiter. Du bleibst stehen. „Moment!“",
+ "Du hebst die Rollen auf, eine nach der anderen, und wischst den Schlamm ab. Der kleine Drache starrt dich an.",
+ "„Komisches Wort“, sagt er. „Aber niemand ist heute Nacht stehen geblieben. Niemand.“ Er rückt seine Brille zurecht. „Fennick. Archivdrache, Stadtchronist, Vertrauter der Sturmdrachin. Und du kommst jetzt mit.“"]},
+{ch:"Prolog", t:"story", title:"Im Leuchtturm", p:[
+ "Fennick führt dich in den Leuchtturm zu Ilsabe Varn, der Leuchtturmmeisterin. Sie mustert dich lange.",
+ "„Seit Jahrhunderten hält die Sturmdrachin die Stürme von unserer Küste fern“, sagt sie. „Einmal in hundert Jahren, in der Sturmmondnacht, setzt ihr Herz bei Sonnenaufgang für einen einzigen Schlag aus. Hält niemand diesen Augenblick fest, erlischt sie. Dann holt sich das Meer die Küste.“",
+ "„Festhalten kann man ihn nur mit dem Haltewort“, ergänzt Fennick. „Die Gründer haben es in vier Runen zerbrochen und am Pfad zu ihrem Horst versteckt. Vier Prüfungen: Mut, Ausdauer, Geschick, Klugheit.“",
+ "Varn legt etwas auf den Tisch: einen Bolzen aus schwarzem Eisen, mit Widerhaken. An der Spitze kleben graue Schuppen. „Den hat meine Wache vor einer Stunde aus der Turmmauer gezogen. Corvin Ashgrove, ein Sturmjäger. Er fängt, was andere fürchten, und verkauft es an den Meistbietenden.“ Sie dreht den Bolzen zwischen den Fingern. „Drei meiner besten Leute sind ihm heute Abend auf den Pfad gefolgt. Einer ist zurückgekommen. Er sitzt unten am Feuer und redet nicht mehr.“",
+ "„Sie ist stehen geblieben“, sagt Fennick und zeigt auf dich. „Mitten im Sturm, für einen Haufen nasses Papier und einen Drachen, der vom Himmel gefallen ist.“ Er rollt eine seiner Schriftrollen auf und tippt auf eine verblasste Zeile. „Die Gründer haben es selbst geschrieben: Den Augenblick hält nur, wer selbst innehalten kann. Deine Leute sind gerannt, Meisterin. Corvin rennt auch.“",
+ "Varn sieht dich lange an. Dann schließt sie eine eiserne Truhe auf und legt dir ein schweres, abgegriffenes Buch in die Hände: die Chronik der Gründer. „Kein Fremder hat sie je gelesen“, sagt sie. „Wenn Corvin vor dir oben ist, musst du sie nicht zurückbringen. Dann gibt es keinen Turm mehr, in den sie gehört.“",
+ "Fennick zieht eine winzige Sanduhr hervor. „Und noch etwas: Ein Drache darf das Haltewort nie aussprechen, sonst zerfällt es. Darum brauchen wir dich. Ich kenne es nicht einmal. Fast nicht.“ Er dreht die Sanduhr um. „Noch sechs Stunden bis Sonnenaufgang. Ich zähle mit. Ich zähle immer mit.“"]},
+{ch:"Prolog", t:"do", text:"Lies in der <b>Chronik der Gründer</b> die Seiten 1 bis 3. Öffne dann <b>Umschlag 1</b>.", btn:"Umschlag 1 ist offen"},
+
+// ---------- Kapitel 1 ----------
+{ch:"Kapitel 1 · Mut", t:"story", title:"Das Tor", p:[
+ "Das Tor zum Pfad der Gründer ist eine Wand aus schwarzem Stein, drei Mann hoch, ohne Griff und ohne Schloss. Davor hängen sieben Glockenseile. Im Schnee liegt ein zerbrochenes Wappen, das jemand vor dir verloren hat.",
+ "„Die Glocken rufen Grauschwinge“, flüstert Fennick. „Den Wächter. Läutest du richtig, hört er dir zu. Läutest du falsch …“ Er zeigt auf ein verkohltes Stück Mantel am Boden. „Dann hört er dir nicht zu.“",
+ "In den Stein hat jemand frisch eine Reihenfolge geritzt: 3-1-4-1-5. Die Kratzer sind noch hell.",
+ "Du ziehst die Hand vom Seil zurück. „Moment!“",
+ "Fennick grinst. „Schon wieder dieses Wort. Was ist?“",
+ "„Die Kratzer sind neu. Das Tor ist uralt.“",
+ "„Oh“, sagt Fennick. „Oh. Jemand will, dass du falsch läutest.“"]},
+{ch:"Kapitel 1 · Mut", t:"do", text:"Öffne <b>Kuvert 1A</b>.", btn:"Kuvert 1A ist offen"},
+{ch:"Kapitel 1 · Mut", t:"lock", id:"1.3", title:"Die Siegel", p:[
+ "„Die Gründer haben ihre Siegel überall in der Chronik versteckt“, sagt Fennick. „Ich habe einmal versucht, sie zu zählen. Ich kam auf siebzehn. Oder auf vier. Ich war müde.“"],
+ prompt:"Wie viele echte Siegel der Gründer stecken in der Chronik?", ans:["1367418db0a72e"],
+ traps:{"1fa7d2522f07a2":"Fennick zählt mit den Krallen nach und runzelt die Stirn. „Acht Sterne, ja. Aber die Gründer haben gemalt, wo es ihnen gefiel. Nicht jeder Stern ist ihr Zeichen.“"},
+ hints:["Die Siegelkarte aus Kuvert 1A zeigt genau, wie das Zeichen der Gründer aussieht. Zähl nicht einfach Sterne.",
+  "Prüf bei jedem Stern in der Chronik drei Dinge: Wie viele Zacken hat er? Wie sieht die Pupille aus? Wie viele Tropfen hängen darunter?",
+  "Echt sind die Siegel auf den Seiten 2, 5, 8, 10 und 12. Die auf den Seiten 6, 7 und 9 sind Fälschungen. Die Lösung ist 5."],
+ win:["„Fünf! Ich hätte schwören können, es waren siebzehn.“"]},
+{ch:"Kapitel 1 · Mut", t:"lock", id:"1.2", title:"Die Glockenseile", p:[
+ "„Grauschwinge hört nur auf das Lied, das die Gründer ihm beigebracht haben“, flüstert Fennick. „Aufgeschrieben haben sie es nie. Jedenfalls nicht so, dass man es sieht. Wer ihre Chronik liest, wie sie selbst gedacht haben, hört es.“ Er linst zu den hellen Kratzern. „Die da singen jedenfalls nicht.“"],
+ prompt:"Zieh die Seile. Gib die Nummern der Glocken in der richtigen Reihenfolge ein.", ans:["20e63fc24aa63"],
+ traps:{"1feb843d77747f":"„Das ist die geritzte Folge! Lass das Seil los, bevor … zu spät. Nein, warte, er hat nur geschnaubt. Glück gehabt. Das war Corvins Lied, nicht das der Gründer.“"},
+ hints:["Lies Seite 3 der Chronik noch einmal langsam. Das Lied hat fünf Töne, und jede Glocke hat einen Namen.",
+  "Neben jedem echten Siegel steht ein Satz. In jedem dieser Sätze versteckt sich eine Glocke. Die Reihenfolge der Seiten ist die Reihenfolge des Lieds.",
+  "Laterne (S. 2), Anker (S. 5), Segel (S. 8), Bernstein (S. 10), Ruder (S. 12). Die Nummern der Seile ergeben 41726."],
+ win:["Die Glocken klingen tief und lange. Dann bebt der Boden. Über dem Tor entfaltet sich ein grauer Flügel, dann ein zweiter. Grauschwinge senkt seinen Kopf zu dir herab, groß wie ein Wagen, die Augen wie geschmolzenes Blei.",
+  "„Wer ruft?“, grollt er. „Sprich den Schwur der Hüter. Oder geh.“"]},
+{ch:"Kapitel 1 · Mut", t:"do", text:"Öffne <b>Kuvert 1B</b>.", btn:"Kuvert 1B ist offen"},
+{ch:"Kapitel 1 · Mut", t:"lock", id:"1.1", title:"Der Schwur", p:[
+ "„Den Schwur kennt keiner auswendig“, wispert Fennick hinter deinem Bein. „Aber das Wappen der Gründer weiß ihn. Es hat Löcher. Löcher sind praktisch.“"],
+ prompt:"Sprich den Schwur der Hüter.", ans:["3a4e993c27e93"], traps:{},
+ hints:["Das Wappen hat Löcher, und irgendwo in der Chronik gibt es eine Tafel voller Buchstaben.",
+  "Setz die beiden Teile zusammen. Leg das Wappen mit dem Siegel nach oben genau auf die Eckmarken der Tafel auf Seite 4. Lies die Buchstaben in den Löchern Zeile für Zeile.",
+  "Der Schwur lautet STANDHALTEN."],
+ win:["Du sprichst den Schwur, und Grauschwinge schweigt lange.",
+  "„Der Sturmjäger vor dir hat blind geläutet“, sagt er schließlich. „Du hast gewartet. Das ist selten.“ Das Tor gleitet zur Seite. Zwischen seinen Krallen liegt ein Steinsplitter mit fremden Zeichen. „Nimm. Die Gründer wollten es so.“"]},
+{ch:"Kapitel 1 · Mut", t:"do", text:"Öffne <b>Kuvert 1C</b>: Runenfragment I.", btn:"Weiter"},
+{ch:"Kapitel 1 · Mut", t:"status", level:1, p:[
+ "Fennick dreht das Fragment hin und her. „Unlesbar. Heb's auf.“ Dann hält er inne und schnuppert. „Rauch. Frischer Rauch, vom Klippenpfad. Corvin ist uns höchstens eine Stunde voraus.“"],
+ u:"„Sie hebt den Kopf. Sie spürt, dass jemand durchs Tor ist.“",
+ after:"„Noch fünf Stunden“, sagt Fennick und schüttelt seine Sanduhr. „Glaube ich.“"},
+{ch:"Kapitel 1 · Mut", t:"pause", text:"Ende von Kapitel 1. Zeit für eine Pause.", next:"Weiter geht es mit <b>Umschlag 2</b>."},
+
+// ---------- Kapitel 2 ----------
+{ch:"Kapitel 2 · Ausdauer", t:"story", title:"Der Klippenlauf", p:[
+ "Hinter dem Tor fällt der Fels steil zum Meer ab. Die Ausdauerprüfung ist ein Lauf entlang der Klippen bis zum Leuchtturm am Kap: durch Schlamm, über Eis, an Seilen über Spalten. Wer vor Sonnenaufgang zurück sein will, muss klug laufen, nicht nur schnell.",
+ "Am Start flattern rote Fähnchen entlang des direkten Weges. „Die standen letztes Jahr nicht da“, murmelt Fennick."]},
+{ch:"Kapitel 2 · Ausdauer", t:"do", text:"Öffne <b>Umschlag 2</b> und darin <b>Kuvert 2A</b>.", btn:"Kuvert 2A ist offen"},
+{ch:"Kapitel 2 · Ausdauer", t:"lock", id:"2.1", title:"Die Streckenkarte", p:[
+ "„Die Karte zeigt Entfernungen und Höhenmeter“, sagt Fennick. „Der direkte Weg ist eindeutig der kürzeste. Das sieht doch ein Blinder.“"],
+ prompt:"Wie viele Minuten braucht der schnellste Weg vom Tor zum Kap?", ans:["150bdbcf642dad"],
+ traps:{"16134dfc1a9a21":"„Siehst du? Ganz einfach. Oh. Die Fußspuren dort enden mitten im Schlamm. Und die Fähnchen führen genau hinein. Rechnen wir lieber noch einmal.“",
+  "e50f09370ce1b":"„Zweieinhalb Kilometer, zwölf Minuten pro Kilometer, fertig!“ Fennick strahlt. Dann sieht er den Schlamm. Und die Steigungen. „Oder auch nicht.“",
+  "17ed5cc12ac513":"„Fast!“, ruft Fennick. „Aber die Seilbrücke da hinten wackelt bestimmt. Gibt es keinen kürzeren Weg um sie herum?“"},
+ hints:["Rechne, statt zu schätzen. Die Klippenwächter hatten Regeln dafür, wie lange jeder Abschnitt dauert.",
+  "Die Wegregeln stehen auf Seite 5 der Chronik. Rechne jeden Abschnitt der Karte aus, vergiss die Höhenmeter und die Seilbrücke nicht, und vergleiche alle Wege vom Tor zum Kap.",
+  "Tor bis Geröllsattel 42 Minuten, Geröllsattel bis Nebelklamm 10, Nebelklamm bis Kap 28. Zusammen 80 Minuten. Der direkte Weg dauert 86."],
+ win:["„Das ist doch keine Abkürzung!“, protestiert Fennick. „Das ist ein Umweg mit Steigung!“ Er rechnet nach, mit den Krallen in der Luft. Dann noch einmal. „Na gut. Diesmal.“"]},
+{ch:"Kapitel 2 · Ausdauer", t:"lock", id:"2.2", cards:true, title:"Die Ausrüstung", p:[
+ "Der steile Pfad beginnt an einer Schutzhütte der Klippenwächter. An der Wand hängt eine Tafel mit den sechs Hindernissen, die zwischen dir und dem Kap liegen. Darunter stapelt sich Ausrüstung, jedes Teil mit seinem Gewicht beschriftet. Obenauf liegt ein fertig gepacktes „Komplettpaket“, schwer und glänzend, mit Corvins Initialen.",
+ "„Zwölf Kilo“, sagt Fennick. „Mehr hält kein Seil der Klippenwächter. Für jedes Hindernis brauchst du das passende Teil, und manche Teile taugen für zwei. Das Paket da wiegt bestimmt zwanzig. Wie nett von ihm.“"],
+ prompt:"Welche Ausrüstung packst du ein? Gib die Nummern der Karten ein (Reihenfolge egal).", ans:["41e24daaf1d6"],
+ traps:{"14fbe4acf2814a":"„Du kommst damit genau bis zur Kluft. Dann reißt das Seil. Das war der Plan, oder? Seiner, nicht deiner.“",
+  "1ac51a0390879":"Fennick hebt den Rucksack an und fällt um. „Das sind mehr als zwölf Kilo. Viel mehr. Ich habe sie gefühlt.“"},
+ hints:["Jedes Hindernis braucht ein passendes Teil, und jedes Kilo zählt. Lies die Karten genau: Manche Teile halten nicht ewig.",
+  "Kluft und Abstieg schafft man nur mit Seil oder Reepschnur. Das Seil hält zwei Einsätze, und einer davon darf auch die Felswand sein.",
+  "Seil (Felswand und Kluft), Reepschnur (Abstieg), Kompass, Steigeisen und Wanderstöcke: 11 Kilo. Die Nummern sind 2, 3, 5, 6, 7."],
+ win:["Die Seile halten, die Steigeisen greifen, der Schlamm lässt dich los. Oben am Kap steht der Leuchtturm. Fennick hängt keuchend an deiner Kapuze. „Ich bin geflogen. Das ist auch anstrengend.“"]},
+{ch:"Kapitel 2 · Ausdauer", t:"do", text:"Öffne <b>Kuvert 2B</b>.", btn:"Kuvert 2B ist offen"},
+{ch:"Kapitel 2 · Ausdauer", t:"signal", id:"2.3", title:"Die Signalfeuer", code:"5813", p:[
+ "Auf den Türmen entlang der Küste flackern Feuer, an und aus, an und aus. „Die Wächter funken das Zeichen für die Truhe“, sagt Fennick. „Die Gründer hatten eine Tafel dafür. Ich habe sie einmal auswendig gelernt. Dann habe ich geniest.“"],
+ prompt:"Welche Zahl funken die Feuer?", ans:["7e51c1d5e9a15"],
+ traps:{"7245127c21775":"Die Truhe rührt sich nicht. Fennick kratzt sich am Kopf. „Komisch. Die Zeichen stimmen doch. Von wo aus haben die Gründer eigentlich auf die Feuer geschaut?“"},
+ hints:["Die Gründer hatten eine Tafel für die Feuerzeichen. Lies genau, von wo aus sie die Feuer betrachtet haben.",
+  "Die Tafel auf Seite 6 zeigt die Türme so, wie ein Fischer sie vom Boot aus sieht, also gespiegelt. Ordne die Türme über ihre Nummern zu, nicht über links und rechts. Kuvert 2B zeigt dir, welcher Turm welche Nummer hat. Eine lange Dunkelpause bedeutet: Gleich geht es von vorn los.",
+  "Die Feuer funken 5813."],
+ win:["Im Fuß des Leuchtturms öffnet sich eine kleine Truhe. Darin liegt der zweite Steinsplitter."]},
+{ch:"Kapitel 2 · Ausdauer", t:"do", text:"Öffne <b>Kuvert 2C</b>: Runenfragment II.", btn:"Weiter"},
+{ch:"Kapitel 2 · Ausdauer", t:"status", level:2, p:[
+ "„Unlesbar. Heb's auf“, sagt Fennick. „Aber jetzt wissen wir, wer die Fähnchen gesteckt hat. Corvin legt Fallen für alle, die nach ihm kommen.“",
+ "Er schaut zurück auf den Schlamm, in dem die roten Fähnchen langsam versinken. „Jetzt weiß er, dass jemand hinter ihm ist. Ab hier wird er vorsichtiger.“"],
+ u:"„Sie geht auf dem Turm auf und ab. Jemand hat sie geräuschvoll gestört. Ich tippe auf Corvin.“",
+ after:"„Noch vier Stunden. Oder dreieinhalb. Die Sanduhr ist nass geworden.“"},
+{ch:"Kapitel 2 · Ausdauer", t:"pause", text:"Ende von Kapitel 2. Zeit für eine Pause.", next:"Weiter geht es mit <b>Umschlag 3</b>."},
+
+// ---------- Kapitel 3 ----------
+{ch:"Kapitel 3 · Geschick", t:"story", title:"Die Alchemieküche", p:[
+ "Die Alchemieküche liegt tief im Fels. Kessel blubbern, Glas klirrt, und es riecht nach Orangen und Rauch. Meister Orrin Kessel, weiße Haare in alle Richtungen, schiebt dir einen Hocker hin.",
+ "„Die Drachin wird unruhig“, sagt er. „Wird sie zu schwach, übersteht sie den Herzschlag bei Sonnenaufgang nicht. Es gibt ein altes Rezept, das sie stärkt: das Sonnenuntergangs-Elixier. Drei Teile Perlwein, zwei Teile Glutorange, ein Teil Quellsprudel. Klingt einfach. Ist es nicht.“",
+ "Auf dem Tisch liegt ein angekokeltes Rezeptblatt. „Von einem Sturmjäger vorhin“, sagt Kessel. „Hat sich beeilt. Die Augenbrauen wachsen nach.“"]},
+{ch:"Kapitel 3 · Geschick", t:"do", text:"Öffne <b>Umschlag 3</b> und darin <b>Kuvert 3A</b>.", btn:"Kuvert 3A ist offen"},
+{ch:"Kapitel 3 · Geschick", t:"lock", id:"3.3", title:"Das Filterpapier", p:[
+ "„Ohne Filter kein Elixier“, sagt Kessel. „Alchemisten falten ihr Filterpapier nach altem Muster. Falsch gefaltet, und alles läuft daneben.“ Fennick versucht, ein Blatt zu falten, und wickelt sich dabei selbst ein."],
+ prompt:"Welche Zahl zeigt das richtig gefaltete Filter?", ans:["1a57318ad16a16"],
+ traps:{"6402177153263":"Kessel nimmt dir das Blatt ab und hält es gegen das Licht. „Ungefaltet. So steht es auf jedem Papier. Ein Filter ist erst ein Filter, wenn es gefaltet ist.“",
+  "17d82dc1673460":"Die Flüssigkeit läuft quer über den Tisch. „Gefaltet, ja“, sagt Kessel. „Aber nicht nach unserer Art. Was soll verborgen bleiben?“"},
+ hints:["Kessel sagt: nach altem Muster falten. Die Gründer haben aufgeschrieben, wie ihr Filter gefaltet wird.",
+  "Seite 8: Silber deckt Gold, Blei bleibt verborgen. Welche Zeichen Silber, Gold und Blei sind, steht auf Seite 7. Falte das Blatt so, dass die Silberlinie genau auf der Goldlinie liegt und der Streifen dazwischen nach hinten verschwindet.",
+  "Falte ☽ auf ☉. Dann zeigt das Filter 3960."],
+ win:["„Perfekt gefaltet“, brummt Kessel anerkennend. „Besser als ich. Sag's niemandem.“"]},
+{ch:"Kapitel 3 · Geschick", t:"mix", id:"3.1", title:"Das Sonnenuntergangs-Elixier", p:[
+ "Drei Fässer stehen bereit, dazu zwei Messkolben, ein großer und ein kleiner. Die Etiketten kleben schief, als hätte sie jemand in großer Eile abgerissen und neu aufgeklebt. „Das war ich nicht“, sagt Kessel. „Und Fennick schwitzt Funken, wenn er lügt.“ Fennick hebt die Pfoten: „Ich schwitze gar nicht!“",
+ "„Sechs Maß Perlwein, vier Maß Glutorange, zwei Maß Quellsprudel“, sagt Kessel. „Der große Kolben fasst fünf, der kleine drei. Markierungen gibt es keine.“"],
+ hints:["Etiketten lügen. Schau dir an, was wirklich aus den Fässern fließt, und lies in der Chronik nach, wie die Zutaten aussehen und in welcher Reihenfolge sie in den Kessel gehören.",
+  "Links fließt Glutorange, in der Mitte Quellsprudel, rechts Perlwein. Erst 6 Perlwein, dann 4 Glutorange, zuletzt 2 Quellsprudel. Zwei Maß bekommst du, wenn du den großen Kolben füllst und ihn in den leeren kleinen gießt.",
+  "Perlwein: den kleinen Kolben zweimal füllen und in den Kessel gießen. Glutorange: den kleinen Kolben leeren, den großen füllen, in den kleinen gießen, den Rest (2) in den Kessel. Kleinen leeren und das Ganze noch einmal. Quellsprudel: genauso, aber nur einmal."],
+ win:["Das Elixier leuchtet in der Farbe eines Sonnenuntergangs am Meer. Es prickelt. Kessel füllt es in eine Flasche und schickt sie mit einem Raben zum Turm.",
+  "„Das hält sie bis zum Morgen“, sagt er. „Hoffentlich.“"]},
+{ch:"Kapitel 3 · Geschick", t:"lock", id:"3.2", title:"Die Lilienessenz", p:[
+ "Fennick hat sich in ein Regal verirrt und kommt mit einem Bogen voller Zeichen zurück. „Das ist das Rezept der Lilienessenz! Sie macht Verborgenes sichtbar. Runen zum Beispiel. Unlesbare Runen. Wie unsere!“",
+ "Kessel nickt. „Alchemistenschrift. Irgendwo gibt es eine Schlüsseltabelle, aber sie ist lückenhaft, das war schon immer so. Aber jeder Alchemist kennt die Lilie.“"],
+ prompt:"Wie lautet das Siegel der Phiole?", ans:["19362f325e2691"], traps:{},
+ hints:["Der Bogen ist ein Rezept. Wie es heißt, hat Fennick dir schon gesagt.",
+  "Die erste Zeile heißt LILIENESSENZ. Damit kennst du L, I, E, N, S und Z. Die übrigen Zeichen stehen in der Tabelle auf Seite 7, und die letzten Lücken ergeben sich aus dem Sinn der Wörter.",
+  "Die letzte Zeile lautet VIER ACHT EINS SIEBEN. Das Siegel ist 4817."],
+ win:["Die Essenz schimmert blassgolden in einer kleinen Phiole. Kessel drückt sie dir in die Hand. „Träufle sie auf die Steine, wenn du alle hast. Und verschwende keinen Tropfen.“"]},
+{ch:"Kapitel 3 · Geschick", t:"do", text:"Öffne <b>Kuvert 3B</b>: die Phiole. Halte sie über Runenfragment I und II.", btn:"Weiter"},
+{ch:"Kapitel 3 · Geschick", t:"story", title:"", p:[
+ "Unter der Phiole leuchten auf den Steinsplittern Zeichen auf. Fremde Buchstaben, keine Runen von Sturmhorn. „Das ist … Griechisch?“, staunt Fennick. „Uralt. Die Gründer waren Angeber.“",
+ "In einer Ecke findest du Runenfragment III zwischen Kessels Tiegeln."]},
+{ch:"Kapitel 3 · Geschick", t:"do", text:"Öffne <b>Kuvert 3C</b>: Runenfragment III.", btn:"Weiter"},
+{ch:"Kapitel 3 · Geschick", t:"status", level:3, p:[
+ "„Er ist schneller als wir“, sagt Fennick und betrachtet die leuchtenden Zeichen. „Aber er kann die Steine nicht lesen. Wir schon.“"],
+ u:"„Ihr Atem geht flach. Ohne das Elixier wäre sie jetzt zu schwach. So hält sie durch.“",
+ after:"„Noch zwei Stunden“, sagt Fennick. „Die Sanduhr ist trocken. Ich bin mir diesmal fast sicher.“"},
+{ch:"Kapitel 3 · Geschick", t:"pause", text:"Ende von Kapitel 3. Zeit für eine Pause.", next:"Weiter geht es mit <b>Umschlag 4</b>."},
+
+// ---------- Kapitel 4 ----------
+{ch:"Kapitel 4 · Klugheit", t:"story", title:"Der Hort", p:[
+ "Der Hort liegt unter dem Turm, eine Halle voller Gold, Knochen und Staub. Hier ruhen die Drachen, die vor ihr über Sturmhorn gewacht haben. Ihre Knochen liegen noch so, wie sie sich zum letzten Mal hingelegt haben. Auf dem Boden ist ein Mosaik aus Drachenschuppen eingelassen, aber es ist zerbrochen, und die Teile liegen verstreut.",
+ "Im Staub liegt ein zerknitterter Zettel. Die Handschrift ist hastig: „Das Bannwort ist ΧΡΟΝΟΣ. Wer es ruft, bannt die Drachin und ihren Sturm. C.A.“",
+ "„Corvin“, flüstert Fennick. „Er will sie nicht retten. Er will sie fangen.“"]},
+{ch:"Kapitel 4 · Klugheit", t:"do", text:"Öffne <b>Umschlag 4</b> und darin <b>Kuvert 4A</b>.", btn:"Kuvert 4A ist offen"},
+{ch:"Kapitel 4 · Klugheit", t:"lock", id:"4.1", title:"Die Drachenplättchen", p:[
+ "„Das Mosaik zeigt, wie die Gründer die Runen gelegt haben“, sagt Fennick. „Die goldenen Ränder gehören nach außen. Das weiß ich, weil ich als Junges einmal versucht habe, es zu putzen. Danach war es kaputt. Das ist allerdings eine andere Geschichte.“"],
+ prompt:"Welche vier Zahlen zeigt das geschlossene Mosaik?", ans:["158386a02be830"],
+ traps:{"16a2e3e544281f":"„Die Zahlen stimmen“, sagt Fennick. „Aber die Gründer lasen anders herum. Im Lauf der Sonne, haben sie geschrieben.“","a6d948b15e316":"„Die Zahlen stimmen“, sagt Fennick. „Aber die Gründer lasen anders herum. Im Lauf der Sonne, haben sie geschrieben.“"},
+ hints:["Gold gehört nach außen, und jede farbige Schuppe hat genau eine Partnerin.",
+  "Die Kante mit dem kleinen Leuchtturm gehört nach oben. Beginne mit den Ecken (zwei goldene Kanten), dann die Ränder, zuletzt die Mitte mit der Sonne. Die Eckzahlen liest du im Uhrzeigersinn, oben links beginnend, so steht es auf Seite 9.",
+  "Die Ecken zeigen 7, 2, 5 und 3. Der Code ist 7253."],
+ win:["Das Mosaik schließt sich mit einem leisen Klicken. In der Mitte öffnet sich eine Vertiefung, darin liegt der vierte Steinsplitter. Die Schuppenmuster zeigen Pfeile, Drehungen und eine Reihenfolge."]},
+{ch:"Kapitel 4 · Klugheit", t:"do", text:"Öffne <b>Kuvert 4B</b>: Runenfragment IV.", btn:"Weiter"},
+{ch:"Kapitel 4 · Klugheit", t:"lock", id:"4.2", title:"Die Runen", p:[
+ "„Alle vier!“, ruft Fennick und hüpft. „Leg sie, wie das Mosaik es zeigt. Und benutz die Phiole. Und … ich darf das Wort nicht kennen. Ich halte mir die Augen zu.“ Er hält sich die Ohren zu."],
+ prompt:"Welches Wort ergeben die Steine? Tippe es in griechischen oder lateinischen Buchstaben.", ans:["89807967a5034"],
+ traps:{"410f407bd10c9":"Die Steine bleiben kalt. „Das ist Corvins Wort“, sagt Fennick leise. „Chronos zählt die Zeit. Er hält sie nicht an. Schau noch einmal auf das Mosaik, auf die Drehungen.“",
+  "66acb3a746ae6":"Die Steine bleiben kalt. „Das ist Corvins Wort“, sagt Fennick leise. „Chronos zählt die Zeit. Er hält sie nicht an. Schau noch einmal auf das Mosaik, auf die Drehungen.“"},
+ hints:["Das Mosaik zeigt für jeden Stein, wohin seine Spitze zeigen soll und welche Felder zählen. Und es zeigt, wo das Wort beginnt.",
+  "Beginne oben beim Leuchtturm und geh im Uhrzeigersinn: III, I, IV, II. Dreh jeden Stein, bis seine Spitze so zeigt wie im Mosaik, und lies dann nur die goldenen Felder. Ohne Phiole siehst du die Buchstaben nicht.",
+  "ΚΑ, Ι, ΡΟ, Σ ergibt ΚΑΙΡΟΣ, in lateinischen Buchstaben KAIROS."],
+ win:["Die Steine werden warm in deiner Hand. Das Wort sagt dir nichts. Aber die Gründer haben es bestimmt irgendwo erklärt.",
+  "„Kairos“, liest Fennick vorsichtig vor, ohne hinzusehen. „Das sagt mir nichts. Gar nichts. Bestimmt nicht.“"]},
+{ch:"Kapitel 4 · Klugheit", t:"status", level:4, p:[
+ "Von oben dringt ein Rauschen herab, wie Wind in großen Segeln. Durch den Spalt im Felsen siehst du das Morgengrau."],
+ u:"„Sie steht auf dem Turm. Sie wartet. Corvin auch.“",
+ after:"„Keine Stunde mehr“, sagt Fennick, und diesmal schüttelt er die Sanduhr nicht. „Komm.“", btn:"Zum Turm"},
+
+// ---------- Finale ----------
+{ch:"Sonnenaufgang", t:"story", title:"Auf dem Turm", p:[
+ "Oben pfeift der Wind. Am Horizont wird das Meer erst silbern, dann rot. Auf der Turmspitze sitzt die Sturmdrachin, größer als jedes Schiff, die Schuppen grau wie Gewitterwolken, die Augen wie Bernstein. Leuchtturmmeisterin Varn steht am Rand, reglos.",
+ "Corvin ist schon da. Er tritt vor, hebt die Hand und ruft: „ΧΡΟΝΟΣ!“",
+ "Einen Augenblick lang passiert nichts. Dann wendet die Drachin den Kopf ab, langsam und verächtlich. Corvin taumelt zurück.",
+ "Die Sonne bricht über den Rand des Meeres. Die Drachin schließt die Augen.",
+ "„Jetzt“, flüstert Fennick. „Ihr Herz setzt aus. Nur ein Schlag. Zu kurz für Menschen. Du musst den Augenblick festhalten. Sag es in deiner Sprache!“"]},
+{ch:"Sonnenaufgang", t:"finale", id:"F", title:"Das letzte Schloss", p:[], prompt:"Sprich das Haltewort laut aus und tippe es ein.", ans:["6290d64e01d5"],
+ traps:{"89807967a5034":"„Das ist das Wort der Gründer. Aber die Drachin hat hundert Jahre auf jemanden gewartet, der es in seiner eigenen Sprache sagt.“",
+  "831206ce8a795":"„Fast!“, ruft Fennick. „Aber so redest du nicht. Was sagst du immer, wenn du jemanden anhalten willst?“",
+  "2c40e16927592":"„Fast!“, ruft Fennick. „Aber so viele Worte hattest du im Sturm nicht. Eins hat gereicht.“","645601aa1fab3":"„Fast!“, ruft Fennick. „Aber so viele Worte hattest du im Sturm nicht. Eins hat gereicht.“","410f407bd10c9":"„Nein! Das war Corvins Fehler. Nicht deiner.“","66acb3a746ae6":"„Nein! Das war Corvins Fehler. Nicht deiner.“"},
+ hints:["Die Gründer haben ihr Wort irgendwo erklärt.",
+  "Das Glossar auf Seite 12 übersetzt ΚΑΙΡΟΣ. Fennick will es in deiner Sprache hören, und zwar so, wie du es sagst.",
+  "Es ist das Wort, mit dem du in dieser Nacht stehen geblieben bist, als alle anderen gerannt sind."],
+ win:[]}
+];
+const FINALE_TEXT = [
+ "Die Welt bleibt stehen.",
+ "Der Wind hängt in der Luft. Die Gischt über den Klippen erstarrt zu Glas. Die Sonne steht auf halber Höhe, ein goldener Bogen über dem Meer. Nur du bewegst dich, und die Drachin.",
+ "Sie senkt den Kopf, bis ihre Stirn fast deine berührt. Ihr Atem ist warm und riecht nach Regen.",
+ "Fennick, der irgendwie auch noch blinzeln kann, wischt sich eine Träne weg. „Weißt du, warum ich dich ausgesucht habe? Nicht, weil du die Stärkste bist oder die Schnellste. Im Sturm sind alle an mir vorbeigerannt. Du hast angehalten. Und dann jedes Mal wieder. Du sagst immer … dieses Wort. Du weißt schon. Ich darf es ja nicht sagen.“",
+ "Dann spricht die Drachin. Ihre Stimme ist tief wie das Meer, und sie spricht nur zu dir.",
+ "„Du hast meinen Augenblick gehalten. Nun sollst du meinen Namen kennen, den seit hundert Jahren niemand mehr wusste. Ich bin Sylvara. Solange du ihn kennst, bist du Hüterin des Augenblicks.“",
+ "Die Zeit läuft weiter. Sylvaras Herz schlägt, laut wie Donner. Über dem Meer reißen die Sturmwolken auf, und zum ersten Mal seit hundert Jahren scheint die Sonne auf Sturmhorn. Corvin ist verschwunden."
+];
+const EPILOG = [
+ "Unten am Hafen hebt Meister Kessel eine Flasche, die in der Farbe des Sonnenaufgangs leuchtet. „Sonnenuntergangs-Elixier“, ruft er. „Drei, zwei, eins. Das hat sich eine Hüterin verdient.“",
+ "Fennick landet auf deiner Schulter, verfehlt sie knapp und hängt wieder an deiner Kapuze. „Dreh dich um“, sagt er. „Ich glaube, jemand hat es schon für dich gemischt.“"
+];
+
+// ====== Zustand ======
+let st = load();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {i:0, ok:false, hints:{}, solved:{}, fin:0}; }catch(e){ return {i:0, ok:false, hints:{}, solved:{}, fin:0}; } }
+function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
+const app = document.getElementById("app");
+const esc = s => s;
+
+function header(s){ return `<header><span class="ch">${s.ch}</span><span>Sturmhorn</span></header>`; }
+function paras(arr){ return arr.map(t => `<p class="${t.startsWith("„")?"say":""}">${t}</p>`).join(""); }
+function navBack(){ return st.i > 1 ? `<button class="ghost" onclick="back()">Zurück</button>` : `<span></span>`; }
+function go(n){ st.i = n; save(); render(); window.scrollTo(0,0); }
+function next(){ go(st.i + 1); }
+function back(){ let j = st.i - 1; if (j < 1) j = 1; go(j); }
+
+function render(){
+  stopSignal();
+  if (!st.ok) return renderGate();
+  const s = S[st.i];
+  let h = header(s);
+  if (s.t === "start") {
+    h += `<div class="fade center" style="margin-top:12vh"><div class="small" style="letter-spacing:.35em">STURMHORN</div><h1 style="font-size:34px;margin-top:14px">Die Stunde<br>der Sturmdrachin</h1>
+    <p class="small" style="margin:24px 0">Für ${PLAYER}. Lies alles selbst, nimm dir Zeit, und öffne nur, was die Seite dir sagt.</p>
+    <button onclick="next()">Die Nacht beginnt</button></div>`;
+  } else if (s.t === "story") {
+    h += `<div class="fade">${s.title?`<h1>${s.title}</h1>`:""}${paras(s.p)}<div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
+  } else if (s.t === "do") {
+    h += `<div class="fade"><div class="do">${s.text}</div><div class="navrow">${navBack()}<button onclick="next()">${s.btn||"Weiter"}</button></div></div>`;
+  } else if (s.t === "status") {
+    const dots = "●".repeat(s.level) + "○".repeat(4 - s.level);
+    h += `<div class="fade">${paras(s.p)}<div class="card center"><div class="small">Unruhe der Drachin</div><div class="unruhe">${dots}</div><p class="say" style="margin-top:8px">${s.u}</p></div><p class="say">${s.after}</p><div class="navrow">${navBack()}<button onclick="next()">${s.btn||"Weiter"}</button></div></div>`;
+  } else if (s.t === "pause") {
+    h += `<div class="fade center" style="margin-top:8vh"><h1>${s.text}</h1><p class="small">Der Fortschritt ist gespeichert. Du kannst die Seite schließen.</p><div class="do">${s.next}</div><button onclick="next()">Weiter</button></div>`;
+  } else if (s.t === "lock" || s.t === "signal" || s.t === "finale") {
+    h += renderLock(s);
+  } else if (s.t === "mix") {
+    h += renderMix(s);
+  }
+  app.innerHTML = h;
+  if (s.t === "signal" && !st.solved[s.id]) startSignal(s.code);
+  if (s.t === "mix" && !st.solved[s.id]) drawMix();
+  if (s.t === "finale" && st.solved[s.id]) { runFinale(!window._finAnim); window._finAnim = false; }
+  const inp = document.getElementById("ans"); if (inp) inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+}
+
+function renderGate(){
+  app.innerHTML = `<div class="center" style="margin-top:20vh"><div class="small" style="letter-spacing:.35em">STURMHORN</div><h1 style="margin:16px 0 26px">Zutritt nur mit Losung</h1>
+  <input id="gate" type="text" autocomplete="off" autocapitalize="characters" placeholder="Losung"><br><button onclick="gate()">Eintreten</button><div id="gfb" class="fb no"></div></div>`;
+  document.getElementById("gate").addEventListener("keydown", e => { if (e.key === "Enter") gate(); });
+}
+function gate(){
+  const v = norm(document.getElementById("gate").value);
+  if (v === norm(ACCESS_CODE)) { st.ok = true; save(); render(); }
+  else document.getElementById("gfb").textContent = "Die Tür bleibt zu.";
+}
+
+function hintsHTML(s){
+  const used = st.hints[s.id] || 0;
+  let h = `<div class="hints"><div class="small">Fennick kann helfen.</div>`;
+  for (let k = 0; k < used; k++) h += `<div class="hint"><b>Hinweis ${k+1}${k==2?" (Lösung)":""}:</b> ${s.hints[k]}</div>`;
+  if (used < 3) h += `<button class="ghost" onclick="hint('${s.id}')">${used==2?"Hinweis 3: die Lösung zeigen":"Hinweis "+(used+1)}</button>`;
+  return h + `</div>`;
+}
+function hint(id){
+  const s = S[st.i]; const used = st.hints[id] || 0;
+  if (used == 2 && !confirm("Hinweis 3 verrät die Lösung. Wirklich anzeigen?")) return;
+  st.hints[id] = used + 1; save(); render();
+}
+
+function renderLock(s){
+  const solved = st.solved[s.id];
+  let h = `<div class="fade"><h1>${s.title}</h1>${paras(s.p)}`;
+  if (s.t === "signal") h += signalSVG();
+  if (!solved) {
+    h += `<div class="card"><div class="prompt">${s.prompt}</div><input id="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+    <button onclick="check()">${s.t==="finale"?"Aussprechen":"Versuchen"}</button><div id="fb" class="fb"></div>${hintsHTML(s)}</div>
+    <div class="navrow">${navBack()}<span></span></div>`;
+  } else if (s.t !== "finale") {
+    h += `<div class="card"><div class="solved">Gelöst</div>${paras(s.win)}</div><div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div>`;
+  } else {
+    h += `<div id="fin"></div>`;
+  }
+  return h + `</div>`;
+}
+function check(){
+  const s = S[st.i];
+  const raw = document.getElementById("ans").value;
+  const v = s.cards ? normCards(raw) : norm(raw);
+  if (!v) return;
+  const hv = H(v);
+  const fb = document.getElementById("fb");
+  if (s.ans.includes(hv)) {
+    st.solved[s.id] = true; save();
+    if (s.t === "finale") { window._finAnim = true; render(); return; }
+    render();
+  } else if (s.traps[hv]) {
+    fb.className = "fb trap"; fb.textContent = s.traps[hv];
+  } else {
+    fb.className = "fb no"; fb.textContent = WRONG[Math.floor(Math.random()*WRONG.length)];
+  }
+}
+
+// ====== Signalfeuer ======
+const PAT = {"1":[1,0,0,0],"6":[0,0,0,1],"2":[0,1,0,0],"7":[0,0,1,0],"3":[1,1,0,0],"8":[0,0,1,1],"4":[1,0,1,0],"9":[0,1,0,1],"5":[1,1,1,0],"0":[0,1,1,1]};
+const TX = [35,80,125,170], TH = [24,30,22,28];
+function signalSVG(){
+  let g = `<svg id="sig" viewBox="0 0 210 110">`;
+  for (let i = 0; i < 4; i++) {
+    const x = TX[i], base = 100 - (i%2?2:0), hh = TH[i];
+    g += `<path d="M${x-3},${base} L${x-2},${base-hh} L${x+2},${base-hh} L${x+3},${base} Z" fill="#cfc6b0"/>
+      <rect x="${x-2.6}" y="${base-hh-5}" width="5.2" height="5" fill="#8d8572"/><path d="M${x-3},${base-hh-5} L${x},${base-hh-8} L${x+3},${base-hh-5} Z" fill="#555"/>
+      <g class="flame" id="fl${i}" opacity="0"><circle cx="${x}" cy="${base-hh-2.5}" r="9" fill="rgba(255,170,60,.25)"/><path d="M${x},${base-hh-12} Q${x+4},${base-hh-5} ${x},${base-hh-1} Q${x-4},${base-hh-5} ${x},${base-hh-12} Z" fill="#ffb347"/></g>`;
+  }
+  g += `<path d="M0,100 Q60,92 105,98 T210,96 L210,110 L0,110 Z" fill="#2a2a24"/></svg>
+  <div class="small" style="margin-top:6px">Du stehst am Kap und schaust die Küste entlang. <button class="ghost" onclick="restartSignal()">Von vorn</button></div>`;
+  return g;
+}
+let sigTimer = null;
+function stopSignal(){ if (sigTimer) { clearTimeout(sigTimer); sigTimer = null; } }
+function setFl(p){ for (let i = 0; i < 4; i++) { const e = document.getElementById("fl"+i); if (e) e.setAttribute("opacity", p[i] ? 1 : 0); } }
+function startSignal(code){
+  const seq = [];
+  seq.push([[0,0,0,0], 3500]);
+  for (const d of code) { seq.push([PAT[d], 1500]); seq.push([[0,0,0,0], 800]); }
+  let k = 0;
+  const step = () => { const [p, t] = seq[k % seq.length]; setFl(p); k++; sigTimer = setTimeout(step, t); };
+  step();
+}
+function restartSignal(){ stopSignal(); startSignal(S[st.i].code); }
+
+// ====== Mischen ======
+// Fässer: Etiketten links->rechts Perlwein, Glutorange, Quellsprudel; Inhalt: G, Q, P
+const LIQ = {P:{n:"Perlwein", c:"linear-gradient(#f3d27a,#e0b545)"}, G:{n:"Glutorange", c:"linear-gradient(#ff7a3a,#d9461f)"}, Q:{n:"Quellsprudel", c:"linear-gradient(#e8f4ff,#bcd8ee)"}};
+const BARRELS = [{lab:"Perlwein", is:"G"}, {lab:"Glutorange", is:"Q"}, {lab:"Quellsprudel", is:"P"}];
+const ORDER = ["P","G","Q"], NEED = {P:6, G:4, Q:2};
+let M = null, sel = null;
+function mixReset(){ M = {k:[{cap:5, v:0, l:null},{cap:3, v:0, l:null}], kessel:{P:0,G:0,Q:0}, seq:[]}; sel = null; }
+function renderMix(s){
+  const solved = st.solved[s.id];
+  let h = `<div class="fade"><h1>${s.title}</h1>${paras(s.p)}`;
+  if (solved) return h + `<div class="card"><div class="solved">Gelöst</div>${paras(s.win)}</div><div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
+  h += `<div class="card"><div class="small">Tippe erst, woher, dann wohin. Fass → Kolben füllt ihn. Kolben → Kolben gießt um. Kolben → Kessel oder Ausguss leert ihn.</div><div class="mix" id="mix"></div><div id="fb" class="fb"></div>
+  <button class="ghost" onclick="mixReset();drawMix();document.getElementById('fb').textContent='Alles ausgekippt. Kessel ist leer.'">Alles ausgießen</button>${hintsHTML(s)}</div><div class="navrow">${navBack()}<span></span></div></div>`;
+  return h;
+}
+function drawMix(){
+  if (!M) mixReset();
+  const el = document.getElementById("mix"); if (!el) return;
+  let h = "";
+  BARRELS.forEach((b, i) => { h += `<div class="vessel ${sel==="b"+i?"sel":""}" onclick="tap('b${i}')"><div class="barrel"><div class="tag">${b.lab}</div></div><div class="lab">Fass</div></div>`; });
+  M.k.forEach((k, i) => {
+    const hpx = k.cap * 16;
+    const fill = k.v / k.cap * 100;
+    const bg = k.l ? LIQ[k.l].c : "transparent";
+    h += `<div class="vessel ${sel==="k"+i?"sel":""}" onclick="tap('k${i}')"><div class="glass" style="height:${hpx}px"><div class="liq" style="height:${fill}%;background:${bg}"></div></div><div class="lab">${i==0?"großer Kolben":"kleiner Kolben"}</div></div>`;
+  });
+  h += `<div class="vessel sink ${sel==="s"?"sel":""}" onclick="tap('s')"><div style="font-size:30px">⤓</div><div class="lab">Ausguss</div></div>`;
+  let layers = "";
+  for (const L of ORDER) if (M.kessel[L]) layers += `<div class="layer" style="height:${M.kessel[L]/12*100}%;background:${LIQ[L].c}"></div>`;
+  h += `<div class="vessel kessel" onclick="tap('c')" style="grid-column:span 2"><div class="cauldron">${layers}<div class="ticks"></div></div><div class="lab">Kessel (Striche: je ein Maß)</div></div>`;
+  el.innerHTML = h;
+}
+function say(t, cls){ const f = document.getElementById("fb"); f.className = "fb " + (cls||""); f.textContent = t; }
+function boom(t){
+  say("Ein Knall, eine Wolke, ein Hustenanfall. " + t, "trap");
+  const fb = document.getElementById("fb").textContent;
+  mixReset(); drawMix(); say(fb, "trap");
+}
+function tap(id){
+  if (!M) mixReset();
+  if (sel === null) {
+    if (id[0] === "k" || id[0] === "b") { sel = id; drawMix(); }
+    else say("Erst ein Fass oder einen Kolben wählen.", "no");
+    return;
+  }
+  const a = sel; sel = null;
+  if (a === id) { drawMix(); return; }
+  if (a[0] === "b") {
+    if (id[0] !== "k") { say("Aus dem Fass geht es nur in einen Kolben.", "no"); drawMix(); return; }
+    const k = M.k[+id[1]], liq = BARRELS[+a[1]].is;
+    if (k.v > 0 && k.l !== liq) { say("„Nicht mischen!“, ruft Kessel. „Erst ausgießen.“", "no"); drawMix(); return; }
+    k.v = k.cap; k.l = liq;
+    say(`Der ${+id[1]==0?"große":"kleine"} Kolben ist voll. Die Flüssigkeit ist ${liq==="P"?"golden und perlt":liq==="G"?"rot wie Glut":"klar und prickelt"}.`, "no");
+  } else {
+    const k = M.k[+a[1]];
+    if (k.v === 0) { say("Der Kolben ist leer.", "no"); drawMix(); return; }
+    if (id === "s") { k.v = 0; k.l = null; say("Ausgegossen.", "no"); }
+    else if (id[0] === "k") {
+      const t = M.k[+id[1]];
+      if (t.v > 0 && t.l !== k.l) { say("„Nicht mischen!“, ruft Kessel. „Erst ausgießen.“", "no"); drawMix(); return; }
+      const m = Math.min(k.v, t.cap - t.v);
+      if (m === 0) { say("Der Kolben ist schon voll.", "no"); drawMix(); return; }
+      t.v += m; t.l = k.l; k.v -= m; if (k.v === 0) k.l = null;
+      say("Umgegossen.", "no");
+    } else if (id === "c") {
+      const L = k.l, amt = k.v;
+      const idx = ORDER.indexOf(L);
+      // Reihenfolge prüfen
+      for (let j = idx + 1; j < 3; j++) if (M.kessel[ORDER[j]] > 0) { return boom("„Erst der Wein, dann die Glut, zuletzt die Quelle“, sagt Kessel. „So steht es geschrieben.“"); }
+      for (let j = 0; j < idx; j++) if (M.kessel[ORDER[j]] !== NEED[ORDER[j]]) {
+        if (M.seq.length === 0 && L === "G") return boom("„Drei-zwei-eins von links nach rechts“, sagt Kessel und wischt sich Ruß von der Nase. „Genau das hat der Kerl vor dir auch gemacht. Wer hat die Etiketten vertauscht? Egal. Nochmal, mit Gefühl.“");
+        return boom("„Zu früh!“, ruft Kessel. „Das Vorige war noch nicht fertig.“");
+      }
+      M.kessel[L] += amt; M.seq.push(L); k.v = 0; k.l = null;
+      if (M.kessel[L] > NEED[L]) return boom(`„Zu viel ${LIQ[L].n}!“, hustet Kessel. „Miss, statt zu schütten.“`);
+      say(`${amt} Maß ${LIQ[L].n} im Kessel.`, "no");
+      if (M.kessel.P === 6 && M.kessel.G === 4 && M.kessel.Q === 2) { st.solved["3.1"] = true; save(); render(); return; }
+    } else { say("Dahin geht das nicht.", "no"); }
+  }
+  drawMix();
+}
+
+// ====== Finale ======
+function makeStorm(){
+  const s = document.getElementById("storm"); if (s.childElementCount) return;
+  for (let i = 0; i < 70; i++) { const d = document.createElement("div"); d.className = "drop"; d.style.left = Math.random()*100 + "vw"; d.style.animationDuration = (0.6 + Math.random()*0.7) + "s"; d.style.animationDelay = (-Math.random()*2) + "s"; s.appendChild(d); }
+}
+function runFinale(instant){
+  const box = document.getElementById("fin");
+  document.body.classList.add("frozen");
+  let h = "";
+  FINALE_TEXT.forEach((t, i) => h += `<p class="fade ${t.startsWith("„")?"say":""}" style="animation-delay:${instant?0:i*1.2}s;animation-fill-mode:both">${t}</p>`);
+  h += `<div class="urkunde fade" style="animation-delay:${instant?0:FINALE_TEXT.length*1.2}s;animation-fill-mode:both"><div class="t1">STURMHORN</div><div class="t2">${PLAYER}</div><div class="t3">Hüterin des Augenblicks</div>
+   <p>Sie hielt den Herzschlag der Sturmdrachin Sylvara in der Sturmmondnacht.</p>
+   <div class="sig"><span>gez. Ilsabe Varn,<br>Leuchtturmmeisterin</span><span>Fennick, Stadtchronist<br>(der Klecks ist Absicht) ●</span></div></div>`;
+  h += `<h2>Epilog</h2>` + paras(EPILOG);
+  h += `<div class="card center"><div class="small">Das Sonnenuntergangs-Elixier</div><p style="font-size:20px;margin:8px 0">3 Teile Prosecco · 2 Teile Aperol · 1 Teil Soda</p><p class="small">Auf Eis, mit einer Orangenscheibe. Alles Gute zum Geburtstag.</p></div>`;
+  box.innerHTML = h;
+  setTimeout(() => document.body.classList.remove("frozen"), instant ? 0 : FINALE_TEXT.length * 1200 - 600);
+}
+
+// ====== Spielleiter ======
+function openGM(){
+  const g = document.getElementById("gm"); g.style.display = "block";
+  const firsts = []; S.forEach((x, i) => { if (i > 0 && (!firsts.length || firsts[firsts.length-1][0] !== x.ch)) firsts.push([x.ch, i]); });
+  const chs = firsts.map(([n,i]) => `<button class="sec" onclick="jump(${i})">${n}</button>`).join(" ");
+  document.getElementById("gmbody").innerHTML = `<p class="small">Aktueller Schritt: ${st.i} · ${S[st.i].ch} · ${S[st.i].title||S[st.i].t}</p>${chs}<br><br>
+   <button class="sec" onclick="if(confirm('Wirklich alles zurücksetzen?')){localStorage.removeItem(KEY);location.hash='';location.reload()}">Alles zurücksetzen</button>`;
+}
+function closeGM(){ document.getElementById("gm").style.display = "none"; history.replaceState(null, "", location.pathname); }
+function jump(i){ st.i = i; st.ok = true; save(); closeGM(); render(); }
+window.addEventListener("hashchange", () => { if (location.hash === "#spielleiter") openGM(); });
+makeStorm();
+render();
+if (location.hash === "#spielleiter") openGM();
+</script>
+</body>
+</html>
