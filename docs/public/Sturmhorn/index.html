@@ -195,7 +195,7 @@ const S = [
  hints:["Jedes Hindernis braucht ein passendes Teil, und jedes Kilo zählt. Lies die Karten genau: Manche Teile halten nicht ewig.",
   "Kluft und Abstieg schafft man nur mit Seil oder Reepschnur. Das Seil hält zwei Einsätze, und einer davon darf auch die Felswand sein.",
   "Seil (Felswand und Kluft), Reepschnur (Abstieg), Kompass, Steigeisen und Wanderstöcke: 11 Kilo. Die Nummern sind 2, 3, 5, 6, 7."],
- win:["Die Seile halten, die Steigeisen greifen, der Schlamm lässt dich los. Oben am Kap steht der Leuchtturm. Fennick hängt keuchend an deiner Kapuze. „Ich bin geflogen. Das ist auch anstrengend.“"]},
+ win:["Das Seil hält an der Felswand und über der Kluft, die Steigeisen greifen auf dem Eis, und in der Nebelklamm zeigt der Kompass den Weg. Oben am Kap steht der Leuchtturm. Fennick hängt keuchend an deiner Kapuze. „Ich bin geflogen. Das ist auch anstrengend.“"]},
 {ch:"Kapitel 2 · Ausdauer", t:"do", text:"Öffne <b>Kuvert 2B</b>.", btn:"Kuvert 2B ist offen"},
 {ch:"Kapitel 2 · Ausdauer", t:"signal", id:"2.3", title:"Die Signalfeuer", code:"5813", p:[
  "Auf den Türmen entlang der Küste flackern Feuer, an und aus, an und aus. „Die Wächter funken das Zeichen für die Truhe“, sagt Fennick. „Die Gründer hatten eine Tafel dafür. Ich habe sie einmal auswendig gelernt. Dann habe ich geniest.“"],
@@ -207,7 +207,7 @@ const S = [
  win:["Im Fuß des Leuchtturms öffnet sich eine kleine Truhe. Darin liegt der zweite Steinsplitter."]},
 {ch:"Kapitel 2 · Ausdauer", t:"do", text:"Öffne <b>Kuvert 2C</b>: Runenfragment II.", btn:"Weiter"},
 {ch:"Kapitel 2 · Ausdauer", t:"status", level:2, p:[
- "„Unlesbar. Heb's auf“, sagt Fennick. „Aber jetzt wissen wir, wer die Fähnchen gesteckt hat. Corvin legt Fallen für alle, die nach ihm kommen.“",
+ "„Unlesbar. Heb's auf“, sagt Fennick. Dann zieht er einen roten Stofffetzen aus der Tasche, den er am Komplettpaket in der Hütte gefunden hat. „Derselbe Stoff wie die Fähnchen. Corvin legt Fallen für alle, die nach ihm kommen.“",
  "Er schaut zurück auf den Schlamm, in dem die roten Fähnchen langsam versinken. „Jetzt weiß er, dass jemand hinter ihm ist. Ab hier wird er vorsichtiger.“"],
  u:"„Sie geht auf dem Turm auf und ab. Jemand hat sie geräuschvoll gestört. Ich tippe auf Corvin.“",
  after:"„Noch vier Stunden. Oder dreieinhalb. Die Sanduhr ist nass geworden.“"},
@@ -237,7 +237,7 @@ const S = [
  win:["Das Elixier leuchtet in der Farbe eines Sonnenuntergangs am Meer. Es prickelt. Kessel füllt es in eine Flasche und schickt sie mit einem Raben zum Turm.",
   "„Das hält sie bis zum Morgen“, sagt er. „Hoffentlich.“"]},
 {ch:"Kapitel 3 · Geschick", t:"lock", id:"3.2", title:"Die Lilienessenz", p:[
- "Fennick hat sich in ein Regal verirrt und kommt mit einem Bogen voller Zeichen zurück. „Das ist das Rezept der Lilienessenz! Sie macht Verborgenes sichtbar. Runen zum Beispiel. Unlesbare Runen. Wie unsere!“",
+ "Fennick tippt auf den Bogen voller Zeichen, der seit vorhin neben dem Filterpapier liegt, und wird ganz aufgeregt. „Das ist das Rezept der Lilienessenz! Sie macht Verborgenes sichtbar. Runen zum Beispiel. Unlesbare Runen. Wie unsere!“",
  "Kessel nickt. „Alchemistenschrift. Irgendwo gibt es eine Schlüsseltabelle, aber sie ist lückenhaft, das war schon immer so. Aber jeder Alchemist kennt die Lilie.“"],
  prompt:"Wie lautet das Siegel der Phiole?", ans:["19362f325e2691"], traps:{},
  hints:["Der Bogen ist ein Rezept. Wie es heißt, hat Fennick dir schon gesagt.",
@@ -279,7 +279,7 @@ const S = [
   "Beginne oben beim Leuchtturm und geh im Uhrzeigersinn: III, I, IV, II. Dreh jeden Stein, bis seine Spitze so zeigt wie im Mosaik, und lies dann nur die goldenen Felder. Ohne Phiole siehst du die Buchstaben nicht.",
   "ΚΑ, Ι, ΡΟ, Σ ergibt ΚΑΙΡΟΣ, in lateinischen Buchstaben KAIROS."],
  win:["Die Steine werden warm in deiner Hand. Das Wort sagt dir nichts. Aber die Gründer haben es bestimmt irgendwo erklärt.",
-  "„Kairos“, liest Fennick vorsichtig vor, ohne hinzusehen. „Das sagt mir nichts. Gar nichts. Bestimmt nicht.“"]},
+  "Fennick linst zwischen seinen Krallen hindurch und kneift sofort die Augen wieder zu. „Ich habe nichts gelesen. Und wenn doch, sagt es mir nichts. Gar nichts. Bestimmt nicht.“"]},
 {ch:"Kapitel 4 · Klugheit", t:"status", level:4, p:[
  "Von oben dringt ein Rauschen herab, wie Wind in großen Segeln. Durch den Spalt im Felsen siehst du das Morgengrau."],
  u:"„Sie steht auf dem Turm. Sie wartet. Corvin auch.“",
@@ -308,7 +308,8 @@ const FINALE_TEXT = [
  "Fennick, der irgendwie auch noch blinzeln kann, wischt sich eine Träne weg. „Weißt du, warum ich dich ausgesucht habe? Nicht, weil du die Stärkste bist oder die Schnellste. Im Sturm sind alle an mir vorbeigerannt. Du hast angehalten. Und dann jedes Mal wieder. Du sagst immer … dieses Wort. Du weißt schon. Ich darf es ja nicht sagen.“",
  "Dann spricht die Drachin. Ihre Stimme ist tief wie das Meer, und sie spricht nur zu dir.",
  "„Du hast meinen Augenblick gehalten. Nun sollst du meinen Namen kennen, den seit hundert Jahren niemand mehr wusste. Ich bin Sylvara. Solange du ihn kennst, bist du Hüterin des Augenblicks.“",
- "Die Zeit läuft weiter. Sylvaras Herz schlägt, laut wie Donner. Über dem Meer reißen die Sturmwolken auf, und zum ersten Mal seit hundert Jahren scheint die Sonne auf Sturmhorn. Corvin ist verschwunden."
+ "Die Zeit läuft weiter. Sylvaras Herz schlägt, laut wie Donner. Über dem Meer reißen die Sturmwolken auf, und zum ersten Mal seit hundert Jahren scheint die Sonne auf Sturmhorn.",
+ "Corvin steht noch mit erhobener Hand am Rand des Turms, als hätte die Zeit ihn vergessen. Dann stolpert er. Sein schwarzer Bolzen fällt ihm aus dem Gürtel und zerspringt auf dem Stein. Sylvara sieht ihn nur an, einen langen Atemzug lang. Er dreht sich um und rennt die Treppe hinab, wie er die ganze Nacht gerannt ist. Diesmal folgt ihm niemand."
 ];
 const EPILOG = [
  "Unten am Hafen hebt Meister Kessel eine Flasche, die in der Farbe des Sonnenaufgangs leuchtet. „Sonnenuntergangs-Elixier“, ruft er. „Drei, zwei, eins. Das hat sich eine Hüterin verdient.“",
