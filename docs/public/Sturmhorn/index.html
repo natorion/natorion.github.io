@@ -163,7 +163,7 @@ const S = [
   "Setz die beiden Teile zusammen. Leg das Wappen mit dem Siegel nach oben genau auf die Eckmarken der Tafel auf Seite 4. Lies die Buchstaben in den Löchern Zeile für Zeile.",
   "Der Schwur lautet STANDHALTEN."],
  win:["Du sprichst den Schwur, und Grauschwinge schweigt lange.",
-  "„Der Sturmjäger vor dir hat blind geläutet“, sagt er schließlich. „Du hast gewartet. Das ist selten.“ Das Tor gleitet zur Seite. Zwischen seinen Krallen liegt ein Steinsplitter mit fremden Zeichen. „Nimm. Die Gründer wollten es so.“"]},
+  "„Der Sturmjäger vor dir hat blind geläutet“, sagt er schließlich. „Ich habe ihm nicht zugehört. Da hat er sich mit Feuer und Haken an mir vorbeigekämpft, und sein Wappen hat er dabei verloren.“ Er schnaubt, und an seiner Flanke siehst du eine frische Brandspur. „Du hast gewartet. Das ist selten.“ Das Tor gleitet zur Seite. Zwischen seinen Krallen liegt ein Steinsplitter mit fremden Zeichen. „Nimm. Die Gründer wollten es so.“"]},
 {ch:"Kapitel 1 · Mut", t:"do", text:"Öffne <b>Kuvert 1C</b>: Runenfragment I.", btn:"Weiter"},
 {ch:"Kapitel 1 · Mut", t:"status", level:1, p:[
  "Fennick dreht das Fragment hin und her. „Unlesbar. Heb's auf.“ Dann hält er inne und schnuppert. „Rauch. Frischer Rauch, vom Klippenpfad. Corvin ist uns höchstens eine Stunde voraus.“"],
@@ -243,10 +243,10 @@ const S = [
  hints:["Der Bogen ist ein Rezept. Wie es heißt, hat Fennick dir schon gesagt.",
   "Die erste Zeile heißt LILIENESSENZ. Damit kennst du L, I, E, N, S und Z. Die übrigen Zeichen stehen in der Tabelle auf Seite 7, und die letzten Lücken ergeben sich aus dem Sinn der Wörter.",
   "Die letzte Zeile lautet VIER ACHT EINS SIEBEN. Das Siegel ist 4817."],
- win:["Die Essenz schimmert blassgolden in einer kleinen Phiole. Kessel drückt sie dir in die Hand. „Träufle sie auf die Steine, wenn du alle hast. Und verschwende keinen Tropfen.“"]},
+ win:["Die Essenz schimmert blassgolden in einer kleinen Phiole. Kessel drückt sie dir in die Hand. „Halte die Phiole vor die Steine, dann zeigt ihr Licht, was darauf steht. Und lass sie nicht fallen, ich habe nur diese eine.“"]},
 {ch:"Kapitel 3 · Geschick", t:"do", text:"Öffne <b>Kuvert 3B</b>: die Phiole. Halte sie über Runenfragment I und II.", btn:"Weiter"},
 {ch:"Kapitel 3 · Geschick", t:"story", title:"", p:[
- "Unter der Phiole leuchten auf den Steinsplittern Zeichen auf. Fremde Buchstaben, keine Runen von Sturmhorn. „Das ist … Griechisch?“, staunt Fennick. „Uralt. Die Gründer waren Angeber.“",
+ "Unter der Phiole leuchten auf den Steinsplittern Zeichen auf. Fremde Buchstaben, keine Runen von Sturmhorn. „Die alte Schrift der Seefahrer!“, ruft Fennick. „Wie in der Chronik. Die Gründer waren Angeber.“",
  "In einer Ecke findest du Runenfragment III zwischen Kessels Tiegeln."]},
 {ch:"Kapitel 3 · Geschick", t:"do", text:"Öffne <b>Kuvert 3C</b>: Runenfragment III.", btn:"Weiter"},
 {ch:"Kapitel 3 · Geschick", t:"status", level:3, p:[
@@ -258,8 +258,8 @@ const S = [
 // ---------- Kapitel 4 ----------
 {ch:"Kapitel 4 · Klugheit", t:"story", title:"Der Hort", p:[
  "Der Hort liegt unter dem Turm, eine Halle voller Gold, Knochen und Staub. Hier ruhen die Drachen, die vor ihr über Sturmhorn gewacht haben. Ihre Knochen liegen noch so, wie sie sich zum letzten Mal hingelegt haben. Auf dem Boden ist ein Mosaik aus Drachenschuppen eingelassen, aber es ist zerbrochen, und die Teile liegen verstreut.",
- "Im Staub liegt ein zerknitterter Zettel. Die Handschrift ist hastig: „Das Bannwort ist ΧΡΟΝΟΣ. Wer es ruft, bannt die Drachin und ihren Sturm. C.A.“",
- "„Corvin“, flüstert Fennick. „Er will sie nicht retten. Er will sie fangen.“"]},
+ "Im Staub liegt ein zerknitterter Zettel. Die Handschrift ist hastig: „Das Bannwort ist ΧΡΟΝΟΣ. Steht in ihrer eigenen Chronik, die Abschrift hat mich genug gekostet. Wer es ruft, bannt die Drachin und ihren Sturm. C.A.“",
+ "„Corvin“, flüstert Fennick. „Er will sie nicht retten. Er will sie fangen. Deshalb braucht er die Steine nicht. Er glaubt, er hat sein Wort schon.“"]},
 {ch:"Kapitel 4 · Klugheit", t:"do", text:"Öffne <b>Umschlag 4</b> und darin <b>Kuvert 4A</b>.", btn:"Kuvert 4A ist offen"},
 {ch:"Kapitel 4 · Klugheit", t:"lock", id:"4.1", title:"Die Drachenplättchen", p:[
  "„Das Mosaik zeigt, wie die Gründer die Runen gelegt haben“, sagt Fennick. „Die goldenen Ränder gehören nach außen. Das weiß ich, weil ich als Junges einmal versucht habe, es zu putzen. Danach war es kaputt. Das ist allerdings eine andere Geschichte.“"],
@@ -308,8 +308,8 @@ const FINALE_TEXT = [
  "Fennick, der irgendwie auch noch blinzeln kann, wischt sich eine Träne weg. „Weißt du, warum ich dich ausgesucht habe? Nicht, weil du die Stärkste bist oder die Schnellste. Im Sturm sind alle an mir vorbeigerannt. Du hast angehalten. Und dann jedes Mal wieder. Du sagst immer … dieses Wort. Du weißt schon. Ich darf es ja nicht sagen.“",
  "Dann spricht die Drachin. Ihre Stimme ist tief wie das Meer, und sie spricht nur zu dir.",
  "„Du hast meinen Augenblick gehalten. Nun sollst du meinen Namen kennen, den seit hundert Jahren niemand mehr wusste. Ich bin Sylvara. Solange du ihn kennst, bist du Hüterin des Augenblicks.“",
- "Die Zeit läuft weiter. Sylvaras Herz schlägt, laut wie Donner. Über dem Meer reißen die Sturmwolken auf, und zum ersten Mal seit hundert Jahren scheint die Sonne auf Sturmhorn.",
- "Corvin steht noch mit erhobener Hand am Rand des Turms, als hätte die Zeit ihn vergessen. Dann stolpert er. Sein schwarzer Bolzen fällt ihm aus dem Gürtel und zerspringt auf dem Stein. Sylvara sieht ihn nur an, einen langen Atemzug lang. Er dreht sich um und rennt die Treppe hinab, wie er die ganze Nacht gerannt ist. Diesmal folgt ihm niemand."
+ "Die Zeit läuft weiter. Sylvaras Herz schlägt, laut wie Donner. Über dem Meer reißen die Sturmwolken auf, und zum ersten Mal in dieser Nacht scheint die Sonne auf Sturmhorn.",
+ "Corvin steht noch mit erhobener Hand am Rand des Turms, als hätte die Zeit ihn vergessen. Dann stolpert er. Seine Armbrust rutscht ihm aus der Hand und zerspringt auf dem Stein. Sylvara sieht ihn nur an, einen langen Atemzug lang. Er dreht sich um und rennt die Treppe hinab, wie er die ganze Nacht gerannt ist. Diesmal folgt ihm niemand."
 ];
 const EPILOG = [
  "Unten am Hafen hebt Meister Kessel eine Flasche, die in der Farbe des Sonnenaufgangs leuchtet. „Sonnenuntergangs-Elixier“, ruft er. „Drei, zwei, eins. Das hat sich eine Hüterin verdient.“",
@@ -429,7 +429,7 @@ function signalSVG(){
       <g class="flame" id="fl${i}" opacity="0"><circle cx="${x}" cy="${base-hh-2.5}" r="9" fill="rgba(255,170,60,.25)"/><path d="M${x},${base-hh-12} Q${x+4},${base-hh-5} ${x},${base-hh-1} Q${x-4},${base-hh-5} ${x},${base-hh-12} Z" fill="#ffb347"/></g>`;
   }
   g += `<path d="M0,100 Q60,92 105,98 T210,96 L210,110 L0,110 Z" fill="#2a2a24"/></svg>
-  <div class="small" style="margin-top:6px">Du stehst am Kap und schaust die Küste entlang. <button class="ghost" onclick="restartSignal()">Von vorn</button></div>`;
+  <div class="small" style="margin-top:6px">Du stehst am Kap. Vor dir die Türme, dahinter das Meer. <button class="ghost" onclick="restartSignal()">Von vorn</button></div>`;
   return g;
 }
 let sigTimer = null;
