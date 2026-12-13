@@ -338,10 +338,16 @@ function next(){ go(st.i + 1); }
 function back(){ let j = st.i - 1; if (j < 1) j = 1; go(j); }
 
 // ====== Vorlesen ======
-let aud = null, audKey = null;
+let aud = null, audKey = null, autoAudio = false, lastAutoKey = null;
 function audioUrl(key){
   const base = location.pathname.replace(/\/index\.html$/i, "").replace(/\/?$/, "/");
   return base + "audio/" + key + ".mp3";
+}
+function primaryAudioKey(s){
+  if (s.t === "story" || s.t === "status") return "s-" + st.i;
+  if (s.t === "lock" || s.t === "signal" || s.t === "mix") return st.solved[s.id] ? "w-" + s.id.replace(/\./g, "-") : (s.p.length ? "s-" + st.i : null);
+  if (s.t === "finale") return st.solved[s.id] ? "finale" : null;
+  return null;
 }
 function audioBtn(key){
   return `<div class="audio-bar"><button type="button" class="speak" data-audio="${key}" aria-pressed="false" onclick="toggleAudio('${key}')">▶ Vorlesen</button><button type="button" class="speak-reset" data-audio-reset="${key}" onclick="restartAudio('${key}')" hidden aria-label="Von vorn vorlesen">↺</button></div>`;
@@ -373,12 +379,8 @@ function stopAudio(){
   audKey = null;
   syncAudioUI();
 }
-function toggleAudio(key){
+function playAudio(key){
   const a = ensureAudio();
-  if (audKey === key) {
-    if (a.paused) return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); });
-    a.pause(); return;
-  }
   a.pause();
   audKey = key;
   a.src = audioUrl(key);
@@ -387,17 +389,26 @@ function toggleAudio(key){
   if (btn) btn.textContent = "Lade …";
   return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); });
 }
+function toggleAudio(key){
+  const a = ensureAudio();
+  if (audKey === key) {
+    if (a.paused) { autoAudio = true; lastAutoKey = key; return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); }); }
+    autoAudio = false; a.pause(); return;
+  }
+  autoAudio = true; lastAutoKey = key;
+  return playAudio(key);
+}
 function restartAudio(key){
   const a = ensureAudio();
-  if (audKey !== key) return toggleAudio(key);
+  autoAudio = true; lastAutoKey = key;
+  if (audKey !== key) return playAudio(key);
   a.currentTime = 0;
   return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); });
 }
 
-function render(){
+function render(keepAudio){
   stopSignal();
-  stopAudio();
-  if (!st.ok) return renderGate();
+  if (!st.ok) { stopAudio(); return renderGate(); }
   const s = S[st.i];
   let h = header(s);
   if (s.t === "start") {
@@ -423,6 +434,12 @@ function render(){
   if (s.t === "mix" && !st.solved[s.id]) drawMix();
   if (s.t === "finale" && st.solved[s.id]) { runFinale(!window._finAnim); window._finAnim = false; }
   const inp = document.getElementById("ans"); if (inp) inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  if (keepAudio) { syncAudioUI(); }
+  else {
+    const target = primaryAudioKey(s);
+    if (autoAudio && target) { lastAutoKey = target; playAudio(target); }
+    else { lastAutoKey = null; stopAudio(); }
+  }
 }
 
 function renderGate(){
@@ -446,7 +463,7 @@ function hintsHTML(s){
 function hint(id){
   const s = S[st.i]; const used = st.hints[id] || 0;
   if (used == 2 && !confirm("Hinweis 3 verrät die Lösung. Wirklich anzeigen?")) return;
-  st.hints[id] = used + 1; save(); render();
+  st.hints[id] = used + 1; save(); render(true);
 }
 
 function renderLock(s){
