@@ -77,7 +77,8 @@ button.speak:focus-visible,button.speak-reset:focus-visible{outline:2px solid va
 .card .audio-bar{margin:4px 0 12px}
 /* Szenenbilder */
 .scene-art{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid rgba(217,178,76,.28);box-shadow:0 8px 28px rgba(0,0,0,.45);background:#14202b}
-.scene-art img{display:block;width:100%;height:auto;aspect-ratio:1200/674;object-fit:cover}
+.scene-art img,.scene-art video{display:block;width:100%;height:auto;aspect-ratio:1200/674;object-fit:cover}
+.scene-art video{aspect-ratio:16/9;background:#0c131a}
 </style>
 </head>
 <body>
@@ -345,6 +346,8 @@ let aud = null, audKey = null, autoAudio = false, lastAutoKey = null;
 function basePath(){ return location.pathname.replace(/\/index\.html$/i, "").replace(/\/?$/, "/"); }
 function audioUrl(key){ return basePath() + "audio/" + key + ".mp3"; }
 function imgUrl(key){ return basePath() + "img/" + key + ".webp"; }
+function videoUrl(name){ return basePath() + "video/" + name; }
+function pauseVideo(){ const v = document.getElementById("fin-video"); if (v && !v.paused) v.pause(); }
 const IMG_ALT = {
   "start": "Die Leuchtturmstadt Sturmhorn auf den Klippen im Sturm unter dem großen Sturmmond.",
   "s-1": "Der kleine Archivdrache Fennick mit verbogener Brille zwischen nassen Schriftrollen in einer Gasse von Sturmhorn.",
@@ -399,6 +402,7 @@ function stopAudio(){
   syncAudioUI();
 }
 function playAudio(key){
+  pauseVideo();
   const a = ensureAudio();
   a.pause();
   audKey = key;
@@ -411,13 +415,14 @@ function playAudio(key){
 function toggleAudio(key){
   const a = ensureAudio();
   if (audKey === key) {
-    if (a.paused) { autoAudio = true; lastAutoKey = key; return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); }); }
+    if (a.paused) { pauseVideo(); autoAudio = true; lastAutoKey = key; return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); }); }
     autoAudio = false; a.pause(); return;
   }
   autoAudio = true; lastAutoKey = key;
   return playAudio(key);
 }
 function restartAudio(key){
+  pauseVideo();
   const a = ensureAudio();
   autoAudio = true; lastAutoKey = key;
   if (audKey !== key) return playAudio(key);
@@ -643,7 +648,10 @@ function runFinale(instant){
    <div class="sig"><span>gez. Ilsabe Varn,<br>Leuchtturmmeisterin</span><span>Fennick, Stadtchronist<br>(der Klecks ist Absicht) ●</span></div></div>`;
   h += `<h2>Epilog</h2>` + sceneImg("epilog", false) + audioBtn("epilog") + paras(EPILOG);
   h += `<div class="card center"><div class="small">Das Sonnenuntergangs-Elixier</div><p style="font-size:20px;margin:8px 0">3 Teile Prosecco · 2 Teile Aperol · 1 Teil Soda</p><p class="small">Auf Eis, mit einer Orangenscheibe. Alles Gute zum Geburtstag.</p></div>`;
+  h += `<h2>Die Nacht in Bildern</h2><figure class="scene-art"><video id="fin-video" controls playsinline loading="lazy" preload="none" width="1280" height="720" poster="${imgUrl("finale")}" src="${videoUrl("sturmhorn-finale.mp4")}" aria-label="Abschlussvideo: Sturmhorn"></video></figure>`;
   box.innerHTML = h;
+  const fv = document.getElementById("fin-video");
+  if (fv) fv.addEventListener("play", () => { autoAudio = false; stopAudio(); });
   setTimeout(() => document.body.classList.remove("frozen"), instant ? 0 : FINALE_TEXT.length * 1200 - 600);
 }
 
