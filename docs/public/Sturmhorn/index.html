@@ -68,6 +68,13 @@ button:disabled{opacity:.45}
 #gm{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;display:none;padding:20px;overflow:auto}
 #gm .card{max-width:520px;margin:30px auto}
 .small{font-size:14px;color:var(--dim)}
+/* Audio */
+.audio-bar{display:flex;align-items:center;gap:8px;margin:0 0 16px}
+button.speak,button.speak-reset{margin:0;background:transparent;color:var(--gold);border:1px solid rgba(217,178,76,.45);font-size:15px;padding:8px 14px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+button.speak.is-playing{background:rgba(217,178,76,.14);border-color:var(--gold)}
+button.speak-reset{padding:8px 12px;color:var(--dim);border-color:#3a4a5a}
+button.speak:focus-visible,button.speak-reset:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.card .audio-bar{margin:4px 0 12px}
 </style>
 </head>
 <body>
@@ -330,8 +337,66 @@ function go(n){ st.i = n; save(); render(); window.scrollTo(0,0); }
 function next(){ go(st.i + 1); }
 function back(){ let j = st.i - 1; if (j < 1) j = 1; go(j); }
 
+// ====== Vorlesen ======
+let aud = null, audKey = null;
+function audioUrl(key){
+  const base = location.pathname.replace(/\/index\.html$/i, "").replace(/\/?$/, "/");
+  return base + "audio/" + key + ".mp3";
+}
+function audioBtn(key){
+  return `<div class="audio-bar"><button type="button" class="speak" data-audio="${key}" aria-pressed="false" onclick="toggleAudio('${key}')">▶ Vorlesen</button><button type="button" class="speak-reset" data-audio-reset="${key}" onclick="restartAudio('${key}')" hidden aria-label="Von vorn vorlesen">↺</button></div>`;
+}
+function syncAudioUI(errKey){
+  document.querySelectorAll("[data-audio]").forEach(b => {
+    const k = b.dataset.audio, active = k === audKey && aud, playing = active && !aud.paused;
+    b.classList.toggle("is-playing", !!playing);
+    b.setAttribute("aria-pressed", playing ? "true" : "false");
+    b.textContent = errKey === k ? "Audio nicht verfügbar" : playing ? "❚❚ Pause" : (active && aud.currentTime > 0 ? "▶ Weiterhören" : "▶ Vorlesen");
+  });
+  document.querySelectorAll("[data-audio-reset]").forEach(b => {
+    const k = b.dataset.audioReset;
+    b.hidden = !(k === audKey && aud && (!aud.paused || aud.currentTime > 0));
+  });
+}
+function ensureAudio(){
+  if (aud) return aud;
+  aud = new Audio();
+  aud.preload = "none";
+  aud.addEventListener("playing", () => syncAudioUI());
+  aud.addEventListener("pause", () => syncAudioUI());
+  aud.addEventListener("ended", () => { audKey = null; if (aud) aud.currentTime = 0; syncAudioUI(); });
+  aud.addEventListener("error", () => { const k = audKey; audKey = null; syncAudioUI(k); });
+  return aud;
+}
+function stopAudio(){
+  if (aud) { aud.pause(); aud.currentTime = 0; }
+  audKey = null;
+  syncAudioUI();
+}
+function toggleAudio(key){
+  const a = ensureAudio();
+  if (audKey === key) {
+    if (a.paused) return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); });
+    a.pause(); return;
+  }
+  a.pause();
+  audKey = key;
+  a.src = audioUrl(key);
+  a.currentTime = 0;
+  const btn = document.querySelector(`[data-audio="${key}"]`);
+  if (btn) btn.textContent = "Lade …";
+  return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); });
+}
+function restartAudio(key){
+  const a = ensureAudio();
+  if (audKey !== key) return toggleAudio(key);
+  a.currentTime = 0;
+  return a.play().then(() => syncAudioUI()).catch(() => { audKey = null; syncAudioUI(key); });
+}
+
 function render(){
   stopSignal();
+  stopAudio();
   if (!st.ok) return renderGate();
   const s = S[st.i];
   let h = header(s);
@@ -340,12 +405,12 @@ function render(){
     <p class="small" style="margin:24px 0">Für ${PLAYER}. Lies alles selbst, nimm dir Zeit, und öffne nur, was die Seite dir sagt.</p>
     <button onclick="next()">Die Nacht beginnt</button></div>`;
   } else if (s.t === "story") {
-    h += `<div class="fade">${s.title?`<h1>${s.title}</h1>`:""}${paras(s.p)}<div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
+    h += `<div class="fade">${s.title?`<h1>${s.title}</h1>`:""}${audioBtn("s-"+st.i)}${paras(s.p)}<div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
   } else if (s.t === "do") {
     h += `<div class="fade"><div class="do">${s.text}</div><div class="navrow">${navBack()}<button onclick="next()">${s.btn||"Weiter"}</button></div></div>`;
   } else if (s.t === "status") {
     const dots = "●".repeat(s.level) + "○".repeat(4 - s.level);
-    h += `<div class="fade">${paras(s.p)}<div class="card center"><div class="small">Unruhe der Drachin</div><div class="unruhe">${dots}</div><p class="say" style="margin-top:8px">${s.u}</p></div><p class="say">${s.after}</p><div class="navrow">${navBack()}<button onclick="next()">${s.btn||"Weiter"}</button></div></div>`;
+    h += `<div class="fade">${audioBtn("s-"+st.i)}${paras(s.p)}<div class="card center"><div class="small">Unruhe der Drachin</div><div class="unruhe">${dots}</div><p class="say" style="margin-top:8px">${s.u}</p></div><p class="say">${s.after}</p><div class="navrow">${navBack()}<button onclick="next()">${s.btn||"Weiter"}</button></div></div>`;
   } else if (s.t === "pause") {
     h += `<div class="fade center" style="margin-top:8vh"><h1>${s.text}</h1><p class="small">Der Fortschritt ist gespeichert. Du kannst die Seite schließen.</p><div class="do">${s.next}</div><button onclick="next()">Weiter</button></div>`;
   } else if (s.t === "lock" || s.t === "signal" || s.t === "finale") {
@@ -386,14 +451,14 @@ function hint(id){
 
 function renderLock(s){
   const solved = st.solved[s.id];
-  let h = `<div class="fade"><h1>${s.title}</h1>${paras(s.p)}`;
+  let h = `<div class="fade"><h1>${s.title}</h1>${s.p.length?audioBtn("s-"+st.i):""}${paras(s.p)}`;
   if (s.t === "signal") h += signalSVG();
   if (!solved) {
     h += `<div class="card"><div class="prompt">${s.prompt}</div><input id="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
     <button onclick="check()">${s.t==="finale"?"Aussprechen":"Versuchen"}</button><div id="fb" class="fb"></div>${hintsHTML(s)}</div>
     <div class="navrow">${navBack()}<span></span></div>`;
   } else if (s.t !== "finale") {
-    h += `<div class="card"><div class="solved">Gelöst</div>${paras(s.win)}</div><div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div>`;
+    h += `<div class="card"><div class="solved">Gelöst</div>${audioBtn("w-"+s.id.replace(/\./g,"-"))}${paras(s.win)}</div><div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div>`;
   } else {
     h += `<div id="fin"></div>`;
   }
@@ -454,8 +519,8 @@ let M = null, sel = null;
 function mixReset(){ M = {k:[{cap:5, v:0, l:null},{cap:3, v:0, l:null}], kessel:{P:0,G:0,Q:0}, seq:[]}; sel = null; }
 function renderMix(s){
   const solved = st.solved[s.id];
-  let h = `<div class="fade"><h1>${s.title}</h1>${paras(s.p)}`;
-  if (solved) return h + `<div class="card"><div class="solved">Gelöst</div>${paras(s.win)}</div><div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
+  let h = `<div class="fade"><h1>${s.title}</h1>${audioBtn("s-"+st.i)}${paras(s.p)}`;
+  if (solved) return h + `<div class="card"><div class="solved">Gelöst</div>${audioBtn("w-"+s.id.replace(/\./g,"-"))}${paras(s.win)}</div><div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
   h += `<div class="card"><div class="small">Tippe erst, woher, dann wohin. Fass → Kolben füllt ihn. Kolben → Kolben gießt um. Kolben → Kessel oder Ausguss leert ihn.</div><div class="mix" id="mix"></div><div id="fb" class="fb"></div>
   <button class="ghost" onclick="mixReset();drawMix();document.getElementById('fb').textContent='Alles ausgekippt. Kessel ist leer.'">Alles ausgießen</button>${hintsHTML(s)}</div><div class="navrow">${navBack()}<span></span></div></div>`;
   return h;
@@ -535,12 +600,12 @@ function makeStorm(){
 function runFinale(instant){
   const box = document.getElementById("fin");
   document.body.classList.add("frozen");
-  let h = "";
+  let h = audioBtn("finale");
   FINALE_TEXT.forEach((t, i) => h += `<p class="fade ${t.startsWith("„")?"say":""}" style="animation-delay:${instant?0:i*1.2}s;animation-fill-mode:both">${t}</p>`);
   h += `<div class="urkunde fade" style="animation-delay:${instant?0:FINALE_TEXT.length*1.2}s;animation-fill-mode:both"><div class="t1">STURMHORN</div><div class="t2">${PLAYER}</div><div class="t3">Hüterin des Augenblicks</div>
    <p>Sie hielt den Herzschlag der Sturmdrachin Sylvara in der Sturmmondnacht.</p>
    <div class="sig"><span>gez. Ilsabe Varn,<br>Leuchtturmmeisterin</span><span>Fennick, Stadtchronist<br>(der Klecks ist Absicht) ●</span></div></div>`;
-  h += `<h2>Epilog</h2>` + paras(EPILOG);
+  h += `<h2>Epilog</h2>` + audioBtn("epilog") + paras(EPILOG);
   h += `<div class="card center"><div class="small">Das Sonnenuntergangs-Elixier</div><p style="font-size:20px;margin:8px 0">3 Teile Prosecco · 2 Teile Aperol · 1 Teil Soda</p><p class="small">Auf Eis, mit einer Orangenscheibe. Alles Gute zum Geburtstag.</p></div>`;
   box.innerHTML = h;
   setTimeout(() => document.body.classList.remove("frozen"), instant ? 0 : FINALE_TEXT.length * 1200 - 600);
