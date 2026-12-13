@@ -75,6 +75,9 @@ button.speak.is-playing{background:rgba(217,178,76,.14);border-color:var(--gold)
 button.speak-reset{padding:8px 12px;color:var(--dim);border-color:#3a4a5a}
 button.speak:focus-visible,button.speak-reset:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .card .audio-bar{margin:4px 0 12px}
+/* Szenenbilder */
+.scene-art{margin:0 0 18px;border-radius:14px;overflow:hidden;border:1px solid rgba(217,178,76,.28);box-shadow:0 8px 28px rgba(0,0,0,.45);background:#14202b}
+.scene-art img{display:block;width:100%;height:auto;aspect-ratio:1200/674;object-fit:cover}
 </style>
 </head>
 <body>
@@ -337,11 +340,27 @@ function go(n){ st.i = n; save(); render(); window.scrollTo(0,0); }
 function next(){ go(st.i + 1); }
 function back(){ let j = st.i - 1; if (j < 1) j = 1; go(j); }
 
-// ====== Vorlesen ======
+// ====== Medien (Audio & Bilder) ======
 let aud = null, audKey = null, autoAudio = false, lastAutoKey = null;
-function audioUrl(key){
-  const base = location.pathname.replace(/\/index\.html$/i, "").replace(/\/?$/, "/");
-  return base + "audio/" + key + ".mp3";
+function basePath(){ return location.pathname.replace(/\/index\.html$/i, "").replace(/\/?$/, "/"); }
+function audioUrl(key){ return basePath() + "audio/" + key + ".mp3"; }
+function imgUrl(key){ return basePath() + "img/" + key + ".webp"; }
+const IMG_ALT = {
+  "start": "Die Leuchtturmstadt Sturmhorn auf den Klippen im Sturm unter dem großen Sturmmond.",
+  "s-1": "Der kleine Archivdrache Fennick mit verbogener Brille zwischen nassen Schriftrollen in einer Gasse von Sturmhorn.",
+  "s-2": "Leuchtturmmeisterin Ilsabe Varn und Fennick im Leuchtturm mit der Chronik der Gründer und einem schwarzen Eisenbolzen.",
+  "s-4": "Das schwarze Steintor mit sieben Glockenseilen im Sturm, davor Fennick und im Nebel die Silhouette Grauschwinges.",
+  "s-13": "Der steile Klippenpfad über dem Meer mit roten Fähnchen und einer Seilbrücke zum Leuchtturm am Kap.",
+  "s-22": "Meister Orrin Kessel in der dampfenden Alchemieküche mit dem leuchtenden Sonnenuntergangs-Elixier und Fennick.",
+  "s-28": "Die goldene Phiole der Lilienessenz über dunklen Steinsplittern mit aufleuchtenden Runen und dem staunenden Fennick.",
+  "s-32": "Der unterirdische Drachenhort voller Gold, alter Knochen und dem zerbrochenen Schuppen-Mosaik.",
+  "s-38": "Die gewaltige graue Sturmdrachin auf der Spitze des Leuchtturms im ersten Morgenrot, darunter Corvin und Ilsabe Varn.",
+  "finale": "Eingefrorene Zeit bei Sonnenaufgang: erstarrte goldene Regentropfen, Sylvara neigt ihren Kopf zu Fennick.",
+  "epilog": "Sonniger Morgen am Hafen von Sturmhorn mit einem Glas Sonnenuntergangs-Elixier und dem lächelnden Fennick."
+};
+function sceneImg(key, eager){
+  const alt = IMG_ALT[key]; if (!alt) return "";
+  return `<figure class="scene-art"><img src="${imgUrl(key)}" alt="${alt}" width="1200" height="674" decoding="async"${eager?' fetchpriority="high"':' loading="lazy"'}></figure>`;
 }
 function primaryAudioKey(s){
   if (s.t === "story" || s.t === "status") return "s-" + st.i;
@@ -412,11 +431,11 @@ function render(keepAudio){
   const s = S[st.i];
   let h = header(s);
   if (s.t === "start") {
-    h += `<div class="fade center" style="margin-top:12vh"><div class="small" style="letter-spacing:.35em">STURMHORN</div><h1 style="font-size:34px;margin-top:14px">Die Stunde<br>der Sturmdrachin</h1>
+    h += `<div class="fade center" style="margin-top:4vh">${sceneImg("start", true)}<div class="small" style="letter-spacing:.35em">STURMHORN</div><h1 style="font-size:34px;margin-top:14px">Die Stunde<br>der Sturmdrachin</h1>
     <p class="small" style="margin:24px 0">Für ${PLAYER}. Lies alles selbst, nimm dir Zeit, und öffne nur, was die Seite dir sagt.</p>
     <button onclick="next()">Die Nacht beginnt</button></div>`;
   } else if (s.t === "story") {
-    h += `<div class="fade">${s.title?`<h1>${s.title}</h1>`:""}${audioBtn("s-"+st.i)}${paras(s.p)}<div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
+    h += `<div class="fade">${s.title?`<h1>${s.title}</h1>`:""}${sceneImg("s-"+st.i, true)}${audioBtn("s-"+st.i)}${paras(s.p)}<div class="navrow">${navBack()}<button onclick="next()">Weiter</button></div></div>`;
   } else if (s.t === "do") {
     h += `<div class="fade"><div class="do">${s.text}</div><div class="navrow">${navBack()}<button onclick="next()">${s.btn||"Weiter"}</button></div></div>`;
   } else if (s.t === "status") {
@@ -617,12 +636,12 @@ function makeStorm(){
 function runFinale(instant){
   const box = document.getElementById("fin");
   document.body.classList.add("frozen");
-  let h = audioBtn("finale");
+  let h = sceneImg("finale", true) + audioBtn("finale");
   FINALE_TEXT.forEach((t, i) => h += `<p class="fade ${t.startsWith("„")?"say":""}" style="animation-delay:${instant?0:i*1.2}s;animation-fill-mode:both">${t}</p>`);
   h += `<div class="urkunde fade" style="animation-delay:${instant?0:FINALE_TEXT.length*1.2}s;animation-fill-mode:both"><div class="t1">STURMHORN</div><div class="t2">${PLAYER}</div><div class="t3">Hüterin des Augenblicks</div>
    <p>Sie hielt den Herzschlag der Sturmdrachin Sylvara in der Sturmmondnacht.</p>
    <div class="sig"><span>gez. Ilsabe Varn,<br>Leuchtturmmeisterin</span><span>Fennick, Stadtchronist<br>(der Klecks ist Absicht) ●</span></div></div>`;
-  h += `<h2>Epilog</h2>` + audioBtn("epilog") + paras(EPILOG);
+  h += `<h2>Epilog</h2>` + sceneImg("epilog", false) + audioBtn("epilog") + paras(EPILOG);
   h += `<div class="card center"><div class="small">Das Sonnenuntergangs-Elixier</div><p style="font-size:20px;margin:8px 0">3 Teile Prosecco · 2 Teile Aperol · 1 Teil Soda</p><p class="small">Auf Eis, mit einer Orangenscheibe. Alles Gute zum Geburtstag.</p></div>`;
   box.innerHTML = h;
   setTimeout(() => document.body.classList.remove("frozen"), instant ? 0 : FINALE_TEXT.length * 1200 - 600);
