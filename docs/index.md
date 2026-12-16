@@ -18,6 +18,7 @@ Articles:
 Experiments:
 *  [Schnapsertal](/schnapsertal/){target="_self"}: card game prototype, Bauernschnapsen against the computer (German & English)
 *  [Vier am Tisch](/vier-am-tisch/){target="_self"}: local party game for 2–4 players on one phone (German)
+*  [Stimmer](/stimmer/){target="_self"}: offline-capable tuner PWA for viola, violin & voice with integrated musical staff (German)
 
 Downloads:
 *  Meetup talk: [10 DevTools features you could be using](/downloads/10_DevTools_features_you_could_be_using.pdf)
