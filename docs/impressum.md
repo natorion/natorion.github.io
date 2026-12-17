@@ -21,3 +21,6 @@ Diese Website ist ein privates Informationsangebot über Software-Produktentwick
 
 ### Haftung für Links
 Mein Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte ich keinen Einfluss habe. Deshalb kann ich für diese fremden Inhalte auch keine Gewähr übernehmen.
+
+## Urheberrecht
+Alle auf dieser Website einschließlich ihrer Unterseiten sowie interaktiven Projekte und Spiele veröffentlichten eigenen Inhalte – insbesondere Texte, Konzepte, Quellcode, Grafiken und Audio-Dateien – unterliegen, sofern nicht anders angegeben, dem Urheberrecht von Michael Hablich. Alle Rechte vorbehalten. Jede Vervielfältigung, Bearbeitung, Verbreitung oder kommerzielle Nutzung ohne vorherige schriftliche Zustimmung ist nicht gestattet.
