@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1/m0dRfUsBKQC78m9z+AMprEGuCgudygFHIssx58f9Q=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev https://cloudflareinsights.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-QOo//LhdFGsHVPTT4ANXTfO3fwnRKBs/LqNB6HBwOfM=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev https://cloudflareinsights.com; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schnapsertal</title>
 <meta name="description" id="meta-desc" content="Bauernschnapsen mit Landkarte">
@@ -805,8 +805,48 @@ button.pile:focus-visible {
 .trickslot {
   z-index: 1;
 }
-.trickslot.win {
+.center.skippable {
+  cursor: pointer;
+}
+.trickslot.sp-hit {
   z-index: 3;
+}
+.trickslot.sp-hit .card {
+  box-shadow:
+    0 0 0 3px #f3d36b,
+    0 0 18px 5px rgba(243, 211, 107, 0.75);
+}
+.trickslot.sp-hit.win .card {
+  box-shadow:
+    0 0 0 4px var(--lead),
+    0 0 0 7px #f3d36b,
+    0 0 22px 6px rgba(243, 211, 107, 0.85);
+}
+.trickslot .sptag {
+  position: absolute;
+  left: 50%;
+  top: -20px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: #f3d36b;
+  color: #2a2208;
+  border: 1px solid #b8860b;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  z-index: 5;
+}
+.trickslot.s .sptag {
+  top: auto;
+  bottom: -20px;
+}
+.trickslot.win {
+  z-index: 4;
+}
+.trickslot.win.sp-hit {
+  z-index: 5;
 }
 /* Stichkampf: cards clash in the middle, losers are knocked away, the winner lights up */
 .trickslot.n {
@@ -832,10 +872,15 @@ button.pile:focus-visible {
 .melee .trickslot .card {
   animation: clash 0.75s ease-in-out;
 }
-.melee .trickslot:not(.win) .card {
+.melee .trickslot:not(.win):not(.sp-hit) .card {
   animation:
     clash 0.75s ease-in-out,
     knock 0.55s 0.75s ease-in forwards;
+}
+.melee .trickslot.sp-hit:not(.win) .card {
+  animation:
+    clash 0.75s ease-in-out,
+    sphit-glow 0.7s 0.75s ease-out forwards;
 }
 .melee .trickslot.win .card {
   animation:
@@ -845,7 +890,8 @@ button.pile:focus-visible {
 .melee .trickslot.win {
   z-index: 4;
 }
-.melee .leadtag {
+.melee .leadtag,
+.melee .sptag {
   opacity: 0;
   animation: appear 0.3s 1s forwards;
 }
@@ -928,6 +974,26 @@ button.pile:focus-visible {
     transform: scale(1.14);
   }
 }
+@keyframes sphit-glow {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 3px #f3d36b,
+      0 0 12px 2px rgba(243, 211, 107, 0.6);
+  }
+  50% {
+    transform: scale(1.14);
+    box-shadow:
+      0 0 0 4px #fff0a8,
+      0 0 26px 8px rgba(243, 211, 107, 0.95);
+  }
+  to {
+    transform: scale(1.06);
+    box-shadow:
+      0 0 0 3px #f3d36b,
+      0 0 18px 5px rgba(243, 211, 107, 0.75);
+  }
+}
 @keyframes burst {
   0% {
     opacity: 0;
@@ -951,7 +1017,8 @@ button.pile:focus-visible {
   .melee .spark {
     animation: none !important;
   }
-  .melee .leadtag {
+  .melee .leadtag,
+  .melee .sptag {
     opacity: 1;
     animation: none;
   }
@@ -1051,8 +1118,15 @@ button.pile:focus-visible {
   padding: 0 5px;
   white-space: nowrap;
 }
-.meldbanner {
+.banners {
   grid-area: m;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.meldbanner {
   justify-self: center;
   display: flex;
   align-items: center;
@@ -1182,7 +1256,6 @@ button.pile:focus-visible {
   margin-top: -14px;
 }
 .fxbanner {
-  grid-area: m;
   justify-self: center;
   align-self: center;
   background: #3b2a5c;
@@ -1194,6 +1267,97 @@ button.pile:focus-visible {
   font-weight: 700;
   text-align: center;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.fxcallout {
+  width: min(100%, 480px);
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-align: left;
+  font-weight: 400;
+  background: #2b2140;
+  color: #f8f5ea;
+  border: 2px solid #f3d36b;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(243, 211, 107, 0.25);
+}
+.fxcallout.skippable {
+  cursor: pointer;
+}
+.fxcallout.us {
+  background: linear-gradient(145deg, #1b344d, #222a3d);
+  border-color: #7fb0ff;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(127, 176, 255, 0.3);
+}
+.fxcallout.them {
+  background: linear-gradient(145deg, #47202a, #2d1c27);
+  border-color: #ff8a8a;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(255, 138, 138, 0.3);
+}
+.fxcallout.both {
+  background: linear-gradient(145deg, #3b2a5c, #262038);
+  border-color: #f3d36b;
+}
+.fxcallout .fxitem {
+  display: grid;
+  gap: 2px;
+}
+.fxcallout .fxitem + .fxitem {
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.fxcallout .fxhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 0.94rem;
+}
+.fxcallout .fxstar {
+  color: #f3d36b;
+  font-size: 0.95rem;
+}
+.fxcallout .fxpts {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(243, 211, 107, 0.2);
+  color: #f6e7b0;
+  border: 1px solid rgba(243, 211, 107, 0.65);
+  white-space: nowrap;
+}
+.fxcallout .fxwhy {
+  font-size: 0.84rem;
+  line-height: 1.3;
+  color: rgba(248, 245, 234, 0.92);
+  padding-left: 19px;
+}
+.fxcallout .fxskip {
+  justify-self: end;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+.fxcallout .fxskip:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fxcallout {
+    animation: pop 0.28s ease-out;
+  }
 }
 .spchips {
   grid-area: r;
@@ -1276,6 +1440,24 @@ button.pile:focus-visible {
   }
   .center {
     min-height: 190px;
+  }
+  .fxcallout {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .fxcallout .fxhead {
+    font-size: 0.86rem;
+  }
+  .fxcallout .fxwhy {
+    font-size: 0.78rem;
+    padding-left: 0;
+  }
+  .fxcallout .fxpts {
+    margin-left: 0;
+  }
+  .trickslot .sptag {
+    font-size: 0.62rem;
+    padding: 1px 5px;
   }
 }
 .score {
@@ -1456,6 +1638,18 @@ details ul {
 .trow .who {
   font-size: 0.8rem;
   line-height: 1.2;
+}
+.trow .stolen {
+  display: inline-block;
+  margin-left: 2px;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--them) 16%, transparent);
+  color: var(--them);
+  border: 1px solid color-mix(in srgb, var(--them) 45%, transparent);
+  white-space: nowrap;
 }
 .trow .fx {
   flex-basis: 100%;
@@ -1809,6 +2003,51 @@ button.link {
 :root[data-skin='schnapsrunner'] .fxbanner {
   background: #1a1230;
   border-color: #b078ff;
+}
+:root[data-skin='schnapsrunner'] .fxcallout {
+  background: linear-gradient(145deg, #1a1230, #0d1324);
+  border-color: #f5c518;
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(245, 197, 24, 0.22);
+}
+:root[data-skin='schnapsrunner'] .fxcallout.us {
+  background: linear-gradient(145deg, #0d2620, #0b1422);
+  border-color: #22e59b;
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(34, 229, 155, 0.28);
+}
+:root[data-skin='schnapsrunner'] .fxcallout.them {
+  background: linear-gradient(145deg, #2b0f1b, #140d1d);
+  border-color: #ff4466;
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(255, 68, 102, 0.28);
+}
+:root[data-skin='schnapsrunner'] .trickslot.sp-hit .card {
+  box-shadow:
+    0 0 0 3px #f5c518,
+    0 0 18px 5px rgba(245, 197, 24, 0.72);
+}
+:root[data-skin='schnapsrunner'] .trickslot.sp-hit.win .card {
+  box-shadow:
+    0 0 0 4px var(--lead),
+    0 0 0 7px #f5c518,
+    0 0 22px 6px rgba(245, 197, 24, 0.85);
+}
+:root[data-skin='schnapsrunner'] .trickslot .sptag {
+  background: #f5c518;
+  color: #0b0f1a;
+  border-color: #fde68a;
+}
+:root[data-skin='schnapsrunner'] .fxcallout .fxstar {
+  color: #f5c518;
+}
+:root[data-skin='schnapsrunner'] .fxcallout .fxpts {
+  background: rgba(245, 197, 24, 0.16);
+  color: #fde68a;
+  border-color: rgba(245, 197, 24, 0.55);
 }
 :root[data-skin='schnapsrunner'] .bubble {
   background: #141e33;
@@ -2552,7 +2791,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 915f8a85fe · 09.12.2026, 21:17</span></footer>
+  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 06d3ac5f09 · 21.12.2026, 10:30</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -2591,11 +2830,12 @@ body.tut-focus details.panel {
       (w) => w[f] && (w.from == null || n != null && n >= w.from) && (w.to == null || n != null && n < w.to) && (w.trump == null || trump !== void 0 && w.trump === (trump != null)) && (w.ten == null || ten !== void 0 && w.ten === !!ten)
     );
   }
-  function spActive(c, n, trump, ten) {
+  function spActive(c, n, trump, ten, ptsMatter = true) {
     const sp = c.sp;
     if (!sp) return false;
     if (sp.wild && trump != null) return true;
-    if (["steal", "dbl", "blessed", "max", "nil"].some((f) => fxOn(c, f, n, trump, ten))) return true;
+    const fxs = ptsMatter ? ["steal", "dbl", "blessed", "max", "nil"] : ["blessed", "max", "nil"];
+    if (fxs.some((f) => fxOn(c, f, n, trump, ten))) return true;
     return !!(fxOn(c, "top", n, trump, ten) && trump != null);
   }
   var suitOf = (c, trump) => c.sp && c.sp.wild && trump != null ? trump : c.s;
@@ -2627,6 +2867,11 @@ body.tut-focus details.panel {
     let best = cand[0];
     for (const t2 of cand.slice(1)) if (beats(t2.card, best.card, trump, ten, n)) best = t2;
     return best;
+  }
+  function normalTrickWinner(trick, trump, ten) {
+    const plain = trick.map((t2) => ({ seat: t2.seat, card: { s: t2.card.s, r: t2.card.r, id: t2.card.id } }));
+    const res = trickWinner(plain, trump, ten, void 0);
+    return trick.find((t2) => t2.seat === res.seat);
   }
   var isGone = (st, id) => st.done.some((d) => d.cards.some((t2) => t2.card.id === id)) || st.trick.some((t2) => t2.card.id === id);
 
@@ -3047,36 +3292,59 @@ body.tut-focus details.panel {
       st.signals.push({ seat, kind: "weg", suit: c.s, t: st.done.length, heard: hearers(st) });
     }
   }
+  function pointsMatter(st) {
+    if (!st.contract) return false;
+    const g = C[st.contract.key].goal;
+    return g === "normal" || g === "three";
+  }
   function resolveTrick(st) {
-    const w = trickWinner(st.trick, st.trump, isTen(st), st.done.length);
-    let pts = st.trick.reduce((a, t2) => a + ptsOf(t2.card), 0);
     const n = st.done.length;
     const ten = isTen(st);
+    const w = trickWinner(st.trick, st.trump, ten, n);
+    const nw = normalTrickWinner(st.trick, st.trump, ten);
+    const basePts = st.trick.reduce((a, t2) => a + ptsOf(t2.card), 0);
+    let pts = basePts;
     const spT = (f) => st.trick.find((t2) => fxOn(t2.card, f, n, st.trump, ten));
     const dbl = spT("dbl");
     const steal = spT("steal");
-    const fx = [];
-    if (dbl && team(dbl.seat) === team(w.seat)) {
-      fx.push({ k: "fx.dbl", p: { sp: dbl.card.sp.key, pts } });
-      pts *= 2;
-    }
+    if (dbl && team(dbl.seat) === team(w.seat)) pts *= 2;
     const ptsTeam = steal ? team(steal.seat) : team(w.seat);
     st.teamPts[ptsTeam] += pts;
-    if (steal && ptsTeam !== team(w.seat)) {
-      fx.push({ k: "fx.steal", p: { sp: steal.card.sp.key, pts, to: ptsTeam, winner: w.seat } });
+    const fx = [];
+    if (w.seat !== nw.seat) {
+      const nwNil = fxOn(nw.card, "nil", n, st.trump, ten);
+      if (nwNil) {
+        fx.push({ k: "fx.nil", p: { sp: nw.card.sp.key, seat: nw.seat, winner: w.seat, winCard: { s: w.card.s, r: w.card.r } } });
+      }
+      const nonNil = nwNil ? st.trick.filter((t2) => !fxOn(t2.card, "nil", n, st.trump, ten)) : null;
+      const altBase = nwNil ? nonNil.length ? normalTrickWinner(nonNil, st.trump, ten) : nw : nw;
+      if (w.seat !== altBase.seat) {
+        const normalCard = { s: altBase.card.s, r: altBase.card.r };
+        const normalSeat = altBase.seat;
+        const normalTrump = st.trump != null && altBase.card.s === st.trump;
+        if (fxOn(w.card, "max", n, st.trump, ten)) {
+          fx.push({ k: "fx.max", p: { sp: w.card.sp.key, seat: w.seat, normalSeat, normalCard, normalTrump } });
+        } else if (fxOn(w.card, "top", n, st.trump, ten) && st.trump != null) {
+          if (w.card.sp.wild && !normalTrump && w.card.s !== suitOf(st.trick[0].card, null)) {
+            fx.push({ k: "fx.wild", p: { sp: w.card.sp.key, seat: w.seat, won: true, normalSeat, normalCard, normalTrump } });
+          } else {
+            fx.push({ k: "fx.top", p: { sp: w.card.sp.key, seat: w.seat, normalSeat, normalCard, normalTrump } });
+          }
+        } else if (fxOn(w.card, "blessed", n, st.trump, ten)) {
+          fx.push({ k: "fx.blessed", p: { sp: w.card.sp.key, seat: w.seat, normalSeat, normalCard, normalTrump } });
+        } else if (w.card.sp && w.card.sp.wild && st.trump != null) {
+          fx.push({ k: "fx.wild", p: { sp: w.card.sp.key, seat: w.seat, won: true, normalSeat, normalCard, normalTrump } });
+        }
+      }
     }
-    const wild = spT("wild");
-    if (wild && st.trump != null) fx.push({ k: "fx.wild", p: { sp: wild.card.sp.key, won: w.seat === wild.seat } });
-    const tr = st.trump != null && st.trick.some((t2) => suitOf(t2.card, st.trump) === st.trump && !fxOn(t2.card, "blessed", n, st.trump, ten));
-    const bl = spT("blessed");
-    if (bl && w.seat === bl.seat && tr && suitOf(bl.card, st.trump) !== st.trump)
-      fx.push({ k: "fx.blessed", p: { sp: bl.card.sp.key } });
-    const top = spT("top");
-    if (top && st.trump != null && w.seat === top.seat && tr) fx.push({ k: "fx.top", p: { sp: top.card.sp.key } });
-    const nil = spT("nil");
-    if (nil && st.trick.length > 1) fx.push({ k: "fx.nil", p: { sp: nil.card.sp.key } });
-    const max = spT("max");
-    if (max && w.seat === max.seat && st.trick.length > 1) fx.push({ k: "fx.max", p: { sp: max.card.sp.key } });
+    if (pointsMatter(st)) {
+      if (dbl && team(dbl.seat) === team(w.seat)) {
+        fx.push({ k: "fx.dbl", p: { sp: dbl.card.sp.key, seat: dbl.seat, team: team(dbl.seat), pts: basePts } });
+      }
+      if (steal && ptsTeam !== team(w.seat)) {
+        fx.push({ k: "fx.steal", p: { sp: steal.card.sp.key, seat: steal.seat, pts, to: ptsTeam, winner: w.seat } });
+      }
+    }
     fx.forEach((x) => st.log.push(x));
     st.teamTricks[team(w.seat)]++;
     st.seatTricks[w.seat]++;
@@ -4600,14 +4868,60 @@ body.tut-focus details.panel {
       aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj(name, seat, "verstehst", "versteht")} das Klopfen und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`,
       plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Plauderer: Ab dem 2. Stich schauen du und ${mate} einander in die Karten.` : "Plauderer: Ab dem 2. Stich schauen die Gegner einander in die Karten."
     },
+    fxBadge: {
+      dbl: "Augen \xD72",
+      steal: "holt Augen",
+      wild: "Trumpf",
+      blessed: "gesch\xFCtzt",
+      top: "sticht!",
+      nil: "sticht nie",
+      max: "unschlagbar"
+    },
+    fxDetail: {
+      dbl: ({ spName, team: team2, pts }) => ({
+        title: `${spName} verdoppelt`,
+        why: `${teamSubj(team2, "habt", "haben")} gestochen \u2013 Augen z\xE4hlen doppelt (${pts} \u2192 ${pts * 2}).`,
+        ptsChip: `${pts} \u2192 ${pts * 2} Augen`
+      }),
+      steal: ({ spName, pts, to, winnerName, winner }) => ({
+        title: `${spName} holt die Augen`,
+        why: `${subj(winnerName, winner, "stichst", "sticht")}, aber die ${pts} Augen gehen an ${teamAcc(to)}.`,
+        ptsChip: `${pts} Augen \u2192 ${to === 0 ? "Ihr" : "Gegner"}`
+      }),
+      wild: ({ spName, won, normalCardName }) => ({
+        title: won ? `${spName} sticht als Trumpf` : `${spName} z\xE4hlt als Trumpf`,
+        why: normalCardName ? `Z\xE4hlt in Trumpfspielen als Trumpf und sticht statt ${normalCardName}.` : "Z\xE4hlt in Trumpfspielen als Trumpf.",
+        ptsChip: ""
+      }),
+      blessed: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} h\xE4lt den Stich`,
+        why: normalCardName ? `Sticht statt ${normalCardName}${normalTrump ? " (Trumpf)" : ""} \u2013 kein Trumpf darf dr\xFCber.` : "Kein Trumpf darf dr\xFCber.",
+        ptsChip: ""
+      }),
+      top: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} sticht`,
+        why: normalCardName ? `Sticht statt ${normalCardName}${normalTrump ? " (Trumpf)" : ""} \u2013 schl\xE4gt alles au\xDFer dem Trumpf-Ass.` : "Schl\xE4gt alles au\xDFer dem Trumpf-Ass.",
+        ptsChip: ""
+      }),
+      nil: ({ spName, winnerName }) => ({
+        title: `${spName} gibt den Stich ab`,
+        why: winnerName ? `Sticht hier nie \u2013 der Stich geht stattdessen an ${winnerName}.` : "Sticht in diesem Stich nie.",
+        ptsChip: ""
+      }),
+      max: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} sticht`,
+        why: normalCardName ? `Sticht statt ${normalCardName}${normalTrump ? " (Trumpf)" : ""} \u2013 in diesem Stich unschlagbar.` : "In diesem Stich unschlagbar.",
+        ptsChip: ""
+      })
+    },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: Augen verdoppelt (${pts} \u2192 ${pts * 2})`,
       steal: ({ spName, pts, to, winnerName, winner }) => `${spName}: ${pts} Augen gehen an ${teamAcc(to)}, obwohl ${subj(winnerName, winner, "stichst", "sticht")}`,
-      wild: ({ spName, won }) => won ? `${spName} z\xE4hlt als Trumpf und sticht` : `${spName} z\xE4hlt als Trumpf`,
-      blessed: ({ spName }) => `${spName}: kein Trumpf darf dr\xFCber`,
-      top: ({ spName }) => `${spName} schl\xE4gt den Trumpf`,
-      nil: ({ spName }) => `${spName} sticht nie`,
-      max: ({ spName }) => `${spName} ist in diesem Stich unschlagbar`
+      wild: ({ spName, won, normalCardName }) => won ? normalCardName ? `${spName} z\xE4hlt als Trumpf und sticht statt ${normalCardName}` : `${spName} z\xE4hlt als Trumpf und sticht` : `${spName} z\xE4hlt als Trumpf`,
+      blessed: ({ spName, normalCardName }) => normalCardName ? `${spName} h\xE4lt den Stich statt ${normalCardName}` : `${spName}: kein Trumpf darf dr\xFCber`,
+      top: ({ spName, normalCardName }) => normalCardName ? `${spName} sticht statt ${normalCardName}` : `${spName} schl\xE4gt den Trumpf`,
+      nil: ({ spName, winnerName }) => winnerName ? `${spName} sticht nie (Stich an ${winnerName})` : `${spName} sticht nie`,
+      max: ({ spName, normalCardName }) => normalCardName ? `${spName} ist unschlagbar (statt ${normalCardName})` : `${spName} ist in diesem Stich unschlagbar`
     },
     result: {
       close: ({ team: team2, pts }) => `${teamSubj(team2, "habt", "haben")} ${pts} Augen und ${team2 === 0 ? "dreht" : "drehen"} zu`,
@@ -4903,6 +5217,9 @@ body.tut-focus details.panel {
         knockTipBlank: "Hat die Farbe nicht mehr: nachspielen",
         knockTipStrong: "Stark in der Farbe: Partner muss sie nicht halten",
         callPass: "weiter",
+        fxSkip: "Weiter",
+        fxSkipAria: "Weiter zum n\xE4chsten Stich",
+        fxStolenTo: (to) => to === 0 ? "\u2192 Ihr" : "\u2192 Gegner",
         sitsOut: "sitzt aus",
         turnedUp: "aufgeschlagen:",
         leadTag: (live, who2) => `${live ? "liegt vorne" : "sticht"}: ${who2}`,
@@ -5138,8 +5455,8 @@ body.tut-focus details.panel {
         errNotFound: "Kampagne nicht gefunden oder abgelaufen.",
         errTurnstile: "Sicherheitspr\xFCfung fehlgeschlagen \u2013 bitte kurz warten und erneut versuchen.",
         errGeneric: "Verbindung zur Coop-Kampagne fehlgeschlagen.",
-        notifyOn: "\u{1F514} Hinweise: an",
-        notifyOff: "\u{1F514} Hinweise: aus",
+        notifyOn: "\u{1F514} Benachrichtigung: an",
+        notifyOff: "\u{1F514} Benachrichtigung: aus",
         notifyDenied: "\u{1F514} Blockiert",
         notifyTip: "Benachrichtigung anzeigen, wenn der Tab im Hintergrund ist und du dran bist",
         notifyDeniedTip: "Benachrichtigungen sind im Browser blockiert (in den Website-Einstellungen freigeben)",
@@ -5838,14 +6155,60 @@ body.tut-focus details.panel {
       aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj2(name, seat, "read", "reads")} the knock and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`,
       plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Chatty Beggar: from trick 2, you and ${mate} see each other\u2019s cards.` : "Chatty Beggar: from trick 2, the opponents see each other\u2019s cards."
     },
+    fxBadge: {
+      dbl: "Pts \xD72",
+      steal: "Takes pts",
+      wild: "Trump",
+      blessed: "Shielded",
+      top: "Beats all!",
+      nil: "Never wins",
+      max: "Unbeatable"
+    },
+    fxDetail: {
+      dbl: ({ spName, team: team2, pts }) => ({
+        title: `${spName} doubles`,
+        why: `${teamName2(team2)} won the trick \u2013 card points count double (${pts} \u2192 ${pts * 2}).`,
+        ptsChip: `${pts} \u2192 ${pts * 2} pts`
+      }),
+      steal: ({ spName, pts, to, winnerName, winner }) => ({
+        title: `${spName} takes the points`,
+        why: `${subj2(winnerName, winner, "win", "wins")} the trick, but the ${pts} card points go to ${teamAcc2(to)}.`,
+        ptsChip: `${pts} pts \u2192 ${to === 0 ? "You" : "Opp."}`
+      }),
+      wild: ({ spName, won, normalCardName }) => ({
+        title: won ? `${spName} wins as trump` : `${spName} counts as trump`,
+        why: normalCardName ? `Counts as trump in trump contracts and beats ${normalCardName}.` : "Counts as trump in trump contracts.",
+        ptsChip: ""
+      }),
+      blessed: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} holds the trick`,
+        why: normalCardName ? `Wins instead of ${normalCardName}${normalTrump ? " (trump)" : ""} \u2013 no trump can beat it.` : "No trump can beat it.",
+        ptsChip: ""
+      }),
+      top: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} wins the trick`,
+        why: normalCardName ? `Wins instead of ${normalCardName}${normalTrump ? " (trump)" : ""} \u2013 beats everything except the Ace of trump.` : "Beats everything except the Ace of trump.",
+        ptsChip: ""
+      }),
+      nil: ({ spName, winnerName }) => ({
+        title: `${spName} gives up the trick`,
+        why: winnerName ? `Never wins a trick \u2013 it goes to ${winnerName} instead.` : "Never wins this trick.",
+        ptsChip: ""
+      }),
+      max: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} wins the trick`,
+        why: normalCardName ? `Wins instead of ${normalCardName}${normalTrump ? " (trump)" : ""} \u2013 unbeatable in this trick.` : "Unbeatable in this trick.",
+        ptsChip: ""
+      })
+    },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: card points doubled (${pts} \u2192 ${pts * 2})`,
       steal: ({ spName, pts, to, winnerName, winner }) => `${spName}: ${pts} card points go to ${teamAcc2(to)}, even though ${subj2(winnerName, winner, "win", "wins")} the trick`,
-      wild: ({ spName, won }) => won ? `${spName} counts as trump and wins` : `${spName} counts as trump`,
-      blessed: ({ spName }) => `${spName}: no trump can beat it`,
-      top: ({ spName }) => `${spName} beats trump`,
-      nil: ({ spName }) => `${spName} never wins a trick`,
-      max: ({ spName }) => `${spName} is unbeatable in this trick`
+      wild: ({ spName, won, normalCardName }) => won ? normalCardName ? `${spName} counts as trump and beats ${normalCardName}` : `${spName} counts as trump and wins` : `${spName} counts as trump`,
+      blessed: ({ spName, normalCardName }) => normalCardName ? `${spName} holds the trick instead of ${normalCardName}` : `${spName}: no trump can beat it`,
+      top: ({ spName, normalCardName }) => normalCardName ? `${spName} wins instead of ${normalCardName}` : `${spName} beats trump`,
+      nil: ({ spName, winnerName }) => winnerName ? `${spName} never wins (trick to ${winnerName})` : `${spName} never wins a trick`,
+      max: ({ spName, normalCardName }) => normalCardName ? `${spName} is unbeatable (instead of ${normalCardName})` : `${spName} is unbeatable in this trick`
     },
     result: {
       close: ({ team: team2, pts }) => `${teamName2(team2)} reach ${pts} card points and close`,
@@ -6141,6 +6504,9 @@ body.tut-focus details.panel {
         knockTipBlank: "Void in this suit: keep leading it",
         knockTipStrong: "Strong in this suit: partner need not hold it",
         callPass: "pass",
+        fxSkip: "Continue",
+        fxSkipAria: "Continue to next trick",
+        fxStolenTo: (to) => to === 0 ? "\u2192 You" : "\u2192 Opp.",
         sitsOut: "sits out",
         turnedUp: "turned up:",
         leadTag: (live, who2) => `${live ? "winning" : "won"}: ${who2}`,
@@ -6376,8 +6742,8 @@ body.tut-focus details.panel {
         errNotFound: "Campaign not found or expired.",
         errTurnstile: "Verification failed\u2014please wait a moment and try again.",
         errGeneric: "Could not connect to the Coop campaign.",
-        notifyOn: "\u{1F514} Alerts: on",
-        notifyOff: "\u{1F514} Alerts: off",
+        notifyOn: "\u{1F514} Notifications: on",
+        notifyOff: "\u{1F514} Notifications: off",
         notifyDenied: "\u{1F514} Blocked",
         notifyTip: "Show a browser notification when this tab is in the background and it is your turn",
         notifyDeniedTip: "Notifications are blocked in your browser (enable them in site settings)",
@@ -7113,14 +7479,60 @@ body.tut-focus details.panel {
       aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj3(name, seat, "erkennst", "erkennt")} den Ping und ${seat === 0 ? "spielst" : "spielt"} ${suitName2} nach.`,
       plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Mesh-Ghost: Ab Zugriff 2 synchronisieren du und ${mate} eure Handkarten.` : "Mesh-Ghost: Ab Zugriff 2 synchronisiert die Gegenseite ihre Handkarten."
     },
+    fxBadge: {
+      dbl: "Daten \xD72",
+      steal: "saugt ab",
+      wild: "Override",
+      blessed: "gesch\xFCtzt",
+      top: "gewinnt!",
+      nil: "gewinnt nie",
+      max: "unschlagbar"
+    },
+    fxDetail: {
+      dbl: ({ spName, team: team2, pts }) => ({
+        title: `${spName} verdoppelt`,
+        why: `${teamSubj2(team2, "habt", "haben")} den Zugriff gewonnen \u2013 Daten z\xE4hlen doppelt (${pts} \u2192 ${pts * 2}).`,
+        ptsChip: `${pts} \u2192 ${pts * 2} Daten`
+      }),
+      steal: ({ spName, pts, to, winnerName, winner }) => ({
+        title: `${spName} saugt Daten ab`,
+        why: `${subj3(winnerName, winner, "gewinnst", "gewinnt")}, aber die ${pts} Daten gehen an ${teamAcc3(to)}.`,
+        ptsChip: `${pts} Daten \u2192 ${to === 0 ? "Ihr" : "Gegenseite"}`
+      }),
+      wild: ({ spName, won, normalCardName }) => ({
+        title: won ? `${spName} gewinnt als Override` : `${spName} z\xE4hlt als Override`,
+        why: normalCardName ? `Z\xE4hlt bei aktivem Override als Override und gewinnt statt ${normalCardName}.` : "Z\xE4hlt bei aktivem Override als Override.",
+        ptsChip: ""
+      }),
+      blessed: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} h\xE4lt den Zugriff`,
+        why: normalCardName ? `Gewinnt statt ${normalCardName}${normalTrump ? " (Override)" : ""} \u2013 kein Override kommt dr\xFCber.` : "Kein Override kommt dr\xFCber.",
+        ptsChip: ""
+      }),
+      top: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} gewinnt den Zugriff`,
+        why: normalCardName ? `Gewinnt statt ${normalCardName}${normalTrump ? " (Override)" : ""} \u2013 schl\xE4gt alles au\xDFer dem Override-Root.` : "Schl\xE4gt alles au\xDFer dem Override-Root.",
+        ptsChip: ""
+      }),
+      nil: ({ spName, winnerName }) => ({
+        title: `${spName} gibt den Zugriff ab`,
+        why: winnerName ? `Gewinnt hier nie \u2013 der Zugriff geht stattdessen an ${winnerName}.` : "Gewinnt in diesem Zugriff nie.",
+        ptsChip: ""
+      }),
+      max: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} gewinnt den Zugriff`,
+        why: normalCardName ? `Gewinnt statt ${normalCardName}${normalTrump ? " (Override)" : ""} \u2013 in diesem Zugriff unschlagbar.` : "In diesem Zugriff unschlagbar.",
+        ptsChip: ""
+      })
+    },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: Daten verdoppelt (${pts} \u2192 ${pts * 2})`,
       steal: ({ spName, pts, to, winnerName, winner }) => `${spName}: ${pts} Daten gehen an ${teamAcc3(to)}, obwohl ${subj3(winnerName, winner, "gewinnst", "gewinnt")}`,
-      wild: ({ spName, won }) => won ? `${spName} z\xE4hlt als Override und gewinnt` : `${spName} z\xE4hlt als Override`,
-      blessed: ({ spName }) => `${spName}: kein Override kommt dr\xFCber`,
-      top: ({ spName }) => `${spName} schl\xE4gt den Override`,
-      nil: ({ spName }) => `${spName} gewinnt nie`,
-      max: ({ spName }) => `${spName} ist in diesem Zugriff unschlagbar`
+      wild: ({ spName, won, normalCardName }) => won ? normalCardName ? `${spName} z\xE4hlt als Override und gewinnt statt ${normalCardName}` : `${spName} z\xE4hlt als Override und gewinnt` : `${spName} z\xE4hlt als Override`,
+      blessed: ({ spName, normalCardName }) => normalCardName ? `${spName} h\xE4lt den Zugriff statt ${normalCardName}` : `${spName}: kein Override kommt dr\xFCber`,
+      top: ({ spName, normalCardName }) => normalCardName ? `${spName} gewinnt statt ${normalCardName}` : `${spName} schl\xE4gt den Override`,
+      nil: ({ spName, winnerName }) => winnerName ? `${spName} gewinnt nie (Zugriff an ${winnerName})` : `${spName} gewinnt nie`,
+      max: ({ spName, normalCardName }) => normalCardName ? `${spName} ist unschlagbar (statt ${normalCardName})` : `${spName} ist in diesem Zugriff unschlagbar`
     },
     result: {
       close: ({ team: team2, pts }) => `${teamSubj2(team2, "habt", "haben")} ${pts} Daten und ${team2 === 0 ? "schlie\xDFt" : "schlie\xDFen"} ab`,
@@ -7416,6 +7828,9 @@ body.tut-focus details.panel {
         knockTipBlank: "Bus leer: nachspielen",
         knockTipStrong: "Stark auf dem Bus: Partner kann abwerfen",
         callPass: "weiter",
+        fxSkip: "Weiter",
+        fxSkipAria: "Weiter zum n\xE4chsten Zugriff",
+        fxStolenTo: (to) => to === 0 ? "\u2192 Ihr" : "\u2192 Gegenseite",
         sitsOut: "offline",
         turnedUp: "gescannt:",
         leadTag: (live, who2) => `${live ? "f\xFChrt" : "gewinnt"}: ${who2}`,
@@ -8353,14 +8768,60 @@ body.tut-focus details.panel {
       aiWantSignal: ({ name, seat, suitName: suitName2 }) => `${subj4(name, seat, "read", "reads")} the ping and ${seat === 0 ? "lead" : "leads"} ${suitName2}.`,
       plauderOpen: ({ team: team2, mate }) => team2 === 0 ? `Mesh Ghost: from breach 2, you and ${mate} sync your hands.` : "Mesh Ghost: from breach 2, the opposition syncs its hands."
     },
+    fxBadge: {
+      dbl: "Data \xD72",
+      steal: "Siphons",
+      wild: "Override",
+      blessed: "Shielded",
+      top: "Breaches!",
+      nil: "Never wins",
+      max: "Unbeatable"
+    },
+    fxDetail: {
+      dbl: ({ spName, team: team2, pts }) => ({
+        title: `${spName} doubles`,
+        why: `${teamName4(team2)} won the breach \u2013 data counts double (${pts} \u2192 ${pts * 2}).`,
+        ptsChip: `${pts} \u2192 ${pts * 2} data`
+      }),
+      steal: ({ spName, pts, to, winnerName, winner }) => ({
+        title: `${spName} siphons data`,
+        why: `${subj4(winnerName, winner, "win", "wins")} the breach, but the ${pts} data go to ${teamAcc4(to)}.`,
+        ptsChip: `${pts} data \u2192 ${to === 0 ? "You" : "Enemies"}`
+      }),
+      wild: ({ spName, won, normalCardName }) => ({
+        title: won ? `${spName} wins as Override` : `${spName} counts as Override`,
+        why: normalCardName ? `Counts as Override in Override runs and beats ${normalCardName}.` : "Counts as Override in Override runs.",
+        ptsChip: ""
+      }),
+      blessed: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} holds the breach`,
+        why: normalCardName ? `Wins instead of ${normalCardName}${normalTrump ? " (Override)" : ""} \u2013 Override-proof.` : "Override-proof.",
+        ptsChip: ""
+      }),
+      top: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} wins the breach`,
+        why: normalCardName ? `Wins instead of ${normalCardName}${normalTrump ? " (Override)" : ""} \u2013 beats everything except Override Root.` : "Beats everything except Override Root.",
+        ptsChip: ""
+      }),
+      nil: ({ spName, winnerName }) => ({
+        title: `${spName} drops the breach`,
+        why: winnerName ? `Never wins \u2013 the breach goes to ${winnerName} instead.` : "Never wins this breach.",
+        ptsChip: ""
+      }),
+      max: ({ spName, normalCardName, normalTrump }) => ({
+        title: `${spName} wins the breach`,
+        why: normalCardName ? `Wins instead of ${normalCardName}${normalTrump ? " (Override)" : ""} \u2013 unbeatable in this breach.` : "Unbeatable in this breach.",
+        ptsChip: ""
+      })
+    },
     fx: {
       dbl: ({ spName, pts }) => `${spName}: data doubled (${pts} \u2192 ${pts * 2})`,
       steal: ({ spName, pts, to, winnerName, winner }) => `${spName}: ${pts} data siphoned to ${teamAcc4(to)} even though ${subj4(winnerName, winner, "win", "wins")}`,
-      wild: ({ spName, won }) => won ? `${spName} counts as Override and wins` : `${spName} counts as Override`,
-      blessed: ({ spName }) => `${spName}: Override-proof`,
-      top: ({ spName }) => `${spName} beats Override`,
-      nil: ({ spName }) => `${spName} never wins`,
-      max: ({ spName }) => `${spName} is unbeatable in this breach`
+      wild: ({ spName, won, normalCardName }) => won ? normalCardName ? `${spName} counts as Override and beats ${normalCardName}` : `${spName} counts as Override and wins` : `${spName} counts as Override`,
+      blessed: ({ spName, normalCardName }) => normalCardName ? `${spName} holds the breach instead of ${normalCardName}` : `${spName}: Override-proof`,
+      top: ({ spName, normalCardName }) => normalCardName ? `${spName} wins instead of ${normalCardName}` : `${spName} beats Override`,
+      nil: ({ spName, winnerName }) => winnerName ? `${spName} never wins (breach to ${winnerName})` : `${spName} never wins`,
+      max: ({ spName, normalCardName }) => normalCardName ? `${spName} is unbeatable (instead of ${normalCardName})` : `${spName} is unbeatable in this breach`
     },
     result: {
       close: ({ team: team2, pts }) => `${teamName4(team2)} ${team2 === 0 ? "hit" : "hits"} ${pts} data and ${team2 === 0 ? "close" : "closes"} out`,
@@ -8653,6 +9114,9 @@ body.tut-focus details.panel {
         knockTipBlank: "Empty on this bus: lead it",
         knockTipStrong: "Strong on this bus: partner may drop it",
         callPass: "pass",
+        fxSkip: "Continue",
+        fxSkipAria: "Continue to next breach",
+        fxStolenTo: (to) => to === 0 ? "\u2192 You" : "\u2192 Enemies",
         sitsOut: "offline",
         turnedUp: "scanned:",
         leadTag: (live, who2) => `${live ? "leading" : "wins"}: ${who2}`,
@@ -9694,35 +10158,63 @@ body.tut-focus details.panel {
     if (seat === (mySeat + 2) % 4) return seatLabel(st, seat, loc, lang, mySeat);
     return seatLabel(st, seat, loc, lang, mySeat).split(" ").pop();
   }
-  function formatFx(entry, st, loc, lang, mySeat = 0) {
-    if (typeof entry === "string") return entry;
+  function buildFxContext(entry, st, loc, lang, mySeat = 0) {
     const d = dict(lang);
     const p = entry.p || {};
     const spName = p.sp && d.specials[p.sp] ? d.specials[p.sp].name : p.sp || "";
-    switch (entry.k) {
-      case "fx.dbl":
-        return d.fx.dbl({ spName, pts: p.pts });
-      case "fx.steal":
-        return d.fx.steal({
-          spName,
-          pts: p.pts,
-          to: relTeam(p.to, mySeat),
-          winnerName: seatLabel(st, p.winner, loc, lang, mySeat),
-          winner: relSeat(p.winner, mySeat)
-        });
-      case "fx.wild":
-        return d.fx.wild({ spName, won: p.won });
-      case "fx.blessed":
-        return d.fx.blessed({ spName });
-      case "fx.top":
-        return d.fx.top({ spName });
-      case "fx.nil":
-        return d.fx.nil({ spName });
-      case "fx.max":
-        return d.fx.max({ spName });
-      default:
-        return String(entry.k || "");
+    const seat = p.seat != null ? p.seat : null;
+    const rawTeam = seat != null ? seat % 2 : p.to != null ? p.to : p.team != null ? p.team : null;
+    const team2 = rawTeam != null ? relTeam(rawTeam, mySeat) : null;
+    const normalCardName = p.normalCard ? cardName(p.normalCard, lang) : "";
+    const normalName = p.normalSeat != null ? seatLabel(st, p.normalSeat, loc, lang, mySeat) : "";
+    const winnerName = p.winner != null ? seatLabel(st, p.winner, loc, lang, mySeat) : "";
+    const winCardName = p.winCard ? cardName(p.winCard, lang) : "";
+    return {
+      d,
+      p,
+      kind: entry.k && entry.k.startsWith("fx.") ? entry.k.slice(3) : "",
+      ctx: {
+        spName,
+        seat: seat != null ? relSeat(seat, mySeat) : null,
+        team: team2,
+        pts: p.pts,
+        to: p.to != null ? relTeam(p.to, mySeat) : p.to,
+        winner: p.winner != null ? relSeat(p.winner, mySeat) : p.winner,
+        winnerName,
+        winCardName,
+        won: p.won,
+        normalSeat: p.normalSeat != null ? relSeat(p.normalSeat, mySeat) : p.normalSeat,
+        normalName,
+        normalCardName,
+        normalTrump: !!p.normalTrump
+      }
+    };
+  }
+  function formatFx(entry, st, loc, lang, mySeat = 0) {
+    if (typeof entry === "string") return entry;
+    const { d, kind, ctx } = buildFxContext(entry, st, loc, lang, mySeat);
+    if (kind && typeof d.fx[kind] === "function") return d.fx[kind](ctx);
+    return String(entry.k || "");
+  }
+  function formatFxDetail(entry, st, loc, lang, mySeat = 0) {
+    if (typeof entry === "string") {
+      return { key: "", spKey: "", spName: "", seat: null, team: null, badge: "", title: entry, why: "", ptsChip: "" };
     }
+    const { d, p, kind, ctx } = buildFxContext(entry || {}, st, loc, lang, mySeat);
+    const badge = kind && d.fxBadge && d.fxBadge[kind] || "";
+    const detailFn = kind && d.fxDetail && d.fxDetail[kind];
+    const detail = typeof detailFn === "function" ? detailFn(ctx) : { title: formatFx(entry, st, loc, lang, mySeat), why: "", ptsChip: "" };
+    return {
+      key: entry && entry.k || "",
+      spKey: p.sp || "",
+      spName: ctx.spName,
+      seat: p.seat != null ? p.seat : null,
+      team: ctx.team,
+      badge,
+      title: detail.title || "",
+      why: detail.why || "",
+      ptsChip: detail.ptsChip || ""
+    };
   }
   function formatResultObj(r, st, loc, lang, mySeat = 0) {
     if (!r) return "";
@@ -12694,7 +13186,8 @@ body.tut-focus details.panel {
     const T = t().ui.table;
     const st = P.hand;
     const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => escHtml(formatFx(x, st, P.loc, void 0, mySeat))).join(" \xB7 ")}</div>` : "";
-    return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${(d.cards || []).map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${escHtml(who(st, d.winner, P.loc, mySeat))}<br><b>${d.pts}</b> ${T.trickPts}</span>${fx}</div>`;
+    const stolen = pointsMatter(st) && d.to !== team(d.winner) ? ` <span class="stolen">${escHtml(T.fxStolenTo(relTeam(d.to, mySeat)))}</span>` : "";
+    return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${(d.cards || []).map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${escHtml(who(st, d.winner, P.loc, mySeat))}<br><b>${d.pts}</b> ${T.trickPts}${stolen}</span>${fx}</div>`;
   }
   function trickListHTML(P, side, mySeat = 0) {
     const T = t().ui.table;
@@ -12864,18 +13357,36 @@ body.tut-focus details.panel {
     const trickIdx = activeShow ? st.done.indexOf(activeShow) : trick === lastDone ? st.done.length - 1 : st.done.length;
     const meld = st.marriages.find((m) => m.t === trickIdx);
     const shownTrick = activeShow || (trick === lastDone ? lastDone : null);
-    const liveSp = !shownTrick && st.trick.filter((tr) => tr.card.sp);
-    const fxText = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => escHtml(formatFx(x, st, P.loc, void 0, mySeat))).join(" \xB7 ") : liveSp && liveSp.length ? liveSp.map((tr) => {
-      const sp = specialText(tr.card.sp.key);
-      return escHtml(T.liveSpBanner(sp.name, relSeat(tr.seat, mySeat), who(st, tr.seat, P.loc, mySeat), sp.short));
-    }).join(" \xB7 ") : "";
-    const fxBanner = fxText && !meld ? `<div class="fxbanner">${fxText}</div>` : "";
+    const canSkip = !!(showTrick && !tutTrick && st.phase !== "done" && !ui2.coop);
+    const liveSp = !shownTrick ? st.trick.filter((tr) => tr.card.sp && spActive(tr.card, st.done.length, st.trump, isTen(st), pointsMatter(st))) : [];
+    const fxDetails = shownTrick && shownTrick.fx && shownTrick.fx.length ? shownTrick.fx.map((x) => formatFxDetail(x, st, P.loc, void 0, mySeat)) : [];
+    let fxBanner = "";
+    if (fxDetails.length) {
+      const teams = fxDetails.map((d) => d.team).filter((tm) => tm === 0 || tm === 1);
+      const tone = teams.length && teams.every((tm) => tm === 0) ? "us" : teams.length && teams.every((tm) => tm === 1) ? "them" : "both";
+      const fxItems = fxDetails.map(
+        (item) => `<div class="fxitem"><div class="fxhead"><span class="fxstar" aria-hidden="true">\u2605</span><b>${escHtml(item.title)}</b>${item.ptsChip ? `<span class="fxpts">${escHtml(item.ptsChip)}</span>` : ""}</div>${item.why ? `<div class="fxwhy">${escHtml(item.why)}</div>` : ""}</div>`
+      ).join("");
+      const fxSkipBtn = canSkip ? `<button type="button" class="fxskip" id="fxskip" aria-label="${T.fxSkipAria}">${T.fxSkip}</button>` : "";
+      fxBanner = `<div class="fxbanner fxcallout ${tone}${canSkip ? " skippable" : ""}" role="status" aria-live="polite">${fxItems}${fxSkipBtn}</div>`;
+    } else if (liveSp.length) {
+      const liveText = liveSp.map((tr) => {
+        const sp = specialText(tr.card.sp.key);
+        return escHtml(T.liveSpBanner(sp.name, relSeat(tr.seat, mySeat), who(st, tr.seat, P.loc, mySeat), sp.short));
+      }).join(" \xB7 ");
+      fxBanner = `<div class="fxbanner">${liveText}</div>`;
+    }
     const meldBanner = meld ? `<div class="meldbanner"><b>${escHtml(T.meldBanner(relSeat(meld.seat, mySeat), who(st, meld.seat, P.loc, mySeat), meld.pts))}</b><span>${T.meldShows}</span>${cardHTML({ s: meld.suit, r: meld.led === 2 ? 3 : 2 }, { small: true })}</div>` : "";
+    const banners = meldBanner || fxBanner ? `<div class="banners">${meldBanner}${fxBanner}</div>` : "";
     const melee = !tutTrick && meleeOn() && (showTrick || ui2.meleeFinal === st.done.length - 1) && trick === (showTrick || lastDone);
     ui2.meleeFinal = -1;
-    const center = `${meldBanner}${fxBanner}<div class="center${melee ? " melee" : ""}">${melee ? '<div class="spark"></div>' : ""}${(trick.cards || trick).map(
-      (tr) => `<div class="trickslot ${seatPos(tr.seat, mySeat)} ${team(tr.seat) === myTeam ? "us" : "them"} ${winSeat === tr.seat ? "win" : ""}">${winSeat === tr.seat ? leadTag(tr.seat) : ""}${cardHTML(tr.card, { trump: st.trump != null && suitOf(tr.card, st.trump) === st.trump, ptsBadge }, P)}</div>`
-    ).join("")}</div>`;
+    const slots = (trick.cards || trick).map((tr) => {
+      const badges = fxDetails.filter((d) => d.seat === tr.seat && d.badge).map((d) => escHtml(d.badge));
+      const spHit = badges.length > 0;
+      const spTag = spHit ? `<span class="sptag">${badges.join(" \xB7 ")}</span>` : "";
+      return `<div class="trickslot ${seatPos(tr.seat, mySeat)} ${team(tr.seat) === myTeam ? "us" : "them"}${winSeat === tr.seat ? " win" : ""}${spHit ? " sp-hit" : ""}">${winSeat === tr.seat ? leadTag(tr.seat) : ""}${spTag}${cardHTML(tr.card, { trump: st.trump != null && suitOf(tr.card, st.trump) === st.trump, ptsBadge }, P)}</div>`;
+    }).join("");
+    const center = `${banners}<div class="center${melee ? " melee" : ""}${canSkip ? " skippable" : ""}">${melee ? '<div class="spark"></div>' : ""}${slots}</div>`;
     const contract = st.contract ? T.contractLine(contractName(st.contract.key), escHtml(seatLabel(st, decl, P.loc, void 0, mySeat)), st.mult) : st.auction && st.auction.cur ? T.bidLine(contractName(st.auction.cur), escHtml(seatLabel(st, st.auction.holder, P.loc, void 0, mySeat))) : T.noBidYet;
     const meldSum = (tm) => {
       const x = st.marriages.filter((m) => team(m.seat) === tm).reduce((a2, m) => a2 + m.pts, 0);
@@ -12972,6 +13483,14 @@ body.tut-focus details.panel {
       ctl2.leave();
     };
     document.querySelectorAll("[data-pile]").forEach((b) => b.onclick = () => openTricks(P, b.dataset.pile, mySeat));
+    if (canSkip) {
+      const skip = () => ctl2.skipTrick();
+      if ($("fxskip")) $("fxskip").onclick = skip;
+      const callout = document.querySelector(".fxcallout.skippable");
+      if (callout) callout.onclick = skip;
+      const centerEl = document.querySelector(".center.skippable");
+      if (centerEl) centerEl.onclick = skip;
+    }
     const cn = $("coopNotify");
     if (cn) cn.onclick = () => ctl2.toggleCoopNotify();
     const cs = $("coopShare");
@@ -13265,8 +13784,8 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "915f8a85fe" : "dev";
-  var ENGINE = true ? "f397a5675f" : "dev";
+  var BUILD = true ? "06d3ac5f09" : "dev";
+  var ENGINE = true ? "1ddd173f2f" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var coopUrl = globalThis.SCHNAPSERTAL_COOP_URL ?? COOP_URL;
   var turnstileSiteKey = globalThis.SCHNAPSERTAL_TURNSTILE_SITE_KEY ?? TURNSTILE_SITE_KEY;
@@ -13461,7 +13980,13 @@ body.tut-focus details.panel {
     }
     savePartie(ui.P);
   };
+  var trickTimer = null;
+  function clearTrickTimer() {
+    clearTimeout(trickTimer);
+    trickTimer = null;
+  }
   function newDeal() {
+    clearTrickTimer();
     dealHand(ui);
     saveP();
     render();
@@ -13478,16 +14003,18 @@ body.tut-focus details.panel {
         render();
         return;
       }
-      ui.showTrick = st.done[st.done.length - 1];
+      const shown = st.done[st.done.length - 1];
+      const hasFx = !!(shown.fx && shown.fx.length);
+      const delay = hasFx ? 3500 : meleeOn() ? 1900 : 1100;
+      ui.showTrick = shown;
       render();
-      setTimeout(
-        () => {
-          if (!ui.P || ui.P.hand !== st) return;
-          ui.showTrick = null;
-          after();
-        },
-        meleeOn() ? 1900 : 1100
-      );
+      clearTrickTimer();
+      trickTimer = setTimeout(() => {
+        trickTimer = null;
+        if (!ui.P || ui.P.hand !== st) return;
+        ui.showTrick = null;
+        after();
+      }, delay);
       return;
     }
     if (st.done.length > before) {
@@ -13641,6 +14168,7 @@ body.tut-focus details.panel {
       newDeal();
     },
     endPartie(won) {
+      clearTrickTimer();
       const wasDaily = !!(ui.P && ui.P.daily);
       endPartie2(ui, won);
       if (wasDaily) saveD();
@@ -13658,6 +14186,7 @@ body.tut-focus details.panel {
       else render();
     },
     leave() {
+      clearTrickTimer();
       if (coopClient) {
         coopClient.propose("leavePartie", {});
         return;
@@ -13814,11 +14343,18 @@ body.tut-focus details.panel {
       render();
     },
     advanceTutorial() {
+      clearTrickTimer();
       advanceTutorial(ui.P);
       ui.showTrick = null;
       saveP();
       render();
       pump();
+    },
+    skipTrick() {
+      if (!ui.showTrick) return;
+      clearTrickTimer();
+      ui.showTrick = null;
+      after();
     },
     toggleDaily() {
       toggleDailyOpen(ui);
@@ -13923,6 +14459,7 @@ body.tut-focus details.panel {
   $("reset").onclick = () => {
     const H = t().ui.header;
     if ($("reset").dataset.armed) {
+      clearTrickTimer();
       resetWorld(ui);
       save();
       saveP();
