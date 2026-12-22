@@ -2959,6 +2959,18 @@
     "minstrel_vault": {
       "hash": "5763c536250645fc",
       "url": "/audio/music/minstrel_vault.mp3"
+    },
+    "melk_garden": {
+      "hash": "afb31d15640dba64",
+      "url": "/audio/music/melk_garden.mp3"
+    },
+    "melk_baroque": {
+      "hash": "0706e71c76a3b9f9",
+      "url": "/audio/music/melk_baroque.mp3"
+    },
+    "melk_library": {
+      "hash": "347f623747c29e85",
+      "url": "/audio/music/melk_library.mp3"
     }
   },
   "voByLang": {

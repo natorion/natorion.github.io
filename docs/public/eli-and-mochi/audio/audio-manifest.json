@@ -741,6 +741,9 @@
   "music": {
     "castle_mystery": "/audio/music/castle_mystery.mp3",
     "market_village": "/audio/music/market_village.mp3",
+    "melk_baroque": "/audio/music/melk_baroque.mp3",
+    "melk_garden": "/audio/music/melk_garden.mp3",
+    "melk_library": "/audio/music/melk_library.mp3",
     "minstrel_vault": "/audio/music/minstrel_vault.mp3",
     "wachau_sunny": "/audio/music/wachau_sunny.mp3"
   },
