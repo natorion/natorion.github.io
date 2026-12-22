@@ -1,0 +1,6052 @@
+{
+  "vo": {
+    "intro_02": {
+      "hash": "31c144549f0ce605",
+      "url": "/audio/vo/intro_02.mp3"
+    },
+    "intro_seq_02": {
+      "hash": "1962ecb53464d8fb",
+      "url": "/audio/vo/intro_seq_02.mp3"
+    },
+    "intro_01": {
+      "hash": "b8bf894ce4076142",
+      "url": "/audio/vo/intro_01.mp3"
+    },
+    "intro_seq_01": {
+      "hash": "c46dc34630991d94",
+      "url": "/audio/vo/intro_seq_01.mp3"
+    },
+    "intro_seq_03": {
+      "hash": "f31848e00ed72b11",
+      "url": "/audio/vo/intro_seq_03.mp3"
+    },
+    "epi_04": {
+      "hash": "70743617bac3cc8d",
+      "url": "/audio/vo/epi_04.mp3"
+    },
+    "intro_03": {
+      "hash": "6ed47ebf848ce9b9",
+      "url": "/audio/vo/intro_03.mp3"
+    },
+    "epi_03": {
+      "hash": "3a2964f94261d908",
+      "url": "/audio/vo/epi_03.mp3"
+    },
+    "epi_02": {
+      "hash": "200d4af9c99e5614",
+      "url": "/audio/vo/epi_02.mp3"
+    },
+    "epi_01": {
+      "hash": "902f2253fa80bb21",
+      "url": "/audio/vo/epi_01.mp3"
+    },
+    "epi_05": {
+      "hash": "648d01a47fc424fa",
+      "url": "/audio/vo/epi_05.mp3"
+    },
+    "item_nb_01": {
+      "hash": "6cd76965a3df39f8",
+      "url": "/audio/vo/item_nb_01.mp3"
+    },
+    "item_nb_02": {
+      "hash": "314d34d5e1667d5f",
+      "url": "/audio/vo/item_nb_02.mp3"
+    },
+    "item_nb_after": {
+      "hash": "35fa646b39f0f3aa",
+      "url": "/audio/vo/item_nb_after.mp3"
+    },
+    "item_bs_01": {
+      "hash": "37ba4245cfb946ef",
+      "url": "/audio/vo/item_bs_01.mp3"
+    },
+    "item_gl_01": {
+      "hash": "bd6f995f0d459129",
+      "url": "/audio/vo/item_gl_01.mp3"
+    },
+    "item_bk_01": {
+      "hash": "cb2772240aad2dee",
+      "url": "/audio/vo/item_bk_01.mp3"
+    },
+    "item_md_01": {
+      "hash": "30316917f3cae582",
+      "url": "/audio/vo/item_md_01.mp3"
+    },
+    "item_lk_01": {
+      "hash": "b92f289b35a57fea",
+      "url": "/audio/vo/item_lk_01.mp3"
+    },
+    "item_wh_01": {
+      "hash": "0318e9d7ec732c85",
+      "url": "/audio/vo/item_wh_01.mp3"
+    },
+    "item_tw_01": {
+      "hash": "36104d91dfb0f618",
+      "url": "/audio/vo/item_tw_01.mp3"
+    },
+    "item_aj_01": {
+      "hash": "e68f7ad52485a9ac",
+      "url": "/audio/vo/item_aj_01.mp3"
+    },
+    "comb_key_01": {
+      "hash": "de43a7f6efdb4773",
+      "url": "/audio/vo/comb_key_01.mp3"
+    },
+    "comb_key_02": {
+      "hash": "9288835c0f3e7ab1",
+      "url": "/audio/vo/comb_key_02.mp3"
+    },
+    "comb_tune_01": {
+      "hash": "a2bf0ba5eaa4b1a8",
+      "url": "/audio/vo/comb_tune_01.mp3"
+    },
+    "comb_tune_02": {
+      "hash": "c4650828c6df1132",
+      "url": "/audio/vo/comb_tune_02.mp3"
+    },
+    "gruber_hi_after": {
+      "hash": "496a40eeb126ef97",
+      "url": "/audio/vo/gruber_hi_after.mp3"
+    },
+    "gruber_hi": {
+      "hash": "53bc4789bb1a53d4",
+      "url": "/audio/vo/gruber_hi.mp3"
+    },
+    "c_gruber_give_key": {
+      "hash": "33e072e79b0382f6",
+      "url": "/audio/vo/c_gruber_give_key.mp3"
+    },
+    "gruber_talk_key_1": {
+      "hash": "ea3cacf7d018df21",
+      "url": "/audio/vo/gruber_talk_key_1.mp3"
+    },
+    "gruber_talk_key_2": {
+      "hash": "aa111c8d4880ea40",
+      "url": "/audio/vo/gruber_talk_key_2.mp3"
+    },
+    "c_gruber_jam": {
+      "hash": "fcf4e182e6be5ad0",
+      "url": "/audio/vo/c_gruber_jam.mp3"
+    },
+    "gruber_jam_reply": {
+      "hash": "ff03a336baad5b34",
+      "url": "/audio/vo/gruber_jam_reply.mp3"
+    },
+    "gruber_jam_reply2": {
+      "hash": "95c1c18858bd457d",
+      "url": "/audio/vo/gruber_jam_reply2.mp3"
+    },
+    "c_gruber_hunters": {
+      "hash": "7e1083fb7e676bed",
+      "url": "/audio/vo/c_gruber_hunters.mp3"
+    },
+    "gruber_hunters_reply": {
+      "hash": "8437b27946eb3ec0",
+      "url": "/audio/vo/gruber_hunters_reply.mp3"
+    },
+    "c_gruber_cellar": {
+      "hash": "6bd514c3ef870116",
+      "url": "/audio/vo/c_gruber_cellar.mp3"
+    },
+    "gruber_cellar_reply": {
+      "hash": "4ea68990b87912ba",
+      "url": "/audio/vo/gruber_cellar_reply.mp3"
+    },
+    "c_gruber_bye": {
+      "hash": "dc9ba6de925fd25f",
+      "url": "/audio/vo/c_gruber_bye.mp3"
+    },
+    "evelyn_hi_after": {
+      "hash": "b85fe60ebd46e7bf",
+      "url": "/audio/vo/evelyn_hi_after.mp3"
+    },
+    "evelyn_hi": {
+      "hash": "af49aba783f17962",
+      "url": "/audio/vo/evelyn_hi.mp3"
+    },
+    "c_evelyn_give_glasses": {
+      "hash": "b5dd09830ff606de",
+      "url": "/audio/vo/c_evelyn_give_glasses.mp3"
+    },
+    "evelyn_talk_glasses_1": {
+      "hash": "4422b25ea4a6a01c",
+      "url": "/audio/vo/evelyn_talk_glasses_1.mp3"
+    },
+    "evelyn_talk_glasses_2": {
+      "hash": "cf5658e6aa0cbbcf",
+      "url": "/audio/vo/evelyn_talk_glasses_2.mp3"
+    },
+    "evelyn_talk_glasses_3": {
+      "hash": "3b69877b9bd3159e",
+      "url": "/audio/vo/evelyn_talk_glasses_3.mp3"
+    },
+    "c_evelyn_wrong": {
+      "hash": "c7d58f0478215efe",
+      "url": "/audio/vo/c_evelyn_wrong.mp3"
+    },
+    "evelyn_glasses_need": {
+      "hash": "2d98b934c22f02f6",
+      "url": "/audio/vo/evelyn_glasses_need.mp3"
+    },
+    "c_evelyn_legend": {
+      "hash": "40633a1c0d737c81",
+      "url": "/audio/vo/c_evelyn_legend.mp3"
+    },
+    "evelyn_legend_reply": {
+      "hash": "1af29190e70f555a",
+      "url": "/audio/vo/evelyn_legend_reply.mp3"
+    },
+    "evelyn_legend_reply2": {
+      "hash": "5643e7187de83331",
+      "url": "/audio/vo/evelyn_legend_reply2.mp3"
+    },
+    "c_evelyn_bye": {
+      "hash": "6a4253ea0da900bf",
+      "url": "/audio/vo/c_evelyn_bye.mp3"
+    },
+    "hunters_hi": {
+      "hash": "ac5117c45ae0d95d",
+      "url": "/audio/vo/hunters_hi.mp3"
+    },
+    "hunters_hi2": {
+      "hash": "df1c0d0e4729a14b",
+      "url": "/audio/vo/hunters_hi2.mp3"
+    },
+    "c_hunters_give_jam": {
+      "hash": "e65e50897351e42c",
+      "url": "/audio/vo/c_hunters_give_jam.mp3"
+    },
+    "hunters_talk_jam_1": {
+      "hash": "02832688673e04b9",
+      "url": "/audio/vo/hunters_talk_jam_1.mp3"
+    },
+    "hunters_talk_jam_2": {
+      "hash": "08fe39751358a947",
+      "url": "/audio/vo/hunters_talk_jam_2.mp3"
+    },
+    "hunters_talk_jam_3": {
+      "hash": "21ed5c88f030ad99",
+      "url": "/audio/vo/hunters_talk_jam_3.mp3"
+    },
+    "c_hunters_wall": {
+      "hash": "0392a7b497b2cb3e",
+      "url": "/audio/vo/c_hunters_wall.mp3"
+    },
+    "hunters_wall_reply": {
+      "hash": "bc93b5087bbc9bee",
+      "url": "/audio/vo/hunters_wall_reply.mp3"
+    },
+    "c_hunters_hungry": {
+      "hash": "a62ff552fc0bbf97",
+      "url": "/audio/vo/c_hunters_hungry.mp3"
+    },
+    "hunters_hungry_reply": {
+      "hash": "dd68d9827d058c54",
+      "url": "/audio/vo/hunters_hungry_reply.mp3"
+    },
+    "hunters_hungry_reply2": {
+      "hash": "48221a2d79c947d8",
+      "url": "/audio/vo/hunters_hungry_reply2.mp3"
+    },
+    "c_hunters_bye": {
+      "hash": "23793db8bb2f694a",
+      "url": "/audio/vo/c_hunters_bye.mp3"
+    },
+    "hint_pier_1": {
+      "hash": "418fbfacdcc25c49",
+      "url": "/audio/vo/hint_pier_1.mp3"
+    },
+    "hint_pier_2": {
+      "hash": "ac27a46acd3aeec8",
+      "url": "/audio/vo/hint_pier_2.mp3"
+    },
+    "hint_pier_3": {
+      "hash": "a6c9344c1f2ad31e",
+      "url": "/audio/vo/hint_pier_3.mp3"
+    },
+    "hint_ev_1": {
+      "hash": "90d65df5453fb568",
+      "url": "/audio/vo/hint_ev_1.mp3"
+    },
+    "hint_ev_2": {
+      "hash": "846c41233a2ad662",
+      "url": "/audio/vo/hint_ev_2.mp3"
+    },
+    "hint_ev_3": {
+      "hash": "85a25325fb74ea98",
+      "url": "/audio/vo/hint_ev_3.mp3"
+    },
+    "hint_lane_1": {
+      "hash": "92be1fa7d2d9eaad",
+      "url": "/audio/vo/hint_lane_1.mp3"
+    },
+    "hint_lane_2": {
+      "hash": "6fadfd0d78c81a03",
+      "url": "/audio/vo/hint_lane_2.mp3"
+    },
+    "hint_lane_3": {
+      "hash": "8645ac9e4aedf58b",
+      "url": "/audio/vo/hint_lane_3.mp3"
+    },
+    "hint_whistle_1": {
+      "hash": "493b55536f9dc0a1",
+      "url": "/audio/vo/hint_whistle_1.mp3"
+    },
+    "hint_whistle_2": {
+      "hash": "5705edd09f84c1be",
+      "url": "/audio/vo/hint_whistle_2.mp3"
+    },
+    "hint_whistle_3": {
+      "hash": "7ff8ea9bfd8f1f75",
+      "url": "/audio/vo/hint_whistle_3.mp3"
+    },
+    "hint_craft_1": {
+      "hash": "8638af9bab5cbf52",
+      "url": "/audio/vo/hint_craft_1.mp3"
+    },
+    "hint_craft_2": {
+      "hash": "29045d7e054a7d28",
+      "url": "/audio/vo/hint_craft_2.mp3"
+    },
+    "hint_craft_3": {
+      "hash": "8a436d396295b06f",
+      "url": "/audio/vo/hint_craft_3.mp3"
+    },
+    "hint_castle_1": {
+      "hash": "81f341b0513714ea",
+      "url": "/audio/vo/hint_castle_1.mp3"
+    },
+    "hint_castle_2": {
+      "hash": "6212dbc4c62e6a36",
+      "url": "/audio/vo/hint_castle_2.mp3"
+    },
+    "hint_castle_3": {
+      "hash": "def4be1def6c586c",
+      "url": "/audio/vo/hint_castle_3.mp3"
+    },
+    "hint_crest_1": {
+      "hash": "0a87633c5d5b142a",
+      "url": "/audio/vo/hint_crest_1.mp3"
+    },
+    "hint_crest_2": {
+      "hash": "3680b5b9a393cb00",
+      "url": "/audio/vo/hint_crest_2.mp3"
+    },
+    "hint_crest_3": {
+      "hash": "43407a7014548b02",
+      "url": "/audio/vo/hint_crest_3.mp3"
+    },
+    "hint_vault_1": {
+      "hash": "3807881b643dee5e",
+      "url": "/audio/vo/hint_vault_1.mp3"
+    },
+    "hint_vault_2": {
+      "hash": "023c9c6c995edfcd",
+      "url": "/audio/vo/hint_vault_2.mp3"
+    },
+    "hint_vault_3": {
+      "hash": "eaea964438ee336e",
+      "url": "/audio/vo/hint_vault_3.mp3"
+    },
+    "pier_post_empty": {
+      "hash": "be5d36c5f61eaf1f",
+      "url": "/audio/vo/pier_post_empty.mp3"
+    },
+    "pier_post_done": {
+      "hash": "1b8e771263032b0f",
+      "url": "/audio/vo/pier_post_done.mp3"
+    },
+    "pier_post_glint": {
+      "hash": "cf79a268633df695",
+      "url": "/audio/vo/pier_post_glint.mp3"
+    },
+    "pier_take_glasses": {
+      "hash": "3b7690357865a7f8",
+      "url": "/audio/vo/pier_take_glasses.mp3"
+    },
+    "pier_take_rope": {
+      "hash": "9efeb6ec0f64c9b9",
+      "url": "/audio/vo/pier_take_rope.mp3"
+    },
+    "pier_use_glasses": {
+      "hash": "522b7e81660861eb",
+      "url": "/audio/vo/pier_use_glasses.mp3"
+    },
+    "pier_use_rope": {
+      "hash": "a60ab543e552f356",
+      "url": "/audio/vo/pier_use_rope.mp3"
+    },
+    "pier_bench_empty": {
+      "hash": "4e81882b2f032015",
+      "url": "/audio/vo/pier_bench_empty.mp3"
+    },
+    "pier_bench_nb": {
+      "hash": "bb52f998ae22d9da",
+      "url": "/audio/vo/pier_bench_nb.mp3"
+    },
+    "pier_take_nb_1": {
+      "hash": "82a8c7f00d4e2142",
+      "url": "/audio/vo/pier_take_nb_1.mp3"
+    },
+    "pier_take_nb_2": {
+      "hash": "38beb4e30c397f76",
+      "url": "/audio/vo/pier_take_nb_2.mp3"
+    },
+    "pier_take_bench": {
+      "hash": "90f371db451adc7a",
+      "url": "/audio/vo/pier_take_bench.mp3"
+    },
+    "pier_use_nb": {
+      "hash": "5685f4f202a7165f",
+      "url": "/audio/vo/pier_use_nb.mp3"
+    },
+    "pier_sit_bench": {
+      "hash": "e3096603ebda8c95",
+      "url": "/audio/vo/pier_sit_bench.mp3"
+    },
+    "pier_board_01": {
+      "hash": "5154429e806f331f",
+      "url": "/audio/vo/pier_board_01.mp3"
+    },
+    "pier_board_02": {
+      "hash": "aa70b38554c36d00",
+      "url": "/audio/vo/pier_board_02.mp3"
+    },
+    "pier_board_use": {
+      "hash": "ec00782ac04e07c3",
+      "url": "/audio/vo/pier_board_use.mp3"
+    },
+    "pier_exit_look": {
+      "hash": "0591d8d1cd3985cb",
+      "url": "/audio/vo/pier_exit_look.mp3"
+    },
+    "lane_enter_01": {
+      "hash": "dad17fbf19a00c6e",
+      "url": "/audio/vo/lane_enter_01.mp3"
+    },
+    "lane_back_pier": {
+      "hash": "3948eabfe571ea59",
+      "url": "/audio/vo/lane_back_pier.mp3"
+    },
+    "lane_gruber_look": {
+      "hash": "392258865b104187",
+      "url": "/audio/vo/lane_gruber_look.mp3"
+    },
+    "lane_steal_jam": {
+      "hash": "b0c932379a20d96a",
+      "url": "/audio/vo/lane_steal_jam.mp3"
+    },
+    "gruber_key_thanks_already": {
+      "hash": "ac808c24aad4fb26",
+      "url": "/audio/vo/gruber_key_thanks_already.mp3"
+    },
+    "gruber_key_thanks_already2": {
+      "hash": "aa111c8d4880ea40",
+      "url": "/audio/vo/gruber_key_thanks_already2.mp3"
+    },
+    "gruber_key_thanks1": {
+      "hash": "4e6715519639aba8",
+      "url": "/audio/vo/gruber_key_thanks1.mp3"
+    },
+    "gruber_key_thanks2": {
+      "hash": "aa111c8d4880ea40",
+      "url": "/audio/vo/gruber_key_thanks2.mp3"
+    },
+    "lane_cellar_looted_look": {
+      "hash": "c48b2ef233bf0480",
+      "url": "/audio/vo/lane_cellar_looted_look.mp3"
+    },
+    "lane_cellar_open_look": {
+      "hash": "e5b2f212643acdf8",
+      "url": "/audio/vo/lane_cellar_open_look.mp3"
+    },
+    "lane_cellar_locked_look": {
+      "hash": "8174b7889e4fe062",
+      "url": "/audio/vo/lane_cellar_locked_look.mp3"
+    },
+    "lane_take_whistle": {
+      "hash": "862a8574cd9fc295",
+      "url": "/audio/vo/lane_take_whistle.mp3"
+    },
+    "lane_cellar_empty": {
+      "hash": "eeb4a23226c0fd58",
+      "url": "/audio/vo/lane_cellar_empty.mp3"
+    },
+    "lane_cellar_need_key": {
+      "hash": "459c8df98bd1e770",
+      "url": "/audio/vo/lane_cellar_need_key.mp3"
+    },
+    "lane_cellar_use_empty": {
+      "hash": "087608b5c8d24fec",
+      "url": "/audio/vo/lane_cellar_use_empty.mp3"
+    },
+    "lane_cellar_already_open": {
+      "hash": "75af43c117092e9b",
+      "url": "/audio/vo/lane_cellar_already_open.mp3"
+    },
+    "lane_cellar_rattle": {
+      "hash": "32c6b48d193979c7",
+      "url": "/audio/vo/lane_cellar_rattle.mp3"
+    },
+    "lane_unlock_cellar": {
+      "hash": "af3d89b6fa0ebabf",
+      "url": "/audio/vo/lane_unlock_cellar.mp3"
+    },
+    "lane_key_already_open": {
+      "hash": "7f94150ab66b4e74",
+      "url": "/audio/vo/lane_key_already_open.mp3"
+    },
+    "lane_exit_vy_look": {
+      "hash": "f768115f5623f02e",
+      "url": "/audio/vo/lane_exit_vy_look.mp3"
+    },
+    "vy_enter_01": {
+      "hash": "1ffbd72cc68c41dd",
+      "url": "/audio/vo/vy_enter_01.mp3"
+    },
+    "vy_back_lane": {
+      "hash": "b927ed65852b79db",
+      "url": "/audio/vo/vy_back_lane.mp3"
+    },
+    "vy_cross_empty": {
+      "hash": "99effa09966dcee7",
+      "url": "/audio/vo/vy_cross_empty.mp3"
+    },
+    "vy_cross_clue": {
+      "hash": "96a738527ad9ec37",
+      "url": "/audio/vo/vy_cross_clue.mp3"
+    },
+    "vy_take_medallion": {
+      "hash": "f7301fdb961b4285",
+      "url": "/audio/vo/vy_take_medallion.mp3"
+    },
+    "vy_take_medallion_early": {
+      "hash": "d4ed749c88613232",
+      "url": "/audio/vo/vy_take_medallion_early.mp3"
+    },
+    "vy_cross_nothing": {
+      "hash": "ed7aa2088f8e136e",
+      "url": "/audio/vo/vy_cross_nothing.mp3"
+    },
+    "vy_use_cross_take": {
+      "hash": "edbd8089666ec054",
+      "url": "/audio/vo/vy_use_cross_take.mp3"
+    },
+    "vy_use_cross_done": {
+      "hash": "79b64ddb50969351",
+      "url": "/audio/vo/vy_use_cross_done.mp3"
+    },
+    "vy_evelyn_look_after": {
+      "hash": "6431d4a3d09d20ad",
+      "url": "/audio/vo/vy_evelyn_look_after.mp3"
+    },
+    "vy_evelyn_look": {
+      "hash": "89a79bdf3c814cf6",
+      "url": "/audio/vo/vy_evelyn_look.mp3"
+    },
+    "vy_evelyn_take": {
+      "hash": "b9aba792b1446a8b",
+      "url": "/audio/vo/vy_evelyn_take.mp3"
+    },
+    "vy_give_glasses_1": {
+      "hash": "4422b25ea4a6a01c",
+      "url": "/audio/vo/vy_give_glasses_1.mp3"
+    },
+    "vy_give_glasses_2": {
+      "hash": "cf5658e6aa0cbbcf",
+      "url": "/audio/vo/vy_give_glasses_2.mp3"
+    },
+    "vy_give_glasses_3": {
+      "hash": "3b69877b9bd3159e",
+      "url": "/audio/vo/vy_give_glasses_3.mp3"
+    },
+    "vy_show_nb_evelyn": {
+      "hash": "394e34fea9fb4d5c",
+      "url": "/audio/vo/vy_show_nb_evelyn.mp3"
+    },
+    "vy_exit_castle_look": {
+      "hash": "ac55832d3ea263f4",
+      "url": "/audio/vo/vy_exit_castle_look.mp3"
+    },
+    "castle_enter_01": {
+      "hash": "a23d8a73bd324dfa",
+      "url": "/audio/vo/castle_enter_01.mp3"
+    },
+    "castle_enter_02": {
+      "hash": "c1d5d350e48fa466",
+      "url": "/audio/vo/castle_enter_02.mp3"
+    },
+    "castle_back_vy": {
+      "hash": "81d4183710220cfa",
+      "url": "/audio/vo/castle_back_vy.mp3"
+    },
+    "castle_crest_open": {
+      "hash": "3a5dd6e0bae4901a",
+      "url": "/audio/vo/castle_crest_open.mp3"
+    },
+    "castle_crest_look": {
+      "hash": "58f21e530e65c3fd",
+      "url": "/audio/vo/castle_crest_look.mp3"
+    },
+    "castle_crest_already_open": {
+      "hash": "b6747b88cfcdcf09",
+      "url": "/audio/vo/castle_crest_already_open.mp3"
+    },
+    "castle_crest_blocked": {
+      "hash": "f90c9d134a731829",
+      "url": "/audio/vo/castle_crest_blocked.mp3"
+    },
+    "castle_crest_push": {
+      "hash": "5e7196133ec53905",
+      "url": "/audio/vo/castle_crest_push.mp3"
+    },
+    "castle_medallion_hint": {
+      "hash": "2776485710ce62de",
+      "url": "/audio/vo/castle_medallion_hint.mp3"
+    },
+    "castle_nb_hint": {
+      "hash": "0d8d795a9055cfdb",
+      "url": "/audio/vo/castle_nb_hint.mp3"
+    },
+    "castle_cellar_key_wrong": {
+      "hash": "1f06af571adb6f21",
+      "url": "/audio/vo/castle_cellar_key_wrong.mp3"
+    },
+    "castle_key_blocked": {
+      "hash": "623a77beba55246c",
+      "url": "/audio/vo/castle_key_blocked.mp3"
+    },
+    "castle_unlock_vault_1": {
+      "hash": "25e7fe21545ee30b",
+      "url": "/audio/vo/castle_unlock_vault_1.mp3"
+    },
+    "castle_unlock_vault_2": {
+      "hash": "992d0ec8c0cd6cd1",
+      "url": "/audio/vo/castle_unlock_vault_2.mp3"
+    },
+    "castle_key_already_open": {
+      "hash": "8da790a9c7d4f15f",
+      "url": "/audio/vo/castle_key_already_open.mp3"
+    },
+    "castle_hunters_look": {
+      "hash": "2bfd685e34f03890",
+      "url": "/audio/vo/castle_hunters_look.mp3"
+    },
+    "castle_hunters_take": {
+      "hash": "a5429afd86c256fb",
+      "url": "/audio/vo/castle_hunters_take.mp3"
+    },
+    "castle_show_nb_nigel": {
+      "hash": "41310b4f52cc0d3d",
+      "url": "/audio/vo/castle_show_nb_nigel.mp3"
+    },
+    "castle_show_nb_claire": {
+      "hash": "7e9d0a3d6f40a5b0",
+      "url": "/audio/vo/castle_show_nb_claire.mp3"
+    },
+    "castle_jam_1": {
+      "hash": "65fd19d43676fe6a",
+      "url": "/audio/vo/castle_jam_1.mp3"
+    },
+    "castle_jam_2": {
+      "hash": "08fe39751358a947",
+      "url": "/audio/vo/castle_jam_2.mp3"
+    },
+    "castle_jam_3": {
+      "hash": "21ed5c88f030ad99",
+      "url": "/audio/vo/castle_jam_3.mp3"
+    },
+    "castle_stairs_look": {
+      "hash": "fe1f800127bade3f",
+      "url": "/audio/vo/castle_stairs_look.mp3"
+    },
+    "castle_courtyard_exit_look": {
+      "hash": "a9eba2a58cfee258",
+      "url": "/audio/vo/castle_courtyard_exit_look.mp3"
+    },
+    "courtyard_enter_01": {
+      "hash": "15b62c679eeb2996",
+      "url": "/audio/vo/courtyard_enter_01.mp3"
+    },
+    "courtyard_back_castle": {
+      "hash": "6b431acb93f6ebd1",
+      "url": "/audio/vo/courtyard_back_castle.mp3"
+    },
+    "courtyard_well_look": {
+      "hash": "312f600cf99d2ad9",
+      "url": "/audio/vo/courtyard_well_look.mp3"
+    },
+    "courtyard_well_use": {
+      "hash": "3b3b9080a6ebc42a",
+      "url": "/audio/vo/courtyard_well_use.mp3"
+    },
+    "courtyard_well_take": {
+      "hash": "6a2cf75f56e64c96",
+      "url": "/audio/vo/courtyard_well_take.mp3"
+    },
+    "courtyard_knight_look": {
+      "hash": "1e323e4190d0a4dc",
+      "url": "/audio/vo/courtyard_knight_look.mp3"
+    },
+    "courtyard_knight_talk": {
+      "hash": "548316f807315976",
+      "url": "/audio/vo/courtyard_knight_talk.mp3"
+    },
+    "courtyard_bench_look": {
+      "hash": "221300423753e8d4",
+      "url": "/audio/vo/courtyard_bench_look.mp3"
+    },
+    "courtyard_bench_use": {
+      "hash": "2ff3e5d2ef27ea1b",
+      "url": "/audio/vo/courtyard_bench_use.mp3"
+    },
+    "courtyard_hunters_look": {
+      "hash": "f3599b3d0478b4cf",
+      "url": "/audio/vo/courtyard_hunters_look.mp3"
+    },
+    "courtyard_hunters_talk1": {
+      "hash": "54e466e5573693e3",
+      "url": "/audio/vo/courtyard_hunters_talk1.mp3"
+    },
+    "courtyard_hunters_talk2": {
+      "hash": "8740c0a6d3b95724",
+      "url": "/audio/vo/courtyard_hunters_talk2.mp3"
+    },
+    "courtyard_hunters_use": {
+      "hash": "3300af06ed9b1c7c",
+      "url": "/audio/vo/courtyard_hunters_use.mp3"
+    },
+    "courtyard_view_look": {
+      "hash": "4f06031362a400e6",
+      "url": "/audio/vo/courtyard_view_look.mp3"
+    },
+    "vault_enter_01": {
+      "hash": "acb5d57111a1ba28",
+      "url": "/audio/vo/vault_enter_01.mp3"
+    },
+    "vault_enter_02": {
+      "hash": "82b49f39af22b5d8",
+      "url": "/audio/vo/vault_enter_02.mp3"
+    },
+    "vault_back_castle": {
+      "hash": "b58dfc4962230238",
+      "url": "/audio/vo/vault_back_castle.mp3"
+    },
+    "vault_ped_look_1": {
+      "hash": "a380f4439a1bedc9",
+      "url": "/audio/vo/vault_ped_look_1.mp3"
+    },
+    "vault_ped_use": {
+      "hash": "96a1bba8ed5a03ce",
+      "url": "/audio/vo/vault_ped_use.mp3"
+    },
+    "vault_ped_sing_1": {
+      "hash": "586436aa0914c7f0",
+      "url": "/audio/vo/vault_ped_sing_1.mp3"
+    },
+    "vault_ped_sing_2": {
+      "hash": "b973efbe78134caf",
+      "url": "/audio/vo/vault_ped_sing_2.mp3"
+    },
+    "vault_sheet_redirect": {
+      "hash": "7b67d3efad795d9d",
+      "url": "/audio/vo/vault_sheet_redirect.mp3"
+    },
+    "vault_whistle_untuned": {
+      "hash": "1c9c4d4c452a5821",
+      "url": "/audio/vo/vault_whistle_untuned.mp3"
+    },
+    "vault_solve_1": {
+      "hash": "6340511d8c3f631f",
+      "url": "/audio/vo/vault_solve_1.mp3"
+    },
+    "vault_solve_2": {
+      "hash": "6206592009fb70ae",
+      "url": "/audio/vo/vault_solve_2.mp3"
+    },
+    "vault_relief_look": {
+      "hash": "79b08ab4e204a7bd",
+      "url": "/audio/vo/vault_relief_look.mp3"
+    },
+    "fb_look_1": {
+      "hash": "d2fa0278bc3d1dda",
+      "url": "/audio/vo/fb_look_1.mp3"
+    },
+    "fb_look_2": {
+      "hash": "1672e0e00ac0adaa",
+      "url": "/audio/vo/fb_look_2.mp3"
+    },
+    "fb_take_1": {
+      "hash": "f168bed500648233",
+      "url": "/audio/vo/fb_take_1.mp3"
+    },
+    "fb_take_2": {
+      "hash": "2a232c26142efcbb",
+      "url": "/audio/vo/fb_take_2.mp3"
+    },
+    "fb_use_1": {
+      "hash": "6d41f47a78946984",
+      "url": "/audio/vo/fb_use_1.mp3"
+    },
+    "fb_use_2": {
+      "hash": "5cf4623f08d6b0e5",
+      "url": "/audio/vo/fb_use_2.mp3"
+    },
+    "fb_talk_1": {
+      "hash": "a5dde346c2dec477",
+      "url": "/audio/vo/fb_talk_1.mp3"
+    },
+    "fb_talk_2": {
+      "hash": "9b2da459b8c74c9b",
+      "url": "/audio/vo/fb_talk_2.mp3"
+    },
+    "fb_item_1": {
+      "hash": "189a8c3ffa4debbe",
+      "url": "/audio/vo/fb_item_1.mp3"
+    },
+    "fb_item_2": {
+      "hash": "394766a2da3414a4",
+      "url": "/audio/vo/fb_item_2.mp3"
+    },
+    "fb_item_3": {
+      "hash": "89706c8cc294e045",
+      "url": "/audio/vo/fb_item_3.mp3"
+    },
+    "mochi_all_done": {
+      "hash": "c028a1a1221e143f",
+      "url": "/audio/vo/mochi_all_done.mp3"
+    },
+    "eli_self_look": {
+      "hash": "5705754e62ed43d7",
+      "url": "/audio/vo/eli_self_look.mp3"
+    },
+    "mochi_sniff_item": {
+      "hash": "978fdf0adbf43f7f",
+      "url": "/audio/vo/mochi_sniff_item.mp3"
+    },
+    "mochi_look_custom": {
+      "hash": "aa4e2e474e4b2b01",
+      "url": "/audio/vo/mochi_look_custom.mp3"
+    },
+    "mochi_pet_custom": {
+      "hash": "1323acd386299655",
+      "url": "/audio/vo/mochi_pet_custom.mp3"
+    }
+  },
+  "vocab": {
+    "abbey": {
+      "hash": "aaa982d184c64c54",
+      "url": "/audio/vocab/abbey.mp3"
+    },
+    "about": {
+      "hash": "569a4365fdc1ba74",
+      "url": "/audio/vocab/about.mp3"
+    },
+    "above": {
+      "hash": "459c67397b3bed48",
+      "url": "/audio/vocab/above.mp3"
+    },
+    "absolute": {
+      "hash": "6c196145f37b8104",
+      "url": "/audio/vocab/absolute.mp3"
+    },
+    "across": {
+      "hash": "c226c65118a5f4f7",
+      "url": "/audio/vocab/across.mp3"
+    },
+    "actually": {
+      "hash": "a1f29cb55f0dc22c",
+      "url": "/audio/vocab/actually.mp3"
+    },
+    "adventure": {
+      "hash": "92c25754e6b5ab29",
+      "url": "/audio/vocab/adventure.mp3"
+    },
+    "after": {
+      "hash": "8606314a415496bf",
+      "url": "/audio/vocab/after.mp3"
+    },
+    "afternoon": {
+      "hash": "3c7626a4173806d5",
+      "url": "/audio/vocab/afternoon.mp3"
+    },
+    "again": {
+      "hash": "be32681c660f2c25",
+      "url": "/audio/vocab/again.mp3"
+    },
+    "against": {
+      "hash": "5f4fce6be6e8afcd",
+      "url": "/audio/vocab/against.mp3"
+    },
+    "ago": {
+      "hash": "3d7ddd99bd80986f",
+      "url": "/audio/vocab/ago.mp3"
+    },
+    "ahead": {
+      "hash": "8b26acd9c8a2bed0",
+      "url": "/audio/vocab/ahead.mp3"
+    },
+    "air": {
+      "hash": "588d12a46e1bd0ce",
+      "url": "/audio/vocab/air.mp3"
+    },
+    "almost": {
+      "hash": "b70d648adf2db5f4",
+      "url": "/audio/vocab/almost.mp3"
+    },
+    "alone": {
+      "hash": "fcf6a55736dc7336",
+      "url": "/audio/vocab/alone.mp3"
+    },
+    "along": {
+      "hash": "fef6a87d2b04de60",
+      "url": "/audio/vocab/along.mp3"
+    },
+    "aloud": {
+      "hash": "1dc2fde721d5d0fe",
+      "url": "/audio/vocab/aloud.mp3"
+    },
+    "already": {
+      "hash": "680ff4cce54707ba",
+      "url": "/audio/vocab/already.mp3"
+    },
+    "always": {
+      "hash": "684e1bddd75b1243",
+      "url": "/audio/vocab/always.mp3"
+    },
+    "amazed": {
+      "hash": "a3772d28bb49b08a",
+      "url": "/audio/vocab/amazed.mp3"
+    },
+    "angel": {
+      "hash": "8d7705197e2cae38",
+      "url": "/audio/vocab/angel.mp3"
+    },
+    "answer": {
+      "hash": "7026bb9a465ef5f0",
+      "url": "/audio/vocab/answer.mp3"
+    },
+    "antique": {
+      "hash": "c6f44bd580761f7b",
+      "url": "/audio/vocab/antique.mp3"
+    },
+    "anything": {
+      "hash": "1f50d69a457f1c7b",
+      "url": "/audio/vocab/anything.mp3"
+    },
+    "anyway": {
+      "hash": "d06a2e3199122f27",
+      "url": "/audio/vocab/anyway.mp3"
+    },
+    "anywhere": {
+      "hash": "167e2eb1977f9d98",
+      "url": "/audio/vocab/anywhere.mp3"
+    },
+    "apart": {
+      "hash": "8e582b1eabd5e553",
+      "url": "/audio/vocab/apart.mp3"
+    },
+    "apricot": {
+      "hash": "4534dc3a4596a034",
+      "url": "/audio/vocab/apricot.mp3"
+    },
+    "argue": {
+      "hash": "3e1f22da8e773067",
+      "url": "/audio/vocab/argue.mp3"
+    },
+    "around": {
+      "hash": "122beda9a522853f",
+      "url": "/audio/vocab/around.mp3"
+    },
+    "arrow": {
+      "hash": "a3cc02292be1a410",
+      "url": "/audio/vocab/arrow.mp3"
+    },
+    "aside": {
+      "hash": "015c629817c9eafd",
+      "url": "/audio/vocab/aside.mp3"
+    },
+    "away": {
+      "hash": "870990fae65d032b",
+      "url": "/audio/vocab/away.mp3"
+    },
+    "awesome": {
+      "hash": "81c677170e2327a1",
+      "url": "/audio/vocab/awesome.mp3"
+    },
+    "bad": {
+      "hash": "c164fd8370cd4179",
+      "url": "/audio/vocab/bad.mp3"
+    },
+    "bag": {
+      "hash": "c264ff16df09e238",
+      "url": "/audio/vocab/bag.mp3"
+    },
+    "bar": {
+      "hash": "b764edc5db617cff",
+      "url": "/audio/vocab/bar.mp3"
+    },
+    "barrel": {
+      "hash": "a013fd744e15ffa2",
+      "url": "/audio/vocab/barrel.mp3"
+    },
+    "beat": {
+      "hash": "be2b070444322d89",
+      "url": "/audio/vocab/beat.mp3"
+    },
+    "because": {
+      "hash": "e54793ecfec0bf4a",
+      "url": "/audio/vocab/because.mp3"
+    },
+    "before": {
+      "hash": "87077b8b4e8323f5",
+      "url": "/audio/vocab/before.mp3"
+    },
+    "behind": {
+      "hash": "f1bacc0cb32343b6",
+      "url": "/audio/vocab/behind.mp3"
+    },
+    "belong": {
+      "hash": "3e83b787e48a7819",
+      "url": "/audio/vocab/belong.mp3"
+    },
+    "bench": {
+      "hash": "78f6330ed4b23fb7",
+      "url": "/audio/vocab/bench.mp3"
+    },
+    "beside": {
+      "hash": "a38174e23b76899c",
+      "url": "/audio/vocab/beside.mp3"
+    },
+    "best": {
+      "hash": "c25699eeaea1e3df",
+      "url": "/audio/vocab/best.mp3"
+    },
+    "bet": {
+      "hash": "c15a70271e9b5a0d",
+      "url": "/audio/vocab/bet.mp3"
+    },
+    "better": {
+      "hash": "4af1fc626c06e2e4",
+      "url": "/audio/vocab/better.mp3"
+    },
+    "between": {
+      "hash": "5f44a4904ca25e5a",
+      "url": "/audio/vocab/between.mp3"
+    },
+    "big": {
+      "hash": "b2786d9eea2ab6d0",
+      "url": "/audio/vocab/big.mp3"
+    },
+    "bird": {
+      "hash": "cbc8c66b04d1d59e",
+      "url": "/audio/vocab/bird.mp3"
+    },
+    "birthplace": {
+      "hash": "e9520cb81afaf7b2",
+      "url": "/audio/vocab/birthplace.mp3"
+    },
+    "blue": {
+      "hash": "999cb76cb42ea219",
+      "url": "/audio/vocab/blue.mp3"
+    },
+    "board": {
+      "hash": "7374f530a084474d",
+      "url": "/audio/vocab/board.mp3"
+    },
+    "boat": {
+      "hash": "5031314eaa2f281f",
+      "url": "/audio/vocab/boat.mp3"
+    },
+    "book": {
+      "hash": "5b223815737954c8",
+      "url": "/audio/vocab/book.mp3"
+    },
+    "boring": {
+      "hash": "767a40cdfb9e79f3",
+      "url": "/audio/vocab/boring.mp3"
+    },
+    "borrow": {
+      "hash": "2e7f4ed17196a7d7",
+      "url": "/audio/vocab/borrow.mp3"
+    },
+    "both": {
+      "hash": "5a156a8ffede5c42",
+      "url": "/audio/vocab/both.mp3"
+    },
+    "box": {
+      "hash": "b9696e194ed4f2d3",
+      "url": "/audio/vocab/box.mp3"
+    },
+    "brass": {
+      "hash": "0e50558d7c050828",
+      "url": "/audio/vocab/brass.mp3"
+    },
+    "break": {
+      "hash": "641ec76f5ba7645a",
+      "url": "/audio/vocab/break.mp3"
+    },
+    "bright": {
+      "hash": "f2edf1bca2bd9c66",
+      "url": "/audio/vocab/bright.mp3"
+    },
+    "bring": {
+      "hash": "83c601ec5243b465",
+      "url": "/audio/vocab/bring.mp3"
+    },
+    "british": {
+      "hash": "0699cd4bee1459f1",
+      "url": "/audio/vocab/british.mp3"
+    },
+    "broke": {
+      "hash": "cca759e95adc9578",
+      "url": "/audio/vocab/broke.mp3"
+    },
+    "bronze": {
+      "hash": "f88a964834e1e77a",
+      "url": "/audio/vocab/bronze.mp3"
+    },
+    "brown": {
+      "hash": "b19e350cbeab8c0d",
+      "url": "/audio/vocab/brown.mp3"
+    },
+    "bucket": {
+      "hash": "64f2c78e87867584",
+      "url": "/audio/vocab/bucket.mp3"
+    },
+    "bush": {
+      "hash": "00d92d224c98575b",
+      "url": "/audio/vocab/bush.mp3"
+    },
+    "busy": {
+      "hash": "f1d9158567efe640",
+      "url": "/audio/vocab/busy.mp3"
+    },
+    "canal": {
+      "hash": "26a2a4cfa132c586",
+      "url": "/audio/vocab/canal.mp3"
+    },
+    "cannot": {
+      "hash": "4c03883f0b405ce1",
+      "url": "/audio/vocab/cannot.mp3"
+    },
+    "careful": {
+      "hash": "0b6fc494021b9896",
+      "url": "/audio/vocab/careful.mp3"
+    },
+    "castle": {
+      "hash": "9c207f644865b526",
+      "url": "/audio/vocab/castle.mp3"
+    },
+    "catch": {
+      "hash": "cae17b578dfa5ade",
+      "url": "/audio/vocab/catch.mp3"
+    },
+    "catch you later": {
+      "hash": "92a1a64e18a434f0",
+      "url": "/audio/vocab/catch-you-later.mp3"
+    },
+    "cellar": {
+      "hash": "4ca3d78feaa8ed55",
+      "url": "/audio/vocab/cellar.mp3"
+    },
+    "center": {
+      "hash": "b179cea93d39ce1b",
+      "url": "/audio/vocab/center.mp3"
+    },
+    "check": {
+      "hash": "2ce9e9e88d28c6c5",
+      "url": "/audio/vocab/check.mp3"
+    },
+    "check out": {
+      "hash": "756dd03c1cd2a9e1",
+      "url": "/audio/vocab/check-out.mp3"
+    },
+    "chest": {
+      "hash": "1c10de95ae639fa0",
+      "url": "/audio/vocab/chest.mp3"
+    },
+    "circle": {
+      "hash": "d168cd14f187d58a",
+      "url": "/audio/vocab/circle.mp3"
+    },
+    "clean": {
+      "hash": "4010838901de3fc0",
+      "url": "/audio/vocab/clean.mp3"
+    },
+    "clear": {
+      "hash": "3c107d3da7a86374",
+      "url": "/audio/vocab/clear.mp3"
+    },
+    "clever": {
+      "hash": "a003073f08ebd3e9",
+      "url": "/audio/vocab/clever.mp3"
+    },
+    "click": {
+      "hash": "88ad44287fe132a5",
+      "url": "/audio/vocab/click.mp3"
+    },
+    "climb": {
+      "hash": "99cff12d339ce08c",
+      "url": "/audio/vocab/climb.mp3"
+    },
+    "clue": {
+      "hash": "cd452441e014f648",
+      "url": "/audio/vocab/clue.mp3"
+    },
+    "coast": {
+      "hash": "2eaf068ee191e98f",
+      "url": "/audio/vocab/coast.mp3"
+    },
+    "coin": {
+      "hash": "1352195db48632c4",
+      "url": "/audio/vocab/coin.mp3"
+    },
+    "combine": {
+      "hash": "64fd88e975deba4b",
+      "url": "/audio/vocab/combine.mp3"
+    },
+    "come along": {
+      "hash": "1a4f7b556d0d20eb",
+      "url": "/audio/vocab/come-along.mp3"
+    },
+    "complete": {
+      "hash": "1adce5e7769d55ae",
+      "url": "/audio/vocab/complete.mp3"
+    },
+    "completely": {
+      "hash": "8e142378700124e6",
+      "url": "/audio/vocab/completely.mp3"
+    },
+    "confused": {
+      "hash": "fe69cc1f67243126",
+      "url": "/audio/vocab/confused.mp3"
+    },
+    "cool": {
+      "hash": "155699b127f9a898",
+      "url": "/audio/vocab/cool.mp3"
+    },
+    "copy": {
+      "hash": "2813d1adffce3ce8",
+      "url": "/audio/vocab/copy.mp3"
+    },
+    "could": {
+      "hash": "051e929d286725f0",
+      "url": "/audio/vocab/could.mp3"
+    },
+    "courtyard": {
+      "hash": "b6b366cb5ec92d82",
+      "url": "/audio/vocab/courtyard.mp3"
+    },
+    "cover": {
+      "hash": "c71cc49b0ccea45e",
+      "url": "/audio/vocab/cover.mp3"
+    },
+    "cross": {
+      "hash": "4f3108d81da956f5",
+      "url": "/audio/vocab/cross.mp3"
+    },
+    "crown": {
+      "hash": "3c3b784b4c25af52",
+      "url": "/audio/vocab/crown.mp3"
+    },
+    "cruise": {
+      "hash": "91c3e7c391f2d79d",
+      "url": "/audio/vocab/cruise.mp3"
+    },
+    "cry": {
+      "hash": "2351cb08774ed29a",
+      "url": "/audio/vocab/cry.mp3"
+    },
+    "dark": {
+      "hash": "82e7644c11f7d3e9",
+      "url": "/audio/vocab/dark.mp3"
+    },
+    "dear": {
+      "hash": "e588f81457f0c1ed",
+      "url": "/audio/vocab/dear.mp3"
+    },
+    "definitely": {
+      "hash": "c190f46bee7d3139",
+      "url": "/audio/vocab/definitely.mp3"
+    },
+    "detective": {
+      "hash": "a43462db1685b042",
+      "url": "/audio/vocab/detective.mp3"
+    },
+    "diary": {
+      "hash": "46e60b83e7ce83be",
+      "url": "/audio/vocab/diary.mp3"
+    },
+    "dig": {
+      "hash": "8dfa5ad8c2289762",
+      "url": "/audio/vocab/dig.mp3"
+    },
+    "discovery": {
+      "hash": "8103c5529296b597",
+      "url": "/audio/vocab/discovery.mp3"
+    },
+    "dog": {
+      "hash": "8df5ddaa4dfe6150",
+      "url": "/audio/vocab/dog.mp3"
+    },
+    "door": {
+      "hash": "41f89a20291f1231",
+      "url": "/audio/vocab/door.mp3"
+    },
+    "draw": {
+      "hash": "25e274123ab0381f",
+      "url": "/audio/vocab/draw.mp3"
+    },
+    "drawing": {
+      "hash": "92bde8ce78978830",
+      "url": "/audio/vocab/drawing.mp3"
+    },
+    "drop": {
+      "hash": "3cd38dbdde09f0fc",
+      "url": "/audio/vocab/drop.mp3"
+    },
+    "dry": {
+      "hash": "93e91b298713b1bb",
+      "url": "/audio/vocab/dry.mp3"
+    },
+    "dusty": {
+      "hash": "50710cd76c58bd52",
+      "url": "/audio/vocab/dusty.mp3"
+    },
+    "ear": {
+      "hash": "05510ea8034de8ca",
+      "url": "/audio/vocab/ear.mp3"
+    },
+    "early": {
+      "hash": "6dd11baf15855cf2",
+      "url": "/audio/vocab/early.mp3"
+    },
+    "eat": {
+      "hash": "0b51181adfc72a48",
+      "url": "/audio/vocab/eat.mp3"
+    },
+    "echo": {
+      "hash": "4c5ca5113adda3e8",
+      "url": "/audio/vocab/echo.mp3"
+    },
+    "eight": {
+      "hash": "1c889443a3feb8ea",
+      "url": "/audio/vocab/eight.mp3"
+    },
+    "else": {
+      "hash": "a0ca13c1a0c27e94",
+      "url": "/audio/vocab/else.mp3"
+    },
+    "empty": {
+      "hash": "50191f81adfa361c",
+      "url": "/audio/vocab/empty.mp3"
+    },
+    "english": {
+      "hash": "34e954d0af34a10e",
+      "url": "/audio/vocab/english.mp3"
+    },
+    "enjoy": {
+      "hash": "9254471fdc506e6a",
+      "url": "/audio/vocab/enjoy.mp3"
+    },
+    "even": {
+      "hash": "f3a57cdc37611e59",
+      "url": "/audio/vocab/even.mp3"
+    },
+    "ever": {
+      "hash": "e7a569f87e6e9b5d",
+      "url": "/audio/vocab/ever.mp3"
+    },
+    "every": {
+      "hash": "2a65161377e7283a",
+      "url": "/audio/vocab/every.mp3"
+    },
+    "everything": {
+      "hash": "b1796e019e3534d7",
+      "url": "/audio/vocab/everything.mp3"
+    },
+    "exact": {
+      "hash": "62015ebb351eb57a",
+      "url": "/audio/vocab/exact.mp3"
+    },
+    "except": {
+      "hash": "d8b1100112ba84a3",
+      "url": "/audio/vocab/except.mp3"
+    },
+    "excuse": {
+      "hash": "a530ccb509ed6da7",
+      "url": "/audio/vocab/excuse.mp3"
+    },
+    "explorer": {
+      "hash": "1e182dd78536f3aa",
+      "url": "/audio/vocab/explorer.mp3"
+    },
+    "fair": {
+      "hash": "83ead206426b5fdf",
+      "url": "/audio/vocab/fair.mp3"
+    },
+    "famous": {
+      "hash": "a01c3dc5015acf93",
+      "url": "/audio/vocab/famous.mp3"
+    },
+    "far": {
+      "hash": "739eb9f1aa522763",
+      "url": "/audio/vocab/far.mp3"
+    },
+    "fascinating": {
+      "hash": "0ba79987781e4531",
+      "url": "/audio/vocab/fascinating.mp3"
+    },
+    "favorite": {
+      "hash": "8fe9aa3ce4030441",
+      "url": "/audio/vocab/favorite.mp3"
+    },
+    "feel": {
+      "hash": "2fb4ac848b061ca1",
+      "url": "/audio/vocab/feel.mp3"
+    },
+    "fellow": {
+      "hash": "0e8d674bfd65a85d",
+      "url": "/audio/vocab/fellow.mp3"
+    },
+    "ferry": {
+      "hash": "de469874129ac21d",
+      "url": "/audio/vocab/ferry.mp3"
+    },
+    "finally": {
+      "hash": "79b1329fa7da0605",
+      "url": "/audio/vocab/finally.mp3"
+    },
+    "find": {
+      "hash": "eebbaacb479e3f66",
+      "url": "/audio/vocab/find.mp3"
+    },
+    "find out": {
+      "hash": "5f51c60bb27726ae",
+      "url": "/audio/vocab/find-out.mp3"
+    },
+    "fine": {
+      "hash": "edbba938cd8a09d1",
+      "url": "/audio/vocab/fine.mp3"
+    },
+    "finger": {
+      "hash": "90834769355e61f7",
+      "url": "/audio/vocab/finger.mp3"
+    },
+    "finish": {
+      "hash": "00b33a3fae61296d",
+      "url": "/audio/vocab/finish.mp3"
+    },
+    "first": {
+      "hash": "a33b42fe62c2aff7",
+      "url": "/audio/vocab/first.mp3"
+    },
+    "fit": {
+      "hash": "65b22b9f80315ead",
+      "url": "/audio/vocab/fit.mp3"
+    },
+    "float": {
+      "hash": "334465aa885a7ba7",
+      "url": "/audio/vocab/float.mp3"
+    },
+    "fly": {
+      "hash": "6cb8f2697364376f",
+      "url": "/audio/vocab/fly.mp3"
+    },
+    "flyer": {
+      "hash": "194c8422ea4285d3",
+      "url": "/audio/vocab/flyer.mp3"
+    },
+    "fool": {
+      "hash": "bdc9db0c910fed69",
+      "url": "/audio/vocab/fool.mp3"
+    },
+    "forget": {
+      "hash": "23448ad968214097",
+      "url": "/audio/vocab/forget.mp3"
+    },
+    "forth": {
+      "hash": "2d7d827b2cc0f486",
+      "url": "/audio/vocab/forth.mp3"
+    },
+    "free": {
+      "hash": "12c5117ecec2a3af",
+      "url": "/audio/vocab/free.mp3"
+    },
+    "friend": {
+      "hash": "30f3c488de4c68f6",
+      "url": "/audio/vocab/friend.mp3"
+    },
+    "full": {
+      "hash": "2610b635fedefd74",
+      "url": "/audio/vocab/full.mp3"
+    },
+    "funny": {
+      "hash": "1385b22ce4891e35",
+      "url": "/audio/vocab/funny.mp3"
+    },
+    "gate": {
+      "hash": "85f0eca7980aa0c6",
+      "url": "/audio/vocab/gate.mp3"
+    },
+    "get": {
+      "hash": "d07691eca6698dda",
+      "url": "/audio/vocab/get.mp3"
+    },
+    "giant": {
+      "hash": "35933e45ae417620",
+      "url": "/audio/vocab/giant.mp3"
+    },
+    "girl": {
+      "hash": "e796d63a8d7fe9a3",
+      "url": "/audio/vocab/girl.mp3"
+    },
+    "give": {
+      "hash": "c08d9e7927473dc4",
+      "url": "/audio/vocab/give.mp3"
+    },
+    "glasses": {
+      "hash": "861a6cf84da98cfe",
+      "url": "/audio/vocab/glasses.mp3"
+    },
+    "go": {
+      "hash": "885d194ee1eb32f4",
+      "url": "/audio/vocab/go.mp3"
+    },
+    "golden": {
+      "hash": "afc84fd5303d0967",
+      "url": "/audio/vocab/golden.mp3"
+    },
+    "good": {
+      "hash": "086a77b5662eeeb4",
+      "url": "/audio/vocab/good.mp3"
+    },
+    "grab": {
+      "hash": "e2caad6ae733de3f",
+      "url": "/audio/vocab/grab.mp3"
+    },
+    "grandfather": {
+      "hash": "8356bc6cb4239c06",
+      "url": "/audio/vocab/grandfather.mp3"
+    },
+    "great": {
+      "hash": "62af0a45ed5540d0",
+      "url": "/audio/vocab/great.mp3"
+    },
+    "green": {
+      "hash": "78b8274338365dca",
+      "url": "/audio/vocab/green.mp3"
+    },
+    "grey": {
+      "hash": "e1c1b17b6094e966",
+      "url": "/audio/vocab/grey.mp3"
+    },
+    "guard": {
+      "hash": "e8b287f50d651ce8",
+      "url": "/audio/vocab/guard.mp3"
+    },
+    "hand": {
+      "hash": "e6002ba139241eac",
+      "url": "/audio/vocab/hand.mp3"
+    },
+    "handle": {
+      "hash": "4b8bd396f2f59600",
+      "url": "/audio/vocab/handle.mp3"
+    },
+    "happen": {
+      "hash": "5eef6554236016d6",
+      "url": "/audio/vocab/happen.mp3"
+    },
+    "happy": {
+      "hash": "490cc92ed1d08963",
+      "url": "/audio/vocab/happy.mp3"
+    },
+    "hard": {
+      "hash": "e631c86dd8b0ed20",
+      "url": "/audio/vocab/hard.mp3"
+    },
+    "hat": {
+      "hash": "52cd570d2263908b",
+      "url": "/audio/vocab/hat.mp3"
+    },
+    "head": {
+      "hash": "6669d0328dcdca37",
+      "url": "/audio/vocab/head.mp3"
+    },
+    "hear": {
+      "hash": "7069dff0e0b2dc11",
+      "url": "/audio/vocab/hear.mp3"
+    },
+    "heavy": {
+      "hash": "87b57e9f83a6f91a",
+      "url": "/audio/vocab/heavy.mp3"
+    },
+    "hello": {
+      "hash": "b6c7456848da8d31",
+      "url": "/audio/vocab/hello.mp3"
+    },
+    "hide": {
+      "hash": "6a8128902bed33f5",
+      "url": "/audio/vocab/hide.mp3"
+    },
+    "high": {
+      "hash": "757a7e1c543d24d5",
+      "url": "/audio/vocab/high.mp3"
+    },
+    "hill": {
+      "hash": "53948c137382a0aa",
+      "url": "/audio/vocab/hill.mp3"
+    },
+    "hilltop": {
+      "hash": "7f96280a612fbd9c",
+      "url": "/audio/vocab/hilltop.mp3"
+    },
+    "historian": {
+      "hash": "6b02496f50207e66",
+      "url": "/audio/vocab/historian.mp3"
+    },
+    "hold": {
+      "hash": "ece96a7d47ec83d0",
+      "url": "/audio/vocab/hold.mp3"
+    },
+    "hold on": {
+      "hash": "f6645742b7e8c594",
+      "url": "/audio/vocab/hold-on.mp3"
+    },
+    "holiday": {
+      "hash": "35818f14d3689c5a",
+      "url": "/audio/vocab/holiday.mp3"
+    },
+    "home": {
+      "hash": "07e756677281a4ca",
+      "url": "/audio/vocab/home.mp3"
+    },
+    "hometown": {
+      "hash": "7f89a72391f1d766",
+      "url": "/audio/vocab/hometown.mp3"
+    },
+    "honest": {
+      "hash": "902d904be14bcc95",
+      "url": "/audio/vocab/honest.mp3"
+    },
+    "hum": {
+      "hash": "39fecc7ec21f2f8c",
+      "url": "/audio/vocab/hum.mp3"
+    },
+    "hundred": {
+      "hash": "898199045f3fc1ee",
+      "url": "/audio/vocab/hundred.mp3"
+    },
+    "hungry": {
+      "hash": "604c48c17e41762b",
+      "url": "/audio/vocab/hungry.mp3"
+    },
+    "hunt": {
+      "hash": "5818f84d3fd88390",
+      "url": "/audio/vocab/hunt.mp3"
+    },
+    "hunter": {
+      "hash": "7ad02b3e783a25a4",
+      "url": "/audio/vocab/hunter.mp3"
+    },
+    "important": {
+      "hash": "2c0a059ee05a93a7",
+      "url": "/audio/vocab/important.mp3"
+    },
+    "inch": {
+      "hash": "7c83a004ce9293a9",
+      "url": "/audio/vocab/inch.mp3"
+    },
+    "ink": {
+      "hash": "a8a2e56c7d37b402",
+      "url": "/audio/vocab/ink.mp3"
+    },
+    "inner": {
+      "hash": "c29fb2b0936e9efd",
+      "url": "/audio/vocab/inner.mp3"
+    },
+    "insect": {
+      "hash": "3c5abdbcae2cf762",
+      "url": "/audio/vocab/insect.mp3"
+    },
+    "inside": {
+      "hash": "764cc15414a9fada",
+      "url": "/audio/vocab/inside.mp3"
+    },
+    "iron": {
+      "hash": "5f0a98462aeb0da7",
+      "url": "/audio/vocab/iron.mp3"
+    },
+    "item": {
+      "hash": "ec1537df55c1c1ee",
+      "url": "/audio/vocab/item.mp3"
+    },
+    "ivy": {
+      "hash": "ba8de70a7c80f3c4",
+      "url": "/audio/vocab/ivy.mp3"
+    },
+    "jam": {
+      "hash": "31765870bf4f4e9e",
+      "url": "/audio/vocab/jam.mp3"
+    },
+    "jar": {
+      "hash": "307656ddc2f7b3d7",
+      "url": "/audio/vocab/jar.mp3"
+    },
+    "jewel": {
+      "hash": "6b71201b935ae02a",
+      "url": "/audio/vocab/jewel.mp3"
+    },
+    "join": {
+      "hash": "e6e116c0a4e7db7d",
+      "url": "/audio/vocab/join.mp3"
+    },
+    "jump": {
+      "hash": "0059653c740eab69",
+      "url": "/audio/vocab/jump.mp3"
+    },
+    "jungle": {
+      "hash": "d1ad41d97ec5c443",
+      "url": "/audio/vocab/jungle.mp3"
+    },
+    "keep": {
+      "hash": "4e515461d8b81a00",
+      "url": "/audio/vocab/keep.mp3"
+    },
+    "key": {
+      "hash": "91c3edaf9c104b7d",
+      "url": "/audio/vocab/key.mp3"
+    },
+    "keyhole": {
+      "hash": "673568e94ce43e3f",
+      "url": "/audio/vocab/keyhole.mp3"
+    },
+    "kid": {
+      "hash": "a4cd05f4cdad1962",
+      "url": "/audio/vocab/kid.mp3"
+    },
+    "king": {
+      "hash": "e1b21c7f466bfaae",
+      "url": "/audio/vocab/king.mp3"
+    },
+    "knight": {
+      "hash": "f82f3e0d822e960b",
+      "url": "/audio/vocab/knight.mp3"
+    },
+    "knock": {
+      "hash": "81d3802c95c57ad1",
+      "url": "/audio/vocab/knock.mp3"
+    },
+    "knot": {
+      "hash": "ecea2ce6ef1dbc0b",
+      "url": "/audio/vocab/knot.mp3"
+    },
+    "know": {
+      "hash": "ebea2b5375098676",
+      "url": "/audio/vocab/know.mp3"
+    },
+    "label": {
+      "hash": "22afda2e39b2c823",
+      "url": "/audio/vocab/label.mp3"
+    },
+    "lady": {
+      "hash": "2070bb587fc87a8d",
+      "url": "/audio/vocab/lady.mp3"
+    },
+    "lane": {
+      "hash": "30573ca251456ca3",
+      "url": "/audio/vocab/lane.mp3"
+    },
+    "later": {
+      "hash": "10c2929aa2a8dfeb",
+      "url": "/audio/vocab/later.mp3"
+    },
+    "lazy": {
+      "hash": "2c88d322c6475253",
+      "url": "/audio/vocab/lazy.mp3"
+    },
+    "lead": {
+      "hash": "5d1a3506502d47d3",
+      "url": "/audio/vocab/lead.mp3"
+    },
+    "leaf": {
+      "hash": "5b1a31e05c04dca9",
+      "url": "/audio/vocab/leaf.mp3"
+    },
+    "leather": {
+      "hash": "f713162d8f412aa3",
+      "url": "/audio/vocab/leather.mp3"
+    },
+    "leave": {
+      "hash": "0f64c92ff628c1b2",
+      "url": "/audio/vocab/leave.mp3"
+    },
+    "let": {
+      "hash": "f79bd3d5d1a11c63",
+      "url": "/audio/vocab/let.mp3"
+    },
+    "lid": {
+      "hash": "e7b83cb931c7adbf",
+      "url": "/audio/vocab/lid.mp3"
+    },
+    "like": {
+      "hash": "731d49132c966bee",
+      "url": "/audio/vocab/like.mp3"
+    },
+    "lion": {
+      "hash": "9c148f42e5b429a7",
+      "url": "/audio/vocab/lion.mp3"
+    },
+    "listen": {
+      "hash": "c506338ba57bf245",
+      "url": "/audio/vocab/listen.mp3"
+    },
+    "local": {
+      "hash": "a5b9816b71961c96",
+      "url": "/audio/vocab/local.mp3"
+    },
+    "lock": {
+      "hash": "a7e5d1178c0248a2",
+      "url": "/audio/vocab/lock.mp3"
+    },
+    "long": {
+      "hash": "cc04ca6e2c56c517",
+      "url": "/audio/vocab/long.mp3"
+    },
+    "look": {
+      "hash": "a00246935e0ddff6",
+      "url": "/audio/vocab/look.mp3"
+    },
+    "lost": {
+      "hash": "ad0ce8662c06f203",
+      "url": "/audio/vocab/lost.mp3"
+    },
+    "loud": {
+      "hash": "c91191a8d41645d1",
+      "url": "/audio/vocab/loud.mp3"
+    },
+    "love": {
+      "hash": "ba19c8d0f2d3d1f5",
+      "url": "/audio/vocab/love.mp3"
+    },
+    "lower": {
+      "hash": "35c982f58588793c",
+      "url": "/audio/vocab/lower.mp3"
+    },
+    "luck": {
+      "hash": "b06db821f7985068",
+      "url": "/audio/vocab/luck.mp3"
+    },
+    "lying": {
+      "hash": "65751c01f6c0b9a0",
+      "url": "/audio/vocab/lying.mp3"
+    },
+    "magic": {
+      "hash": "5ac70ac3d763c746",
+      "url": "/audio/vocab/magic.mp3"
+    },
+    "magical": {
+      "hash": "9bf92dde43bc66ac",
+      "url": "/audio/vocab/magical.mp3"
+    },
+    "main": {
+      "hash": "be42531d95d646c8",
+      "url": "/audio/vocab/main.mp3"
+    },
+    "make": {
+      "hash": "e73e167aaee8a593",
+      "url": "/audio/vocab/make.mp3"
+    },
+    "man": {
+      "hash": "77e80874e24736fe",
+      "url": "/audio/vocab/man.mp3"
+    },
+    "map": {
+      "hash": "5de7df866003d1cc",
+      "url": "/audio/vocab/map.mp3"
+    },
+    "march": {
+      "hash": "72f8d103fe3f037e",
+      "url": "/audio/vocab/march.mp3"
+    },
+    "market": {
+      "hash": "e562f8786814e41e",
+      "url": "/audio/vocab/market.mp3"
+    },
+    "match": {
+      "hash": "e4f5ce91eee27084",
+      "url": "/audio/vocab/match.mp3"
+    },
+    "matching": {
+      "hash": "0c979c0fec57150e",
+      "url": "/audio/vocab/matching.mp3"
+    },
+    "maybe": {
+      "hash": "0d1d50a45c2a10a1",
+      "url": "/audio/vocab/maybe.mp3"
+    },
+    "medallion": {
+      "hash": "7d64f68d652e2578",
+      "url": "/audio/vocab/medallion.mp3"
+    },
+    "mention": {
+      "hash": "8c38df12470ecee0",
+      "url": "/audio/vocab/mention.mp3"
+    },
+    "metal": {
+      "hash": "c4a59b1b0132dd96",
+      "url": "/audio/vocab/metal.mp3"
+    },
+    "middle": {
+      "hash": "37a03c75c3c863a7",
+      "url": "/audio/vocab/middle.mp3"
+    },
+    "mind": {
+      "hash": "28b46f78837fb439",
+      "url": "/audio/vocab/mind.mp3"
+    },
+    "minute": {
+      "hash": "5e942628360909fa",
+      "url": "/audio/vocab/minute.mp3"
+    },
+    "missing": {
+      "hash": "abb5db9010d47df2",
+      "url": "/audio/vocab/missing.mp3"
+    },
+    "money": {
+      "hash": "7451a674a50fc475",
+      "url": "/audio/vocab/money.mp3"
+    },
+    "morning": {
+      "hash": "aaef1398f2d53916",
+      "url": "/audio/vocab/morning.mp3"
+    },
+    "mostly": {
+      "hash": "acebb370a9d1ff8e",
+      "url": "/audio/vocab/mostly.mp3"
+    },
+    "move": {
+      "hash": "a04329bd65c5fa44",
+      "url": "/audio/vocab/move.mp3"
+    },
+    "much": {
+      "hash": "df98cee5fcd95808",
+      "url": "/audio/vocab/much.mp3"
+    },
+    "music": {
+      "hash": "ae5d03f36261e6ce",
+      "url": "/audio/vocab/music.mp3"
+    },
+    "musical": {
+      "hash": "6efddece43bcb4a4",
+      "url": "/audio/vocab/musical.mp3"
+    },
+    "must": {
+      "hash": "f371def121bc961c",
+      "url": "/audio/vocab/must.mp3"
+    },
+    "mustache": {
+      "hash": "7ddb070261f248c3",
+      "url": "/audio/vocab/mustache.mp3"
+    },
+    "mystery": {
+      "hash": "a14c1325bde19e93",
+      "url": "/audio/vocab/mystery.mp3"
+    },
+    "name": {
+      "hash": "46a23893176475f2",
+      "url": "/audio/vocab/name.mp3"
+    },
+    "near": {
+      "hash": "105d67e298e9353b",
+      "url": "/audio/vocab/near.mp3"
+    },
+    "nearly": {
+      "hash": "85c5ca891147ef4f",
+      "url": "/audio/vocab/nearly.mp3"
+    },
+    "need": {
+      "hash": "2a5303747e73a151",
+      "url": "/audio/vocab/need.mp3"
+    },
+    "never": {
+      "hash": "cbcb927a434fd25f",
+      "url": "/audio/vocab/never.mp3"
+    },
+    "news": {
+      "hash": "218014e7f86351b6",
+      "url": "/audio/vocab/news.mp3"
+    },
+    "next": {
+      "hash": "2073476122f872b0",
+      "url": "/audio/vocab/next.mp3"
+    },
+    "nice": {
+      "hash": "13f39ea165844afc",
+      "url": "/audio/vocab/nice.mp3"
+    },
+    "nicer": {
+      "hash": "3b830629cc434d2c",
+      "url": "/audio/vocab/nicer.mp3"
+    },
+    "no way": {
+      "hash": "551415fc53e70ab6",
+      "url": "/audio/vocab/no-way.mp3"
+    },
+    "nobody": {
+      "hash": "9ccfbe8729bc3ffd",
+      "url": "/audio/vocab/nobody.mp3"
+    },
+    "noise": {
+      "hash": "482d7d42d35be4df",
+      "url": "/audio/vocab/noise.mp3"
+    },
+    "nose": {
+      "hash": "d94027e3525d7fe2",
+      "url": "/audio/vocab/nose.mp3"
+    },
+    "not a chance": {
+      "hash": "fff70daaf53f684f",
+      "url": "/audio/vocab/not-a-chance.mp3"
+    },
+    "note": {
+      "hash": "b93db6ec039195b5",
+      "url": "/audio/vocab/note.mp3"
+    },
+    "notebook": {
+      "hash": "495cfd411ba8d058",
+      "url": "/audio/vocab/notebook.mp3"
+    },
+    "nothing": {
+      "hash": "1de1390d1b4b510f",
+      "url": "/audio/vocab/nothing.mp3"
+    },
+    "notice": {
+      "hash": "ea45daacb613d1e2",
+      "url": "/audio/vocab/notice.mp3"
+    },
+    "offer": {
+      "hash": "9673b986fa7c3557",
+      "url": "/audio/vocab/offer.mp3"
+    },
+    "official": {
+      "hash": "6b9789f9fbf67938",
+      "url": "/audio/vocab/official.mp3"
+    },
+    "old": {
+      "hash": "4cfc52557b62d49b",
+      "url": "/audio/vocab/old.mp3"
+    },
+    "once": {
+      "hash": "2e5d269119e8b938",
+      "url": "/audio/vocab/once.mp3"
+    },
+    "open": {
+      "hash": "32bbbc187fcad829",
+      "url": "/audio/vocab/open.mp3"
+    },
+    "orange": {
+      "hash": "ecebee3af15b6a1c",
+      "url": "/audio/vocab/orange.mp3"
+    },
+    "organ": {
+      "hash": "4bdad9397bb22480",
+      "url": "/audio/vocab/organ.mp3"
+    },
+    "out of luck": {
+      "hash": "0a10006263bb2b50",
+      "url": "/audio/vocab/out-of-luck.mp3"
+    },
+    "outfit": {
+      "hash": "7cfe0c1b6339cfc9",
+      "url": "/audio/vocab/outfit.mp3"
+    },
+    "outside": {
+      "hash": "a809c59f779ac129",
+      "url": "/audio/vocab/outside.mp3"
+    },
+    "own": {
+      "hash": "3138fc00f7235cd6",
+      "url": "/audio/vocab/own.mp3"
+    },
+    "page": {
+      "hash": "dfa5de3b9091a386",
+      "url": "/audio/vocab/page.mp3"
+    },
+    "paper": {
+      "hash": "17171e323a6d9a73",
+      "url": "/audio/vocab/paper.mp3"
+    },
+    "past": {
+      "hash": "be740d7cb92ab1ed",
+      "url": "/audio/vocab/past.mp3"
+    },
+    "path": {
+      "hash": "bc855377fb43c1d6",
+      "url": "/audio/vocab/path.mp3"
+    },
+    "paws": {
+      "hash": "d57ebf0d8e27ee3c",
+      "url": "/audio/vocab/paws.mp3"
+    },
+    "peace": {
+      "hash": "f25f3dfaa4c93f4b",
+      "url": "/audio/vocab/peace.mp3"
+    },
+    "peaceful": {
+      "hash": "56e2378d90459038",
+      "url": "/audio/vocab/peaceful.mp3"
+    },
+    "perfect": {
+      "hash": "5269fe95e207ed2f",
+      "url": "/audio/vocab/perfect.mp3"
+    },
+    "pick": {
+      "hash": "3c33bb09a7a3fa30",
+      "url": "/audio/vocab/pick.mp3"
+    },
+    "picnic": {
+      "hash": "97e74f16a6d4cccc",
+      "url": "/audio/vocab/picnic.mp3"
+    },
+    "picture": {
+      "hash": "543e50d2baf47d6c",
+      "url": "/audio/vocab/picture.mp3"
+    },
+    "piece": {
+      "hash": "c2e15eea71b389fb",
+      "url": "/audio/vocab/piece.mp3"
+    },
+    "piece of cake": {
+      "hash": "c43e2d31e77da5c8",
+      "url": "/audio/vocab/piece-of-cake.mp3"
+    },
+    "pier": {
+      "hash": "3342b7687ee66699",
+      "url": "/audio/vocab/pier.mp3"
+    },
+    "pipe": {
+      "hash": "1662dd6cefadbf29",
+      "url": "/audio/vocab/pipe.mp3"
+    },
+    "play": {
+      "hash": "7e2ed392b4fc74e7",
+      "url": "/audio/vocab/play.mp3"
+    },
+    "please": {
+      "hash": "2be8438e0984eae8",
+      "url": "/audio/vocab/please.mp3"
+    },
+    "plus": {
+      "hash": "6c4ccc50bf6a1f11",
+      "url": "/audio/vocab/plus.mp3"
+    },
+    "point": {
+      "hash": "3c7402e62167460f",
+      "url": "/audio/vocab/point.mp3"
+    },
+    "poke": {
+      "hash": "a830af258fe9670c",
+      "url": "/audio/vocab/poke.mp3"
+    },
+    "pop": {
+      "hash": "1e8bd0d73d073581",
+      "url": "/audio/vocab/pop.mp3"
+    },
+    "post": {
+      "hash": "c71bc53a7765ad7f",
+      "url": "/audio/vocab/post.mp3"
+    },
+    "poster": {
+      "hash": "fd31ed6d44d95503",
+      "url": "/audio/vocab/poster.mp3"
+    },
+    "practice": {
+      "hash": "fdc161093e76a2ac",
+      "url": "/audio/vocab/practice.mp3"
+    },
+    "prisoner": {
+      "hash": "36bf19f0b58facc5",
+      "url": "/audio/vocab/prisoner.mp3"
+    },
+    "property": {
+      "hash": "08a724f995c28fe8",
+      "url": "/audio/vocab/property.mp3"
+    },
+    "proud": {
+      "hash": "f87d4e2a82340b5b",
+      "url": "/audio/vocab/proud.mp3"
+    },
+    "pull": {
+      "hash": "5a8c70afcea51dbe",
+      "url": "/audio/vocab/pull.mp3"
+    },
+    "pure": {
+      "hash": "35ccddc6704be18f",
+      "url": "/audio/vocab/pure.mp3"
+    },
+    "push": {
+      "hash": "5cc9499440ab263d",
+      "url": "/audio/vocab/push.mp3"
+    },
+    "put": {
+      "hash": "1e9adb61bdbc2ad7",
+      "url": "/audio/vocab/put.mp3"
+    },
+    "quick": {
+      "hash": "e145a497a652533a",
+      "url": "/audio/vocab/quick.mp3"
+    },
+    "quiet": {
+      "hash": "f24a3c8869b935ed",
+      "url": "/audio/vocab/quiet.mp3"
+    },
+    "reach": {
+      "hash": "cfa7033b005e5f32",
+      "url": "/audio/vocab/reach.mp3"
+    },
+    "read": {
+      "hash": "46eea2641bb7a409",
+      "url": "/audio/vocab/read.mp3"
+    },
+    "ready": {
+      "hash": "c6a933a7db8802fe",
+      "url": "/audio/vocab/ready.mp3"
+    },
+    "real": {
+      "hash": "3eee95ccec5950b1",
+      "url": "/audio/vocab/real.mp3"
+    },
+    "really": {
+      "hash": "27692edb035cc425",
+      "url": "/audio/vocab/really.mp3"
+    },
+    "red": {
+      "hash": "038eeac77a5b044d",
+      "url": "/audio/vocab/red.mp3"
+    },
+    "respect": {
+      "hash": "8ab0ca6aa8b814f4",
+      "url": "/audio/vocab/respect.mp3"
+    },
+    "return": {
+      "hash": "ae77a5b6868bde5c",
+      "url": "/audio/vocab/return.mp3"
+    },
+    "right": {
+      "hash": "f0ca5272352472c7",
+      "url": "/audio/vocab/right.mp3"
+    },
+    "ring": {
+      "hash": "62ccef0a86732a2f",
+      "url": "/audio/vocab/ring.mp3"
+    },
+    "river": {
+      "hash": "a2000f6aebd7c9b7",
+      "url": "/audio/vocab/river.mp3"
+    },
+    "riverboat": {
+      "hash": "185e66f8f0803595",
+      "url": "/audio/vocab/riverboat.mp3"
+    },
+    "roar": {
+      "hash": "ea571844acc7c6d9",
+      "url": "/audio/vocab/roar.mp3"
+    },
+    "rock": {
+      "hash": "eb529ca9967bd24c",
+      "url": "/audio/vocab/rock.mp3"
+    },
+    "rocky": {
+      "hash": "430cdb70547b9655",
+      "url": "/audio/vocab/rocky.mp3"
+    },
+    "room": {
+      "hash": "cd47e013e7f6f97a",
+      "url": "/audio/vocab/room.mp3"
+    },
+    "rope": {
+      "hash": "c581bf0cc35cd8ed",
+      "url": "/audio/vocab/rope.mp3"
+    },
+    "round": {
+      "hash": "b93eb9288fa21f7d",
+      "url": "/audio/vocab/round.mp3"
+    },
+    "royal": {
+      "hash": "97e1819b3ae0ba52",
+      "url": "/audio/vocab/royal.mp3"
+    },
+    "ruin": {
+      "hash": "0e08df0ae69f2dd3",
+      "url": "/audio/vocab/ruin.mp3"
+    },
+    "run": {
+      "hash": "ddb5be650adfb39f",
+      "url": "/audio/vocab/run.mp3"
+    },
+    "say": {
+      "hash": "537a3603e4eaaac9",
+      "url": "/audio/vocab/say.mp3"
+    },
+    "scare": {
+      "hash": "4e499c68917e3141",
+      "url": "/audio/vocab/scare.mp3"
+    },
+    "seal": {
+      "hash": "8aad505969abc868",
+      "url": "/audio/vocab/seal.mp3"
+    },
+    "second": {
+      "hash": "f43c612cfa1b662e",
+      "url": "/audio/vocab/second.mp3"
+    },
+    "secret": {
+      "hash": "ee947a7ccf077a72",
+      "url": "/audio/vocab/secret.mp3"
+    },
+    "see": {
+      "hash": "5f8343437b0999b1",
+      "url": "/audio/vocab/see.mp3"
+    },
+    "send": {
+      "hash": "90b892bee40265f7",
+      "url": "/audio/vocab/send.mp3"
+    },
+    "shake": {
+      "hash": "16cdad567de00b17",
+      "url": "/audio/vocab/shake.mp3"
+    },
+    "shape": {
+      "hash": "f6e4d445d6feef88",
+      "url": "/audio/vocab/shape.mp3"
+    },
+    "sheet": {
+      "hash": "b8a0a293a5c71f2e",
+      "url": "/audio/vocab/sheet.mp3"
+    },
+    "shelf": {
+      "hash": "d8b21e14640ac439",
+      "url": "/audio/vocab/shelf.mp3"
+    },
+    "shine": {
+      "hash": "79d0164f890b8aca",
+      "url": "/audio/vocab/shine.mp3"
+    },
+    "shiny": {
+      "hash": "6dd0036be3416716",
+      "url": "/audio/vocab/shiny.mp3"
+    },
+    "shoe": {
+      "hash": "d1144d539a4827e6",
+      "url": "/audio/vocab/shoe.mp3"
+    },
+    "should": {
+      "hash": "6e4a4a1b8aefe6f5",
+      "url": "/audio/vocab/should.mp3"
+    },
+    "shout": {
+      "hash": "4a1e16d50c69d918",
+      "url": "/audio/vocab/shout.mp3"
+    },
+    "show": {
+      "hash": "e31469a92fb3ec60",
+      "url": "/audio/vocab/show.mp3"
+    },
+    "silent": {
+      "hash": "18c7a5d9e1140bf7",
+      "url": "/audio/vocab/silent.mp3"
+    },
+    "silver": {
+      "hash": "bf46c311ab2cc473",
+      "url": "/audio/vocab/silver.mp3"
+    },
+    "sing": {
+      "hash": "96d83d07a8213906",
+      "url": "/audio/vocab/sing.mp3"
+    },
+    "singer": {
+      "hash": "e0b5c4dcf2a80c5e",
+      "url": "/audio/vocab/singer.mp3"
+    },
+    "single": {
+      "hash": "ebcb9c7c50cbd59a",
+      "url": "/audio/vocab/single.mp3"
+    },
+    "sir": {
+      "hash": "4c66a346c1ebdbf8",
+      "url": "/audio/vocab/sir.mp3"
+    },
+    "sit": {
+      "hash": "4e66a66ce5729a7a",
+      "url": "/audio/vocab/sit.mp3"
+    },
+    "size": {
+      "hash": "98a6a3617e5d2544",
+      "url": "/audio/vocab/size.mp3"
+    },
+    "slat": {
+      "hash": "a659a6daf8de59c7",
+      "url": "/audio/vocab/slat.mp3"
+    },
+    "sleepy": {
+      "hash": "d3be18ae55de86bc",
+      "url": "/audio/vocab/sleepy.mp3"
+    },
+    "slide": {
+      "hash": "04e8d3c5b1f58d70",
+      "url": "/audio/vocab/slide.mp3"
+    },
+    "small": {
+      "hash": "ec4778a7c8bb4802",
+      "url": "/audio/vocab/small.mp3"
+    },
+    "smell": {
+      "hash": "37fa315b9c95b466",
+      "url": "/audio/vocab/smell.mp3"
+    },
+    "snack": {
+      "hash": "9955dc72b9affc57",
+      "url": "/audio/vocab/snack.mp3"
+    },
+    "snap": {
+      "hash": "8202a3841375ae95",
+      "url": "/audio/vocab/snap.mp3"
+    },
+    "sneaker": {
+      "hash": "74fc6a2f25e5361d",
+      "url": "/audio/vocab/sneaker.mp3"
+    },
+    "sniff": {
+      "hash": "12e1a85009aacb1d",
+      "url": "/audio/vocab/sniff.mp3"
+    },
+    "solid": {
+      "hash": "8929672763d8b11e",
+      "url": "/audio/vocab/solid.mp3"
+    },
+    "solve": {
+      "hash": "7867b523c7f0c53a",
+      "url": "/audio/vocab/solve.mp3"
+    },
+    "some": {
+      "hash": "223e4e8805b1a919",
+      "url": "/audio/vocab/some.mp3"
+    },
+    "somebody": {
+      "hash": "8c9277f454d512f9",
+      "url": "/audio/vocab/somebody.mp3"
+    },
+    "someone": {
+      "hash": "76556a1cb815c006",
+      "url": "/audio/vocab/someone.mp3"
+    },
+    "something": {
+      "hash": "19e47844e748b209",
+      "url": "/audio/vocab/something.mp3"
+    },
+    "somewhere": {
+      "hash": "e73925432f0e0396",
+      "url": "/audio/vocab/somewhere.mp3"
+    },
+    "song": {
+      "hash": "f4374a5912aa0b14",
+      "url": "/audio/vocab/song.mp3"
+    },
+    "sorry": {
+      "hash": "514829ed467e6c1c",
+      "url": "/audio/vocab/sorry.mp3"
+    },
+    "sound": {
+      "hash": "2cc751df4cc31ab2",
+      "url": "/audio/vocab/sound.mp3"
+    },
+    "south": {
+      "hash": "5486e981939ea76c",
+      "url": "/audio/vocab/south.mp3"
+    },
+    "special": {
+      "hash": "c2d6c28b14bfdc75",
+      "url": "/audio/vocab/special.mp3"
+    },
+    "spider": {
+      "hash": "35df05b1ea4be487",
+      "url": "/audio/vocab/spider.mp3"
+    },
+    "spin": {
+      "hash": "735054f8a68cb319",
+      "url": "/audio/vocab/spin.mp3"
+    },
+    "spot": {
+      "hash": "8954f4c8ff3089b9",
+      "url": "/audio/vocab/spot.mp3"
+    },
+    "spring": {
+      "hash": "877a125d56937eef",
+      "url": "/audio/vocab/spring.mp3"
+    },
+    "squeak": {
+      "hash": "62ea0fda26842e60",
+      "url": "/audio/vocab/squeak.mp3"
+    },
+    "stair": {
+      "hash": "e15093b900a7c458",
+      "url": "/audio/vocab/stair.mp3"
+    },
+    "stairway": {
+      "hash": "85bba8d841109195",
+      "url": "/audio/vocab/stairway.mp3"
+    },
+    "stamp": {
+      "hash": "f75b43b7d896a5a2",
+      "url": "/audio/vocab/stamp.mp3"
+    },
+    "stand": {
+      "hash": "d1544c20753c0751",
+      "url": "/audio/vocab/stand.mp3"
+    },
+    "start": {
+      "hash": "e15d5fac17e94b4d",
+      "url": "/audio/vocab/start.mp3"
+    },
+    "statue": {
+      "hash": "2cb8265037e0778a",
+      "url": "/audio/vocab/statue.mp3"
+    },
+    "steal": {
+      "hash": "4703755b318fc19e",
+      "url": "/audio/vocab/steal.mp3"
+    },
+    "steep": {
+      "hash": "3afa681bdad70fce",
+      "url": "/audio/vocab/steep.mp3"
+    },
+    "step": {
+      "hash": "33b81fb27a84ebf7",
+      "url": "/audio/vocab/step.mp3"
+    },
+    "step back": {
+      "hash": "20554d05bc292184",
+      "url": "/audio/vocab/step-back.mp3"
+    },
+    "still": {
+      "hash": "4466846a9c017de3",
+      "url": "/audio/vocab/still.mp3"
+    },
+    "stone": {
+      "hash": "cf6504f54a8b0aa0",
+      "url": "/audio/vocab/stone.mp3"
+    },
+    "stop": {
+      "hash": "37c730887ed9c611",
+      "url": "/audio/vocab/stop.mp3"
+    },
+    "story": {
+      "hash": "cb969b7571e56918",
+      "url": "/audio/vocab/story.mp3"
+    },
+    "straight": {
+      "hash": "84195eb689cdd093",
+      "url": "/audio/vocab/straight.mp3"
+    },
+    "street": {
+      "hash": "e4f6b67fb16795f5",
+      "url": "/audio/vocab/street.mp3"
+    },
+    "strong": {
+      "hash": "c3e054e735706985",
+      "url": "/audio/vocab/strong.mp3"
+    },
+    "student": {
+      "hash": "05131973aeca8729",
+      "url": "/audio/vocab/student.mp3"
+    },
+    "summer": {
+      "hash": "baa78ce53b3a5a63",
+      "url": "/audio/vocab/summer.mp3"
+    },
+    "sun": {
+      "hash": "485c0f9eaba69cf8",
+      "url": "/audio/vocab/sun.mp3"
+    },
+    "sunlit": {
+      "hash": "82b328bbdf6609f9",
+      "url": "/audio/vocab/sunlit.mp3"
+    },
+    "sunny": {
+      "hash": "263aac0b33f06282",
+      "url": "/audio/vocab/sunny.mp3"
+    },
+    "super": {
+      "hash": "711c0e6b9b9ba286",
+      "url": "/audio/vocab/super.mp3"
+    },
+    "suppose": {
+      "hash": "3dfbe8b9f98c8bcf",
+      "url": "/audio/vocab/suppose.mp3"
+    },
+    "sure": {
+      "hash": "b40af1a5d4a24f30",
+      "url": "/audio/vocab/sure.mp3"
+    },
+    "sweet": {
+      "hash": "ff15b794d128872d",
+      "url": "/audio/vocab/sweet.mp3"
+    },
+    "tag": {
+      "hash": "cdc661301ac7cc1a",
+      "url": "/audio/vocab/tag.mp3"
+    },
+    "take": {
+      "hash": "44694de3d8937bfe",
+      "url": "/audio/vocab/take.mp3"
+    },
+    "take a look": {
+      "hash": "721f721b6b3440a1",
+      "url": "/audio/vocab/take-a-look.mp3"
+    },
+    "talk": {
+      "hash": "2a66e65e0aa4a227",
+      "url": "/audio/vocab/talk.mp3"
+    },
+    "tall": {
+      "hash": "2d66eb1778e142e6",
+      "url": "/audio/vocab/tall.mp3"
+    },
+    "teach": {
+      "hash": "402f76dd7e48e940",
+      "url": "/audio/vocab/teach.mp3"
+    },
+    "teacher": {
+      "hash": "617bb02e3701da6c",
+      "url": "/audio/vocab/teacher.mp3"
+    },
+    "tell": {
+      "hash": "7af4a90b3aae3a42",
+      "url": "/audio/vocab/tell.mp3"
+    },
+    "terrace": {
+      "hash": "a60576066302f3d0",
+      "url": "/audio/vocab/terrace.mp3"
+    },
+    "thank": {
+      "hash": "5318baf0488ff125",
+      "url": "/audio/vocab/thank.mp3"
+    },
+    "thick": {
+      "hash": "f47514ad50523d8c",
+      "url": "/audio/vocab/thick.mp3"
+    },
+    "thing": {
+      "hash": "c85a8becd7658aa9",
+      "url": "/audio/vocab/thing.mp3"
+    },
+    "think": {
+      "hash": "cc5a9238bfb660fd",
+      "url": "/audio/vocab/think.mp3"
+    },
+    "those": {
+      "hash": "21287561fdb837b4",
+      "url": "/audio/vocab/those.mp3"
+    },
+    "though": {
+      "hash": "36c018a382361f39",
+      "url": "/audio/vocab/though.mp3"
+    },
+    "through": {
+      "hash": "8c364d3940d15ea3",
+      "url": "/audio/vocab/through.mp3"
+    },
+    "tie": {
+      "hash": "dfb2f5ce2e46a0dc",
+      "url": "/audio/vocab/tie.mp3"
+    },
+    "tight": {
+      "hash": "8f94fddc00d23605",
+      "url": "/audio/vocab/tight.mp3"
+    },
+    "time": {
+      "hash": "e1a54da9518790c8",
+      "url": "/audio/vocab/time.mp3"
+    },
+    "tiny": {
+      "hash": "d5a2fc2e30b3a517",
+      "url": "/audio/vocab/tiny.mp3"
+    },
+    "tired": {
+      "hash": "f5145d9611427ccb",
+      "url": "/audio/vocab/tired.mp3"
+    },
+    "title": {
+      "hash": "fd0ee7266f8d8f83",
+      "url": "/audio/vocab/title.mp3"
+    },
+    "today": {
+      "hash": "0aa69bd173f05050",
+      "url": "/audio/vocab/today.mp3"
+    },
+    "together": {
+      "hash": "261abc626693a3cf",
+      "url": "/audio/vocab/together.mp3"
+    },
+    "top": {
+      "hash": "c8ae546b5330947d",
+      "url": "/audio/vocab/top.mp3"
+    },
+    "touch": {
+      "hash": "c59c4e57b85885a2",
+      "url": "/audio/vocab/touch.mp3"
+    },
+    "tourist": {
+      "hash": "ba7d5af620d0ab34",
+      "url": "/audio/vocab/tourist.mp3"
+    },
+    "toward": {
+      "hash": "b5551c273be33a75",
+      "url": "/audio/vocab/toward.mp3"
+    },
+    "tower": {
+      "hash": "b8cf881de7e2e864",
+      "url": "/audio/vocab/tower.mp3"
+    },
+    "town": {
+      "hash": "ed7b0cac369ce63d",
+      "url": "/audio/vocab/town.mp3"
+    },
+    "trade": {
+      "hash": "8348f3ae2ee4bed7",
+      "url": "/audio/vocab/trade.mp3"
+    },
+    "travel": {
+      "hash": "32aeb0f4462f456a",
+      "url": "/audio/vocab/travel.mp3"
+    },
+    "treasure": {
+      "hash": "407e74c91e620d60",
+      "url": "/audio/vocab/treasure.mp3"
+    },
+    "true": {
+      "hash": "90cff7286c0df7e1",
+      "url": "/audio/vocab/true.mp3"
+    },
+    "try": {
+      "hash": "c3f132798c63b48b",
+      "url": "/audio/vocab/try.mp3"
+    },
+    "tuck": {
+      "hash": "45c414795eadf2f0",
+      "url": "/audio/vocab/tuck.mp3"
+    },
+    "turn": {
+      "hash": "4a9f4b7f696b702e",
+      "url": "/audio/vocab/turn.mp3"
+    },
+    "twelve": {
+      "hash": "f113576599d67b33",
+      "url": "/audio/vocab/twelve.mp3"
+    },
+    "type": {
+      "hash": "9d94c818bc101ffd",
+      "url": "/audio/vocab/type.mp3"
+    },
+    "under": {
+      "hash": "47bb41761f0fc9c3",
+      "url": "/audio/vocab/under.mp3"
+    },
+    "underneath": {
+      "hash": "2a0fcb9e2ae00e28",
+      "url": "/audio/vocab/underneath.mp3"
+    },
+    "unless": {
+      "hash": "b8eeced689a8cf88",
+      "url": "/audio/vocab/unless.mp3"
+    },
+    "unlock": {
+      "hash": "2b54decc88102652",
+      "url": "/audio/vocab/unlock.mp3"
+    },
+    "until": {
+      "hash": "321f870859585f81",
+      "url": "/audio/vocab/until.mp3"
+    },
+    "uphill": {
+      "hash": "d796d3225bca0fb4",
+      "url": "/audio/vocab/uphill.mp3"
+    },
+    "upside down": {
+      "hash": "98417c2a0e1d3c88",
+      "url": "/audio/vocab/upside-down.mp3"
+    },
+    "use": {
+      "hash": "187b8a93e0472edd",
+      "url": "/audio/vocab/use.mp3"
+    },
+    "valley": {
+      "hash": "58ce49a7005eb6a5",
+      "url": "/audio/vocab/valley.mp3"
+    },
+    "victory": {
+      "hash": "9184fcd654b513a8",
+      "url": "/audio/vocab/victory.mp3"
+    },
+    "view": {
+      "hash": "d0363aa10798d854",
+      "url": "/audio/vocab/view.mp3"
+    },
+    "vine": {
+      "hash": "de509428bb3a3941",
+      "url": "/audio/vocab/vine.mp3"
+    },
+    "vineyard": {
+      "hash": "ed357d2804ec369d",
+      "url": "/audio/vocab/vineyard.mp3"
+    },
+    "wait": {
+      "hash": "133712d1d0eb7020",
+      "url": "/audio/vocab/wait.mp3"
+    },
+    "wait a minute": {
+      "hash": "344e496681c8976f",
+      "url": "/audio/vocab/wait-a-minute.mp3"
+    },
+    "wake": {
+      "hash": "ee3ce8c0416d40f9",
+      "url": "/audio/vocab/wake.mp3"
+    },
+    "walk": {
+      "hash": "f42ba911c84e9dcc",
+      "url": "/audio/vocab/walk.mp3"
+    },
+    "wall": {
+      "hash": "f52baaa44262d361",
+      "url": "/audio/vocab/wall.mp3"
+    },
+    "want": {
+      "hash": "01303ab6ea72272f",
+      "url": "/audio/vocab/want.mp3"
+    },
+    "warm": {
+      "hash": "1a758695257cd4a0",
+      "url": "/audio/vocab/warm.mp3"
+    },
+    "warn": {
+      "hash": "177581dcb74033e1",
+      "url": "/audio/vocab/warn.mp3"
+    },
+    "watch": {
+      "hash": "0e0ac73b00e72a5a",
+      "url": "/audio/vocab/watch.mp3"
+    },
+    "wave": {
+      "hash": "026c6671759b7c3c",
+      "url": "/audio/vocab/wave.mp3"
+    },
+    "wax": {
+      "hash": "0eb4009c98482702",
+      "url": "/audio/vocab/wax.mp3"
+    },
+    "way": {
+      "hash": "0fb4022f1e33f16d",
+      "url": "/audio/vocab/way.mp3"
+    },
+    "wayside": {
+      "hash": "64828074428f196a",
+      "url": "/audio/vocab/wayside.mp3"
+    },
+    "wear": {
+      "hash": "4872e793dd4018b6",
+      "url": "/audio/vocab/wear.mp3"
+    },
+    "week": {
+      "hash": "677da5bca128358d",
+      "url": "/audio/vocab/week.mp3"
+    },
+    "whatever": {
+      "hash": "e3c38a02dba14d6f",
+      "url": "/audio/vocab/whatever.mp3"
+    },
+    "while": {
+      "hash": "1e59b2c59130ede0",
+      "url": "/audio/vocab/while.mp3"
+    },
+    "whine": {
+      "hash": "4a53e7db5f8d6a6e",
+      "url": "/audio/vocab/whine.mp3"
+    },
+    "whistle": {
+      "hash": "0e9be3e2006a2b84",
+      "url": "/audio/vocab/whistle.mp3"
+    },
+    "whoever": {
+      "hash": "18062fb06d96f5e6",
+      "url": "/audio/vocab/whoever.mp3"
+    },
+    "whole": {
+      "hash": "9ecc77abc36114ee",
+      "url": "/audio/vocab/whole.mp3"
+    },
+    "wide": {
+      "hash": "54d60e3ff319a49e",
+      "url": "/audio/vocab/wide.mp3"
+    },
+    "wind": {
+      "hash": "87ee636ee0a15007",
+      "url": "/audio/vocab/wind.mp3"
+    },
+    "wine": {
+      "hash": "88ee65015ab5859c",
+      "url": "/audio/vocab/wine.mp3"
+    },
+    "without": {
+      "hash": "3ea00c8cde36995e",
+      "url": "/audio/vocab/without.mp3"
+    },
+    "wonderful": {
+      "hash": "3f5d16ded37d7bfb",
+      "url": "/audio/vocab/wonderful.mp3"
+    },
+    "wooden": {
+      "hash": "00373caa121e4d14",
+      "url": "/audio/vocab/wooden.mp3"
+    },
+    "word": {
+      "hash": "78a84e80eaed394d",
+      "url": "/audio/vocab/word.mp3"
+    },
+    "work": {
+      "hash": "87a8661d70d903b8",
+      "url": "/audio/vocab/work.mp3"
+    },
+    "would": {
+      "hash": "6ed3b1d97e8efb34",
+      "url": "/audio/vocab/would.mp3"
+    },
+    "wow": {
+      "hash": "15c1832b460f8a09",
+      "url": "/audio/vocab/wow.mp3"
+    },
+    "wrong": {
+      "hash": "14d4bd25662c4034",
+      "url": "/audio/vocab/wrong.mp3"
+    },
+    "year": {
+      "hash": "e9b5fe19f7308d54",
+      "url": "/audio/vocab/year.mp3"
+    },
+    "yet": {
+      "hash": "efeb9b3a9b9349c0",
+      "url": "/audio/vocab/yet.mp3"
+    },
+    "young": {
+      "hash": "913fc6d8833a8ff1",
+      "url": "/audio/vocab/young.mp3"
+    }
+  },
+  "music": {
+    "wachau_sunny": {
+      "hash": "5d7e295c3543aab5",
+      "url": "/audio/music/wachau_sunny.mp3"
+    },
+    "market_village": {
+      "hash": "a7098110cf44d9e2",
+      "url": "/audio/music/market_village.mp3"
+    },
+    "castle_mystery": {
+      "hash": "4813905cbd29f831",
+      "url": "/audio/music/castle_mystery.mp3"
+    },
+    "minstrel_vault": {
+      "hash": "5763c536250645fc",
+      "url": "/audio/music/minstrel_vault.mp3"
+    }
+  },
+  "voByLang": {
+    "fr": {
+      "intro_seq_01": {
+        "hash": "49bd2876c94988fc",
+        "url": "/audio/vo/fr/intro_seq_01.mp3"
+      },
+      "intro_seq_02": {
+        "hash": "5608cea5f9756b9f",
+        "url": "/audio/vo/fr/intro_seq_02.mp3"
+      },
+      "intro_seq_03": {
+        "hash": "0c5ac77d50fefbb4",
+        "url": "/audio/vo/fr/intro_seq_03.mp3"
+      },
+      "intro_01": {
+        "hash": "7b547450044f4f39",
+        "url": "/audio/vo/fr/intro_01.mp3"
+      },
+      "intro_02": {
+        "hash": "6096eb70a85a5d09",
+        "url": "/audio/vo/fr/intro_02.mp3"
+      },
+      "intro_03": {
+        "hash": "00c4a8f39222d58e",
+        "url": "/audio/vo/fr/intro_03.mp3"
+      },
+      "epi_01": {
+        "hash": "1ede7c74deddcada",
+        "url": "/audio/vo/fr/epi_01.mp3"
+      },
+      "epi_02": {
+        "hash": "3854b5ae18cae2cc",
+        "url": "/audio/vo/fr/epi_02.mp3"
+      },
+      "epi_03": {
+        "hash": "1b3567e91f35e1ff",
+        "url": "/audio/vo/fr/epi_03.mp3"
+      },
+      "epi_04": {
+        "hash": "0c9b9a8a8b7ef03b",
+        "url": "/audio/vo/fr/epi_04.mp3"
+      },
+      "epi_05": {
+        "hash": "a7e9ed09f41a0257",
+        "url": "/audio/vo/fr/epi_05.mp3"
+      },
+      "item_nb_01": {
+        "hash": "272bd9d1ed608b9b",
+        "url": "/audio/vo/fr/item_nb_01.mp3"
+      },
+      "item_nb_02": {
+        "hash": "3fb849cd41ecc207",
+        "url": "/audio/vo/fr/item_nb_02.mp3"
+      },
+      "item_nb_after": {
+        "hash": "05d7126ebc86fe53",
+        "url": "/audio/vo/fr/item_nb_after.mp3"
+      },
+      "item_gl_01": {
+        "hash": "e04971c5a9e0190b",
+        "url": "/audio/vo/fr/item_gl_01.mp3"
+      },
+      "item_bs_01": {
+        "hash": "5ec71252f816200f",
+        "url": "/audio/vo/fr/item_bs_01.mp3"
+      },
+      "item_bk_01": {
+        "hash": "b9bfb2b102bc27c3",
+        "url": "/audio/vo/fr/item_bk_01.mp3"
+      },
+      "item_md_01": {
+        "hash": "e35fb6840b1b784e",
+        "url": "/audio/vo/fr/item_md_01.mp3"
+      },
+      "item_lk_01": {
+        "hash": "4b6cd691db6739f7",
+        "url": "/audio/vo/fr/item_lk_01.mp3"
+      },
+      "item_wh_01": {
+        "hash": "803b92be4a32ce00",
+        "url": "/audio/vo/fr/item_wh_01.mp3"
+      },
+      "item_tw_01": {
+        "hash": "f4d2d6a567b64418",
+        "url": "/audio/vo/fr/item_tw_01.mp3"
+      },
+      "item_aj_01": {
+        "hash": "fb9047af73fd7206",
+        "url": "/audio/vo/fr/item_aj_01.mp3"
+      },
+      "comb_key_01": {
+        "hash": "47d90daf867b8ae5",
+        "url": "/audio/vo/fr/comb_key_01.mp3"
+      },
+      "comb_key_02": {
+        "hash": "67ceb47a70cdd0a8",
+        "url": "/audio/vo/fr/comb_key_02.mp3"
+      },
+      "comb_tune_01": {
+        "hash": "09e5d0abbc42034a",
+        "url": "/audio/vo/fr/comb_tune_01.mp3"
+      },
+      "comb_tune_02": {
+        "hash": "9eccd8f83244be4a",
+        "url": "/audio/vo/fr/comb_tune_02.mp3"
+      },
+      "gruber_hi_after": {
+        "hash": "a992c95eb33a2a4c",
+        "url": "/audio/vo/fr/gruber_hi_after.mp3"
+      },
+      "gruber_hi": {
+        "hash": "17bbc4e4fd1b87c5",
+        "url": "/audio/vo/fr/gruber_hi.mp3"
+      },
+      "c_gruber_give_key": {
+        "hash": "7b92b7cfd01b799e",
+        "url": "/audio/vo/fr/c_gruber_give_key.mp3"
+      },
+      "gruber_talk_key_1": {
+        "hash": "4e1a4b4ce27be4c6",
+        "url": "/audio/vo/fr/gruber_talk_key_1.mp3"
+      },
+      "gruber_talk_key_2": {
+        "hash": "b3609294a370ae56",
+        "url": "/audio/vo/fr/gruber_talk_key_2.mp3"
+      },
+      "c_gruber_jam": {
+        "hash": "83e341a64537a6a4",
+        "url": "/audio/vo/fr/c_gruber_jam.mp3"
+      },
+      "gruber_jam_reply": {
+        "hash": "7607fe23f8b2fdaa",
+        "url": "/audio/vo/fr/gruber_jam_reply.mp3"
+      },
+      "gruber_jam_reply2": {
+        "hash": "5c44cac502e6f698",
+        "url": "/audio/vo/fr/gruber_jam_reply2.mp3"
+      },
+      "c_gruber_hunters": {
+        "hash": "0ff417d89b3223ae",
+        "url": "/audio/vo/fr/c_gruber_hunters.mp3"
+      },
+      "gruber_hunters_reply": {
+        "hash": "7d64049a46130988",
+        "url": "/audio/vo/fr/gruber_hunters_reply.mp3"
+      },
+      "c_gruber_cellar": {
+        "hash": "934ba56845c5b17e",
+        "url": "/audio/vo/fr/c_gruber_cellar.mp3"
+      },
+      "gruber_cellar_reply": {
+        "hash": "04d421915ab99adc",
+        "url": "/audio/vo/fr/gruber_cellar_reply.mp3"
+      },
+      "c_gruber_bye": {
+        "hash": "5bc965cbb2d096d6",
+        "url": "/audio/vo/fr/c_gruber_bye.mp3"
+      },
+      "evelyn_hi_after": {
+        "hash": "0dbe674bebcb1f4e",
+        "url": "/audio/vo/fr/evelyn_hi_after.mp3"
+      },
+      "evelyn_hi": {
+        "hash": "b2d3316b04cffcaa",
+        "url": "/audio/vo/fr/evelyn_hi.mp3"
+      },
+      "c_evelyn_give_glasses": {
+        "hash": "86bef545e8c2e5dc",
+        "url": "/audio/vo/fr/c_evelyn_give_glasses.mp3"
+      },
+      "evelyn_talk_glasses_1": {
+        "hash": "45143a5993ec760b",
+        "url": "/audio/vo/fr/evelyn_talk_glasses_1.mp3"
+      },
+      "evelyn_talk_glasses_2": {
+        "hash": "b56be78f7323aa2e",
+        "url": "/audio/vo/fr/evelyn_talk_glasses_2.mp3"
+      },
+      "evelyn_talk_glasses_3": {
+        "hash": "1aaf86251371edd8",
+        "url": "/audio/vo/fr/evelyn_talk_glasses_3.mp3"
+      },
+      "c_evelyn_wrong": {
+        "hash": "0b95da934fa0226e",
+        "url": "/audio/vo/fr/c_evelyn_wrong.mp3"
+      },
+      "evelyn_glasses_need": {
+        "hash": "f03e85ba89b5d1a4",
+        "url": "/audio/vo/fr/evelyn_glasses_need.mp3"
+      },
+      "c_evelyn_legend": {
+        "hash": "bdb83e678cb4a55a",
+        "url": "/audio/vo/fr/c_evelyn_legend.mp3"
+      },
+      "evelyn_legend_reply": {
+        "hash": "3015728b11de0c8e",
+        "url": "/audio/vo/fr/evelyn_legend_reply.mp3"
+      },
+      "evelyn_legend_reply2": {
+        "hash": "8d64f9a8e085195e",
+        "url": "/audio/vo/fr/evelyn_legend_reply2.mp3"
+      },
+      "c_evelyn_bye": {
+        "hash": "b0427982e73b99d0",
+        "url": "/audio/vo/fr/c_evelyn_bye.mp3"
+      },
+      "hunters_hi": {
+        "hash": "a54c4d82835c1c30",
+        "url": "/audio/vo/fr/hunters_hi.mp3"
+      },
+      "hunters_hi2": {
+        "hash": "368ebcc175d6c137",
+        "url": "/audio/vo/fr/hunters_hi2.mp3"
+      },
+      "c_hunters_give_jam": {
+        "hash": "25c9590273160517",
+        "url": "/audio/vo/fr/c_hunters_give_jam.mp3"
+      },
+      "hunters_talk_jam_1": {
+        "hash": "a8cd64dd30cae2bb",
+        "url": "/audio/vo/fr/hunters_talk_jam_1.mp3"
+      },
+      "hunters_talk_jam_2": {
+        "hash": "af8b1b95bf6435c7",
+        "url": "/audio/vo/fr/hunters_talk_jam_2.mp3"
+      },
+      "hunters_talk_jam_3": {
+        "hash": "6d1197b689bfc33f",
+        "url": "/audio/vo/fr/hunters_talk_jam_3.mp3"
+      },
+      "c_hunters_wall": {
+        "hash": "abf82efd83c1a5b0",
+        "url": "/audio/vo/fr/c_hunters_wall.mp3"
+      },
+      "hunters_wall_reply": {
+        "hash": "e4769605537e6f67",
+        "url": "/audio/vo/fr/hunters_wall_reply.mp3"
+      },
+      "c_hunters_hungry": {
+        "hash": "0407f681e6606927",
+        "url": "/audio/vo/fr/c_hunters_hungry.mp3"
+      },
+      "hunters_hungry_reply": {
+        "hash": "af6c942cd3c9f536",
+        "url": "/audio/vo/fr/hunters_hungry_reply.mp3"
+      },
+      "hunters_hungry_reply2": {
+        "hash": "a0a06dc60584426b",
+        "url": "/audio/vo/fr/hunters_hungry_reply2.mp3"
+      },
+      "c_hunters_bye": {
+        "hash": "13c2c14b305fec9e",
+        "url": "/audio/vo/fr/c_hunters_bye.mp3"
+      },
+      "hint_pier_1": {
+        "hash": "e709c72ceeac3b95",
+        "url": "/audio/vo/fr/hint_pier_1.mp3"
+      },
+      "hint_pier_2": {
+        "hash": "f3e15eae6f63e510",
+        "url": "/audio/vo/fr/hint_pier_2.mp3"
+      },
+      "hint_pier_3": {
+        "hash": "119308c3f3e0e655",
+        "url": "/audio/vo/fr/hint_pier_3.mp3"
+      },
+      "hint_ev_1": {
+        "hash": "67a80f034a386e6e",
+        "url": "/audio/vo/fr/hint_ev_1.mp3"
+      },
+      "hint_ev_2": {
+        "hash": "2125f03195691818",
+        "url": "/audio/vo/fr/hint_ev_2.mp3"
+      },
+      "hint_ev_3": {
+        "hash": "14933c236268691d",
+        "url": "/audio/vo/fr/hint_ev_3.mp3"
+      },
+      "hint_lane_1": {
+        "hash": "6b67b82ce9299622",
+        "url": "/audio/vo/fr/hint_lane_1.mp3"
+      },
+      "hint_lane_2": {
+        "hash": "0cc36fb61a1757ab",
+        "url": "/audio/vo/fr/hint_lane_2.mp3"
+      },
+      "hint_lane_3": {
+        "hash": "92ac55ac26924659",
+        "url": "/audio/vo/fr/hint_lane_3.mp3"
+      },
+      "hint_whistle_1": {
+        "hash": "4e8256091e9ff893",
+        "url": "/audio/vo/fr/hint_whistle_1.mp3"
+      },
+      "hint_whistle_2": {
+        "hash": "b38908e40e8710d5",
+        "url": "/audio/vo/fr/hint_whistle_2.mp3"
+      },
+      "hint_whistle_3": {
+        "hash": "668eb7ffda819b99",
+        "url": "/audio/vo/fr/hint_whistle_3.mp3"
+      },
+      "hint_craft_1": {
+        "hash": "e676e46c6a27acd6",
+        "url": "/audio/vo/fr/hint_craft_1.mp3"
+      },
+      "hint_craft_2": {
+        "hash": "3637a96a0c8d6ce7",
+        "url": "/audio/vo/fr/hint_craft_2.mp3"
+      },
+      "hint_craft_3": {
+        "hash": "1979b5c4c4ee2105",
+        "url": "/audio/vo/fr/hint_craft_3.mp3"
+      },
+      "hint_castle_1": {
+        "hash": "7ae593c5f309f3fb",
+        "url": "/audio/vo/fr/hint_castle_1.mp3"
+      },
+      "hint_castle_2": {
+        "hash": "b9f34ec1469046c7",
+        "url": "/audio/vo/fr/hint_castle_2.mp3"
+      },
+      "hint_castle_3": {
+        "hash": "e7cdd8100a7235c5",
+        "url": "/audio/vo/fr/hint_castle_3.mp3"
+      },
+      "hint_crest_1": {
+        "hash": "d2c1c5ba274970a8",
+        "url": "/audio/vo/fr/hint_crest_1.mp3"
+      },
+      "hint_crest_2": {
+        "hash": "6dd56d961f28f483",
+        "url": "/audio/vo/fr/hint_crest_2.mp3"
+      },
+      "hint_crest_3": {
+        "hash": "4c865fbb8943a1ca",
+        "url": "/audio/vo/fr/hint_crest_3.mp3"
+      },
+      "hint_vault_1": {
+        "hash": "76ee1e8847bd9f65",
+        "url": "/audio/vo/fr/hint_vault_1.mp3"
+      },
+      "hint_vault_2": {
+        "hash": "2701b08dcfea073c",
+        "url": "/audio/vo/fr/hint_vault_2.mp3"
+      },
+      "hint_vault_3": {
+        "hash": "0f55bc162b257dfb",
+        "url": "/audio/vo/fr/hint_vault_3.mp3"
+      },
+      "pier_post_empty": {
+        "hash": "e77548d790f84e55",
+        "url": "/audio/vo/fr/pier_post_empty.mp3"
+      },
+      "pier_post_done": {
+        "hash": "ffb185720d5b688b",
+        "url": "/audio/vo/fr/pier_post_done.mp3"
+      },
+      "pier_post_glint": {
+        "hash": "ff658f0d438bbd30",
+        "url": "/audio/vo/fr/pier_post_glint.mp3"
+      },
+      "pier_take_glasses": {
+        "hash": "49bc2cfcfbe60be9",
+        "url": "/audio/vo/fr/pier_take_glasses.mp3"
+      },
+      "pier_take_rope": {
+        "hash": "560fce024f05c3eb",
+        "url": "/audio/vo/fr/pier_take_rope.mp3"
+      },
+      "pier_use_glasses": {
+        "hash": "35a9eac4fd95b109",
+        "url": "/audio/vo/fr/pier_use_glasses.mp3"
+      },
+      "pier_use_rope": {
+        "hash": "b2a22ea4f2c925a1",
+        "url": "/audio/vo/fr/pier_use_rope.mp3"
+      },
+      "pier_bench_empty": {
+        "hash": "be59cbc40adaa5d5",
+        "url": "/audio/vo/fr/pier_bench_empty.mp3"
+      },
+      "pier_bench_nb": {
+        "hash": "017583a87494cb32",
+        "url": "/audio/vo/fr/pier_bench_nb.mp3"
+      },
+      "pier_take_nb_1": {
+        "hash": "a9cb8f5d2bf99437",
+        "url": "/audio/vo/fr/pier_take_nb_1.mp3"
+      },
+      "pier_take_nb_2": {
+        "hash": "f199114d965b26b8",
+        "url": "/audio/vo/fr/pier_take_nb_2.mp3"
+      },
+      "pier_take_bench": {
+        "hash": "097d7695d61000a0",
+        "url": "/audio/vo/fr/pier_take_bench.mp3"
+      },
+      "pier_use_nb": {
+        "hash": "a6a21e2e62e5005b",
+        "url": "/audio/vo/fr/pier_use_nb.mp3"
+      },
+      "pier_sit_bench": {
+        "hash": "7bdfadb3d81a6692",
+        "url": "/audio/vo/fr/pier_sit_bench.mp3"
+      },
+      "pier_board_01": {
+        "hash": "150bd1cb6c386e8a",
+        "url": "/audio/vo/fr/pier_board_01.mp3"
+      },
+      "pier_board_02": {
+        "hash": "a0358c63b28a1476",
+        "url": "/audio/vo/fr/pier_board_02.mp3"
+      },
+      "pier_board_use": {
+        "hash": "36705ff8a0a83d32",
+        "url": "/audio/vo/fr/pier_board_use.mp3"
+      },
+      "pier_exit_look": {
+        "hash": "52cfd93b966c4a05",
+        "url": "/audio/vo/fr/pier_exit_look.mp3"
+      },
+      "lane_enter_01": {
+        "hash": "7f30de8dfa6e3724",
+        "url": "/audio/vo/fr/lane_enter_01.mp3"
+      },
+      "lane_back_pier": {
+        "hash": "1d33c00e57c40fcc",
+        "url": "/audio/vo/fr/lane_back_pier.mp3"
+      },
+      "lane_gruber_look": {
+        "hash": "2bb4714297ec2940",
+        "url": "/audio/vo/fr/lane_gruber_look.mp3"
+      },
+      "lane_steal_jam": {
+        "hash": "76fdebc3b7125765",
+        "url": "/audio/vo/fr/lane_steal_jam.mp3"
+      },
+      "gruber_key_thanks_already": {
+        "hash": "9949b93aab26c5af",
+        "url": "/audio/vo/fr/gruber_key_thanks_already.mp3"
+      },
+      "gruber_key_thanks_already2": {
+        "hash": "b3609294a370ae56",
+        "url": "/audio/vo/fr/gruber_key_thanks_already2.mp3"
+      },
+      "gruber_key_thanks1": {
+        "hash": "128a51a9f511a138",
+        "url": "/audio/vo/fr/gruber_key_thanks1.mp3"
+      },
+      "gruber_key_thanks2": {
+        "hash": "b3609294a370ae56",
+        "url": "/audio/vo/fr/gruber_key_thanks2.mp3"
+      },
+      "lane_cellar_looted_look": {
+        "hash": "78cae38f2ba99362",
+        "url": "/audio/vo/fr/lane_cellar_looted_look.mp3"
+      },
+      "lane_cellar_open_look": {
+        "hash": "349ec0ba07b0d400",
+        "url": "/audio/vo/fr/lane_cellar_open_look.mp3"
+      },
+      "lane_cellar_locked_look": {
+        "hash": "61cc4a9e372b009c",
+        "url": "/audio/vo/fr/lane_cellar_locked_look.mp3"
+      },
+      "lane_take_whistle": {
+        "hash": "ba9a92218cc92b3f",
+        "url": "/audio/vo/fr/lane_take_whistle.mp3"
+      },
+      "lane_cellar_empty": {
+        "hash": "64a33305f6201cf7",
+        "url": "/audio/vo/fr/lane_cellar_empty.mp3"
+      },
+      "lane_cellar_need_key": {
+        "hash": "4e75275c9f449bbe",
+        "url": "/audio/vo/fr/lane_cellar_need_key.mp3"
+      },
+      "lane_cellar_use_empty": {
+        "hash": "d0b004af0d3ddc8d",
+        "url": "/audio/vo/fr/lane_cellar_use_empty.mp3"
+      },
+      "lane_cellar_already_open": {
+        "hash": "d9090dab88605ed5",
+        "url": "/audio/vo/fr/lane_cellar_already_open.mp3"
+      },
+      "lane_cellar_rattle": {
+        "hash": "97c0458d347e02b0",
+        "url": "/audio/vo/fr/lane_cellar_rattle.mp3"
+      },
+      "lane_unlock_cellar": {
+        "hash": "9356393e5b5c2cf8",
+        "url": "/audio/vo/fr/lane_unlock_cellar.mp3"
+      },
+      "lane_key_already_open": {
+        "hash": "2a6ee7f98cc7cb4c",
+        "url": "/audio/vo/fr/lane_key_already_open.mp3"
+      },
+      "lane_exit_vy_look": {
+        "hash": "30b224773b53090d",
+        "url": "/audio/vo/fr/lane_exit_vy_look.mp3"
+      },
+      "vy_enter_01": {
+        "hash": "dc7177346c344ad6",
+        "url": "/audio/vo/fr/vy_enter_01.mp3"
+      },
+      "vy_back_lane": {
+        "hash": "819e18afdaf2f00e",
+        "url": "/audio/vo/fr/vy_back_lane.mp3"
+      },
+      "vy_cross_empty": {
+        "hash": "564bf43c67195f0a",
+        "url": "/audio/vo/fr/vy_cross_empty.mp3"
+      },
+      "vy_cross_clue": {
+        "hash": "d3716db2653240f3",
+        "url": "/audio/vo/fr/vy_cross_clue.mp3"
+      },
+      "vy_take_medallion": {
+        "hash": "6f7d88f031ca595a",
+        "url": "/audio/vo/fr/vy_take_medallion.mp3"
+      },
+      "vy_take_medallion_early": {
+        "hash": "cca5ee0e477f8f58",
+        "url": "/audio/vo/fr/vy_take_medallion_early.mp3"
+      },
+      "vy_cross_nothing": {
+        "hash": "8ac47611e4dc520f",
+        "url": "/audio/vo/fr/vy_cross_nothing.mp3"
+      },
+      "vy_use_cross_take": {
+        "hash": "a2155c0bad262992",
+        "url": "/audio/vo/fr/vy_use_cross_take.mp3"
+      },
+      "vy_use_cross_done": {
+        "hash": "c8f41eb6530e27ec",
+        "url": "/audio/vo/fr/vy_use_cross_done.mp3"
+      },
+      "vy_evelyn_look_after": {
+        "hash": "80fcfa078e0e068d",
+        "url": "/audio/vo/fr/vy_evelyn_look_after.mp3"
+      },
+      "vy_evelyn_look": {
+        "hash": "2bb85186e755664b",
+        "url": "/audio/vo/fr/vy_evelyn_look.mp3"
+      },
+      "vy_evelyn_take": {
+        "hash": "3ed3157421aab731",
+        "url": "/audio/vo/fr/vy_evelyn_take.mp3"
+      },
+      "vy_give_glasses_1": {
+        "hash": "45143a5993ec760b",
+        "url": "/audio/vo/fr/vy_give_glasses_1.mp3"
+      },
+      "vy_give_glasses_2": {
+        "hash": "b56be78f7323aa2e",
+        "url": "/audio/vo/fr/vy_give_glasses_2.mp3"
+      },
+      "vy_give_glasses_3": {
+        "hash": "1aaf86251371edd8",
+        "url": "/audio/vo/fr/vy_give_glasses_3.mp3"
+      },
+      "vy_show_nb_evelyn": {
+        "hash": "24fd4977f26f210d",
+        "url": "/audio/vo/fr/vy_show_nb_evelyn.mp3"
+      },
+      "vy_exit_castle_look": {
+        "hash": "3d21e3b55875d1b3",
+        "url": "/audio/vo/fr/vy_exit_castle_look.mp3"
+      },
+      "castle_enter_01": {
+        "hash": "25f8de48ee1d2852",
+        "url": "/audio/vo/fr/castle_enter_01.mp3"
+      },
+      "castle_enter_02": {
+        "hash": "7f4fbff723665b25",
+        "url": "/audio/vo/fr/castle_enter_02.mp3"
+      },
+      "castle_back_vy": {
+        "hash": "e47191f39ca9161d",
+        "url": "/audio/vo/fr/castle_back_vy.mp3"
+      },
+      "castle_crest_open": {
+        "hash": "9a08e800fd333c3e",
+        "url": "/audio/vo/fr/castle_crest_open.mp3"
+      },
+      "castle_crest_look": {
+        "hash": "96242f5ebf863ae4",
+        "url": "/audio/vo/fr/castle_crest_look.mp3"
+      },
+      "castle_crest_already_open": {
+        "hash": "4cec7f83203ef4ee",
+        "url": "/audio/vo/fr/castle_crest_already_open.mp3"
+      },
+      "castle_crest_blocked": {
+        "hash": "a8d7e2723e169dac",
+        "url": "/audio/vo/fr/castle_crest_blocked.mp3"
+      },
+      "castle_crest_push": {
+        "hash": "2e11974405a8476a",
+        "url": "/audio/vo/fr/castle_crest_push.mp3"
+      },
+      "castle_medallion_hint": {
+        "hash": "5cdba5062c24afe0",
+        "url": "/audio/vo/fr/castle_medallion_hint.mp3"
+      },
+      "castle_nb_hint": {
+        "hash": "500df1665af486d3",
+        "url": "/audio/vo/fr/castle_nb_hint.mp3"
+      },
+      "castle_cellar_key_wrong": {
+        "hash": "e992b83f00274c01",
+        "url": "/audio/vo/fr/castle_cellar_key_wrong.mp3"
+      },
+      "castle_key_blocked": {
+        "hash": "34bfe289685cc664",
+        "url": "/audio/vo/fr/castle_key_blocked.mp3"
+      },
+      "castle_unlock_vault_1": {
+        "hash": "67466438929e77b2",
+        "url": "/audio/vo/fr/castle_unlock_vault_1.mp3"
+      },
+      "castle_unlock_vault_2": {
+        "hash": "611d91a53cf6ef33",
+        "url": "/audio/vo/fr/castle_unlock_vault_2.mp3"
+      },
+      "castle_key_already_open": {
+        "hash": "d3391ebffa015a02",
+        "url": "/audio/vo/fr/castle_key_already_open.mp3"
+      },
+      "castle_hunters_look": {
+        "hash": "91f7373e78d36103",
+        "url": "/audio/vo/fr/castle_hunters_look.mp3"
+      },
+      "castle_hunters_take": {
+        "hash": "8c491408afa5d082",
+        "url": "/audio/vo/fr/castle_hunters_take.mp3"
+      },
+      "castle_show_nb_nigel": {
+        "hash": "f4aaccb50b5657e7",
+        "url": "/audio/vo/fr/castle_show_nb_nigel.mp3"
+      },
+      "castle_show_nb_claire": {
+        "hash": "9e0a0f9eef45943b",
+        "url": "/audio/vo/fr/castle_show_nb_claire.mp3"
+      },
+      "castle_jam_1": {
+        "hash": "3a858eb55e136404",
+        "url": "/audio/vo/fr/castle_jam_1.mp3"
+      },
+      "castle_jam_2": {
+        "hash": "af8b1b95bf6435c7",
+        "url": "/audio/vo/fr/castle_jam_2.mp3"
+      },
+      "castle_jam_3": {
+        "hash": "6d1197b689bfc33f",
+        "url": "/audio/vo/fr/castle_jam_3.mp3"
+      },
+      "castle_stairs_look": {
+        "hash": "cbfbb316b942820c",
+        "url": "/audio/vo/fr/castle_stairs_look.mp3"
+      },
+      "castle_courtyard_exit_look": {
+        "hash": "38be98d0c686cf3a",
+        "url": "/audio/vo/fr/castle_courtyard_exit_look.mp3"
+      },
+      "courtyard_enter_01": {
+        "hash": "a5c203d928220dd3",
+        "url": "/audio/vo/fr/courtyard_enter_01.mp3"
+      },
+      "courtyard_back_castle": {
+        "hash": "8134966a86453d3f",
+        "url": "/audio/vo/fr/courtyard_back_castle.mp3"
+      },
+      "courtyard_well_look": {
+        "hash": "fdbd616e7be963ff",
+        "url": "/audio/vo/fr/courtyard_well_look.mp3"
+      },
+      "courtyard_well_use": {
+        "hash": "0243d3bfb758aa5d",
+        "url": "/audio/vo/fr/courtyard_well_use.mp3"
+      },
+      "courtyard_well_take": {
+        "hash": "13e732e3abcb9b26",
+        "url": "/audio/vo/fr/courtyard_well_take.mp3"
+      },
+      "courtyard_knight_look": {
+        "hash": "040b39848c2a71ea",
+        "url": "/audio/vo/fr/courtyard_knight_look.mp3"
+      },
+      "courtyard_knight_talk": {
+        "hash": "12b02e3b68d2f97a",
+        "url": "/audio/vo/fr/courtyard_knight_talk.mp3"
+      },
+      "courtyard_bench_look": {
+        "hash": "fe47e2f4a6addea1",
+        "url": "/audio/vo/fr/courtyard_bench_look.mp3"
+      },
+      "courtyard_bench_use": {
+        "hash": "befdc1f88f4ec026",
+        "url": "/audio/vo/fr/courtyard_bench_use.mp3"
+      },
+      "courtyard_hunters_look": {
+        "hash": "b754e9547030aaf5",
+        "url": "/audio/vo/fr/courtyard_hunters_look.mp3"
+      },
+      "courtyard_hunters_talk1": {
+        "hash": "c12d7c879eb6b481",
+        "url": "/audio/vo/fr/courtyard_hunters_talk1.mp3"
+      },
+      "courtyard_hunters_talk2": {
+        "hash": "5fe6e7b6b377f653",
+        "url": "/audio/vo/fr/courtyard_hunters_talk2.mp3"
+      },
+      "courtyard_hunters_use": {
+        "hash": "37f3dab418ec6c62",
+        "url": "/audio/vo/fr/courtyard_hunters_use.mp3"
+      },
+      "courtyard_view_look": {
+        "hash": "fb5661895635bc0f",
+        "url": "/audio/vo/fr/courtyard_view_look.mp3"
+      },
+      "vault_enter_01": {
+        "hash": "9260f1ab603cfc6e",
+        "url": "/audio/vo/fr/vault_enter_01.mp3"
+      },
+      "vault_enter_02": {
+        "hash": "a8c87b8747b32bc9",
+        "url": "/audio/vo/fr/vault_enter_02.mp3"
+      },
+      "vault_back_castle": {
+        "hash": "b911bf2a6ad0c9d8",
+        "url": "/audio/vo/fr/vault_back_castle.mp3"
+      },
+      "vault_ped_look_1": {
+        "hash": "c782e529195c1e58",
+        "url": "/audio/vo/fr/vault_ped_look_1.mp3"
+      },
+      "vault_ped_use": {
+        "hash": "6368ed188b385b19",
+        "url": "/audio/vo/fr/vault_ped_use.mp3"
+      },
+      "vault_ped_sing_1": {
+        "hash": "d5ec1b011d99f9cc",
+        "url": "/audio/vo/fr/vault_ped_sing_1.mp3"
+      },
+      "vault_ped_sing_2": {
+        "hash": "f9d148dd007da3ac",
+        "url": "/audio/vo/fr/vault_ped_sing_2.mp3"
+      },
+      "vault_sheet_redirect": {
+        "hash": "0deaf656fb831860",
+        "url": "/audio/vo/fr/vault_sheet_redirect.mp3"
+      },
+      "vault_whistle_untuned": {
+        "hash": "5e323947b4888cb9",
+        "url": "/audio/vo/fr/vault_whistle_untuned.mp3"
+      },
+      "vault_solve_1": {
+        "hash": "618c1484c10d3e19",
+        "url": "/audio/vo/fr/vault_solve_1.mp3"
+      },
+      "vault_solve_2": {
+        "hash": "bf49bc4c704df9c6",
+        "url": "/audio/vo/fr/vault_solve_2.mp3"
+      },
+      "vault_relief_look": {
+        "hash": "c9438bb503e7eae3",
+        "url": "/audio/vo/fr/vault_relief_look.mp3"
+      },
+      "fb_look_1": {
+        "hash": "a451133542800188",
+        "url": "/audio/vo/fr/fb_look_1.mp3"
+      },
+      "fb_look_2": {
+        "hash": "cb8ccc6876a059ce",
+        "url": "/audio/vo/fr/fb_look_2.mp3"
+      },
+      "fb_take_1": {
+        "hash": "30b64dcb79c90032",
+        "url": "/audio/vo/fr/fb_take_1.mp3"
+      },
+      "fb_take_2": {
+        "hash": "6fd06da3dd02cf6a",
+        "url": "/audio/vo/fr/fb_take_2.mp3"
+      },
+      "fb_use_1": {
+        "hash": "a8d363244c6fca79",
+        "url": "/audio/vo/fr/fb_use_1.mp3"
+      },
+      "fb_use_2": {
+        "hash": "db617fad2b149a57",
+        "url": "/audio/vo/fr/fb_use_2.mp3"
+      },
+      "fb_talk_1": {
+        "hash": "b5da88e984df61a7",
+        "url": "/audio/vo/fr/fb_talk_1.mp3"
+      },
+      "fb_talk_2": {
+        "hash": "2d2b0b51959c505c",
+        "url": "/audio/vo/fr/fb_talk_2.mp3"
+      },
+      "fb_item_1": {
+        "hash": "ddb0b6f30f7cb906",
+        "url": "/audio/vo/fr/fb_item_1.mp3"
+      },
+      "fb_item_2": {
+        "hash": "8308aa66126b2d50",
+        "url": "/audio/vo/fr/fb_item_2.mp3"
+      },
+      "fb_item_3": {
+        "hash": "343a07c33c6ed0ce",
+        "url": "/audio/vo/fr/fb_item_3.mp3"
+      },
+      "mochi_all_done": {
+        "hash": "98ab063b8c4fb99d",
+        "url": "/audio/vo/fr/mochi_all_done.mp3"
+      },
+      "eli_self_look": {
+        "hash": "b902f8ec8f8aec76",
+        "url": "/audio/vo/fr/eli_self_look.mp3"
+      },
+      "mochi_sniff_item": {
+        "hash": "59a25fda4cd6ee3c",
+        "url": "/audio/vo/fr/mochi_sniff_item.mp3"
+      },
+      "mochi_look_custom": {
+        "hash": "c1a5ffa8aa067722",
+        "url": "/audio/vo/fr/mochi_look_custom.mp3"
+      },
+      "mochi_pet_custom": {
+        "hash": "7a637a7d294ebfd0",
+        "url": "/audio/vo/fr/mochi_pet_custom.mp3"
+      }
+    }
+  },
+  "vocabByLang": {
+    "fr": {
+      "à": {
+        "hash": "a4f50f1651e4e4d7",
+        "url": "/audio/vocab/fr/a-650b.mp3"
+      },
+      "à bientôt": {
+        "hash": "dd03e1805bed8b1d",
+        "url": "/audio/vocab/fr/a-bientot-34eb.mp3"
+      },
+      "à double tour": {
+        "hash": "b7f155abcc9c9ab6",
+        "url": "/audio/vocab/fr/a-double-tour-5e57.mp3"
+      },
+      "à l'envers": {
+        "hash": "e94a78fa4faeb987",
+        "url": "/audio/vocab/fr/a-l-envers-6cd3.mp3"
+      },
+      "à tout à l'heure": {
+        "hash": "d183455efee675a4",
+        "url": "/audio/vocab/fr/a-tout-a-l-heure-1809.mp3"
+      },
+      "abbaye": {
+        "hash": "445fe182b1795317",
+        "url": "/audio/vocab/fr/abbaye.mp3"
+      },
+      "abricot": {
+        "hash": "b143e512679d5788",
+        "url": "/audio/vocab/fr/abricot.mp3"
+      },
+      "adorer": {
+        "hash": "49616739545740f4",
+        "url": "/audio/vocab/fr/adorer.mp3"
+      },
+      "affamé": {
+        "hash": "b81f6dda19750887",
+        "url": "/audio/vocab/fr/affame-1c4d.mp3"
+      },
+      "affiche": {
+        "hash": "06feff0ad5fba2f8",
+        "url": "/audio/vocab/fr/affiche.mp3"
+      },
+      "agréable": {
+        "hash": "6193a60f0ead1f81",
+        "url": "/audio/vocab/fr/agreable-0843.mp3"
+      },
+      "aider": {
+        "hash": "a414fedbb082d3a6",
+        "url": "/audio/vocab/fr/aider.mp3"
+      },
+      "aimer": {
+        "hash": "6d8e548ccdd05f0d",
+        "url": "/audio/vocab/fr/aimer.mp3"
+      },
+      "aller": {
+        "hash": "e28f5842cdd5b27b",
+        "url": "/audio/vocab/fr/aller.mp3"
+      },
+      "allô": {
+        "hash": "437348c767ce82e9",
+        "url": "/audio/vocab/fr/allo-53b5.mp3"
+      },
+      "alors": {
+        "hash": "9b73e42f2e39421a",
+        "url": "/audio/vocab/fr/alors.mp3"
+      },
+      "ami": {
+        "hash": "e16379ff805c5069",
+        "url": "/audio/vocab/fr/ami.mp3"
+      },
+      "ange": {
+        "hash": "7f1a6dd9788acb87",
+        "url": "/audio/vocab/fr/ange.mp3"
+      },
+      "anneau": {
+        "hash": "ee7d52569cb0e2fb",
+        "url": "/audio/vocab/fr/anneau.mp3"
+      },
+      "année": {
+        "hash": "876f3b9730e0e912",
+        "url": "/audio/vocab/fr/annee-9cb1.mp3"
+      },
+      "annoncer": {
+        "hash": "8af1543eb78a2b34",
+        "url": "/audio/vocab/fr/annoncer.mp3"
+      },
+      "appartenir": {
+        "hash": "61d8eca278d3e343",
+        "url": "/audio/vocab/fr/appartenir.mp3"
+      },
+      "appartient": {
+        "hash": "0d6e184234266603",
+        "url": "/audio/vocab/fr/appartient.mp3"
+      },
+      "appuyer": {
+        "hash": "9715812400c9cb8e",
+        "url": "/audio/vocab/fr/appuyer.mp3"
+      },
+      "après": {
+        "hash": "e9809b5edd95f26b",
+        "url": "/audio/vocab/fr/apres-1159.mp3"
+      },
+      "après-midi": {
+        "hash": "e1a6d298ad0bd011",
+        "url": "/audio/vocab/fr/apres-midi-2739.mp3"
+      },
+      "araignée": {
+        "hash": "7f84e4f0674cc082",
+        "url": "/audio/vocab/fr/araignee-3a02.mp3"
+      },
+      "argent": {
+        "hash": "af2f184f2e364c0e",
+        "url": "/audio/vocab/fr/argent.mp3"
+      },
+      "argenté": {
+        "hash": "6d23cd524a5934f8",
+        "url": "/audio/vocab/fr/argente-e2f5.mp3"
+      },
+      "arrêter": {
+        "hash": "3d02134c23aaf676",
+        "url": "/audio/vocab/fr/arreter-fee1.mp3"
+      },
+      "arrêterais": {
+        "hash": "0c349d4b49c705e2",
+        "url": "/audio/vocab/fr/arreterais-9198.mp3"
+      },
+      "arriver": {
+        "hash": "c375f095418b188b",
+        "url": "/audio/vocab/fr/arriver.mp3"
+      },
+      "asseoir": {
+        "hash": "c178193c1251109e",
+        "url": "/audio/vocab/fr/asseoir.mp3"
+      },
+      "astucieux": {
+        "hash": "35f6192de0bf44b0",
+        "url": "/audio/vocab/fr/astucieux.mp3"
+      },
+      "attacher": {
+        "hash": "da1292e82a1531da",
+        "url": "/audio/vocab/fr/attacher.mp3"
+      },
+      "attendre": {
+        "hash": "e38c4da33892fdf9",
+        "url": "/audio/vocab/fr/attendre.mp3"
+      },
+      "attends une minute": {
+        "hash": "4c24e9b7842b54fa",
+        "url": "/audio/vocab/fr/attends-une-minute.mp3"
+      },
+      "attention": {
+        "hash": "fc8675c0e565ae91",
+        "url": "/audio/vocab/fr/attention.mp3"
+      },
+      "attraper": {
+        "hash": "1b06794799deed9d",
+        "url": "/audio/vocab/fr/attraper.mp3"
+      },
+      "au-dessus": {
+        "hash": "e5b6490e856b64bb",
+        "url": "/audio/vocab/fr/au-dessus.mp3"
+      },
+      "aucun": {
+        "hash": "7e77f9cad22e3e2f",
+        "url": "/audio/vocab/fr/aucun.mp3"
+      },
+      "aujourd'hui": {
+        "hash": "e6081c8dea5256cf",
+        "url": "/audio/vocab/fr/aujourd-hui.mp3"
+      },
+      "aussi": {
+        "hash": "ad8f1a115b24db50",
+        "url": "/audio/vocab/fr/aussi.mp3"
+      },
+      "autre": {
+        "hash": "cf4235c9b027344c",
+        "url": "/audio/vocab/fr/autre.mp3"
+      },
+      "autriche": {
+        "hash": "4f04d0591f8240c7",
+        "url": "/audio/vocab/fr/autriche.mp3"
+      },
+      "avant": {
+        "hash": "86fdde1ea95153cf",
+        "url": "/audio/vocab/fr/avant.mp3"
+      },
+      "avec": {
+        "hash": "dff32141c48d8b77",
+        "url": "/audio/vocab/fr/avec.mp3"
+      },
+      "aventure": {
+        "hash": "98cc2920f9db965e",
+        "url": "/audio/vocab/fr/aventure.mp3"
+      },
+      "avoir": {
+        "hash": "48c4bc9defe5c4a4",
+        "url": "/audio/vocab/fr/avoir.mp3"
+      },
+      "banc": {
+        "hash": "460f92dc7a556236",
+        "url": "/audio/vocab/fr/banc.mp3"
+      },
+      "barreau": {
+        "hash": "49ad5ab469204576",
+        "url": "/audio/vocab/fr/barreau.mp3"
+      },
+      "bas": {
+        "hash": "9b80601055ad863e",
+        "url": "/audio/vocab/fr/bas.mp3"
+      },
+      "bateau": {
+        "hash": "a6124762604fab7b",
+        "url": "/audio/vocab/fr/bateau.mp3"
+      },
+      "beaucoup": {
+        "hash": "ddefb7ea77172f34",
+        "url": "/audio/vocab/fr/beaucoup.mp3"
+      },
+      "besoin": {
+        "hash": "2dcabe2216eda5bf",
+        "url": "/audio/vocab/fr/besoin.mp3"
+      },
+      "bien": {
+        "hash": "b034991ca2d8060a",
+        "url": "/audio/vocab/fr/bien.mp3"
+      },
+      "bientôt": {
+        "hash": "8d114a70ed9a0f96",
+        "url": "/audio/vocab/fr/bientot-0501.mp3"
+      },
+      "bizarre": {
+        "hash": "f4c6914dd8a1b7e7",
+        "url": "/audio/vocab/fr/bizarre.mp3"
+      },
+      "blague": {
+        "hash": "7a80b6365bf15523",
+        "url": "/audio/vocab/fr/blague.mp3"
+      },
+      "bleu": {
+        "hash": "e31602225d08952c",
+        "url": "/audio/vocab/fr/bleu.mp3"
+      },
+      "bois": {
+        "hash": "3a7ed28d9e710ceb",
+        "url": "/audio/vocab/fr/bois.mp3"
+      },
+      "bon": {
+        "hash": "98a2ed993810c73f",
+        "url": "/audio/vocab/fr/bon.mp3"
+      },
+      "bonjour": {
+        "hash": "bbc6aff550d9d09f",
+        "url": "/audio/vocab/fr/bonjour.mp3"
+      },
+      "bord": {
+        "hash": "25c1976b41389de1",
+        "url": "/audio/vocab/fr/bord.mp3"
+      },
+      "boucher": {
+        "hash": "702e64d82507a04e",
+        "url": "/audio/vocab/fr/boucher.mp3"
+      },
+      "bougeons": {
+        "hash": "fba2f5666a41d6c0",
+        "url": "/audio/vocab/fr/bougeons.mp3"
+      },
+      "bouger": {
+        "hash": "05beb12eb4081557",
+        "url": "/audio/vocab/fr/bouger.mp3"
+      },
+      "bras": {
+        "hash": "d5137d828757cfd0",
+        "url": "/audio/vocab/fr/bras.mp3"
+      },
+      "brave": {
+        "hash": "60a6f6c4cf0b92c5",
+        "url": "/audio/vocab/fr/brave.mp3"
+      },
+      "brillant": {
+        "hash": "01411f6eb4347a94",
+        "url": "/audio/vocab/fr/brillant.mp3"
+      },
+      "briller": {
+        "hash": "efc632ae92c6f2f8",
+        "url": "/audio/vocab/fr/briller.mp3"
+      },
+      "britannique": {
+        "hash": "10230ba695c268ec",
+        "url": "/audio/vocab/fr/britannique.mp3"
+      },
+      "bruit": {
+        "hash": "7add13dca753aef9",
+        "url": "/audio/vocab/fr/bruit.mp3"
+      },
+      "brun": {
+        "hash": "ca3181452388d93b",
+        "url": "/audio/vocab/fr/brun.mp3"
+      },
+      "bruyant": {
+        "hash": "b59cf6193ab21f97",
+        "url": "/audio/vocab/fr/bruyant.mp3"
+      },
+      "buisson": {
+        "hash": "365abe59acdc68af",
+        "url": "/audio/vocab/fr/buisson.mp3"
+      },
+      "ça": {
+        "hash": "14cdfaea31fba2bf",
+        "url": "/audio/vocab/fr/ca-3ee3.mp3"
+      },
+      "cacher": {
+        "hash": "82dfbc66d52d2b8b",
+        "url": "/audio/vocab/fr/cacher.mp3"
+      },
+      "cachette": {
+        "hash": "16315d77df471f4d",
+        "url": "/audio/vocab/fr/cachette.mp3"
+      },
+      "cadenas": {
+        "hash": "6c4cfdbdf85bb837",
+        "url": "/audio/vocab/fr/cadenas.mp3"
+      },
+      "calme": {
+        "hash": "a8c41004f502076d",
+        "url": "/audio/vocab/fr/calme.mp3"
+      },
+      "caresse": {
+        "hash": "e0f02ebc3c1fafea",
+        "url": "/audio/vocab/fr/caresse.mp3"
+      },
+      "carnet": {
+        "hash": "6d3f93e79ee87d7a",
+        "url": "/audio/vocab/fr/carnet.mp3"
+      },
+      "carte": {
+        "hash": "087263a74c2e456e",
+        "url": "/audio/vocab/fr/carte.mp3"
+      },
+      "casser": {
+        "hash": "a516e3436798e916",
+        "url": "/audio/vocab/fr/casser.mp3"
+      },
+      "cave": {
+        "hash": "cd75b9aff0ae4621",
+        "url": "/audio/vocab/fr/cave.mp3"
+      },
+      "célèbre": {
+        "hash": "36ba39b1e7d2b473",
+        "url": "/audio/vocab/fr/celebre-6e04.mp3"
+      },
+      "centaine": {
+        "hash": "2020f0ffec50c925",
+        "url": "/audio/vocab/fr/centaine.mp3"
+      },
+      "chance": {
+        "hash": "c48e861a4fe3b2b7",
+        "url": "/audio/vocab/fr/chance.mp3"
+      },
+      "changer": {
+        "hash": "80822dfc01d07f62",
+        "url": "/audio/vocab/fr/changer.mp3"
+      },
+      "chanson": {
+        "hash": "f2783fc6c5c8b99c",
+        "url": "/audio/vocab/fr/chanson.mp3"
+      },
+      "chant": {
+        "hash": "ecc2088a5f21297f",
+        "url": "/audio/vocab/fr/chant.mp3"
+      },
+      "chanter": {
+        "hash": "31b5ac5de3d3a8cb",
+        "url": "/audio/vocab/fr/chanter.mp3"
+      },
+      "chapeau": {
+        "hash": "d1d6c59df1ce1b3f",
+        "url": "/audio/vocab/fr/chapeau.mp3"
+      },
+      "chaque": {
+        "hash": "5eed17150337d3f8",
+        "url": "/audio/vocab/fr/chaque.mp3"
+      },
+      "chasse": {
+        "hash": "481746c1d2101cb4",
+        "url": "/audio/vocab/fr/chasse.mp3"
+      },
+      "chasseur": {
+        "hash": "c0a57f6a49519428",
+        "url": "/audio/vocab/fr/chasseur.mp3"
+      },
+      "château": {
+        "hash": "8efcb750ea5fa932",
+        "url": "/audio/vocab/fr/chateau-560d.mp3"
+      },
+      "chaud": {
+        "hash": "fe854f215545a73c",
+        "url": "/audio/vocab/fr/chaud.mp3"
+      },
+      "chaussure": {
+        "hash": "c18ddec9e3b36634",
+        "url": "/audio/vocab/fr/chaussure.mp3"
+      },
+      "chercher": {
+        "hash": "883495322460f654",
+        "url": "/audio/vocab/fr/chercher.mp3"
+      },
+      "chevalier": {
+        "hash": "9a63e6d99845e730",
+        "url": "/audio/vocab/fr/chevalier.mp3"
+      },
+      "chien": {
+        "hash": "5b4335bb9a4c6692",
+        "url": "/audio/vocab/fr/chien.mp3"
+      },
+      "chose": {
+        "hash": "d2131b8a9710e5b3",
+        "url": "/audio/vocab/fr/chose.mp3"
+      },
+      "chouette": {
+        "hash": "f6cb085fd58f7525",
+        "url": "/audio/vocab/fr/chouette.mp3"
+      },
+      "cinq": {
+        "hash": "206fbab3d27b69ad",
+        "url": "/audio/vocab/fr/cinq.mp3"
+      },
+      "cire": {
+        "hash": "14651a733c5c7ac5",
+        "url": "/audio/vocab/fr/cire.mp3"
+      },
+      "clairement": {
+        "hash": "38ae92fe2eb714af",
+        "url": "/audio/vocab/fr/clairement.mp3"
+      },
+      "clé": {
+        "hash": "a85d9d3c8b51a1fa",
+        "url": "/audio/vocab/fr/cle-8d8f.mp3"
+      },
+      "clic": {
+        "hash": "6b9bf10da0e977c7",
+        "url": "/audio/vocab/fr/clic.mp3"
+      },
+      "cliquer": {
+        "hash": "b7c1c091cd5b4173",
+        "url": "/audio/vocab/fr/cliquer.mp3"
+      },
+      "cœur-de-lion": {
+        "hash": "5f022afe905bfe38",
+        "url": "/audio/vocab/fr/coeur-de-lion-4773.mp3"
+      },
+      "coffre": {
+        "hash": "04b51349096b6110",
+        "url": "/audio/vocab/fr/coffre.mp3"
+      },
+      "coincé": {
+        "hash": "3ef7c17375de8aa2",
+        "url": "/audio/vocab/fr/coince-1485.mp3"
+      },
+      "colline": {
+        "hash": "55179b2218f9680c",
+        "url": "/audio/vocab/fr/colline.mp3"
+      },
+      "combiner": {
+        "hash": "c923854fcfc2c699",
+        "url": "/audio/vocab/fr/combiner.mp3"
+      },
+      "comme": {
+        "hash": "e18fc315ed56e820",
+        "url": "/audio/vocab/fr/comme.mp3"
+      },
+      "commencer": {
+        "hash": "df932291bc0c16a8",
+        "url": "/audio/vocab/fr/commencer.mp3"
+      },
+      "comment": {
+        "hash": "04161d4f5534e229",
+        "url": "/audio/vocab/fr/comment.mp3"
+      },
+      "complètement": {
+        "hash": "1ee0e2ca0ddcdea4",
+        "url": "/audio/vocab/fr/completement-368c.mp3"
+      },
+      "comprendre": {
+        "hash": "6e89cc2366d44ce6",
+        "url": "/audio/vocab/fr/comprendre.mp3"
+      },
+      "compris": {
+        "hash": "92c0fa09447c5a43",
+        "url": "/audio/vocab/fr/compris.mp3"
+      },
+      "confiture": {
+        "hash": "a41bb8b96c311264",
+        "url": "/audio/vocab/fr/confiture.mp3"
+      },
+      "confus": {
+        "hash": "c95b63fc6603ab1d",
+        "url": "/audio/vocab/fr/confus.mp3"
+      },
+      "connaître": {
+        "hash": "8b27c81cf6b8c645",
+        "url": "/audio/vocab/fr/connaitre-bbc6.mp3"
+      },
+      "continuer": {
+        "hash": "ed6a7e8b9f368a12",
+        "url": "/audio/vocab/fr/continuer.mp3"
+      },
+      "cool": {
+        "hash": "18ad5ca7fe53ee81",
+        "url": "/audio/vocab/fr/cool.mp3"
+      },
+      "copie": {
+        "hash": "80b20bfedf7ae507",
+        "url": "/audio/vocab/fr/copie.mp3"
+      },
+      "corde": {
+        "hash": "695d2b95089ca17c",
+        "url": "/audio/vocab/fr/corde.mp3"
+      },
+      "correspondre": {
+        "hash": "e8492b722f5d6664",
+        "url": "/audio/vocab/fr/correspondre.mp3"
+      },
+      "côté": {
+        "hash": "b7715a6ead49b174",
+        "url": "/audio/vocab/fr/cote-1a7f.mp3"
+      },
+      "couic": {
+        "hash": "5a44db6716b80446",
+        "url": "/audio/vocab/fr/couic.mp3"
+      },
+      "coup": {
+        "hash": "00bc4169bca8814f",
+        "url": "/audio/vocab/fr/coup.mp3"
+      },
+      "cour": {
+        "hash": "febc3e43c8801625",
+        "url": "/audio/vocab/fr/cour.mp3"
+      },
+      "courir": {
+        "hash": "3729fe04e207e75d",
+        "url": "/audio/vocab/fr/courir.mp3"
+      },
+      "cours": {
+        "hash": "3255e590abb62609",
+        "url": "/audio/vocab/fr/cours.mp3"
+      },
+      "court": {
+        "hash": "3955f09531a1f074",
+        "url": "/audio/vocab/fr/court.mp3"
+      },
+      "couvercle": {
+        "hash": "ee80fccabce6b183",
+        "url": "/audio/vocab/fr/couvercle.mp3"
+      },
+      "couvert": {
+        "hash": "8717c6900564b552",
+        "url": "/audio/vocab/fr/couvert.mp3"
+      },
+      "couverture": {
+        "hash": "09ac425637069b3f",
+        "url": "/audio/vocab/fr/couverture.mp3"
+      },
+      "crier": {
+        "hash": "9cd7904912b580a0",
+        "url": "/audio/vocab/fr/crier.mp3"
+      },
+      "croire": {
+        "hash": "522f57ce1295a933",
+        "url": "/audio/vocab/fr/croire.mp3"
+      },
+      "croix": {
+        "hash": "8784f19d65a21cb4",
+        "url": "/audio/vocab/fr/croix.mp3"
+      },
+      "cuir": {
+        "hash": "3e78be79f28c650b",
+        "url": "/audio/vocab/fr/cuir.mp3"
+      },
+      "curieux": {
+        "hash": "d5f6ce3fed1eccd1",
+        "url": "/audio/vocab/fr/curieux.mp3"
+      },
+      "d'abord": {
+        "hash": "6c7f96e309d33265",
+        "url": "/audio/vocab/fr/d-abord.mp3"
+      },
+      "d'accord": {
+        "hash": "7dfaf543bdf2f129",
+        "url": "/audio/vocab/fr/d-accord.mp3"
+      },
+      "dans": {
+        "hash": "939972f2e5609e58",
+        "url": "/audio/vocab/fr/dans.mp3"
+      },
+      "danube": {
+        "hash": "6d25ea99c8f6e844",
+        "url": "/audio/vocab/fr/danube.mp3"
+      },
+      "de": {
+        "hash": "020d4e85352949ec",
+        "url": "/audio/vocab/fr/de.mp3"
+      },
+      "découverte": {
+        "hash": "06f57510ff9aebe9",
+        "url": "/audio/vocab/fr/decouverte-ee9b.mp3"
+      },
+      "découvrir": {
+        "hash": "5ae03ce9be77d0fc",
+        "url": "/audio/vocab/fr/decouvrir-773f.mp3"
+      },
+      "dedans": {
+        "hash": "25d9b501f974ccb0",
+        "url": "/audio/vocab/fr/dedans.mp3"
+      },
+      "dégager": {
+        "hash": "99ccd14d4b93686f",
+        "url": "/audio/vocab/fr/degager-5f52.mp3"
+      },
+      "dehors": {
+        "hash": "f9b2b4a74aecebf6",
+        "url": "/audio/vocab/fr/dehors.mp3"
+      },
+      "déjà": {
+        "hash": "edf3d893f5571d15",
+        "url": "/audio/vocab/fr/deja-3d7c.mp3"
+      },
+      "depuis": {
+        "hash": "c36a8382b64e81d7",
+        "url": "/audio/vocab/fr/depuis.mp3"
+      },
+      "dériver": {
+        "hash": "28e74d258c5ee93f",
+        "url": "/audio/vocab/fr/deriver-7456.mp3"
+      },
+      "derrière": {
+        "hash": "04ff3f45e2a3df83",
+        "url": "/audio/vocab/fr/derriere-d757.mp3"
+      },
+      "descend": {
+        "hash": "30685d401717fc3e",
+        "url": "/audio/vocab/fr/descend.mp3"
+      },
+      "descendre": {
+        "hash": "da9c3b297b048600",
+        "url": "/audio/vocab/fr/descendre.mp3"
+      },
+      "descends": {
+        "hash": "674ab7498e86dcdf",
+        "url": "/audio/vocab/fr/descends.mp3"
+      },
+      "désolé": {
+        "hash": "a8c764e4a81e112d",
+        "url": "/audio/vocab/fr/desole-8541.mp3"
+      },
+      "dessin": {
+        "hash": "0aa6d930ed38767d",
+        "url": "/audio/vocab/fr/dessin.mp3"
+      },
+      "dessiner": {
+        "hash": "20ab8987ed2a8b95",
+        "url": "/audio/vocab/fr/dessiner.mp3"
+      },
+      "dessous": {
+        "hash": "e2f616507ff21456",
+        "url": "/audio/vocab/fr/dessous.mp3"
+      },
+      "dessus": {
+        "hash": "efc4c3c36c7ccb9a",
+        "url": "/audio/vocab/fr/dessus.mp3"
+      },
+      "détective": {
+        "hash": "3193bb756f6002ac",
+        "url": "/audio/vocab/fr/detective-9e69.mp3"
+      },
+      "deux": {
+        "hash": "44f38178700a1fa6",
+        "url": "/audio/vocab/fr/deux.mp3"
+      },
+      "devant": {
+        "hash": "6afa74a26367cdeb",
+        "url": "/audio/vocab/fr/devant.mp3"
+      },
+      "déverrouiller": {
+        "hash": "37aed56c654185f9",
+        "url": "/audio/vocab/fr/deverrouiller-423f.mp3"
+      },
+      "devoir": {
+        "hash": "8de7b129cc916068",
+        "url": "/audio/vocab/fr/devoir.mp3"
+      },
+      "devrais": {
+        "hash": "87f8ffe8ac58e082",
+        "url": "/audio/vocab/fr/devrais.mp3"
+      },
+      "dieu": {
+        "hash": "043d358b2029a679",
+        "url": "/audio/vocab/fr/dieu.mp3"
+      },
+      "dirait": {
+        "hash": "8b5888a5798287e8",
+        "url": "/audio/vocab/fr/dirait.mp3"
+      },
+      "dire": {
+        "hash": "141400b4f9cb8ff6",
+        "url": "/audio/vocab/fr/dire.mp3"
+      },
+      "directement": {
+        "hash": "d26788525fc076b4",
+        "url": "/audio/vocab/fr/directement.mp3"
+      },
+      "donc": {
+        "hash": "eb69a0a8a36751fe",
+        "url": "/audio/vocab/fr/donc.mp3"
+      },
+      "donner": {
+        "hash": "6884a5a48b93dc69",
+        "url": "/audio/vocab/fr/donner.mp3"
+      },
+      "doré": {
+        "hash": "6d38d08206b82e2c",
+        "url": "/audio/vocab/fr/dore-bac1.mp3"
+      },
+      "double": {
+        "hash": "789d351f27d43112",
+        "url": "/audio/vocab/fr/double.mp3"
+      },
+      "doux": {
+        "hash": "dc31307aaf8eb9e8",
+        "url": "/audio/vocab/fr/doux.mp3"
+      },
+      "dresser": {
+        "hash": "e63e9616484cfdfc",
+        "url": "/audio/vocab/fr/dresser.mp3"
+      },
+      "droit": {
+        "hash": "9e0b37c8cf43e145",
+        "url": "/audio/vocab/fr/droit.mp3"
+      },
+      "drôle": {
+        "hash": "8f55f89f0d0390b2",
+        "url": "/audio/vocab/fr/drole-9a88.mp3"
+      },
+      "du tout": {
+        "hash": "33405b9beece1a05",
+        "url": "/audio/vocab/fr/du-tout.mp3"
+      },
+      "échange": {
+        "hash": "51a44dc10cc06223",
+        "url": "/audio/vocab/fr/echange-4e49.mp3"
+      },
+      "écho": {
+        "hash": "4ebc341f1df947ed",
+        "url": "/audio/vocab/fr/echo-d127.mp3"
+      },
+      "écouter": {
+        "hash": "0b4eedfd486ebe87",
+        "url": "/audio/vocab/fr/ecouter-b0e9.mp3"
+      },
+      "écrire": {
+        "hash": "8aa06d2698a894bf",
+        "url": "/audio/vocab/fr/ecrire-e75b.mp3"
+      },
+      "éloigner": {
+        "hash": "4ac0e141b2bdcc7b",
+        "url": "/audio/vocab/fr/eloigner-fcf0.mp3"
+      },
+      "embarcadère": {
+        "hash": "229f1590ea55838a",
+        "url": "/audio/vocab/fr/embarcadere-e959.mp3"
+      },
+      "emboîter": {
+        "hash": "c9cc1b5223a7a9fc",
+        "url": "/audio/vocab/fr/emboiter-f723.mp3"
+      },
+      "emprunter": {
+        "hash": "b37ffa2838047919",
+        "url": "/audio/vocab/fr/emprunter.mp3"
+      },
+      "en": {
+        "hash": "290fca810cd9590c",
+        "url": "/audio/vocab/fr/en.mp3"
+      },
+      "en cours": {
+        "hash": "ba6c6627af4a51d1",
+        "url": "/audio/vocab/fr/en-cours.mp3"
+      },
+      "encas": {
+        "hash": "2c3b272294773b27",
+        "url": "/audio/vocab/fr/encas.mp3"
+      },
+      "encore": {
+        "hash": "f3bfce3a2be78e67",
+        "url": "/audio/vocab/fr/encore.mp3"
+      },
+      "endormi": {
+        "hash": "aed7a7a8d847f1e2",
+        "url": "/audio/vocab/fr/endormi.mp3"
+      },
+      "endroit": {
+        "hash": "5ffe2105c3e2f897",
+        "url": "/audio/vocab/fr/endroit.mp3"
+      },
+      "enfant": {
+        "hash": "fb7408362faf7ddb",
+        "url": "/audio/vocab/fr/enfant.mp3"
+      },
+      "ennuyé": {
+        "hash": "de715cee5381f8e3",
+        "url": "/audio/vocab/fr/ennuye-a2ab.mp3"
+      },
+      "ennuyeux": {
+        "hash": "3ee615f7b3efda2d",
+        "url": "/audio/vocab/fr/ennuyeux.mp3"
+      },
+      "ensemble": {
+        "hash": "405ede35a43110af",
+        "url": "/audio/vocab/fr/ensemble.mp3"
+      },
+      "ensoleillé": {
+        "hash": "f0c6503662c8ae37",
+        "url": "/audio/vocab/fr/ensoleille-4cee.mp3"
+      },
+      "entendre": {
+        "hash": "26c6eafd64806e1b",
+        "url": "/audio/vocab/fr/entendre.mp3"
+      },
+      "entier": {
+        "hash": "c62fe5058230e860",
+        "url": "/audio/vocab/fr/entier.mp3"
+      },
+      "entre": {
+        "hash": "301924a651b50c6f",
+        "url": "/audio/vocab/fr/entre.mp3"
+      },
+      "envers": {
+        "hash": "b3e6746f54c8b9ba",
+        "url": "/audio/vocab/fr/envers.mp3"
+      },
+      "épisode": {
+        "hash": "5ceaa0738b6e51e5",
+        "url": "/audio/vocab/fr/episode-7a1d.mp3"
+      },
+      "escalier": {
+        "hash": "7374258606929a2c",
+        "url": "/audio/vocab/fr/escalier.mp3"
+      },
+      "essaie": {
+        "hash": "d3922cf89c6f8e41",
+        "url": "/audio/vocab/fr/essaie.mp3"
+      },
+      "essayer": {
+        "hash": "cbee4f6e76137fc4",
+        "url": "/audio/vocab/fr/essayer.mp3"
+      },
+      "est-ce que": {
+        "hash": "a1c62390d151b01d",
+        "url": "/audio/vocab/fr/est-ce-que.mp3"
+      },
+      "étagère": {
+        "hash": "2d8868f8125dc572",
+        "url": "/audio/vocab/fr/etagere-fe2e.mp3"
+      },
+      "été": {
+        "hash": "58de60f2749e9e74",
+        "url": "/audio/vocab/fr/ete-a39e.mp3"
+      },
+      "étiquette": {
+        "hash": "c23116521afbba2f",
+        "url": "/audio/vocab/fr/etiquette-0729.mp3"
+      },
+      "être": {
+        "hash": "c1db5b75476866b3",
+        "url": "/audio/vocab/fr/etre-0892.mp3"
+      },
+      "exact": {
+        "hash": "7695b1e537948ac0",
+        "url": "/audio/vocab/fr/exact.mp3"
+      },
+      "exactement": {
+        "hash": "20b044f43da02835",
+        "url": "/audio/vocab/fr/exactement.mp3"
+      },
+      "excuser": {
+        "hash": "409bacff76d9f1fd",
+        "url": "/audio/vocab/fr/excuser.mp3"
+      },
+      "faim": {
+        "hash": "8774f4a511d07a97",
+        "url": "/audio/vocab/fr/faim.mp3"
+      },
+      "faire": {
+        "hash": "0d46b177120f7992",
+        "url": "/audio/vocab/fr/faire.mp3"
+      },
+      "falloir": {
+        "hash": "fabbee630d48d415",
+        "url": "/audio/vocab/fr/falloir.mp3"
+      },
+      "fatigué": {
+        "hash": "71d80b5bb44bbee5",
+        "url": "/audio/vocab/fr/fatigue-fe58.mp3"
+      },
+      "fer": {
+        "hash": "614f10cb5ae92141",
+        "url": "/audio/vocab/fr/fer.mp3"
+      },
+      "fermé": {
+        "hash": "c5a99561ff8a672c",
+        "url": "/audio/vocab/fr/ferme-a29f.mp3"
+      },
+      "ferry": {
+        "hash": "35d810e657dee0cb",
+        "url": "/audio/vocab/fr/ferry.mp3"
+      },
+      "feuille": {
+        "hash": "3d8e957403654012",
+        "url": "/audio/vocab/fr/feuille.mp3"
+      },
+      "fièrement": {
+        "hash": "80d96384e11c3da1",
+        "url": "/audio/vocab/fr/fierement-fc09.mp3"
+      },
+      "fille": {
+        "hash": "64465b7e84d7496b",
+        "url": "/audio/vocab/fr/fille.mp3"
+      },
+      "finalement": {
+        "hash": "f15665f9dc54bb90",
+        "url": "/audio/vocab/fr/finalement.mp3"
+      },
+      "finir": {
+        "hash": "99b7bd149cf34121",
+        "url": "/audio/vocab/fr/finir.mp3"
+      },
+      "fixer": {
+        "hash": "df497006ef124a07",
+        "url": "/audio/vocab/fr/fixer.mp3"
+      },
+      "flaireur": {
+        "hash": "6759c2c080f7f46e",
+        "url": "/audio/vocab/fr/flaireur.mp3"
+      },
+      "flèche": {
+        "hash": "dc1866dae07336df",
+        "url": "/audio/vocab/fr/fleche-7d05.mp3"
+      },
+      "fleuve": {
+        "hash": "4ea5c4f79fdba57e",
+        "url": "/audio/vocab/fr/fleuve.mp3"
+      },
+      "flou": {
+        "hash": "13d0f9a856314cde",
+        "url": "/audio/vocab/fr/flou.mp3"
+      },
+      "fort": {
+        "hash": "4cc9c56f8e8883b5",
+        "url": "/audio/vocab/fr/fort.mp3"
+      },
+      "français": {
+        "hash": "fa94d8eddba9adbf",
+        "url": "/audio/vocab/fr/francais-a928.mp3"
+      },
+      "fuir": {
+        "hash": "0e47023c09fae5a2",
+        "url": "/audio/vocab/fr/fuir.mp3"
+      },
+      "gamine": {
+        "hash": "cd538a61a9808950",
+        "url": "/audio/vocab/fr/gamine.mp3"
+      },
+      "garder": {
+        "hash": "49e1fc9348b3be4a",
+        "url": "/audio/vocab/fr/garder.mp3"
+      },
+      "gémissement": {
+        "hash": "8b71c4350ffc263f",
+        "url": "/audio/vocab/fr/gemissement-b5b2.mp3"
+      },
+      "génial": {
+        "hash": "1e239d7a4e9dc89f",
+        "url": "/audio/vocab/fr/genial-ea31.mp3"
+      },
+      "glisser": {
+        "hash": "48d9ace902d10a5b",
+        "url": "/audio/vocab/fr/glisser.mp3"
+      },
+      "grand": {
+        "hash": "6fe51870393f9da5",
+        "url": "/audio/vocab/fr/grand.mp3"
+      },
+      "grand-père": {
+        "hash": "7fb5a75e1ba49f0f",
+        "url": "/audio/vocab/fr/grand-pere-4ac9.mp3"
+      },
+      "graver": {
+        "hash": "02ca379b210964aa",
+        "url": "/audio/vocab/fr/graver.mp3"
+      },
+      "grimper": {
+        "hash": "3ac6a5a4dd313352",
+        "url": "/audio/vocab/fr/grimper.mp3"
+      },
+      "gris": {
+        "hash": "a387021b5a49843d",
+        "url": "/audio/vocab/fr/gris.mp3"
+      },
+      "gros": {
+        "hash": "a377f791d9948ee7",
+        "url": "/audio/vocab/fr/gros.mp3"
+      },
+      "habituel": {
+        "hash": "7506083e151296e4",
+        "url": "/audio/vocab/fr/habituel.mp3"
+      },
+      "haut": {
+        "hash": "f7d669643a1a23aa",
+        "url": "/audio/vocab/fr/haut.mp3"
+      },
+      "heure": {
+        "hash": "4db0be8d4854d43c",
+        "url": "/audio/vocab/fr/heure.mp3"
+      },
+      "heureusement": {
+        "hash": "5e9bdd10bb72bd2a",
+        "url": "/audio/vocab/fr/heureusement.mp3"
+      },
+      "honnête": {
+        "hash": "27f7d320bbe6adae",
+        "url": "/audio/vocab/fr/honnete-0140.mp3"
+      },
+      "ici": {
+        "hash": "4c0971bdb9ed714f",
+        "url": "/audio/vocab/fr/ici.mp3"
+      },
+      "idée": {
+        "hash": "a3892d05f2863f2f",
+        "url": "/audio/vocab/fr/idee-d5bd.mp3"
+      },
+      "important": {
+        "hash": "56f30568235d5055",
+        "url": "/audio/vocab/fr/important.mp3"
+      },
+      "impossible": {
+        "hash": "8d60c83b0eda759e",
+        "url": "/audio/vocab/fr/impossible.mp3"
+      },
+      "indice": {
+        "hash": "9c837f1e6aac15fb",
+        "url": "/audio/vocab/fr/indice.mp3"
+      },
+      "insecte": {
+        "hash": "487a14bd7c701457",
+        "url": "/audio/vocab/fr/insecte.mp3"
+      },
+      "instant": {
+        "hash": "04a53b4bab8e816d",
+        "url": "/audio/vocab/fr/instant.mp3"
+      },
+      "intéressé": {
+        "hash": "55eda828cd223091",
+        "url": "/audio/vocab/fr/interesse-5384.mp3"
+      },
+      "intéresser": {
+        "hash": "a852b96ac893aae7",
+        "url": "/audio/vocab/fr/interesser-894f.mp3"
+      },
+      "intérieur": {
+        "hash": "40c4e8790e1efd68",
+        "url": "/audio/vocab/fr/interieur-6826.mp3"
+      },
+      "jappement": {
+        "hash": "ad126742af19efbb",
+        "url": "/audio/vocab/fr/jappement.mp3"
+      },
+      "jeter un coup d'œil": {
+        "hash": "aa07936f8477da09",
+        "url": "/audio/vocab/fr/jeter-un-coup-d-oeil-4fa5.mp3"
+      },
+      "jeu": {
+        "hash": "0a9c46c6f78db290",
+        "url": "/audio/vocab/fr/jeu.mp3"
+      },
+      "jeune": {
+        "hash": "f6147ba701e3819a",
+        "url": "/audio/vocab/fr/jeune.mp3"
+      },
+      "joie": {
+        "hash": "c5422cd322bf3d15",
+        "url": "/audio/vocab/fr/joie.mp3"
+      },
+      "jouer": {
+        "hash": "f29ea947579fda4a",
+        "url": "/audio/vocab/fr/jouer.mp3"
+      },
+      "joyeusement": {
+        "hash": "55d4ac4239dffd84",
+        "url": "/audio/vocab/fr/joyeusement.mp3"
+      },
+      "jungle": {
+        "hash": "46d9c6e7667d2f92",
+        "url": "/audio/vocab/fr/jungle.mp3"
+      },
+      "jusqu'à": {
+        "hash": "6c2568e9179f916f",
+        "url": "/audio/vocab/fr/jusqu-a-cd4f.mp3"
+      },
+      "jusqu'aux": {
+        "hash": "811e12336a3690f6",
+        "url": "/audio/vocab/fr/jusqu-aux.mp3"
+      },
+      "juste": {
+        "hash": "9bec12279d83bd32",
+        "url": "/audio/vocab/fr/juste.mp3"
+      },
+      "l'air": {
+        "hash": "fafbae891c4ea4e8",
+        "url": "/audio/vocab/fr/l-air.mp3"
+      },
+      "là": {
+        "hash": "ad21e36ee6f2a763",
+        "url": "/audio/vocab/fr/la-c932.mp3"
+      },
+      "là-dedans": {
+        "hash": "c31880e6924f35ff",
+        "url": "/audio/vocab/fr/la-dedans-b252.mp3"
+      },
+      "là-haut": {
+        "hash": "cee4cac7f9c3725d",
+        "url": "/audio/vocab/fr/la-haut-ff9b.mp3"
+      },
+      "laisser": {
+        "hash": "f03ec771ae656e53",
+        "url": "/audio/vocab/fr/laisser.mp3"
+      },
+      "laiton": {
+        "hash": "a458476d3ded6220",
+        "url": "/audio/vocab/fr/laiton.mp3"
+      },
+      "lecture": {
+        "hash": "0e6d47c83f2e3e36",
+        "url": "/audio/vocab/fr/lecture.mp3"
+      },
+      "légende": {
+        "hash": "307720169d807410",
+        "url": "/audio/vocab/fr/legende-81e5.mp3"
+      },
+      "leur": {
+        "hash": "1f18d32e1de249a0",
+        "url": "/audio/vocab/fr/leur.mp3"
+      },
+      "lierre": {
+        "hash": "39fd3a0f193cb43e",
+        "url": "/audio/vocab/fr/lierre.mp3"
+      },
+      "lion": {
+        "hash": "0f86499423f1b1da",
+        "url": "/audio/vocab/fr/lion.mp3"
+      },
+      "lire": {
+        "hash": "e6bb776cc7dd929e",
+        "url": "/audio/vocab/fr/lire.mp3"
+      },
+      "livre": {
+        "hash": "f49fee58b2975fa1",
+        "url": "/audio/vocab/fr/livre.mp3"
+      },
+      "londres": {
+        "hash": "358a8ea9b89fd6af",
+        "url": "/audio/vocab/fr/londres.mp3"
+      },
+      "longtemps": {
+        "hash": "4d3e715b78108d72",
+        "url": "/audio/vocab/fr/longtemps.mp3"
+      },
+      "lourd": {
+        "hash": "78487cf0ec53e92d",
+        "url": "/audio/vocab/fr/lourd.mp3"
+      },
+      "lunettes": {
+        "hash": "8f6f0f484bc805e2",
+        "url": "/audio/vocab/fr/lunettes.mp3"
+      },
+      "magique": {
+        "hash": "444eb4753d307397",
+        "url": "/audio/vocab/fr/magique.mp3"
+      },
+      "main": {
+        "hash": "081be1fb9e184a91",
+        "url": "/audio/vocab/fr/main.mp3"
+      },
+      "maintenant": {
+        "hash": "6631ffe33d909d7e",
+        "url": "/audio/vocab/fr/maintenant.mp3"
+      },
+      "mais": {
+        "hash": "f31bc0ec007d567a",
+        "url": "/audio/vocab/fr/mais.mp3"
+      },
+      "maison": {
+        "hash": "012692f58397df78",
+        "url": "/audio/vocab/fr/maison.mp3"
+      },
+      "manger": {
+        "hash": "47400d18457f8ec9",
+        "url": "/audio/vocab/fr/manger.mp3"
+      },
+      "marche": {
+        "hash": "96be4decefd89301",
+        "url": "/audio/vocab/fr/marche.mp3"
+      },
+      "marché": {
+        "hash": "1abd8ab82ccb4585",
+        "url": "/audio/vocab/fr/marche-9c0b.mp3"
+      },
+      "marcher": {
+        "hash": "eb942fbaf2b97cd4",
+        "url": "/audio/vocab/fr/marcher.mp3"
+      },
+      "massage": {
+        "hash": "0ef59c1d66b87a4b",
+        "url": "/audio/vocab/fr/massage.mp3"
+      },
+      "matin": {
+        "hash": "9e6d254f0acae9b2",
+        "url": "/audio/vocab/fr/matin.mp3"
+      },
+      "mauvais": {
+        "hash": "4bbb473eabe32460",
+        "url": "/audio/vocab/fr/mauvais.mp3"
+      },
+      "médaillon": {
+        "hash": "d474debf9f165dae",
+        "url": "/audio/vocab/fr/medaillon-223e.mp3"
+      },
+      "meilleur": {
+        "hash": "2b6fd97548778cbb",
+        "url": "/audio/vocab/fr/meilleur.mp3"
+      },
+      "même": {
+        "hash": "5f45c987523c9491",
+        "url": "/audio/vocab/fr/meme-3abd.mp3"
+      },
+      "mène": {
+        "hash": "58110a52441f5de0",
+        "url": "/audio/vocab/fr/mene-95a5.mp3"
+      },
+      "mener": {
+        "hash": "72c98ed5ed4ee0bc",
+        "url": "/audio/vocab/fr/mener.mp3"
+      },
+      "merci": {
+        "hash": "50e9d2cafae33a77",
+        "url": "/audio/vocab/fr/merci.mp3"
+      },
+      "merveilleux": {
+        "hash": "3caf3bb03eb2d192",
+        "url": "/audio/vocab/fr/merveilleux.mp3"
+      },
+      "messire": {
+        "hash": "0f6b64684f0ab7e6",
+        "url": "/audio/vocab/fr/messire.mp3"
+      },
+      "métal": {
+        "hash": "1810d1a56cbd789c",
+        "url": "/audio/vocab/fr/metal-618b.mp3"
+      },
+      "mettre": {
+        "hash": "6d0f00f970861bd4",
+        "url": "/audio/vocab/fr/mettre.mp3"
+      },
+      "meurs": {
+        "hash": "aeb13c04c7b69db9",
+        "url": "/audio/vocab/fr/meurs.mp3"
+      },
+      "midi": {
+        "hash": "97ea33637e86ee0d",
+        "url": "/audio/vocab/fr/midi.mp3"
+      },
+      "mieux": {
+        "hash": "ab36afa67bb69423",
+        "url": "/audio/vocab/fr/mieux.mp3"
+      },
+      "milieu": {
+        "hash": "d81329cd593360ac",
+        "url": "/audio/vocab/fr/milieu.mp3"
+      },
+      "minute": {
+        "hash": "a72234a6f604dca3",
+        "url": "/audio/vocab/fr/minute.mp3"
+      },
+      "moitié": {
+        "hash": "c8ce571d551c30ec",
+        "url": "/audio/vocab/fr/moitie-4061.mp3"
+      },
+      "moment": {
+        "hash": "9f2ed8c6bd3fe1d7",
+        "url": "/audio/vocab/fr/moment.mp3"
+      },
+      "monsieur": {
+        "hash": "02ccdc7c0223d2d6",
+        "url": "/audio/vocab/fr/monsieur.mp3"
+      },
+      "montée": {
+        "hash": "acf9f3d657429f23",
+        "url": "/audio/vocab/fr/montee-2751.mp3"
+      },
+      "monter": {
+        "hash": "96a01c33440d2486",
+        "url": "/audio/vocab/fr/monter.mp3"
+      },
+      "montrer": {
+        "hash": "55936895068072ab",
+        "url": "/audio/vocab/fr/montrer.mp3"
+      },
+      "mourir": {
+        "hash": "a15575deff911a1f",
+        "url": "/audio/vocab/fr/mourir.mp3"
+      },
+      "moustache": {
+        "hash": "efbfce899baa9d58",
+        "url": "/audio/vocab/fr/moustache.mp3"
+      },
+      "mur": {
+        "hash": "0df91b6e4083c0fc",
+        "url": "/audio/vocab/fr/mur.mp3"
+      },
+      "muret": {
+        "hash": "1e25103f97dbb5ea",
+        "url": "/audio/vocab/fr/muret.mp3"
+      },
+      "musical": {
+        "hash": "39dfc3642a7f2eda",
+        "url": "/audio/vocab/fr/musical.mp3"
+      },
+      "musique": {
+        "hash": "be3adc8d841a3cef",
+        "url": "/audio/vocab/fr/musique.mp3"
+      },
+      "mystère": {
+        "hash": "a03cd61c648593ee",
+        "url": "/audio/vocab/fr/mystere-9949.mp3"
+      },
+      "ne": {
+        "hash": "1e1c852322dc3012",
+        "url": "/audio/vocab/fr/ne.mp3"
+      },
+      "nez": {
+        "hash": "bfe5eb1b2a175761",
+        "url": "/audio/vocab/fr/nez.mp3"
+      },
+      "non": {
+        "hash": "b3fddd1d081f08bb",
+        "url": "/audio/vocab/fr/non.mp3"
+      },
+      "note": {
+        "hash": "b4b2825e7dba2f70",
+        "url": "/audio/vocab/fr/note.mp3"
+      },
+      "notre": {
+        "hash": "80321586ddb3df57",
+        "url": "/audio/vocab/fr/notre.mp3"
+      },
+      "nouveau": {
+        "hash": "1aa2350f9c5e1fb9",
+        "url": "/audio/vocab/fr/nouveau.mp3"
+      },
+      "nouvelle": {
+        "hash": "cb84884c84ad0052",
+        "url": "/audio/vocab/fr/nouvelle.mp3"
+      },
+      "nulle part": {
+        "hash": "19e5417f58fd7cde",
+        "url": "/audio/vocab/fr/nulle-part.mp3"
+      },
+      "objet": {
+        "hash": "21d499fe1038094b",
+        "url": "/audio/vocab/fr/objet.mp3"
+      },
+      "obtenir": {
+        "hash": "ac91a3cdf1abb4a3",
+        "url": "/audio/vocab/fr/obtenir.mp3"
+      },
+      "occupé": {
+        "hash": "ce8497030ea1c42e",
+        "url": "/audio/vocab/fr/occupe-3abf.mp3"
+      },
+      "œil": {
+        "hash": "bbd1e36613235534",
+        "url": "/audio/vocab/fr/oeil-5a09.mp3"
+      },
+      "officiellement": {
+        "hash": "5240db9083249191",
+        "url": "/audio/vocab/fr/officiellement.mp3"
+      },
+      "oiseau": {
+        "hash": "ae6b325cd02d9459",
+        "url": "/audio/vocab/fr/oiseau.mp3"
+      },
+      "orange": {
+        "hash": "bc10b6fc349a04cd",
+        "url": "/audio/vocab/fr/orange.mp3"
+      },
+      "oreille": {
+        "hash": "dfe73e708834924a",
+        "url": "/audio/vocab/fr/oreille.mp3"
+      },
+      "orné": {
+        "hash": "c508da2eda4e71e8",
+        "url": "/audio/vocab/fr/orne-7f33.mp3"
+      },
+      "ou": {
+        "hash": "121eb0d65cf14b1b",
+        "url": "/audio/vocab/fr/ou.mp3"
+      },
+      "où": {
+        "hash": "9e1dfa3a99e3fd9f",
+        "url": "/audio/vocab/fr/ou-d833.mp3"
+      },
+      "oublier": {
+        "hash": "11ecd5d86e74196a",
+        "url": "/audio/vocab/fr/oublier.mp3"
+      },
+      "oui": {
+        "hash": "45503cad637b0593",
+        "url": "/audio/vocab/fr/oui.mp3"
+      },
+      "oups": {
+        "hash": "e31142f34e6148b5",
+        "url": "/audio/vocab/fr/oups.mp3"
+      },
+      "ouvrir": {
+        "hash": "ba7dc90d23a153c4",
+        "url": "/audio/vocab/fr/ouvrir.mp3"
+      },
+      "page": {
+        "hash": "f6c11d19e425633b",
+        "url": "/audio/vocab/fr/page.mp3"
+      },
+      "paisible": {
+        "hash": "7b0cb2fdd473cd23",
+        "url": "/audio/vocab/fr/paisible.mp3"
+      },
+      "panneau": {
+        "hash": "e8e0556a17c99ad8",
+        "url": "/audio/vocab/fr/panneau.mp3"
+      },
+      "papier": {
+        "hash": "712d2a853cfd4ffc",
+        "url": "/audio/vocab/fr/papier.mp3"
+      },
+      "par": {
+        "hash": "afe36355bb8138df",
+        "url": "/audio/vocab/fr/par.mp3"
+      },
+      "parfait": {
+        "hash": "2d8ab39515ac2b1b",
+        "url": "/audio/vocab/fr/parfait.mp3"
+      },
+      "parfaitement": {
+        "hash": "b28caae4924c51ea",
+        "url": "/audio/vocab/fr/parfaitement.mp3"
+      },
+      "parier": {
+        "hash": "70f393a3c9e0a9da",
+        "url": "/audio/vocab/fr/parier.mp3"
+      },
+      "parler": {
+        "hash": "398af59839f829c1",
+        "url": "/audio/vocab/fr/parler.mp3"
+      },
+      "part": {
+        "hash": "03f50cf31a0373cd",
+        "url": "/audio/vocab/fr/part.mp3"
+      },
+      "partir": {
+        "hash": "0ab70e144a364e35",
+        "url": "/audio/vocab/fr/partir.mp3"
+      },
+      "partition": {
+        "hash": "82407d90f12ef05d",
+        "url": "/audio/vocab/fr/partition.mp3"
+      },
+      "pas": {
+        "hash": "aee361c235956e74",
+        "url": "/audio/vocab/fr/pas.mp3"
+      },
+      "pas de chance": {
+        "hash": "07b5556bb5cbf3e6",
+        "url": "/audio/vocab/fr/pas-de-chance.mp3"
+      },
+      "pas question": {
+        "hash": "c2091716151849a8",
+        "url": "/audio/vocab/fr/pas-question.mp3"
+      },
+      "pas touche": {
+        "hash": "d89645d42977c2b1",
+        "url": "/audio/vocab/fr/pas-touche.mp3"
+      },
+      "passage": {
+        "hash": "ae86124283c20090",
+        "url": "/audio/vocab/fr/passage.mp3"
+      },
+      "passer": {
+        "hash": "1d4934407e52ff2d",
+        "url": "/audio/vocab/fr/passer.mp3"
+      },
+      "patte": {
+        "hash": "3f1fdf70eee557b1",
+        "url": "/audio/vocab/fr/patte.mp3"
+      },
+      "pendant": {
+        "hash": "59d95424b3a1ebc6",
+        "url": "/audio/vocab/fr/pendant.mp3"
+      },
+      "percer": {
+        "hash": "03afe181cb4e1430",
+        "url": "/audio/vocab/fr/percer.mp3"
+      },
+      "perché": {
+        "hash": "8ccafca9c8c2e64c",
+        "url": "/audio/vocab/fr/perche-acd2.mp3"
+      },
+      "perdre": {
+        "hash": "30cb2ca6cc2141eb",
+        "url": "/audio/vocab/fr/perdre.mp3"
+      },
+      "personne": {
+        "hash": "94969cd278907050",
+        "url": "/audio/vocab/fr/personne.mp3"
+      },
+      "petit": {
+        "hash": "eb3d6a0a790eff4b",
+        "url": "/audio/vocab/fr/petit.mp3"
+      },
+      "peut-être": {
+        "hash": "a85b331ce732bebd",
+        "url": "/audio/vocab/fr/peut-etre-bd41.mp3"
+      },
+      "pièce": {
+        "hash": "fc2668d3fca83b82",
+        "url": "/audio/vocab/fr/piece-e6de.mp3"
+      },
+      "pierre": {
+        "hash": "619bd8635d18fa22",
+        "url": "/audio/vocab/fr/pierre.mp3"
+      },
+      "pile": {
+        "hash": "5de00e7248cba9b0",
+        "url": "/audio/vocab/fr/pile.mp3"
+      },
+      "pique-nique": {
+        "hash": "92084af5d2322093",
+        "url": "/audio/vocab/fr/pique-nique.mp3"
+      },
+      "placer": {
+        "hash": "f62bc3fdde007650",
+        "url": "/audio/vocab/fr/placer.mp3"
+      },
+      "plaire": {
+        "hash": "c10c488d93beda54",
+        "url": "/audio/vocab/fr/plaire.mp3"
+      },
+      "plein": {
+        "hash": "dbf0e6a2d0ed7ff7",
+        "url": "/audio/vocab/fr/plein.mp3"
+      },
+      "plus": {
+        "hash": "46afacc6414f1708",
+        "url": "/audio/vocab/fr/plus.mp3"
+      },
+      "plutôt": {
+        "hash": "ccc1cabf9436c6aa",
+        "url": "/audio/vocab/fr/plutot-92a6.mp3"
+      },
+      "point": {
+        "hash": "89b29404abc0f0f1",
+        "url": "/audio/vocab/fr/point.mp3"
+      },
+      "porte": {
+        "hash": "652573088fff231d",
+        "url": "/audio/vocab/fr/porte.mp3"
+      },
+      "porter": {
+        "hash": "b3f4c90e6099538b",
+        "url": "/audio/vocab/fr/porter.mp3"
+      },
+      "pot": {
+        "hash": "bde7f68d93a5a043",
+        "url": "/audio/vocab/fr/pot.mp3"
+      },
+      "poteau": {
+        "hash": "125bd82af6c7da6f",
+        "url": "/audio/vocab/fr/poteau.mp3"
+      },
+      "pour": {
+        "hash": "e925f218bca34862",
+        "url": "/audio/vocab/fr/pour.mp3"
+      },
+      "pourquoi": {
+        "hash": "b4637cb2dfd5f550",
+        "url": "/audio/vocab/fr/pourquoi.mp3"
+      },
+      "pousser": {
+        "hash": "d3a93e7f98886881",
+        "url": "/audio/vocab/fr/pousser.mp3"
+      },
+      "poussiéreux": {
+        "hash": "5031baeeeab673ec",
+        "url": "/audio/vocab/fr/poussiereux-4de9.mp3"
+      },
+      "pouvoir": {
+        "hash": "0633b6ae9be9b1dc",
+        "url": "/audio/vocab/fr/pouvoir.mp3"
+      },
+      "pratiquer": {
+        "hash": "a0c7d3d587da79d4",
+        "url": "/audio/vocab/fr/pratiquer.mp3"
+      },
+      "préféré": {
+        "hash": "5db0e6afe60bb901",
+        "url": "/audio/vocab/fr/prefere-d660.mp3"
+      },
+      "premier": {
+        "hash": "46a9ad0a63ae0978",
+        "url": "/audio/vocab/fr/premier.mp3"
+      },
+      "prendre": {
+        "hash": "63359d3487fc5cda",
+        "url": "/audio/vocab/fr/prendre.mp3"
+      },
+      "près": {
+        "hash": "9fccc51ddb24064f",
+        "url": "/audio/vocab/fr/pres-e58c.mp3"
+      },
+      "presque": {
+        "hash": "45fbebcdbe7c388b",
+        "url": "/audio/vocab/fr/presque.mp3"
+      },
+      "prêt": {
+        "hash": "8cd2b76292b3542c",
+        "url": "/audio/vocab/fr/pret-d488.mp3"
+      },
+      "prisonnier": {
+        "hash": "43bc5cf753b8570e",
+        "url": "/audio/vocab/fr/prisonnier.mp3"
+      },
+      "prochain": {
+        "hash": "ecad113af1720888",
+        "url": "/audio/vocab/fr/prochain.mp3"
+      },
+      "professeure": {
+        "hash": "4d6c2c5524dcadc7",
+        "url": "/audio/vocab/fr/professeure.mp3"
+      },
+      "professionnel": {
+        "hash": "ed4f29cb8054a362",
+        "url": "/audio/vocab/fr/professionnel.mp3"
+      },
+      "promouvoir": {
+        "hash": "a2dbac0c8baacd39",
+        "url": "/audio/vocab/fr/promouvoir.mp3"
+      },
+      "promu": {
+        "hash": "172da93bc1c97222",
+        "url": "/audio/vocab/fr/promu.mp3"
+      },
+      "propre": {
+        "hash": "a981e62ae5cfbf4f",
+        "url": "/audio/vocab/fr/propre.mp3"
+      },
+      "puis": {
+        "hash": "19a7c3895328e19b",
+        "url": "/audio/vocab/fr/puis.mp3"
+      },
+      "puits": {
+        "hash": "651bcdbd66d15444",
+        "url": "/audio/vocab/fr/puits.mp3"
+      },
+      "que": {
+        "hash": "05a6159386c9abc5",
+        "url": "/audio/vocab/fr/que.mp3"
+      },
+      "quel": {
+        "hash": "e374a06dc131eff7",
+        "url": "/audio/vocab/fr/quel.mp3"
+      },
+      "quelqu'un": {
+        "hash": "3ac4271f7a0a179e",
+        "url": "/audio/vocab/fr/quelqu-un.mp3"
+      },
+      "quelque": {
+        "hash": "620584e2d49b5234",
+        "url": "/audio/vocab/fr/quelque.mp3"
+      },
+      "quelque chose": {
+        "hash": "91aad9064c1aa5bb",
+        "url": "/audio/vocab/fr/quelque-chose.mp3"
+      },
+      "question": {
+        "hash": "03c3210a40dc5b0c",
+        "url": "/audio/vocab/fr/question.mp3"
+      },
+      "queue": {
+        "hash": "2c5b365517293654",
+        "url": "/audio/vocab/fr/queue.mp3"
+      },
+      "qui": {
+        "hash": "11a628773fbc2ec1",
+        "url": "/audio/vocab/fr/qui.mp3"
+      },
+      "raconter": {
+        "hash": "23d25b8c08f40c86",
+        "url": "/audio/vocab/fr/raconter.mp3"
+      },
+      "raide": {
+        "hash": "c71da4c1230aa480",
+        "url": "/audio/vocab/fr/raide.mp3"
+      },
+      "ramène": {
+        "hash": "5d6af9f700af2446",
+        "url": "/audio/vocab/fr/ramene-cc68.mp3"
+      },
+      "ramener": {
+        "hash": "028eccf2ecca6d50",
+        "url": "/audio/vocab/fr/ramener.mp3"
+      },
+      "rapporter": {
+        "hash": "ec5a3bfdbca18edc",
+        "url": "/audio/vocab/fr/rapporter.mp3"
+      },
+      "rapporterai": {
+        "hash": "f9a37047af7270b5",
+        "url": "/audio/vocab/fr/rapporterai.mp3"
+      },
+      "ré": {
+        "hash": "81d7fe0b729a8cea",
+        "url": "/audio/vocab/fr/re-e455.mp3"
+      },
+      "rebonjour": {
+        "hash": "673d0ab6f27fe337",
+        "url": "/audio/vocab/fr/rebonjour.mp3"
+      },
+      "recule": {
+        "hash": "61bc9b78ca751d79",
+        "url": "/audio/vocab/fr/recule.mp3"
+      },
+      "redescend": {
+        "hash": "b423e9d710882762",
+        "url": "/audio/vocab/fr/redescend.mp3"
+      },
+      "redescendre": {
+        "hash": "6c5da12e29dd8de0",
+        "url": "/audio/vocab/fr/redescendre.mp3"
+      },
+      "regarder": {
+        "hash": "16d3937ec16f10a4",
+        "url": "/audio/vocab/fr/regarder.mp3"
+      },
+      "remonter": {
+        "hash": "2bf1deda50821b68",
+        "url": "/audio/vocab/fr/remonter.mp3"
+      },
+      "remuer": {
+        "hash": "94e3a3f2cf182347",
+        "url": "/audio/vocab/fr/remuer.mp3"
+      },
+      "rendrai": {
+        "hash": "31fe620f22a4b1a5",
+        "url": "/audio/vocab/fr/rendrai.mp3"
+      },
+      "rendre": {
+        "hash": "af3555304cf0c1f5",
+        "url": "/audio/vocab/fr/rendre.mp3"
+      },
+      "rends": {
+        "hash": "182b52e2add347df",
+        "url": "/audio/vocab/fr/rends.mp3"
+      },
+      "renifler": {
+        "hash": "c5bfaebb9b7d4a4d",
+        "url": "/audio/vocab/fr/renifler.mp3"
+      },
+      "renifleur": {
+        "hash": "13ccef38638c0a41",
+        "url": "/audio/vocab/fr/renifleur.mp3"
+      },
+      "rentrer": {
+        "hash": "df3682f6da1fb7e8",
+        "url": "/audio/vocab/fr/rentrer.mp3"
+      },
+      "répondre": {
+        "hash": "3316a32172d0be9b",
+        "url": "/audio/vocab/fr/repondre-2d0a.mp3"
+      },
+      "réponse": {
+        "hash": "225f5fb81bc73122",
+        "url": "/audio/vocab/fr/reponse-d5b5.mp3"
+      },
+      "reposer": {
+        "hash": "01414934330d8fee",
+        "url": "/audio/vocab/fr/reposer.mp3"
+      },
+      "résonner": {
+        "hash": "69716e3ecd8bf358",
+        "url": "/audio/vocab/fr/resonner-f33f.mp3"
+      },
+      "résoudre": {
+        "hash": "fbe24b9dc20de03f",
+        "url": "/audio/vocab/fr/resoudre-b2c8.mp3"
+      },
+      "rester": {
+        "hash": "3f84c1c7de9b6e22",
+        "url": "/audio/vocab/fr/rester.mp3"
+      },
+      "retrouver": {
+        "hash": "1c4e36b29b5029a7",
+        "url": "/audio/vocab/fr/retrouver.mp3"
+      },
+      "révèle": {
+        "hash": "156e62d278be95af",
+        "url": "/audio/vocab/fr/revele-b811.mp3"
+      },
+      "révéler": {
+        "hash": "133562c5849b2917",
+        "url": "/audio/vocab/fr/reveler-3219.mp3"
+      },
+      "rien": {
+        "hash": "285a4a8c43b0371a",
+        "url": "/audio/vocab/fr/rien.mp3"
+      },
+      "rocher": {
+        "hash": "9b24f421dd08dcd0",
+        "url": "/audio/vocab/fr/rocher.mp3"
+      },
+      "rocheux": {
+        "hash": "9a2ef024f652ef6e",
+        "url": "/audio/vocab/fr/rocheux.mp3"
+      },
+      "roi": {
+        "hash": "ebd5effc428d5eae",
+        "url": "/audio/vocab/fr/roi.mp3"
+      },
+      "rond": {
+        "hash": "bbc5be779138bd6d",
+        "url": "/audio/vocab/fr/rond.mp3"
+      },
+      "rouge": {
+        "hash": "ea43c01883464889",
+        "url": "/audio/vocab/fr/rouge.mp3"
+      },
+      "royal": {
+        "hash": "525d52e1198f4210",
+        "url": "/audio/vocab/fr/royal.mp3"
+      },
+      "rue": {
+        "hash": "d3e4d4beb987d448",
+        "url": "/audio/vocab/fr/rue.mp3"
+      },
+      "ruine": {
+        "hash": "704a73e341087b96",
+        "url": "/audio/vocab/fr/ruine.mp3"
+      },
+      "s'il te plaît": {
+        "hash": "b862afed9c334900",
+        "url": "/audio/vocab/fr/s-il-te-plait-2056.mp3"
+      },
+      "sac": {
+        "hash": "5295d2cf6978b849",
+        "url": "/audio/vocab/fr/sac.mp3"
+      },
+      "salle": {
+        "hash": "753a91b994803dd4",
+        "url": "/audio/vocab/fr/salle.mp3"
+      },
+      "sans": {
+        "hash": "b5e300216644ce2f",
+        "url": "/audio/vocab/fr/sans.mp3"
+      },
+      "sans blague": {
+        "hash": "646d27a3c811135d",
+        "url": "/audio/vocab/fr/sans-blague.mp3"
+      },
+      "savoir": {
+        "hash": "b64d890aee5e72eb",
+        "url": "/audio/vocab/fr/savoir.mp3"
+      },
+      "sceau": {
+        "hash": "c79166ad40a4c508",
+        "url": "/audio/vocab/fr/sceau.mp3"
+      },
+      "seau": {
+        "hash": "6c18f1448433530a",
+        "url": "/audio/vocab/fr/seau.mp3"
+      },
+      "sec": {
+        "hash": "2aa02133359004bd",
+        "url": "/audio/vocab/fr/sec.mp3"
+      },
+      "secouer": {
+        "hash": "8fcbf37043ec1286",
+        "url": "/audio/vocab/fr/secouer.mp3"
+      },
+      "secret": {
+        "hash": "384909c2ec40b073",
+        "url": "/audio/vocab/fr/secret.mp3"
+      },
+      "secrète": {
+        "hash": "e3fa42de33c22428",
+        "url": "/audio/vocab/fr/secrete-62bd.mp3"
+      },
+      "sent": {
+        "hash": "5b302fd016645502",
+        "url": "/audio/vocab/fr/sent.mp3"
+      },
+      "sentier": {
+        "hash": "d7085f181fe49faa",
+        "url": "/audio/vocab/fr/sentier.mp3"
+      },
+      "sentir": {
+        "hash": "40f3d2ebe60a57ca",
+        "url": "/audio/vocab/fr/sentir.mp3"
+      },
+      "serrure": {
+        "hash": "75c0b18c34901016",
+        "url": "/audio/vocab/fr/serrure.mp3"
+      },
+      "seul": {
+        "hash": "754a9c3b4aef4539",
+        "url": "/audio/vocab/fr/seul.mp3"
+      },
+      "si": {
+        "hash": "25d9abce73368a1b",
+        "url": "/audio/vocab/fr/si.mp3"
+      },
+      "sifflet": {
+        "hash": "b8cdefe30264f101",
+        "url": "/audio/vocab/fr/sifflet.mp3"
+      },
+      "silencieux": {
+        "hash": "cacccc6921add354",
+        "url": "/audio/vocab/fr/silencieux.mp3"
+      },
+      "snif": {
+        "hash": "57773324bfd0c7de",
+        "url": "/audio/vocab/fr/snif.mp3"
+      },
+      "sol": {
+        "hash": "53add9483c30c47e",
+        "url": "/audio/vocab/fr/sol.mp3"
+      },
+      "soleil": {
+        "hash": "bcf9b3c21c40523b",
+        "url": "/audio/vocab/fr/soleil.mp3"
+      },
+      "sombre": {
+        "hash": "66368e8a2e99660f",
+        "url": "/audio/vocab/fr/sombre.mp3"
+      },
+      "sonner": {
+        "hash": "dfbd0bf734f5752a",
+        "url": "/audio/vocab/fr/sonner.mp3"
+      },
+      "sourd": {
+        "hash": "a071d7751fb0ffb4",
+        "url": "/audio/vocab/fr/sourd.mp3"
+      },
+      "sous": {
+        "hash": "e57486207ef7ca0a",
+        "url": "/audio/vocab/fr/sous.mp3"
+      },
+      "spécial": {
+        "hash": "c7719b6d4d6d84df",
+        "url": "/audio/vocab/fr/special-3668.mp3"
+      },
+      "stand": {
+        "hash": "dfe03d46e84e200b",
+        "url": "/audio/vocab/fr/stand.mp3"
+      },
+      "statue": {
+        "hash": "ec7298a64b892bdb",
+        "url": "/audio/vocab/fr/statue.mp3"
+      },
+      "sucré": {
+        "hash": "e53a2cde69a2e147",
+        "url": "/audio/vocab/fr/sucre-b29c.mp3"
+      },
+      "suivant": {
+        "hash": "8c73a5c633ddb158",
+        "url": "/audio/vocab/fr/suivant.mp3"
+      },
+      "super": {
+        "hash": "1b2a03b1465bfcc8",
+        "url": "/audio/vocab/fr/super.mp3"
+      },
+      "superbe": {
+        "hash": "a6b456a49a9fdc22",
+        "url": "/audio/vocab/fr/superbe.mp3"
+      },
+      "sur": {
+        "hash": "39779660b5988532",
+        "url": "/audio/vocab/fr/sur.mp3"
+      },
+      "sur le point": {
+        "hash": "3e4d876549af082f",
+        "url": "/audio/vocab/fr/sur-le-point.mp3"
+      },
+      "sûrement": {
+        "hash": "9e34e0a92e97c683",
+        "url": "/audio/vocab/fr/surement-58c2.mp3"
+      },
+      "surgir": {
+        "hash": "ad39ccc284244bcb",
+        "url": "/audio/vocab/fr/surgir.mp3"
+      },
+      "surpris": {
+        "hash": "dc00682a645a0684",
+        "url": "/audio/vocab/fr/surpris.mp3"
+      },
+      "surveiller": {
+        "hash": "f5aa500be6dcb2d6",
+        "url": "/audio/vocab/fr/surveiller.mp3"
+      },
+      "sympa": {
+        "hash": "a8e4eb6e83ed229f",
+        "url": "/audio/vocab/fr/sympa.mp3"
+      },
+      "taille": {
+        "hash": "b265eaa7729bb0ee",
+        "url": "/audio/vocab/fr/taille.mp3"
+      },
+      "tard": {
+        "hash": "4f613a3f89594819",
+        "url": "/audio/vocab/fr/tard.mp3"
+      },
+      "tellement": {
+        "hash": "d8b08de451fad4b1",
+        "url": "/audio/vocab/fr/tellement.mp3"
+      },
+      "temps": {
+        "hash": "4dff93c16344d1d8",
+        "url": "/audio/vocab/fr/temps.mp3"
+      },
+      "tenir": {
+        "hash": "94da607e4f61306f",
+        "url": "/audio/vocab/fr/tenir.mp3"
+      },
+      "tête": {
+        "hash": "1c2cfe036f1514c9",
+        "url": "/audio/vocab/fr/tete-7d49.mp3"
+      },
+      "tomber": {
+        "hash": "e8e0a803b7e4b88a",
+        "url": "/audio/vocab/fr/tomber.mp3"
+      },
+      "tonneau": {
+        "hash": "a85aebd80debec26",
+        "url": "/audio/vocab/fr/tonneau.mp3"
+      },
+      "touche": {
+        "hash": "ddd1c9a0bfcee45d",
+        "url": "/audio/vocab/fr/touche.mp3"
+      },
+      "touffu": {
+        "hash": "d34e2915b1241df8",
+        "url": "/audio/vocab/fr/touffu.mp3"
+      },
+      "toujours": {
+        "hash": "2af8e99b7b5e6819",
+        "url": "/audio/vocab/fr/toujours.mp3"
+      },
+      "tour": {
+        "hash": "a3158b2c4962c0b6",
+        "url": "/audio/vocab/fr/tour.mp3"
+      },
+      "touriste": {
+        "hash": "7affa1ef8aef1251",
+        "url": "/audio/vocab/fr/touriste.mp3"
+      },
+      "tourner": {
+        "hash": "5005b811af492933",
+        "url": "/audio/vocab/fr/tourner.mp3"
+      },
+      "tout": {
+        "hash": "a1158806553a558c",
+        "url": "/audio/vocab/fr/tout.mp3"
+      },
+      "tout de suite": {
+        "hash": "94ef10c10fb8a840",
+        "url": "/audio/vocab/fr/tout-de-suite.mp3"
+      },
+      "traîner": {
+        "hash": "781933e85aa28b4e",
+        "url": "/audio/vocab/fr/trainer-cc00.mp3"
+      },
+      "trajet": {
+        "hash": "e08fdc2a3bebb597",
+        "url": "/audio/vocab/fr/trajet.mp3"
+      },
+      "tranquille": {
+        "hash": "fbb169cb68356872",
+        "url": "/audio/vocab/fr/tranquille.mp3"
+      },
+      "tranquillement": {
+        "hash": "1ef80ccf5b8a93f2",
+        "url": "/audio/vocab/fr/tranquillement.mp3"
+      },
+      "trappe": {
+        "hash": "762ae18a4d694857",
+        "url": "/audio/vocab/fr/trappe.mp3"
+      },
+      "très": {
+        "hash": "57c73e51861a2163",
+        "url": "/audio/vocab/fr/tres-58d3.mp3"
+      },
+      "trésor": {
+        "hash": "62be67d5f2838f4c",
+        "url": "/audio/vocab/fr/tresor-6047.mp3"
+      },
+      "trop": {
+        "hash": "5d9b5df7a1222cf9",
+        "url": "/audio/vocab/fr/trop.mp3"
+      },
+      "trouver": {
+        "hash": "2e20a4fdeb3e2fff",
+        "url": "/audio/vocab/fr/trouver.mp3"
+      },
+      "trouvère": {
+        "hash": "20ac725bd88e4bd1",
+        "url": "/audio/vocab/fr/trouvere-120d.mp3"
+      },
+      "tuyau": {
+        "hash": "6c2b090e53ea0487",
+        "url": "/audio/vocab/fr/tuyau.mp3"
+      },
+      "un": {
+        "hash": "08e888b179d749dc",
+        "url": "/audio/vocab/fr/un.mp3"
+      },
+      "un instant": {
+        "hash": "764ebb90bfda2125",
+        "url": "/audio/vocab/fr/un-instant.mp3"
+      },
+      "un jeu d'enfant": {
+        "hash": "c3f1730ead2b4f30",
+        "url": "/audio/vocab/fr/un-jeu-d-enfant.mp3"
+      },
+      "uniquement": {
+        "hash": "23bed9450b71ed60",
+        "url": "/audio/vocab/fr/uniquement.mp3"
+      },
+      "utiliser": {
+        "hash": "c6a8772db2f18bcb",
+        "url": "/audio/vocab/fr/utiliser.mp3"
+      },
+      "vacances": {
+        "hash": "c24c7d7c4b49d152",
+        "url": "/audio/vocab/fr/vacances.mp3"
+      },
+      "vallée": {
+        "hash": "2bf08b4d27142604",
+        "url": "/audio/vocab/fr/vallee-45e2.mp3"
+      },
+      "valoir": {
+        "hash": "84543771ba22acc0",
+        "url": "/audio/vocab/fr/valoir.mp3"
+      },
+      "vaut": {
+        "hash": "26f38fb6c3bdce48",
+        "url": "/audio/vocab/fr/vaut.mp3"
+      },
+      "ventre": {
+        "hash": "9e4b2974388c0199",
+        "url": "/audio/vocab/fr/ventre.mp3"
+      },
+      "vers": {
+        "hash": "7d727e58e9f94f3a",
+        "url": "/audio/vocab/fr/vers.mp3"
+      },
+      "vert": {
+        "hash": "8472895d4c5e5b23",
+        "url": "/audio/vocab/fr/vert.mp3"
+      },
+      "vide": {
+        "hash": "ab0d02ec878425ee",
+        "url": "/audio/vocab/fr/vide.mp3"
+      },
+      "vieil": {
+        "hash": "58a0eccbb672ddea",
+        "url": "/audio/vocab/fr/vieil.mp3"
+      },
+      "vieille": {
+        "hash": "49160780e5664b66",
+        "url": "/audio/vocab/fr/vieille.mp3"
+      },
+      "vieilles": {
+        "hash": "00ae83890f8a4d17",
+        "url": "/audio/vocab/fr/vieilles.mp3"
+      },
+      "vienne": {
+        "hash": "391ededdc85e7e1c",
+        "url": "/audio/vocab/fr/vienne.mp3"
+      },
+      "viens avec moi": {
+        "hash": "bf3a42dfa7064bfa",
+        "url": "/audio/vocab/fr/viens-avec-moi.mp3"
+      },
+      "vieux": {
+        "hash": "64d29c7b91ec54ca",
+        "url": "/audio/vocab/fr/vieux.mp3"
+      },
+      "vigne": {
+        "hash": "9a7dbc959693c644",
+        "url": "/audio/vocab/fr/vigne.mp3"
+      },
+      "ville": {
+        "hash": "89589d4efe31051b",
+        "url": "/audio/vocab/fr/ville.mp3"
+      },
+      "vin": {
+        "hash": "9f7764c32b6aeaa1",
+        "url": "/audio/vocab/fr/vin.mp3"
+      },
+      "voici": {
+        "hash": "674ef6a0823cfc51",
+        "url": "/audio/vocab/fr/voici.mp3"
+      },
+      "voir": {
+        "hash": "ded1b7c6ffe8179c",
+        "url": "/audio/vocab/fr/voir.mp3"
+      },
+      "vouloir": {
+        "hash": "342a7ed278f20420",
+        "url": "/audio/vocab/fr/vouloir.mp3"
+      },
+      "voyage": {
+        "hash": "6ccfc87b29a7a972",
+        "url": "/audio/vocab/fr/voyage.mp3"
+      },
+      "vrai": {
+        "hash": "523e5b9823b6a382",
+        "url": "/audio/vocab/fr/vrai.mp3"
+      },
+      "vraiment": {
+        "hash": "8e25d58cb5fd291a",
+        "url": "/audio/vocab/fr/vraiment.mp3"
+      },
+      "vue": {
+        "hash": "a8a90fbad5909dfc",
+        "url": "/audio/vocab/fr/vue.mp3"
+      }
+    }
+  }
+}
