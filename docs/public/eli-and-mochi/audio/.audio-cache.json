@@ -831,6 +831,930 @@
     "mochi_pet_custom": {
       "hash": "1323acd386299655",
       "url": "/audio/vo/mochi_pet_custom.mp3"
+    },
+    "ep2_intro_seq_01": {
+      "hash": "bda5a62e5bb14374",
+      "url": "/audio/vo/ep2_intro_seq_01.mp3"
+    },
+    "ep2_intro_seq_02": {
+      "hash": "33c883f65c3809c7",
+      "url": "/audio/vo/ep2_intro_seq_02.mp3"
+    },
+    "ep2_intro_seq_03": {
+      "hash": "e7f2795d749af908",
+      "url": "/audio/vo/ep2_intro_seq_03.mp3"
+    },
+    "ep2_intro_01": {
+      "hash": "02ea9e5c81d25711",
+      "url": "/audio/vo/ep2_intro_01.mp3"
+    },
+    "ep2_intro_02": {
+      "hash": "777a5f3c7174f58d",
+      "url": "/audio/vo/ep2_intro_02.mp3"
+    },
+    "ep2_intro_03": {
+      "hash": "70b6c32854d061f1",
+      "url": "/audio/vo/ep2_intro_03.mp3"
+    },
+    "ep2_epi_01": {
+      "hash": "c4665d6c69460b65",
+      "url": "/audio/vo/ep2_epi_01.mp3"
+    },
+    "ep2_epi_02": {
+      "hash": "efb649d3553fa082",
+      "url": "/audio/vo/ep2_epi_02.mp3"
+    },
+    "ep2_epi_03": {
+      "hash": "753a62d9c3c65377",
+      "url": "/audio/vo/ep2_epi_03.mp3"
+    },
+    "ep2_epi_04": {
+      "hash": "db4b83028173ed13",
+      "url": "/audio/vo/ep2_epi_04.mp3"
+    },
+    "ep2_epi_05": {
+      "hash": "860e0af5abf8ea4f",
+      "url": "/audio/vo/ep2_epi_05.mp3"
+    },
+    "ep2_item_map_0": {
+      "hash": "13aee9c17a1f76e0",
+      "url": "/audio/vo/ep2_item_map_0.mp3"
+    },
+    "ep2_item_map_all": {
+      "hash": "60c310b80859c865",
+      "url": "/audio/vo/ep2_item_map_all.mp3"
+    },
+    "ep2_item_map_123": {
+      "hash": "94e599cd111eaf9b",
+      "url": "/audio/vo/ep2_item_map_123.mp3"
+    },
+    "ep2_item_map_124": {
+      "hash": "c3c8057b7180ee66",
+      "url": "/audio/vo/ep2_item_map_124.mp3"
+    },
+    "ep2_item_map_12": {
+      "hash": "26b4e151c814cc48",
+      "url": "/audio/vo/ep2_item_map_12.mp3"
+    },
+    "ep2_item_map_1": {
+      "hash": "e899237ad41e745c",
+      "url": "/audio/vo/ep2_item_map_1.mp3"
+    },
+    "ep2_item_spout_01": {
+      "hash": "0aad2bce0c731767",
+      "url": "/audio/vo/ep2_item_spout_01.mp3"
+    },
+    "ep2_item_honey_01": {
+      "hash": "4c419852ce35354f",
+      "url": "/audio/vo/ep2_item_honey_01.mp3"
+    },
+    "ep2_item_tea_01": {
+      "hash": "2061de14b8e86565",
+      "url": "/audio/vo/ep2_item_tea_01.mp3"
+    },
+    "ep2_item_htea_01": {
+      "hash": "408e742ed0a41107",
+      "url": "/audio/vo/ep2_item_htea_01.mp3"
+    },
+    "ep2_item_stamp_01": {
+      "hash": "f38c0af756038d15",
+      "url": "/audio/vo/ep2_item_stamp_01.mp3"
+    },
+    "ep2_item_ring_01": {
+      "hash": "7b2bbe2752255401",
+      "url": "/audio/vo/ep2_item_ring_01.mp3"
+    },
+    "ep2_item_pass_01": {
+      "hash": "c22419926d14f57b",
+      "url": "/audio/vo/ep2_item_pass_01.mp3"
+    },
+    "ep2_item_frame_01": {
+      "hash": "07afd7e9dd15401b",
+      "url": "/audio/vo/ep2_item_frame_01.mp3"
+    },
+    "ep2_item_prism_01": {
+      "hash": "a097374bdb279f1e",
+      "url": "/audio/vo/ep2_item_prism_01.mp3"
+    },
+    "ep2_item_lens_01": {
+      "hash": "d9e75311c18694a0",
+      "url": "/audio/vo/ep2_item_lens_01.mp3"
+    },
+    "ep2_comb_tea_01": {
+      "hash": "7ecbbe13843b192d",
+      "url": "/audio/vo/ep2_comb_tea_01.mp3"
+    },
+    "ep2_comb_tea_02": {
+      "hash": "56838e4ab7f4a148",
+      "url": "/audio/vo/ep2_comb_tea_02.mp3"
+    },
+    "ep2_comb_lens_01": {
+      "hash": "6f0185696dffa43f",
+      "url": "/audio/vo/ep2_comb_lens_01.mp3"
+    },
+    "ep2_franz_hi_after": {
+      "hash": "f1a94dc0433e9309",
+      "url": "/audio/vo/ep2_franz_hi_after.mp3"
+    },
+    "ep2_franz_hi_stamp": {
+      "hash": "574cf9bb55f6cf65",
+      "url": "/audio/vo/ep2_franz_hi_stamp.mp3"
+    },
+    "ep2_franz_hi_repeat": {
+      "hash": "909ddeebb4353f02",
+      "url": "/audio/vo/ep2_franz_hi_repeat.mp3"
+    },
+    "ep2_franz_hi": {
+      "hash": "a39ee762e50b7da4",
+      "url": "/audio/vo/ep2_franz_hi.mp3"
+    },
+    "ep2_c_franz_give_stamp": {
+      "hash": "78c9ec1632ad3aa4",
+      "url": "/audio/vo/ep2_c_franz_give_stamp.mp3"
+    },
+    "ep2_franz_thanks_1": {
+      "hash": "965d756552416528",
+      "url": "/audio/vo/ep2_franz_thanks_1.mp3"
+    },
+    "ep2_franz_thanks_2": {
+      "hash": "4905ad3b9f9fc1c9",
+      "url": "/audio/vo/ep2_franz_thanks_2.mp3"
+    },
+    "ep2_franz_thanks_3": {
+      "hash": "246121b91b101947",
+      "url": "/audio/vo/ep2_franz_thanks_3.mp3"
+    },
+    "ep2_c_franz_hunters": {
+      "hash": "b271a8b829b70665",
+      "url": "/audio/vo/ep2_c_franz_hunters.mp3"
+    },
+    "ep2_franz_hunters_reply": {
+      "hash": "da8f996e25a95b5b",
+      "url": "/audio/vo/ep2_franz_hunters_reply.mp3"
+    },
+    "ep2_c_franz_stamp": {
+      "hash": "74f6e03db4b0576c",
+      "url": "/audio/vo/ep2_c_franz_stamp.mp3"
+    },
+    "ep2_franz_stamp_reply": {
+      "hash": "0b64c2dcb355a762",
+      "url": "/audio/vo/ep2_franz_stamp_reply.mp3"
+    },
+    "ep2_franz_stamp_reply_2": {
+      "hash": "8be24a2b32bb5cca",
+      "url": "/audio/vo/ep2_franz_stamp_reply_2.mp3"
+    },
+    "ep2_c_franz_bye": {
+      "hash": "59b36b9f6e92be66",
+      "url": "/audio/vo/ep2_c_franz_bye.mp3"
+    },
+    "ep2_lindner_hi_after_tea": {
+      "hash": "68d301f01519b53a",
+      "url": "/audio/vo/ep2_lindner_hi_after_tea.mp3"
+    },
+    "ep2_lindner_hi_after": {
+      "hash": "e1f7c3451831f840",
+      "url": "/audio/vo/ep2_lindner_hi_after.mp3"
+    },
+    "ep2_lindner_hi": {
+      "hash": "617cc1b68eeffbc7",
+      "url": "/audio/vo/ep2_lindner_hi.mp3"
+    },
+    "ep2_c_lindner_give_spout_has_tea": {
+      "hash": "4e11556c49feac95",
+      "url": "/audio/vo/ep2_c_lindner_give_spout_has_tea.mp3"
+    },
+    "ep2_lindner_thanks_tea_1": {
+      "hash": "f198b00c8fef58d6",
+      "url": "/audio/vo/ep2_lindner_thanks_tea_1.mp3"
+    },
+    "ep2_lindner_thanks_tea_2": {
+      "hash": "82ccf17ecee2053c",
+      "url": "/audio/vo/ep2_lindner_thanks_tea_2.mp3"
+    },
+    "ep2_c_lindner_give_spout": {
+      "hash": "4e11556c49feac95",
+      "url": "/audio/vo/ep2_c_lindner_give_spout.mp3"
+    },
+    "ep2_lindner_thanks_1": {
+      "hash": "f198b00c8fef58d6",
+      "url": "/audio/vo/ep2_lindner_thanks_1.mp3"
+    },
+    "ep2_lindner_thanks_2": {
+      "hash": "9dc62283d6ac9d0a",
+      "url": "/audio/vo/ep2_lindner_thanks_2.mp3"
+    },
+    "ep2_c_lindner_spout": {
+      "hash": "caa72e73190f39c9",
+      "url": "/audio/vo/ep2_c_lindner_spout.mp3"
+    },
+    "ep2_lindner_spout_reply": {
+      "hash": "748f43dd9ab7273b",
+      "url": "/audio/vo/ep2_lindner_spout_reply.mp3"
+    },
+    "ep2_c_lindner_bees": {
+      "hash": "22792044ab8fa4ed",
+      "url": "/audio/vo/ep2_c_lindner_bees.mp3"
+    },
+    "ep2_lindner_bees_reply": {
+      "hash": "8454ce59488cfdcb",
+      "url": "/audio/vo/ep2_lindner_bees_reply.mp3"
+    },
+    "ep2_c_lindner_bye": {
+      "hash": "c098dfc580605bb8",
+      "url": "/audio/vo/ep2_c_lindner_bye.mp3"
+    },
+    "ep2_anton_hi_vault_open": {
+      "hash": "c4c6915c805a6bed",
+      "url": "/audio/vo/ep2_anton_hi_vault_open.mp3"
+    },
+    "ep2_anton_hi_after": {
+      "hash": "72b520e661f2b543",
+      "url": "/audio/vo/ep2_anton_hi_after.mp3"
+    },
+    "ep2_anton_hi": {
+      "hash": "b0579f8e6bdaf0d4",
+      "url": "/audio/vo/ep2_anton_hi.mp3"
+    },
+    "ep2_c_anton_give_tea": {
+      "hash": "4608465f8e52fe02",
+      "url": "/audio/vo/ep2_c_anton_give_tea.mp3"
+    },
+    "ep2_anton_thanks_1": {
+      "hash": "979fb5e88418509e",
+      "url": "/audio/vo/ep2_anton_thanks_1.mp3"
+    },
+    "ep2_anton_thanks_2": {
+      "hash": "cb6833bc76b8ab89",
+      "url": "/audio/vo/ep2_anton_thanks_2.mp3"
+    },
+    "ep2_anton_thanks_3": {
+      "hash": "577249058ff7f47b",
+      "url": "/audio/vo/ep2_anton_thanks_3.mp3"
+    },
+    "ep2_c_anton_throat": {
+      "hash": "8e2a5808657aeb75",
+      "url": "/audio/vo/ep2_c_anton_throat.mp3"
+    },
+    "ep2_anton_throat_reply": {
+      "hash": "cc1fdbb7e71ff15d",
+      "url": "/audio/vo/ep2_anton_throat_reply.mp3"
+    },
+    "ep2_c_anton_lock": {
+      "hash": "2017e97f00f8813d",
+      "url": "/audio/vo/ep2_c_anton_lock.mp3"
+    },
+    "ep2_anton_lock_reply": {
+      "hash": "9e4e522e8823868b",
+      "url": "/audio/vo/ep2_anton_lock_reply.mp3"
+    },
+    "ep2_c_anton_bye": {
+      "hash": "83aec91b9a02ec0e",
+      "url": "/audio/vo/ep2_c_anton_bye.mp3"
+    },
+    "ep2_hunt_hi_repeat": {
+      "hash": "4a1f438733043411",
+      "url": "/audio/vo/ep2_hunt_hi_repeat.mp3"
+    },
+    "ep2_hunt_hi_1": {
+      "hash": "7c058812f2df54d0",
+      "url": "/audio/vo/ep2_hunt_hi_1.mp3"
+    },
+    "ep2_hunt_hi_2": {
+      "hash": "0b12178eb20d53bc",
+      "url": "/audio/vo/ep2_hunt_hi_2.mp3"
+    },
+    "ep2_hunt_hi_3": {
+      "hash": "56b0131e9ecac8b0",
+      "url": "/audio/vo/ep2_hunt_hi_3.mp3"
+    },
+    "ep2_c_hunt_give_pass": {
+      "hash": "05b0d9a80d106061",
+      "url": "/audio/vo/ep2_c_hunt_give_pass.mp3"
+    },
+    "ep2_hunt_leave_1": {
+      "hash": "e1f7048415848661",
+      "url": "/audio/vo/ep2_hunt_leave_1.mp3"
+    },
+    "ep2_hunt_leave_2": {
+      "hash": "5227efd83ae702e5",
+      "url": "/audio/vo/ep2_hunt_leave_2.mp3"
+    },
+    "ep2_hunt_leave_3": {
+      "hash": "18172fa0ad3ade4e",
+      "url": "/audio/vo/ep2_hunt_leave_3.mp3"
+    },
+    "ep2_c_hunt_prism": {
+      "hash": "12ad35b8ba0202da",
+      "url": "/audio/vo/ep2_c_hunt_prism.mp3"
+    },
+    "ep2_hunt_prism_reply": {
+      "hash": "a23093f5d0a5ee80",
+      "url": "/audio/vo/ep2_hunt_prism_reply.mp3"
+    },
+    "ep2_c_hunt_bye": {
+      "hash": "7c63cd8cbecde4d5",
+      "url": "/audio/vo/ep2_c_hunt_bye.mp3"
+    },
+    "ep2_hint_dock_1": {
+      "hash": "db9ed0314763f650",
+      "url": "/audio/vo/ep2_hint_dock_1.mp3"
+    },
+    "ep2_hint_dock_2": {
+      "hash": "7778c000d7445d29",
+      "url": "/audio/vo/ep2_hint_dock_2.mp3"
+    },
+    "ep2_hint_dock_3": {
+      "hash": "e43750e8f4fec952",
+      "url": "/audio/vo/ep2_hint_dock_3.mp3"
+    },
+    "ep2_hint_court_1": {
+      "hash": "22c7af6530d5ec8b",
+      "url": "/audio/vo/ep2_hint_court_1.mp3"
+    },
+    "ep2_hint_court_2": {
+      "hash": "3f85fc6aa75a6330",
+      "url": "/audio/vo/ep2_hint_court_2.mp3"
+    },
+    "ep2_hint_court_3": {
+      "hash": "dd7b8ded27cb647c",
+      "url": "/audio/vo/ep2_hint_court_3.mp3"
+    },
+    "ep2_hint_lind_1": {
+      "hash": "3e058cd578b9c044",
+      "url": "/audio/vo/ep2_hint_lind_1.mp3"
+    },
+    "ep2_hint_lind_2": {
+      "hash": "54db305fd7f5c539",
+      "url": "/audio/vo/ep2_hint_lind_2.mp3"
+    },
+    "ep2_hint_lind_3": {
+      "hash": "a965f948570f2de9",
+      "url": "/audio/vo/ep2_hint_lind_3.mp3"
+    },
+    "ep2_hint_ctea_1": {
+      "hash": "19aa796df47d80c3",
+      "url": "/audio/vo/ep2_hint_ctea_1.mp3"
+    },
+    "ep2_hint_ctea_2": {
+      "hash": "5a7ea2e253eeb047",
+      "url": "/audio/vo/ep2_hint_ctea_2.mp3"
+    },
+    "ep2_hint_ctea_3": {
+      "hash": "af8c6e724d2fea63",
+      "url": "/audio/vo/ep2_hint_ctea_3.mp3"
+    },
+    "ep2_hint_tea_1": {
+      "hash": "4f84df1f493b300a",
+      "url": "/audio/vo/ep2_hint_tea_1.mp3"
+    },
+    "ep2_hint_tea_2": {
+      "hash": "45299c338eb7250d",
+      "url": "/audio/vo/ep2_hint_tea_2.mp3"
+    },
+    "ep2_hint_tea_3": {
+      "hash": "3d9c36864b05aedb",
+      "url": "/audio/vo/ep2_hint_tea_3.mp3"
+    },
+    "ep2_hint_ant_1": {
+      "hash": "da2a0a929bc456ff",
+      "url": "/audio/vo/ep2_hint_ant_1.mp3"
+    },
+    "ep2_hint_ant_2": {
+      "hash": "a5ee022cbc4451e2",
+      "url": "/audio/vo/ep2_hint_ant_2.mp3"
+    },
+    "ep2_hint_ant_3": {
+      "hash": "4d878e51ab7cd064",
+      "url": "/audio/vo/ep2_hint_ant_3.mp3"
+    },
+    "ep2_hint_franz_1": {
+      "hash": "ae5892fde43f21db",
+      "url": "/audio/vo/ep2_hint_franz_1.mp3"
+    },
+    "ep2_hint_franz_2": {
+      "hash": "89dea5701d1c1dfa",
+      "url": "/audio/vo/ep2_hint_franz_2.mp3"
+    },
+    "ep2_hint_franz_3": {
+      "hash": "8ed46908cd65b3e5",
+      "url": "/audio/vo/ep2_hint_franz_3.mp3"
+    },
+    "ep2_hint_hunt_1": {
+      "hash": "e6200acd198ec888",
+      "url": "/audio/vo/ep2_hint_hunt_1.mp3"
+    },
+    "ep2_hint_hunt_2": {
+      "hash": "42bde16790232f35",
+      "url": "/audio/vo/ep2_hint_hunt_2.mp3"
+    },
+    "ep2_hint_hunt_3": {
+      "hash": "af4d90a13f9e9f64",
+      "url": "/audio/vo/ep2_hint_hunt_3.mp3"
+    },
+    "ep2_hint_fin_1": {
+      "hash": "27f4114829f1476d",
+      "url": "/audio/vo/ep2_hint_fin_1.mp3"
+    },
+    "ep2_hint_fin_2": {
+      "hash": "bd014addb90a3cb8",
+      "url": "/audio/vo/ep2_hint_fin_2.mp3"
+    },
+    "ep2_hint_fin_3": {
+      "hash": "7e92f2d922a0735f",
+      "url": "/audio/vo/ep2_hint_fin_3.mp3"
+    },
+    "ep2_puz_prompt": {
+      "hash": "f8b3fed9f28355f4",
+      "url": "/audio/vo/ep2_puz_prompt.mp3"
+    },
+    "ep2_puz_fail": {
+      "hash": "82e9d6b3c2433b4a",
+      "url": "/audio/vo/ep2_puz_fail.mp3"
+    },
+    "ep2_puz_win_01": {
+      "hash": "06027678ed76d03a",
+      "url": "/audio/vo/ep2_puz_win_01.mp3"
+    },
+    "ep2_puz_win_02": {
+      "hash": "8c52dec629502c90",
+      "url": "/audio/vo/ep2_puz_win_02.mp3"
+    },
+    "ep2_dock_franz_look_after": {
+      "hash": "a4bdcc053758515c",
+      "url": "/audio/vo/ep2_dock_franz_look_after.mp3"
+    },
+    "ep2_dock_franz_look": {
+      "hash": "709cf9bbe152304a",
+      "url": "/audio/vo/ep2_dock_franz_look.mp3"
+    },
+    "ep2_dock_franz_look_before": {
+      "hash": "6f858085ccdc81ac",
+      "url": "/audio/vo/ep2_dock_franz_look_before.mp3"
+    },
+    "ep2_dock_franz_map": {
+      "hash": "75d0fb0bf7c43a06",
+      "url": "/audio/vo/ep2_dock_franz_map.mp3"
+    },
+    "ep2_dock_franz_use_1": {
+      "hash": "4ef9c2f8291b7e31",
+      "url": "/audio/vo/ep2_dock_franz_use_1.mp3"
+    },
+    "ep2_dock_franz_use_2": {
+      "hash": "4905ad3b9f9fc1c9",
+      "url": "/audio/vo/ep2_dock_franz_use_2.mp3"
+    },
+    "ep2_dock_hunters_look": {
+      "hash": "ccfffcacfd4d93b9",
+      "url": "/audio/vo/ep2_dock_hunters_look.mp3"
+    },
+    "ep2_dock_hunters_talk_1": {
+      "hash": "2a4dba6d63d8ee4c",
+      "url": "/audio/vo/ep2_dock_hunters_talk_1.mp3"
+    },
+    "ep2_dock_hunters_talk_2": {
+      "hash": "470b6b960b800730",
+      "url": "/audio/vo/ep2_dock_hunters_talk_2.mp3"
+    },
+    "ep2_dock_mile_look_1": {
+      "hash": "68219716280a9a74",
+      "url": "/audio/vo/ep2_dock_mile_look_1.mp3"
+    },
+    "ep2_dock_mile_look_2": {
+      "hash": "21a158ae5ee746a8",
+      "url": "/audio/vo/ep2_dock_mile_look_2.mp3"
+    },
+    "ep2_dock_mile_use": {
+      "hash": "d17261a3831572e9",
+      "url": "/audio/vo/ep2_dock_mile_use.mp3"
+    },
+    "ep2_dock_mile_take": {
+      "hash": "9372170a21999798",
+      "url": "/audio/vo/ep2_dock_mile_take.mp3"
+    },
+    "ep2_dock_oldtown_look": {
+      "hash": "71a31c40bfb82c29",
+      "url": "/audio/vo/ep2_dock_oldtown_look.mp3"
+    },
+    "ep2_dock_cliff_look": {
+      "hash": "97df8af0268a06f1",
+      "url": "/audio/vo/ep2_dock_cliff_look.mp3"
+    },
+    "ep2_town_fountain_look_1": {
+      "hash": "38c77f4debb7f5fb",
+      "url": "/audio/vo/ep2_town_fountain_look_1.mp3"
+    },
+    "ep2_town_fountain_look_2": {
+      "hash": "f0c4df0aad34b81c",
+      "url": "/audio/vo/ep2_town_fountain_look_2.mp3"
+    },
+    "ep2_town_fountain_use": {
+      "hash": "e16c7226fd288aa8",
+      "url": "/audio/vo/ep2_town_fountain_use.mp3"
+    },
+    "ep2_town_star_look": {
+      "hash": "5e3e555b95ae6f02",
+      "url": "/audio/vo/ep2_town_star_look.mp3"
+    },
+    "ep2_town_morse_look_1": {
+      "hash": "c97c0542857b59fc",
+      "url": "/audio/vo/ep2_town_morse_look_1.mp3"
+    },
+    "ep2_town_morse_look_2": {
+      "hash": "8f8ad312f76ff0cb",
+      "url": "/audio/vo/ep2_town_morse_look_2.mp3"
+    },
+    "ep2_town_morse_use": {
+      "hash": "d22a8f9a9fbf3ef4",
+      "url": "/audio/vo/ep2_town_morse_use.mp3"
+    },
+    "ep2_town_dock_look": {
+      "hash": "b7e731a469a08829",
+      "url": "/audio/vo/ep2_town_dock_look.mp3"
+    },
+    "ep2_town_court_look": {
+      "hash": "3d745aec361a43da",
+      "url": "/audio/vo/ep2_town_court_look.mp3"
+    },
+    "ep2_court_school_look_1": {
+      "hash": "a48012246871071e",
+      "url": "/audio/vo/ep2_court_school_look_1.mp3"
+    },
+    "ep2_court_school_look_2": {
+      "hash": "1bc65b6b0fd29931",
+      "url": "/audio/vo/ep2_court_school_look_2.mp3"
+    },
+    "ep2_court_school_use": {
+      "hash": "a7504d83f5df20f6",
+      "url": "/audio/vo/ep2_court_school_use.mp3"
+    },
+    "ep2_court_fountain_empty": {
+      "hash": "4258391fa3cdff9a",
+      "url": "/audio/vo/ep2_court_fountain_empty.mp3"
+    },
+    "ep2_court_fountain_spout": {
+      "hash": "9f5a146b4f27f9f5",
+      "url": "/audio/vo/ep2_court_fountain_spout.mp3"
+    },
+    "ep2_court_fountain_taken": {
+      "hash": "0cc788222cb43380",
+      "url": "/audio/vo/ep2_court_fountain_taken.mp3"
+    },
+    "ep2_court_take_spout": {
+      "hash": "995f2b625368e86f",
+      "url": "/audio/vo/ep2_court_take_spout.mp3"
+    },
+    "ep2_court_use_spout": {
+      "hash": "07f2e1deaa79e42f",
+      "url": "/audio/vo/ep2_court_use_spout.mp3"
+    },
+    "ep2_court_bench_empty": {
+      "hash": "e5962817ed9fa802",
+      "url": "/audio/vo/ep2_court_bench_empty.mp3"
+    },
+    "ep2_court_bench_frame": {
+      "hash": "7fabec329d5d39fc",
+      "url": "/audio/vo/ep2_court_bench_frame.mp3"
+    },
+    "ep2_court_bench_taken": {
+      "hash": "a59287b9df816ef8",
+      "url": "/audio/vo/ep2_court_bench_taken.mp3"
+    },
+    "ep2_court_take_frame": {
+      "hash": "8e39541e87c39bff",
+      "url": "/audio/vo/ep2_court_take_frame.mp3"
+    },
+    "ep2_court_use_frame": {
+      "hash": "f17c183e9505d714",
+      "url": "/audio/vo/ep2_court_use_frame.mp3"
+    },
+    "ep2_court_garden_look": {
+      "hash": "cd03f06d77ec151c",
+      "url": "/audio/vo/ep2_court_garden_look.mp3"
+    },
+    "ep2_court_terrace_look": {
+      "hash": "a53cc782cfa10417",
+      "url": "/audio/vo/ep2_court_terrace_look.mp3"
+    },
+    "ep2_court_dock_look": {
+      "hash": "02a795cb971589b6",
+      "url": "/audio/vo/ep2_court_dock_look.mp3"
+    },
+    "ep2_court_oldtown_look": {
+      "hash": "822e2374772bfb86",
+      "url": "/audio/vo/ep2_court_oldtown_look.mp3"
+    },
+    "ep2_gard_lind_look_after": {
+      "hash": "e5172a95437b5890",
+      "url": "/audio/vo/ep2_gard_lind_look_after.mp3"
+    },
+    "ep2_gard_lind_look": {
+      "hash": "38c66deff2490f15",
+      "url": "/audio/vo/ep2_gard_lind_look.mp3"
+    },
+    "ep2_gard_lind_use_tea_1": {
+      "hash": "232c0afd5db2bb27",
+      "url": "/audio/vo/ep2_gard_lind_use_tea_1.mp3"
+    },
+    "ep2_gard_lind_use_tea_2": {
+      "hash": "c35338703676b80e",
+      "url": "/audio/vo/ep2_gard_lind_use_tea_2.mp3"
+    },
+    "ep2_gard_lind_use_1": {
+      "hash": "232c0afd5db2bb27",
+      "url": "/audio/vo/ep2_gard_lind_use_1.mp3"
+    },
+    "ep2_gard_lind_use_2": {
+      "hash": "b4b344a0fe2ee86e",
+      "url": "/audio/vo/ep2_gard_lind_use_2.mp3"
+    },
+    "ep2_gard_bee_look_1": {
+      "hash": "0e0e536288e545f4",
+      "url": "/audio/vo/ep2_gard_bee_look_1.mp3"
+    },
+    "ep2_gard_bee_look_2": {
+      "hash": "e259b006c9a2e1d0",
+      "url": "/audio/vo/ep2_gard_bee_look_2.mp3"
+    },
+    "ep2_gard_bee_use": {
+      "hash": "862aaf96198f897f",
+      "url": "/audio/vo/ep2_gard_bee_use.mp3"
+    },
+    "ep2_gard_table_empty": {
+      "hash": "23c7d0fc5ea0a9dd",
+      "url": "/audio/vo/ep2_gard_table_empty.mp3"
+    },
+    "ep2_gard_table_tea": {
+      "hash": "98e0890762cfdbbe",
+      "url": "/audio/vo/ep2_gard_table_tea.mp3"
+    },
+    "ep2_gard_table_taken": {
+      "hash": "9412fc65deb2afe0",
+      "url": "/audio/vo/ep2_gard_table_taken.mp3"
+    },
+    "ep2_gard_take_tea": {
+      "hash": "275f7bdf243f6455",
+      "url": "/audio/vo/ep2_gard_take_tea.mp3"
+    },
+    "ep2_gard_use_tea": {
+      "hash": "c160a41cc1a61706",
+      "url": "/audio/vo/ep2_gard_use_tea.mp3"
+    },
+    "ep2_gard_court_look": {
+      "hash": "37d1332ca6935e7a",
+      "url": "/audio/vo/ep2_gard_court_look.mp3"
+    },
+    "ep2_ter_hunters_look": {
+      "hash": "9d2f741e3edf7047",
+      "url": "/audio/vo/ep2_ter_hunters_look.mp3"
+    },
+    "ep2_ter_hunters_honey_tea": {
+      "hash": "05b029a3764ce3d2",
+      "url": "/audio/vo/ep2_ter_hunters_honey_tea.mp3"
+    },
+    "ep2_ter_hunters_herb_tea": {
+      "hash": "05b029a3764ce3d2",
+      "url": "/audio/vo/ep2_ter_hunters_herb_tea.mp3"
+    },
+    "ep2_ter_pass_1": {
+      "hash": "e6724fe6d2f385cf",
+      "url": "/audio/vo/ep2_ter_pass_1.mp3"
+    },
+    "ep2_ter_pass_2": {
+      "hash": "c749ef07eafed0fe",
+      "url": "/audio/vo/ep2_ter_pass_2.mp3"
+    },
+    "ep2_ter_pass_3": {
+      "hash": "cc919c731d49778d",
+      "url": "/audio/vo/ep2_ter_pass_3.mp3"
+    },
+    "ep2_ter_spy_blocked": {
+      "hash": "4940347e290be0ec",
+      "url": "/audio/vo/ep2_ter_spy_blocked.mp3"
+    },
+    "ep2_ter_spy_look_1": {
+      "hash": "ee7d891010e1383a",
+      "url": "/audio/vo/ep2_ter_spy_look_1.mp3"
+    },
+    "ep2_ter_spy_look_2": {
+      "hash": "a99077ad30321dd3",
+      "url": "/audio/vo/ep2_ter_spy_look_2.mp3"
+    },
+    "ep2_ter_spy_use_blocked": {
+      "hash": "5845dbe84ae6520e",
+      "url": "/audio/vo/ep2_ter_spy_use_blocked.mp3"
+    },
+    "ep2_ter_spy_use": {
+      "hash": "a78be9c2a3cf410f",
+      "url": "/audio/vo/ep2_ter_spy_use.mp3"
+    },
+    "ep2_ter_prism_blocked": {
+      "hash": "8d0fdb95aa90d49b",
+      "url": "/audio/vo/ep2_ter_prism_blocked.mp3"
+    },
+    "ep2_ter_prism_look": {
+      "hash": "d55ae07d1c7fd9d0",
+      "url": "/audio/vo/ep2_ter_prism_look.mp3"
+    },
+    "ep2_ter_prism_take_blocked": {
+      "hash": "9fd3117489aa2956",
+      "url": "/audio/vo/ep2_ter_prism_take_blocked.mp3"
+    },
+    "ep2_ter_prism_take": {
+      "hash": "56121757da355d3d",
+      "url": "/audio/vo/ep2_ter_prism_take.mp3"
+    },
+    "ep2_ter_prism_use_blocked": {
+      "hash": "c7befc0a8b98d12f",
+      "url": "/audio/vo/ep2_ter_prism_use_blocked.mp3"
+    },
+    "ep2_ter_prism_use": {
+      "hash": "6a25505618e09bc7",
+      "url": "/audio/vo/ep2_ter_prism_use.mp3"
+    },
+    "ep2_ter_court_look": {
+      "hash": "bb4b97d954c7cb08",
+      "url": "/audio/vo/ep2_ter_court_look.mp3"
+    },
+    "ep2_ter_lib_look": {
+      "hash": "1f9b00434e1fcb81",
+      "url": "/audio/vo/ep2_ter_lib_look.mp3"
+    },
+    "ep2_lib_anton_look_after": {
+      "hash": "355efad7bb10286a",
+      "url": "/audio/vo/ep2_lib_anton_look_after.mp3"
+    },
+    "ep2_lib_anton_look": {
+      "hash": "41a00d1eb903e9ff",
+      "url": "/audio/vo/ep2_lib_anton_look.mp3"
+    },
+    "ep2_lib_tea_0": {
+      "hash": "4608465f8e52fe02",
+      "url": "/audio/vo/ep2_lib_tea_0.mp3"
+    },
+    "ep2_lib_tea_1": {
+      "hash": "deab8603b88ff3ed",
+      "url": "/audio/vo/ep2_lib_tea_1.mp3"
+    },
+    "ep2_lib_tea_2": {
+      "hash": "577249058ff7f47b",
+      "url": "/audio/vo/ep2_lib_tea_2.mp3"
+    },
+    "ep2_lib_plain_tea": {
+      "hash": "97547872c6a53818",
+      "url": "/audio/vo/ep2_lib_plain_tea.mp3"
+    },
+    "ep2_lib_anton_honey": {
+      "hash": "d2223d92c5b1fdf8",
+      "url": "/audio/vo/ep2_lib_anton_honey.mp3"
+    },
+    "ep2_lib_globe_look": {
+      "hash": "31f0060748ba7411",
+      "url": "/audio/vo/ep2_lib_globe_look.mp3"
+    },
+    "ep2_lib_globe_use": {
+      "hash": "9fae9b3f7414fe62",
+      "url": "/audio/vo/ep2_lib_globe_use.mp3"
+    },
+    "ep2_lib_lock_done": {
+      "hash": "ae5e57bfe5708b39",
+      "url": "/audio/vo/ep2_lib_lock_done.mp3"
+    },
+    "ep2_lib_lock_ready": {
+      "hash": "a47c547b778dd2d1",
+      "url": "/audio/vo/ep2_lib_lock_ready.mp3"
+    },
+    "ep2_lib_lock_broken": {
+      "hash": "38de48008c636195",
+      "url": "/audio/vo/ep2_lib_lock_broken.mp3"
+    },
+    "ep2_lib_lock_already_open": {
+      "hash": "6c5b83a81e94b8ae",
+      "url": "/audio/vo/ep2_lib_lock_already_open.mp3"
+    },
+    "ep2_lib_lock_need_ring": {
+      "hash": "e9a9a5c0fc264f85",
+      "url": "/audio/vo/ep2_lib_lock_need_ring.mp3"
+    },
+    "ep2_lib_ring_fit": {
+      "hash": "e3075e8ef250b648",
+      "url": "/audio/vo/ep2_lib_ring_fit.mp3"
+    },
+    "ep2_lib_lock_map_open": {
+      "hash": "3cf03c7d7877812b",
+      "url": "/audio/vo/ep2_lib_lock_map_open.mp3"
+    },
+    "ep2_lib_lock_map_broken": {
+      "hash": "ce5151d8d8a53231",
+      "url": "/audio/vo/ep2_lib_lock_map_broken.mp3"
+    },
+    "ep2_lib_lock_map_ready": {
+      "hash": "c6702ebd516facdc",
+      "url": "/audio/vo/ep2_lib_lock_map_ready.mp3"
+    },
+    "ep2_lib_vault_look": {
+      "hash": "b532c8763c08e928",
+      "url": "/audio/vo/ep2_lib_vault_look.mp3"
+    },
+    "ep2_lib_ter_look": {
+      "hash": "ed1dc320776f4c85",
+      "url": "/audio/vo/ep2_lib_ter_look.mp3"
+    },
+    "ep2_vlt_stand_done": {
+      "hash": "1c7b240fc0361d22",
+      "url": "/audio/vo/ep2_vlt_stand_done.mp3"
+    },
+    "ep2_vlt_stand_look": {
+      "hash": "3940809d4eedc207",
+      "url": "/audio/vo/ep2_vlt_stand_look.mp3"
+    },
+    "ep2_vlt_stand_after": {
+      "hash": "5724202ccbcddf7a",
+      "url": "/audio/vo/ep2_vlt_stand_after.mp3"
+    },
+    "ep2_vlt_stand_use": {
+      "hash": "f7d0c57dc7a48d4b",
+      "url": "/audio/vo/ep2_vlt_stand_use.mp3"
+    },
+    "ep2_vlt_lens_hit": {
+      "hash": "000b9a45871ee224",
+      "url": "/audio/vo/ep2_vlt_lens_hit.mp3"
+    },
+    "ep2_vlt_prism_redirect": {
+      "hash": "d632fc0815c32d75",
+      "url": "/audio/vo/ep2_vlt_prism_redirect.mp3"
+    },
+    "ep2_vlt_frame_redirect": {
+      "hash": "af31968e6a47a644",
+      "url": "/audio/vo/ep2_vlt_frame_redirect.mp3"
+    },
+    "ep2_vlt_chest_open": {
+      "hash": "0ce7a2cbd47fa8b5",
+      "url": "/audio/vo/ep2_vlt_chest_open.mp3"
+    },
+    "ep2_vlt_chest_closed": {
+      "hash": "ae2594f735d6c251",
+      "url": "/audio/vo/ep2_vlt_chest_closed.mp3"
+    },
+    "ep2_vlt_chest_use_open": {
+      "hash": "47f1632ab596915c",
+      "url": "/audio/vo/ep2_vlt_chest_use_open.mp3"
+    },
+    "ep2_vlt_chest_use_closed": {
+      "hash": "fc9206b1825521fb",
+      "url": "/audio/vo/ep2_vlt_chest_use_closed.mp3"
+    },
+    "ep2_vlt_chest_take_open": {
+      "hash": "535d2e89de42893c",
+      "url": "/audio/vo/ep2_vlt_chest_take_open.mp3"
+    },
+    "ep2_vlt_chest_take_closed": {
+      "hash": "5a14ca185496204d",
+      "url": "/audio/vo/ep2_vlt_chest_take_closed.mp3"
+    },
+    "ep2_vlt_chest_lens": {
+      "hash": "a8f1f96f441f3b79",
+      "url": "/audio/vo/ep2_vlt_chest_lens.mp3"
+    },
+    "ep2_vlt_lib_look": {
+      "hash": "c86a9606fda7077c",
+      "url": "/audio/vo/ep2_vlt_lib_look.mp3"
+    },
+    "ep2_boat_start": {
+      "hash": "13302cefad833ae6",
+      "url": "/audio/vo/ep2_boat_start.mp3"
+    },
+    "ep2_boat_first": {
+      "hash": "f798fe97d8aebf4a",
+      "url": "/audio/vo/ep2_boat_first.mp3"
+    },
+    "ep2_boat_half": {
+      "hash": "4c4fc21ae54411c4",
+      "url": "/audio/vo/ep2_boat_half.mp3"
+    },
+    "ep2_boat_melk": {
+      "hash": "6e4ab68116f0b5f0",
+      "url": "/audio/vo/ep2_boat_melk.mp3"
+    },
+    "ep2_boat_honk": {
+      "hash": "60f01041a432f453",
+      "url": "/audio/vo/ep2_boat_honk.mp3"
+    },
+    "ep2_boat_bump_1": {
+      "hash": "46d19ffe5ce4ce8f",
+      "url": "/audio/vo/ep2_boat_bump_1.mp3"
+    },
+    "ep2_boat_bump_2": {
+      "hash": "32b86e6e30de84e3",
+      "url": "/audio/vo/ep2_boat_bump_2.mp3"
+    },
+    "ep2_boat_bump_3": {
+      "hash": "93f8d6c10764406f",
+      "url": "/audio/vo/ep2_boat_bump_3.mp3"
+    },
+    "ep2_boat_arrival": {
+      "hash": "98664582d6f42f13",
+      "url": "/audio/vo/ep2_boat_arrival.mp3"
     }
   },
   "vocab": {
@@ -2941,6 +3865,1174 @@
     "young": {
       "hash": "913fc6d8833a8ff1",
       "url": "/audio/vocab/young.mp3"
+    },
+    "added": {
+      "hash": "1a22dc7225b42e3b",
+      "url": "/audio/vocab/added.mp3"
+    },
+    "ahem": {
+      "hash": "bb9038239aab6672",
+      "url": "/audio/vocab/ahem.mp3"
+    },
+    "ahoy": {
+      "hash": "aba9b6d9bb39ca6c",
+      "url": "/audio/vocab/ahoy.mp3"
+    },
+    "aim": {
+      "hash": "5f8d1da92f3d8367",
+      "url": "/audio/vocab/aim.mp3"
+    },
+    "aiming": {
+      "hash": "db77c97797e29ba5",
+      "url": "/audio/vocab/aiming.mp3"
+    },
+    "alley": {
+      "hash": "9811f4d1c34508d4",
+      "url": "/audio/vocab/alley.mp3"
+    },
+    "anyone": {
+      "hash": "860a9d526d1e2378",
+      "url": "/audio/vocab/anyone.mp3"
+    },
+    "arch": {
+      "hash": "23e94698660ad48d",
+      "url": "/audio/vocab/arch.mp3"
+    },
+    "arrive": {
+      "hash": "6ac1b9477b77f4f1",
+      "url": "/audio/vocab/arrive.mp3"
+    },
+    "at last": {
+      "hash": "e4b9306fdd836ca9",
+      "url": "/audio/vocab/at-last.mp3"
+    },
+    "attention": {
+      "hash": "d7a3ae1604e8d807",
+      "url": "/audio/vocab/attention.mp3"
+    },
+    "august": {
+      "hash": "e34a729948b7f0b7",
+      "url": "/audio/vocab/august.mp3"
+    },
+    "backpack": {
+      "hash": "18dfba96ab93b2e7",
+      "url": "/audio/vocab/backpack.mp3"
+    },
+    "balcony": {
+      "hash": "707b6b185f780d9a",
+      "url": "/audio/vocab/balcony.mp3"
+    },
+    "baroque": {
+      "hash": "6b82710717069c99",
+      "url": "/audio/vocab/baroque.mp3"
+    },
+    "bath": {
+      "hash": "7cd348e13204e618",
+      "url": "/audio/vocab/bath.mp3"
+    },
+    "beam": {
+      "hash": "c72b152f302b6916",
+      "url": "/audio/vocab/beam.mp3"
+    },
+    "beds": {
+      "hash": "b53631ccee12592d",
+      "url": "/audio/vocab/beds.mp3"
+    },
+    "bee": {
+      "hash": "b05a5564f76c3652",
+      "url": "/audio/vocab/bee.mp3"
+    },
+    "beehives": {
+      "hash": "89ce44a308be4f0a",
+      "url": "/audio/vocab/beehives.mp3"
+    },
+    "bees": {
+      "hash": "b533f3354bae32b8",
+      "url": "/audio/vocab/bees.mp3"
+    },
+    "believe": {
+      "hash": "e1012a24b509c20a",
+      "url": "/audio/vocab/believe.mp3"
+    },
+    "bend": {
+      "hash": "a02899333a56ab46",
+      "url": "/audio/vocab/bend.mp3"
+    },
+    "blocking": {
+      "hash": "288827bf89ab4976",
+      "url": "/audio/vocab/blocking.mp3"
+    },
+    "bookcase": {
+      "hash": "534b97e139e3c61c",
+      "url": "/audio/vocab/bookcase.mp3"
+    },
+    "books": {
+      "hash": "dcdec892b4050ffb",
+      "url": "/audio/vocab/books.mp3"
+    },
+    "breaks": {
+      "hash": "b8737114f92fae36",
+      "url": "/audio/vocab/breaks.mp3"
+    },
+    "bridge": {
+      "hash": "4d849215affe8e6f",
+      "url": "/audio/vocab/bridge.mp3"
+    },
+    "brother": {
+      "hash": "9e68115ed4983a10",
+      "url": "/audio/vocab/brother.mp3"
+    },
+    "brought": {
+      "hash": "08b68075dfeeb0af",
+      "url": "/audio/vocab/brought.mp3"
+    },
+    "building": {
+      "hash": "2fe187f89541473d",
+      "url": "/audio/vocab/building.mp3"
+    },
+    "buzz": {
+      "hash": "e8c7be39c2bea000",
+      "url": "/audio/vocab/buzz.mp3"
+    },
+    "by the way": {
+      "hash": "41daec6d51a98eb3",
+      "url": "/audio/vocab/by-the-way.mp3"
+    },
+    "bye": {
+      "hash": "d0518d689d39efd6",
+      "url": "/audio/vocab/bye.mp3"
+    },
+    "came": {
+      "hash": "f562a61e621ad973",
+      "url": "/audio/vocab/came.mp3"
+    },
+    "captain": {
+      "hash": "0f960864572846ba",
+      "url": "/audio/vocab/captain.mp3"
+    },
+    "card": {
+      "hash": "1447006e26dab90f",
+      "url": "/audio/vocab/card.mp3"
+    },
+    "carefully": {
+      "hash": "f7a570c3343b89ee",
+      "url": "/audio/vocab/carefully.mp3"
+    },
+    "carved": {
+      "hash": "eaf110997f77a91b",
+      "url": "/audio/vocab/carved.mp3"
+    },
+    "carvings": {
+      "hash": "d2d99cf96471cac4",
+      "url": "/audio/vocab/carvings.mp3"
+    },
+    "catches": {
+      "hash": "1c95731fbc9126e5",
+      "url": "/audio/vocab/catches.mp3"
+    },
+    "ceiling": {
+      "hash": "1f823cff59dd4a6d",
+      "url": "/audio/vocab/ceiling.mp3"
+    },
+    "chamber": {
+      "hash": "1d8e4492f17b30fc",
+      "url": "/audio/vocab/chamber.mp3"
+    },
+    "cheeky": {
+      "hash": "d6ad96290f16cf97",
+      "url": "/audio/vocab/cheeky.mp3"
+    },
+    "class": {
+      "hash": "e7badfc8127d0105",
+      "url": "/audio/vocab/class.mp3"
+    },
+    "classroom": {
+      "hash": "600b227b42b4d4b2",
+      "url": "/audio/vocab/classroom.mp3"
+    },
+    "cleanup": {
+      "hash": "a5a4538c9d7d9532",
+      "url": "/audio/vocab/cleanup.mp3"
+    },
+    "cliff": {
+      "hash": "73b571debf2d22c3",
+      "url": "/audio/vocab/cliff.mp3"
+    },
+    "climbs": {
+      "hash": "8058f6faa00e8dfc",
+      "url": "/audio/vocab/climbs.mp3"
+    },
+    "close": {
+      "hash": "0526eb945dc25d2d",
+      "url": "/audio/vocab/close.mp3"
+    },
+    "closed": {
+      "hash": "0c456ad073690e96",
+      "url": "/audio/vocab/closed.mp3"
+    },
+    "code": {
+      "hash": "0c4542658acc5738",
+      "url": "/audio/vocab/code.mp3"
+    },
+    "cold": {
+      "hash": "3b59141ac3109a6b",
+      "url": "/audio/vocab/cold.mp3"
+    },
+    "compass": {
+      "hash": "aa421be0c7d17bca",
+      "url": "/audio/vocab/compass.mp3"
+    },
+    "cup": {
+      "hash": "2254080c8c79fa02",
+      "url": "/audio/vocab/cup.mp3"
+    },
+    "dashes": {
+      "hash": "082a60d821425892",
+      "url": "/audio/vocab/dashes.mp3"
+    },
+    "day": {
+      "hash": "9c0df89a8058a500",
+      "url": "/audio/vocab/day.mp3"
+    },
+    "deal": {
+      "hash": "cb88cf26c284fd73",
+      "url": "/audio/vocab/deal.mp3"
+    },
+    "deep": {
+      "hash": "df937bfe6bcc4ba3",
+      "url": "/audio/vocab/deep.mp3"
+    },
+    "delivered": {
+      "hash": "1d1a370868cfe8a5",
+      "url": "/audio/vocab/delivered.mp3"
+    },
+    "delivery": {
+      "hash": "ba5d5ed8ec9e26f1",
+      "url": "/audio/vocab/delivery.mp3"
+    },
+    "departure": {
+      "hash": "7a68ea5c1a10e015",
+      "url": "/audio/vocab/departure.mp3"
+    },
+    "dials": {
+      "hash": "40b8e273c4d66a7a",
+      "url": "/audio/vocab/dials.mp3"
+    },
+    "dock": {
+      "hash": "6301c86fc3f39c0a",
+      "url": "/audio/vocab/dock.mp3"
+    },
+    "doing": {
+      "hash": "a3a2f1d799abc096",
+      "url": "/audio/vocab/doing.mp3"
+    },
+    "doorway": {
+      "hash": "05f8ef5fbdb8fd85",
+      "url": "/audio/vocab/doorway.mp3"
+    },
+    "dots": {
+      "hash": "4b3100dcfb9f01c9",
+      "url": "/audio/vocab/dots.mp3"
+    },
+    "drink": {
+      "hash": "bb81dd7a353bb8d7",
+      "url": "/audio/vocab/drink.mp3"
+    },
+    "dropped": {
+      "hash": "28925bf6ae5b72c4",
+      "url": "/audio/vocab/dropped.mp3"
+    },
+    "during": {
+      "hash": "a7541c1d1af976b7",
+      "url": "/audio/vocab/during.mp3"
+    },
+    "dust": {
+      "hash": "11dfe254f1385005",
+      "url": "/audio/vocab/dust.mp3"
+    },
+    "east": {
+      "hash": "409cac5dddacbf18",
+      "url": "/audio/vocab/east.mp3"
+    },
+    "edge": {
+      "hash": "da0cb4e5986bf378",
+      "url": "/audio/vocab/edge.mp3"
+    },
+    "everyone": {
+      "hash": "171ca391528649f0",
+      "url": "/audio/vocab/everyone.mp3"
+    },
+    "fallen": {
+      "hash": "eae49d8e2788de38",
+      "url": "/audio/vocab/fallen.mp3"
+    },
+    "falling": {
+      "hash": "b38845a718fca635",
+      "url": "/audio/vocab/falling.mp3"
+    },
+    "favourite": {
+      "hash": "dbd46403985ee552",
+      "url": "/audio/vocab/favourite.mp3"
+    },
+    "feels": {
+      "hash": "106c48d5a0987e48",
+      "url": "/audio/vocab/feels.mp3"
+    },
+    "firm": {
+      "hash": "0575177c91545705",
+      "url": "/audio/vocab/firm.mp3"
+    },
+    "fits": {
+      "hash": "037b24844bd549dd",
+      "url": "/audio/vocab/fits.mp3"
+    },
+    "fix": {
+      "hash": "69b231eb97e08859",
+      "url": "/audio/vocab/fix.mp3"
+    },
+    "fixed": {
+      "hash": "20d09caae71ff883",
+      "url": "/audio/vocab/fixed.mp3"
+    },
+    "flower": {
+      "hash": "29273ccf32a0ed15",
+      "url": "/audio/vocab/flower.mp3"
+    },
+    "flowers": {
+      "hash": "84c49bf426e6df4e",
+      "url": "/audio/vocab/flowers.mp3"
+    },
+    "fountain": {
+      "hash": "83c350c4761b914d",
+      "url": "/audio/vocab/fountain.mp3"
+    },
+    "four": {
+      "hash": "cb93d71c13e58da9",
+      "url": "/audio/vocab/four.mp3"
+    },
+    "fourth": {
+      "hash": "2b1b0f70156db56a",
+      "url": "/audio/vocab/fourth.mp3"
+    },
+    "frame": {
+      "hash": "d28acd3d436eaec4",
+      "url": "/audio/vocab/frame.mp3"
+    },
+    "fresh": {
+      "hash": "9e66fef47c5d7739",
+      "url": "/audio/vocab/fresh.mp3"
+    },
+    "friendly": {
+      "hash": "4a97e08fd55214c2",
+      "url": "/audio/vocab/friendly.mp3"
+    },
+    "front": {
+      "hash": "d3f41137999eb286",
+      "url": "/audio/vocab/front.mp3"
+    },
+    "garden": {
+      "hash": "1b03dba9408fdafb",
+      "url": "/audio/vocab/garden.mp3"
+    },
+    "gardener": {
+      "hash": "1cecad627a237193",
+      "url": "/audio/vocab/gardener.mp3"
+    },
+    "gave": {
+      "hash": "89f70321f485ad2c",
+      "url": "/audio/vocab/gave.mp3"
+    },
+    "gift": {
+      "hash": "cfb4c586bb74524f",
+      "url": "/audio/vocab/gift.mp3"
+    },
+    "gilded": {
+      "hash": "fea5dc3505241cb7",
+      "url": "/audio/vocab/gilded.mp3"
+    },
+    "give up": {
+      "hash": "c3f99aaec5c057f0",
+      "url": "/audio/vocab/give-up.mp3"
+    },
+    "glass": {
+      "hash": "a143617cede6a121",
+      "url": "/audio/vocab/glass.mp3"
+    },
+    "gleaming": {
+      "hash": "3545f4148b02be4d",
+      "url": "/audio/vocab/gleaming.mp3"
+    },
+    "gleams": {
+      "hash": "5ea38dd5d14be4c7",
+      "url": "/audio/vocab/gleams.mp3"
+    },
+    "globe": {
+      "hash": "31bae9cded725ae0",
+      "url": "/audio/vocab/globe.mp3"
+    },
+    "goes": {
+      "hash": "f183eb6600d18843",
+      "url": "/audio/vocab/goes.mp3"
+    },
+    "going": {
+      "hash": "9f077002e62ffc6f",
+      "url": "/audio/vocab/going.mp3"
+    },
+    "good job": {
+      "hash": "a888f9168e4e103b",
+      "url": "/audio/vocab/good-job.mp3"
+    },
+    "grumpy": {
+      "hash": "187d03a47d897f4e",
+      "url": "/audio/vocab/grumpy.mp3"
+    },
+    "gym": {
+      "hash": "c96bf98bfe60ef99",
+      "url": "/audio/vocab/gym.mp3"
+    },
+    "halfway": {
+      "hash": "e8a7b8b876ba3ad2",
+      "url": "/audio/vocab/halfway.mp3"
+    },
+    "hang on": {
+      "hash": "63880da1d100a80b",
+      "url": "/audio/vocab/hang-on.mp3"
+    },
+    "happily": {
+      "hash": "5603597d382bb5c3",
+      "url": "/audio/vocab/happily.mp3"
+    },
+    "heat": {
+      "hash": "7669e962ec8a70e7",
+      "url": "/audio/vocab/heat.mp3"
+    },
+    "heavens": {
+      "hash": "32ec06d414605b4a",
+      "url": "/audio/vocab/heavens.mp3"
+    },
+    "herb": {
+      "hash": "9a3f4107d9ab2f26",
+      "url": "/audio/vocab/herb.mp3"
+    },
+    "hidden": {
+      "hash": "88abf4d410ce07c6",
+      "url": "/audio/vocab/hidden.mp3"
+    },
+    "hides": {
+      "hash": "8c535d5994550384",
+      "url": "/audio/vocab/hides.mp3"
+    },
+    "history": {
+      "hash": "652402a810f6614a",
+      "url": "/audio/vocab/history.mp3"
+    },
+    "hits": {
+      "hash": "605a0962fa252b53",
+      "url": "/audio/vocab/hits.mp3"
+    },
+    "hives": {
+      "hash": "fb7b25a7b1e5998a",
+      "url": "/audio/vocab/hives.mp3"
+    },
+    "hold tight": {
+      "hash": "bbb51bf953d4a3a3",
+      "url": "/audio/vocab/hold-tight.mp3"
+    },
+    "hole": {
+      "hash": "ebe968eacdd84e3b",
+      "url": "/audio/vocab/hole.mp3"
+    },
+    "holidays": {
+      "hash": "a1f4bf25f0f9ab0c",
+      "url": "/audio/vocab/holidays.mp3"
+    },
+    "homework": {
+      "hash": "51bf7272fc1988c3",
+      "url": "/audio/vocab/homework.mp3"
+    },
+    "honestly": {
+      "hash": "7ab04314305b59f1",
+      "url": "/audio/vocab/honestly.mp3"
+    },
+    "honey": {
+      "hash": "d09e395fafe06cae",
+      "url": "/audio/vocab/honey.mp3"
+    },
+    "honk": {
+      "hash": "fdee026e362aef77",
+      "url": "/audio/vocab/honk.mp3"
+    },
+    "hours": {
+      "hash": "eb959d2f5d131466",
+      "url": "/audio/vocab/hours.mp3"
+    },
+    "huge": {
+      "hash": "3302f7bf16d1d272",
+      "url": "/audio/vocab/huge.mp3"
+    },
+    "idea": {
+      "hash": "dd433e5b4baf9a52",
+      "url": "/audio/vocab/idea.mp3"
+    },
+    "in a hurry": {
+      "hash": "9e56d116f80aaacc",
+      "url": "/audio/vocab/in-a-hurry.mp3"
+    },
+    "just in time": {
+      "hash": "584b7d561612a5ef",
+      "url": "/audio/vocab/just-in-time.mp3"
+    },
+    "keeps": {
+      "hash": "5c07585603e98a93",
+      "url": "/audio/vocab/keeps.mp3"
+    },
+    "kettle": {
+      "hash": "62d0c3f732a9f3e1",
+      "url": "/audio/vocab/kettle.mp3"
+    },
+    "knows": {
+      "hash": "81a1e3604987de45",
+      "url": "/audio/vocab/knows.mp3"
+    },
+    "last": {
+      "hash": "1b9a018077502d69",
+      "url": "/audio/vocab/last.mp3"
+    },
+    "latin": {
+      "hash": "14cd2642da0b2823",
+      "url": "/audio/vocab/latin.mp3"
+    },
+    "lavender": {
+      "hash": "fd3fa3bf85730116",
+      "url": "/audio/vocab/lavender.mp3"
+    },
+    "learn": {
+      "hash": "186dd1b6201e4fab",
+      "url": "/audio/vocab/learn.mp3"
+    },
+    "learned": {
+      "hash": "74afd637d305d355",
+      "url": "/audio/vocab/learned.mp3"
+    },
+    "least": {
+      "hash": "14700a01470b0b6c",
+      "url": "/audio/vocab/least.mp3"
+    },
+    "leaves": {
+      "hash": "97a8fbd4e260636e",
+      "url": "/audio/vocab/leaves.mp3"
+    },
+    "leaving": {
+      "hash": "14337db8e0ae9a16",
+      "url": "/audio/vocab/leaving.mp3"
+    },
+    "left": {
+      "hash": "7f2126518a4262dc",
+      "url": "/audio/vocab/left.mp3"
+    },
+    "lens": {
+      "hash": "7036296ca2797c39",
+      "url": "/audio/vocab/lens.mp3"
+    },
+    "lent": {
+      "hash": "6f3627d9286546a4",
+      "url": "/audio/vocab/lent.mp3"
+    },
+    "lets": {
+      "hash": "704e2e5286757873",
+      "url": "/audio/vocab/lets.mp3"
+    },
+    "librarian": {
+      "hash": "e71c86c0f7176669",
+      "url": "/audio/vocab/librarian.mp3"
+    },
+    "library": {
+      "hash": "f0f70c8b9e9593cd",
+      "url": "/audio/vocab/library.mp3"
+    },
+    "light": {
+      "hash": "8f40d2241b9bbd4d",
+      "url": "/audio/vocab/light.mp3"
+    },
+    "line": {
+      "hash": "8716accaf654f0db",
+      "url": "/audio/vocab/line.mp3"
+    },
+    "literally": {
+      "hash": "80bf5460e764c0ad",
+      "url": "/audio/vocab/literally.mp3"
+    },
+    "little": {
+      "hash": "2345ae9c7ecfdf3a",
+      "url": "/audio/vocab/little.mp3"
+    },
+    "loose": {
+      "hash": "e9d0659afdda599b",
+      "url": "/audio/vocab/loose.mp3"
+    },
+    "makes": {
+      "hash": "0fbcb02b8df5fcce",
+      "url": "/audio/vocab/makes.mp3"
+    },
+    "mark": {
+      "hash": "b8ff655146077240",
+      "url": "/audio/vocab/mark.mp3"
+    },
+    "marks": {
+      "hash": "5c0c34869c90b7d3",
+      "url": "/audio/vocab/marks.mp3"
+    },
+    "mean": {
+      "hash": "0bd1a41138caa25c",
+      "url": "/audio/vocab/mean.mp3"
+    },
+    "melts": {
+      "hash": "5adad4173714cd66",
+      "url": "/audio/vocab/melts.mp3"
+    },
+    "might": {
+      "hash": "f5a6cabb258968c2",
+      "url": "/audio/vocab/might.mp3"
+    },
+    "milestone": {
+      "hash": "793db74a4e4a434f",
+      "url": "/audio/vocab/milestone.mp3"
+    },
+    "miss": {
+      "hash": "37e862783e74ff55",
+      "url": "/audio/vocab/miss.mp3"
+    },
+    "monks": {
+      "hash": "765626c800d4109d",
+      "url": "/audio/vocab/monks.mp3"
+    },
+    "motto": {
+      "hash": "4023220d8481a354",
+      "url": "/audio/vocab/motto.mp3"
+    },
+    "moving": {
+      "hash": "7cc619767575fa20",
+      "url": "/audio/vocab/moving.mp3"
+    },
+    "needle": {
+      "hash": "66b58a5727406871",
+      "url": "/audio/vocab/needle.mp3"
+    },
+    "needs": {
+      "hash": "a7adc405cf35ebb8",
+      "url": "/audio/vocab/needs.mp3"
+    },
+    "no wonder": {
+      "hash": "250379224ecd903b",
+      "url": "/audio/vocab/no-wonder.mp3"
+    },
+    "notes": {
+      "hash": "3b267c4ddc509444",
+      "url": "/audio/vocab/notes.mp3"
+    },
+    "oldest": {
+      "hash": "99510ed7899b52f1",
+      "url": "/audio/vocab/oldest.mp3"
+    },
+    "optics": {
+      "hash": "63ec58de7a3f37cc",
+      "url": "/audio/vocab/optics.mp3"
+    },
+    "paid": {
+      "hash": "c2b4bb1e7f83399b",
+      "url": "/audio/vocab/paid.mp3"
+    },
+    "pass": {
+      "hash": "bd740be90fb82900",
+      "url": "/audio/vocab/pass.mp3"
+    },
+    "passage": {
+      "hash": "d73e1a184ae147fa",
+      "url": "/audio/vocab/passage.mp3"
+    },
+    "pavilion": {
+      "hash": "4e0e8f8407cfdb95",
+      "url": "/audio/vocab/pavilion.mp3"
+    },
+    "paw": {
+      "hash": "0b6920ac8fe591ce",
+      "url": "/audio/vocab/paw.mp3"
+    },
+    "peek": {
+      "hash": "726fc17f7de88b9a",
+      "url": "/audio/vocab/peek.mp3"
+    },
+    "picked": {
+      "hash": "3361e820a788281e",
+      "url": "/audio/vocab/picked.mp3"
+    },
+    "place": {
+      "hash": "96edc183fb04fa2e",
+      "url": "/audio/vocab/place.mp3"
+    },
+    "plaque": {
+      "hash": "95e5dc3849087aba",
+      "url": "/audio/vocab/plaque.mp3"
+    },
+    "pocket": {
+      "hash": "e1968072972c4d34",
+      "url": "/audio/vocab/pocket.mp3"
+    },
+    "poem": {
+      "hash": "ac35329f67570e32",
+      "url": "/audio/vocab/poem.mp3"
+    },
+    "points": {
+      "hash": "bfa0108ff60159bd",
+      "url": "/audio/vocab/points.mp3"
+    },
+    "portal": {
+      "hash": "b741ecd69209e95c",
+      "url": "/audio/vocab/portal.mp3"
+    },
+    "pretty": {
+      "hash": "d4d29e10bdfe177a",
+      "url": "/audio/vocab/pretty.mp3"
+    },
+    "prism": {
+      "hash": "9f2f6a751fef9038",
+      "url": "/audio/vocab/prism.mp3"
+    },
+    "proudly": {
+      "hash": "bc3e9e115aa5e08b",
+      "url": "/audio/vocab/proudly.mp3"
+    },
+    "puzzle": {
+      "hash": "33949274868a42b2",
+      "url": "/audio/vocab/puzzle.mp3"
+    },
+    "rainbow": {
+      "hash": "e88ce1a24e6ce4b0",
+      "url": "/audio/vocab/rainbow.mp3"
+    },
+    "rainbows": {
+      "hash": "e6c77c03c3282e1a",
+      "url": "/audio/vocab/rainbows.mp3"
+    },
+    "ran": {
+      "hash": "dd97a951ad8cf79b",
+      "url": "/audio/vocab/ran.mp3"
+    },
+    "rebuilt": {
+      "hash": "4e158d97f5eeb1bd",
+      "url": "/audio/vocab/rebuilt.mp3"
+    },
+    "remember": {
+      "hash": "7fdbaeb71233671a",
+      "url": "/audio/vocab/remember.mp3"
+    },
+    "resting": {
+      "hash": "1204c47222403740",
+      "url": "/audio/vocab/resting.mp3"
+    },
+    "rim": {
+      "hash": "faab5eb02263a28e",
+      "url": "/audio/vocab/rim.mp3"
+    },
+    "road": {
+      "hash": "f8572e4e175c025f",
+      "url": "/audio/vocab/road.mp3"
+    },
+    "roman": {
+      "hash": "60ed4425ee962e30",
+      "url": "/audio/vocab/roman.mp3"
+    },
+    "rough": {
+      "hash": "9b55e33da310067c",
+      "url": "/audio/vocab/rough.mp3"
+    },
+    "rumour": {
+      "hash": "c6442ba2692461d0",
+      "url": "/audio/vocab/rumour.mp3"
+    },
+    "runs": {
+      "hash": "1b1a3ca22ba9e2b7",
+      "url": "/audio/vocab/runs.mp3"
+    },
+    "rush": {
+      "hash": "14498fd2c7243f0b",
+      "url": "/audio/vocab/rush.mp3"
+    },
+    "rushing": {
+      "hash": "fd44398e1a8c427c",
+      "url": "/audio/vocab/rushing.mp3"
+    },
+    "safe": {
+      "hash": "df5b6cfd955d03c0",
+      "url": "/audio/vocab/safe.mp3"
+    },
+    "says": {
+      "hash": "d963b2508a1796d1",
+      "url": "/audio/vocab/says.mp3"
+    },
+    "school": {
+      "hash": "b2965fbc54b1a69a",
+      "url": "/audio/vocab/school.mp3"
+    },
+    "schoolgirl": {
+      "hash": "619f46968b3fd0a0",
+      "url": "/audio/vocab/schoolgirl.mp3"
+    },
+    "september": {
+      "hash": "1e4e89738a157146",
+      "url": "/audio/vocab/september.mp3"
+    },
+    "shines": {
+      "hash": "fe9300742ea96c66",
+      "url": "/audio/vocab/shines.mp3"
+    },
+    "shoots": {
+      "hash": "d5a5bb64c8b9efee",
+      "url": "/audio/vocab/shoots.mp3"
+    },
+    "shortcut": {
+      "hash": "ddbaa5d2fdb44093",
+      "url": "/audio/vocab/shortcut.mp3"
+    },
+    "shouting": {
+      "hash": "f3be752b5b24274a",
+      "url": "/audio/vocab/shouting.mp3"
+    },
+    "shows": {
+      "hash": "5322a22ea0726873",
+      "url": "/audio/vocab/shows.mp3"
+    },
+    "sign": {
+      "hash": "8fc6e8e112411c48",
+      "url": "/audio/vocab/sign.mp3"
+    },
+    "since": {
+      "hash": "085e5f7a2bfab45f",
+      "url": "/audio/vocab/since.mp3"
+    },
+    "sits": {
+      "hash": "8a9782cdb26a5e00",
+      "url": "/audio/vocab/sits.mp3"
+    },
+    "sliding": {
+      "hash": "cb9f883ecf3c03d0",
+      "url": "/audio/vocab/sliding.mp3"
+    },
+    "slip": {
+      "hash": "92446ca67f5213e3",
+      "url": "/audio/vocab/slip.mp3"
+    },
+    "slot": {
+      "hash": "9236f51c2dfb71e5",
+      "url": "/audio/vocab/slot.mp3"
+    },
+    "smells": {
+      "hash": "46db61f8803bf48a",
+      "url": "/audio/vocab/smells.mp3"
+    },
+    "smiles": {
+      "hash": "7cd5e965d2783997",
+      "url": "/audio/vocab/smiles.mp3"
+    },
+    "smiling": {
+      "hash": "9b9288673c1762a5",
+      "url": "/audio/vocab/smiling.mp3"
+    },
+    "snaps": {
+      "hash": "a1281dd52cda54a4",
+      "url": "/audio/vocab/snaps.mp3"
+    },
+    "sneezes": {
+      "hash": "675de657560a8045",
+      "url": "/audio/vocab/sneezes.mp3"
+    },
+    "sniffs": {
+      "hash": "dc3baf19fd97b537",
+      "url": "/audio/vocab/sniffs.mp3"
+    },
+    "softly": {
+      "hash": "a2c39c4fd1f66209",
+      "url": "/audio/vocab/softly.mp3"
+    },
+    "soon": {
+      "hash": "1d39c97b2f22671e",
+      "url": "/audio/vocab/soon.mp3"
+    },
+    "sore": {
+      "hash": "124073ef62723d36",
+      "url": "/audio/vocab/sore.mp3"
+    },
+    "sounds": {
+      "hash": "29c591c4921d966e",
+      "url": "/audio/vocab/sounds.mp3"
+    },
+    "sparkles": {
+      "hash": "493fd5f345ec36ca",
+      "url": "/audio/vocab/sparkles.mp3"
+    },
+    "spell": {
+      "hash": "3ad62afa427d60b3",
+      "url": "/audio/vocab/spell.mp3"
+    },
+    "spins": {
+      "hash": "127516d12b78b920",
+      "url": "/audio/vocab/spins.mp3"
+    },
+    "spiral": {
+      "hash": "cae53bf118c4c727",
+      "url": "/audio/vocab/spiral.mp3"
+    },
+    "splash": {
+      "hash": "4753575fb498fcd9",
+      "url": "/audio/vocab/splash.mp3"
+    },
+    "spoon": {
+      "hash": "f8897b750279923c",
+      "url": "/audio/vocab/spoon.mp3"
+    },
+    "spout": {
+      "hash": "f2bf8bfd5fa7c910",
+      "url": "/audio/vocab/spout.mp3"
+    },
+    "spyglass": {
+      "hash": "1fc865625085a3d7",
+      "url": "/audio/vocab/spyglass.mp3"
+    },
+    "square": {
+      "hash": "09427a0f9beef0d9",
+      "url": "/audio/vocab/square.mp3"
+    },
+    "stairs": {
+      "hash": "7bd8a6fe50403960",
+      "url": "/audio/vocab/stairs.mp3"
+    },
+    "stamped": {
+      "hash": "026575f694253664",
+      "url": "/audio/vocab/stamped.mp3"
+    },
+    "standing": {
+      "hash": "30a26128179f97a9",
+      "url": "/audio/vocab/standing.mp3"
+    },
+    "stands": {
+      "hash": "dab426a93d605823",
+      "url": "/audio/vocab/stands.mp3"
+    },
+    "star": {
+      "hash": "29c29d50a60f9f59",
+      "url": "/audio/vocab/star.mp3"
+    },
+    "stays": {
+      "hash": "e0793496d70eeb53",
+      "url": "/audio/vocab/stays.mp3"
+    },
+    "steam": {
+      "hash": "460373c8b77b8c09",
+      "url": "/audio/vocab/steam.mp3"
+    },
+    "steaming": {
+      "hash": "21ad7b401ab84de1",
+      "url": "/audio/vocab/steaming.mp3"
+    },
+    "steer": {
+      "hash": "3cfa6b41ceff7af8",
+      "url": "/audio/vocab/steer.mp3"
+    },
+    "stella": {
+      "hash": "243ad085a924b62f",
+      "url": "/audio/vocab/stella.mp3"
+    },
+    "stir": {
+      "hash": "39d63e38f3b72691",
+      "url": "/audio/vocab/stir.mp3"
+    },
+    "stood": {
+      "hash": "ac670c735d7101ee",
+      "url": "/audio/vocab/stood.mp3"
+    },
+    "straight ahead": {
+      "hash": "b9e50cd70e430bd9",
+      "url": "/audio/vocab/straight-ahead.mp3"
+    },
+    "stray": {
+      "hash": "ae473b39baa994f0",
+      "url": "/audio/vocab/stray.mp3"
+    },
+    "stuck": {
+      "hash": "7e31ce7c1846d0a1",
+      "url": "/audio/vocab/stuck.mp3"
+    },
+    "suitcases": {
+      "hash": "29d0c18acce4894b",
+      "url": "/audio/vocab/suitcases.mp3"
+    },
+    "sunbeam": {
+      "hash": "1569a5b1a89faeab",
+      "url": "/audio/vocab/sunbeam.mp3"
+    },
+    "sunlight": {
+      "hash": "65b0528234d09e3f",
+      "url": "/audio/vocab/sunlight.mp3"
+    },
+    "surprise": {
+      "hash": "8a04bb530273bd7a",
+      "url": "/audio/vocab/surprise.mp3"
+    },
+    "swung": {
+      "hash": "df386a5ad7d4f33f",
+      "url": "/audio/vocab/swung.mp3"
+    },
+    "symbols": {
+      "hash": "e75241f5902c36fb",
+      "url": "/audio/vocab/symbols.mp3"
+    },
+    "table": {
+      "hash": "696039f4c2bae4e9",
+      "url": "/audio/vocab/table.mp3"
+    },
+    "taps": {
+      "hash": "3a3562c2f8259803",
+      "url": "/audio/vocab/taps.mp3"
+    },
+    "taste": {
+      "hash": "0d0cff37e4177fda",
+      "url": "/audio/vocab/taste.mp3"
+    },
+    "tea": {
+      "hash": "bbbd4a7ed78def0c",
+      "url": "/audio/vocab/tea.mp3"
+    },
+    "teacup": {
+      "hash": "a9c00b125552540c",
+      "url": "/audio/vocab/teacup.mp3"
+    },
+    "test": {
+      "hash": "911facb42e8d87e5",
+      "url": "/audio/vocab/test.mp3"
+    },
+    "thanks": {
+      "hash": "52ed9c39c9fc43df",
+      "url": "/audio/vocab/thanks.mp3"
+    },
+    "thinks": {
+      "hash": "fd944c11bc7a4997",
+      "url": "/audio/vocab/thinks.mp3"
+    },
+    "throat": {
+      "hash": "3e01eb9a923c9ec8",
+      "url": "/audio/vocab/throat.mp3"
+    },
+    "tightly": {
+      "hash": "5962794b174e6ec1",
+      "url": "/audio/vocab/tightly.mp3"
+    },
+    "told": {
+      "hash": "f98c68b1563c6d5c",
+      "url": "/audio/vocab/told.mp3"
+    },
+    "took": {
+      "hash": "ea8e8fabaa17119e",
+      "url": "/audio/vocab/took.mp3"
+    },
+    "totally": {
+      "hash": "5ae8677133f372a7",
+      "url": "/audio/vocab/totally.mp3"
+    },
+    "tourists": {
+      "hash": "18557f5f0d4dfbee",
+      "url": "/audio/vocab/tourists.mp3"
+    },
+    "tours": {
+      "hash": "c6c120c3eee9c0a2",
+      "url": "/audio/vocab/tours.mp3"
+    },
+    "towers": {
+      "hash": "5cb3c52a94b11bb4",
+      "url": "/audio/vocab/towers.mp3"
+    },
+    "treats": {
+      "hash": "ad29309924b27ab3",
+      "url": "/audio/vocab/treats.mp3"
+    },
+    "triangle": {
+      "hash": "c393f0642ab6d989",
+      "url": "/audio/vocab/triangle.mp3"
+    },
+    "trots": {
+      "hash": "cff3ec566c5d12d3",
+      "url": "/audio/vocab/trots.mp3"
+    },
+    "upstairs": {
+      "hash": "ae6dfdf7c54406a2",
+      "url": "/audio/vocab/upstairs.mp3"
+    },
+    "visit": {
+      "hash": "9eecb6db4fcc5e5a",
+      "url": "/audio/vocab/visit.mp3"
+    },
+    "voice": {
+      "hash": "89a185ca450c4ac7",
+      "url": "/audio/vocab/voice.mp3"
+    },
+    "waiting": {
+      "hash": "1bd3b34f5ac220cd",
+      "url": "/audio/vocab/waiting.mp3"
+    },
+    "waits": {
+      "hash": "e1b2550677c12f33",
+      "url": "/audio/vocab/waits.mp3"
+    },
+    "watch out": {
+      "hash": "5119367b1fd101ce",
+      "url": "/audio/vocab/watch-out.mp3"
+    },
+    "watchtower": {
+      "hash": "aa39a5d0a76538ea",
+      "url": "/audio/vocab/watchtower.mp3"
+    },
+    "water": {
+      "hash": "000f2e5f598b00fa",
+      "url": "/audio/vocab/water.mp3"
+    },
+    "watering": {
+      "hash": "564d90d91b19ba8c",
+      "url": "/audio/vocab/watering.mp3"
+    },
+    "welcome": {
+      "hash": "c6bb2d2466aad23e",
+      "url": "/audio/vocab/welcome.mp3"
+    },
+    "wheel": {
+      "hash": "0a67eaff4b66d392",
+      "url": "/audio/vocab/wheel.mp3"
+    },
+    "window": {
+      "hash": "98f794ecdc3ac1ae",
+      "url": "/audio/vocab/window.mp3"
+    },
+    "words": {
+      "hash": "e3f44889e705f0bc",
+      "url": "/audio/vocab/words.mp3"
+    },
+    "write": {
+      "hash": "ee6eac1f02c83e5a",
+      "url": "/audio/vocab/write.mp3"
+    },
+    "wrote": {
+      "hash": "2713edd18450eee4",
+      "url": "/audio/vocab/wrote.mp3"
+    },
+    "yard": {
+      "hash": "27c8c32026dcc421",
+      "url": "/audio/vocab/yard.mp3"
+    },
+    "youre": {
+      "hash": "9321b4ea59767c2f",
+      "url": "/audio/vocab/youre.mp3"
+    },
+    "yum": {
+      "hash": "f9144bd5429c1d63",
+      "url": "/audio/vocab/yum.mp3"
     }
   },
   "music": {
