@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "files": {
+    "dog_praise_de": "dog_praise_de.mp3",
+    "dog_praise_en": "dog_praise_en.mp3",
+    "goal_pen_ready": "goal_pen_ready.mp3",
+    "music_flow_1": "music_flow_1.mp3",
+    "music_flow_1b": "music_flow_1b.mp3",
+    "music_flow_2": "music_flow_2.mp3",
+    "music_flow_2b": "music_flow_2b.mp3",
+    "music_flow_3": "music_flow_3.mp3",
+    "music_flow_3b": "music_flow_3b.mp3",
+    "music_flow_4": "music_flow_4.mp3",
+    "music_flow_4b": "music_flow_4b.mp3",
+    "rest_complete": "rest_complete.mp3",
+    "sheep_rescued": "sheep_rescued.mp3",
+    "shepherd_call_de": "shepherd_call_de.mp3",
+    "shepherd_call_en": "shepherd_call_en.mp3",
+    "stage_complete": "stage_complete.mp3"
+  }
+}
