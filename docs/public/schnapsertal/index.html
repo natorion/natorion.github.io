@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6QL/lDKqKG84wK9279Kv6mhI4acH8K/g52Jk20Z/XGE=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev https://cloudflareinsights.com; object-src 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-60AznJWVuFGN5R5FfvPbVLUezDayGyna3eprxKkukd0=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://schnapsertal-feedback.michael-hablich.workers.dev https://schnapsertal-coop.michael-hablich.workers.dev wss://schnapsertal-coop.michael-hablich.workers.dev https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Schnapsertal</title>
 <meta name="description" id="meta-desc" content="Bauernschnapsen mit Landkarte">
@@ -10,7 +11,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:viewport-fit-sides" content="cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>/* Self-hosted fonts (SIL OFL 1.1, see fonts/OFL-*.txt), latin subset from Fontsource.
    The build copies them to dist/fonts/, so the page makes no requests to Google. */
@@ -58,6 +58,7 @@
   --road: #8a6a43;
   --water: #7fa7b8;
   --accent: #a8262d;
+  --primary-bg: #a8262d;
   --you: #2b5d9b;
   --them: #a8262d;
   --ok: #2f7a4b;
@@ -73,7 +74,7 @@
   --body: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root {
     --bg: #121614;
     --panel: #1b211d;
     --ink: #e3e9e3;
@@ -86,31 +87,13 @@
     --road: #b08b5c;
     --water: #3d6474;
     --accent: #e0646a;
+    --primary-bg: #b83238;
     --you: #79a6e0;
     --them: #e0646a;
     --ok: #6cc28c;
     --warn: #e0b44a;
     color-scheme: dark;
   }
-}
-:root[data-theme='dark'] {
-  --bg: #121614;
-  --panel: #1b211d;
-  --ink: #e3e9e3;
-  --muted: #9aa69c;
-  --line: #2f3a33;
-  --felt: #234a3a;
-  --felt-dark: #1a372b;
-  --paper: #2a2619;
-  --paper-ink: #e6dcc0;
-  --road: #b08b5c;
-  --water: #3d6474;
-  --accent: #e0646a;
-  --you: #79a6e0;
-  --them: #e0646a;
-  --ok: #6cc28c;
-  --warn: #e0b44a;
-  color-scheme: dark;
 }
 
 * {
@@ -167,9 +150,11 @@ header {
 }
 /* Options dropdown popover tethered to #menu-btn via CSS Anchor Positioning (with @supports fallback). */
 .options-menu {
-  width: min(280px, calc(100vw - 24px));
+  width: min(320px, calc(100vw - 24px));
   max-height: min(82dvh, calc(100vh - 24px));
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -235,7 +220,7 @@ header {
 }
 .opt-group {
   display: grid;
-  gap: 6px;
+  gap: 2px;
 }
 .opt-item {
   width: 100%;
@@ -243,15 +228,20 @@ header {
   align-items: center;
   gap: 9px;
   text-align: left;
-  padding: 9px 11px;
-  background: var(--bg);
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+.opt-item:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 .opt-item[aria-pressed]::before {
   content: '';
   flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
   border: 1.5px solid var(--muted);
   background: transparent;
 }
@@ -262,11 +252,11 @@ header {
 .opt-cycle::before {
   content: '';
   flex: none;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 2px;
-  background: var(--you);
-  transform: rotate(45deg);
+  border: 1.5px solid var(--you);
+  background: color-mix(in srgb, var(--you) 25%, transparent);
 }
 .opt-act {
   justify-content: flex-start;
@@ -282,6 +272,14 @@ header {
   justify-content: space-between;
   gap: 10px;
   padding: 2px;
+}
+.opt-row .lang-switch {
+  width: 214px;
+  flex: none;
+}
+.opt-row .lang-switch button {
+  padding: 6px 4px;
+  white-space: nowrap;
 }
 .opt-lbl {
   font-size: 0.9rem;
@@ -310,9 +308,6 @@ h2 {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.spacer {
-  flex: 1;
-}
 button {
   font: inherit;
   font-weight: 500;
@@ -333,8 +328,8 @@ button:focus-visible,
   outline-offset: 2px;
 }
 button.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
   color: #fff;
 }
 button:disabled {
@@ -342,7 +337,9 @@ button:disabled {
   cursor: default;
 }
 .lang-switch {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 120px;
   border: 1px solid var(--line);
   border-radius: 6px;
   overflow: hidden;
@@ -357,6 +354,7 @@ button:disabled {
   letter-spacing: 0.03em;
   background: transparent;
   color: var(--muted);
+  text-align: center;
 }
 .lang-switch button + button {
   border-left: 1px solid var(--line);
@@ -374,9 +372,13 @@ button:disabled {
   border-radius: 8px;
   padding: 14px;
   display: grid;
-  gap: 10px;
+  gap: 16px;
   align-content: start;
   min-width: 0;
+}
+.panel-sec {
+  display: grid;
+  gap: 8px;
 }
 .muted {
   color: var(--muted);
@@ -396,6 +398,7 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr);
   gap: 14px;
+  align-items: start;
 }
 @media (max-width: 760px) {
   .mapgrid,
@@ -432,6 +435,13 @@ button:disabled {
   fill: var(--paper);
   stroke: var(--paper-ink);
   stroke-width: 2;
+  transition:
+    stroke-width 0.12s ease,
+    filter 0.12s ease;
+}
+.loc:hover circle.base {
+  stroke-width: 3.5;
+  filter: brightness(0.95);
 }
 .loc.reach circle.base {
   stroke: var(--accent);
@@ -459,23 +469,36 @@ button:disabled {
   font-size: 11px;
   fill: var(--paper-ink);
   font-style: italic;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
 }
 .hist {
   display: grid;
   gap: 6px;
   max-height: 220px;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
   font-size: 0.9rem;
 }
 .hist div {
-  border-left: 3px solid var(--line);
-  padding-left: 8px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
 .hist .good {
-  border-color: var(--ok);
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 10%, transparent);
 }
 .hist .bad {
-  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.hist-toggle {
+  justify-self: start;
+  font-size: 0.85rem;
 }
 .rule {
   background: color-mix(in srgb, var(--warn) 14%, transparent);
@@ -495,6 +518,7 @@ button:disabled {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(250px, 1fr);
   gap: 14px;
+  align-items: start;
 }
 .felt {
   background: radial-gradient(ellipse at center, var(--felt) 55%, var(--felt-dark));
@@ -517,12 +541,44 @@ button:disabled {
   justify-content: center;
   font-size: 0.78rem;
 }
-.houserules span {
+.houserules .hr-chip {
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(243, 211, 107, 0.55);
   color: #f6e7b0;
   border-radius: 10px;
   padding: 2px 9px;
+}
+.tut-strip {
+  grid-area: r;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+}
+.felt-rules {
+  display: none;
+  grid-area: r;
+  font-size: 0.82rem;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: var(--felt-ink);
+}
+.felt-rules summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.felt-rules-body {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+@media (max-width: 760px) {
+  .felt-rules {
+    display: block;
+  }
 }
 .actions button.blocked {
   background: transparent;
@@ -642,13 +698,16 @@ button.pile:focus-visible {
   flex-wrap: wrap;
   justify-content: center;
 }
+.seatname .role {
+  font-size: 0.78rem;
+  color: color-mix(in srgb, var(--felt-ink) 72%, transparent);
+}
 .seatname .tag {
   font-size: 0.72rem;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.16);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }
 .seatname .tag.turn {
   background: #f3d36b;
@@ -1049,6 +1108,19 @@ button.pile:focus-visible {
   background: #f3d36b;
   color: #2a2208;
 }
+.bid-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.bid-btn .bid-pts {
+  color: var(--muted);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+}
+.actions button.primary .bid-pts {
+  color: rgba(42, 34, 8, 0.75);
+}
 
 .card {
   width: 58px;
@@ -1101,9 +1173,7 @@ button.pile:focus-visible {
   border: 3px solid var(--card-bg);
 }
 .card.meld {
-  box-shadow:
-    0 0 0 3px #f3d36b,
-    0 0 16px 4px rgba(243, 211, 107, 0.7);
+  box-shadow: 0 0 0 3px #f3d36b;
 }
 .card .pr {
   position: absolute;
@@ -1128,6 +1198,8 @@ button.pile:focus-visible {
 }
 .meldbanner {
   justify-self: center;
+  align-self: center;
+  height: auto;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -1141,10 +1213,6 @@ button.pile:focus-visible {
 }
 .meldbanner b {
   font-size: 1.05rem;
-}
-.meldbanner {
-  align-self: center;
-  height: auto;
 }
 .meldbanner .card.small {
   width: 30px;
@@ -1202,9 +1270,11 @@ button.pile:focus-visible {
   background: rgba(0, 0, 0, 0.28);
   color: var(--felt-ink);
   text-align: center;
+  min-height: 1.4em;
 }
 .dimwhy:empty {
-  display: none;
+  visibility: hidden;
+  background: transparent;
 }
 .card.spc.idle {
   border-color: #b9b4a4;
@@ -1241,6 +1311,9 @@ button.pile:focus-visible {
   text-align: center;
   font-weight: 700;
   color: #7a5a00;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .card.small .nm {
   display: none;
@@ -1251,8 +1324,11 @@ button.pile:focus-visible {
   font-weight: 500;
   font-size: 0.52rem;
   color: #5b4300;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.card.spc svg {
+.card.spc:not(.small) svg {
   margin-top: -14px;
 }
 .fxbanner {
@@ -1391,17 +1467,6 @@ button.pile:focus-visible {
   gap: 10px;
   align-items: center;
 }
-.loot {
-  display: grid;
-  gap: 8px;
-}
-.loot label {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  gap: 10px;
-  align-items: center;
-  cursor: pointer;
-}
 .card.small {
   width: 40px;
   height: 60px;
@@ -1469,8 +1534,7 @@ button.pile:focus-visible {
 .score .h {
   color: var(--muted);
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.02em;
 }
 .bar {
   height: 8px;
@@ -1485,12 +1549,25 @@ button.pile:focus-visible {
 .log {
   max-height: 260px;
   overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
   font-size: 0.88rem;
   display: grid;
   gap: 3px;
 }
 .log div:last-child {
-  font-weight: 700;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.log-details {
+  font-size: 0.88rem;
+}
+.log-details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--muted);
 }
 .pill {
   display: inline-flex;
@@ -1584,7 +1661,7 @@ details ul {
 .coach {
   background: #fff8e1;
   color: #2a2208;
-  border-left: 4px solid #e0a800;
+  border: 1px solid color-mix(in srgb, #e0a800 50%, transparent);
   border-radius: 6px;
   padding: 8px 12px;
   display: grid;
@@ -1595,9 +1672,7 @@ details ul {
   margin: 6px auto 0;
 }
 .coach > b {
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
   color: #8a6400;
 }
 .coach .muted {
@@ -1607,9 +1682,7 @@ details ul {
   justify-self: start;
 }
 .card.hint {
-  box-shadow:
-    0 0 0 3px #e0a800,
-    0 0 14px 4px rgba(224, 168, 0, 0.7);
+  box-shadow: 0 0 0 3px #e0a800;
   transform: translateY(-6px);
 }
 .tricks {
@@ -1700,7 +1773,10 @@ details ul {
   }
 }
 footer {
-  text-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
   color: var(--muted);
   padding: 6px 0;
 }
@@ -1710,22 +1786,49 @@ footer a {
 /* Lernpfad */
 .lessons {
   display: grid;
-  gap: 6px;
+  gap: 0;
+  border-top: 1px solid var(--line);
 }
 .lessons button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: 8px 6px;
+}
+.lessons button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.lessons button .chev {
+  flex: none;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.14s ease;
+}
+.lessons button .chev::before {
+  content: '›';
+  display: block;
+}
+.lessons button[aria-expanded='true'] .chev {
+  transform: rotate(90deg);
 }
 .lessons button.done {
-  border-color: var(--ok);
   color: var(--ok);
 }
 .lessons button.sel {
-  border-color: var(--you);
-  box-shadow: inset 4px 0 0 var(--you);
+  background: color-mix(in srgb, var(--you) 10%, transparent);
+  color: var(--ink);
 }
 .lessonintro {
-  border-left: 4px solid var(--you);
-  padding: 6px 10px;
+  background: color-mix(in srgb, var(--you) 8%, transparent);
+  border-radius: 6px;
+  padding: 8px 12px;
   display: grid;
   gap: 6px;
 }
@@ -1795,6 +1898,9 @@ footer a {
 .fb-actions {
   justify-content: flex-end;
 }
+#fb-optional {
+  display: none;
+}
 #fb-status.err {
   color: var(--accent);
 }
@@ -1804,6 +1910,12 @@ button.link {
   padding: 2px 0;
   color: var(--muted);
   text-decoration: underline;
+}
+.felt button.link {
+  color: rgba(255, 255, 255, 0.85);
+}
+.felt button.link:hover {
+  color: #fff;
 }
 .no-feedback #fb-open,
 .no-feedback #stats,
@@ -1904,6 +2016,7 @@ button.link {
   --road: #304c70;
   --water: #155365;
   --accent: #ff4466;
+  --primary-bg: #c22244;
   --you: #22e59b;
   --them: #ff4466;
   --ok: #22e59b;
@@ -1920,11 +2033,9 @@ button.link {
 }
 :root[data-skin='schnapsrunner'] h1 {
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   font-size: 1.7rem;
   color: #22e59b;
-  text-shadow: 0 0 18px rgba(34, 229, 155, 0.25);
 }
 :root[data-skin='schnapsrunner'] h2 {
   font-weight: 700;
@@ -1945,7 +2056,6 @@ button.link {
   box-shadow: inset 0 0 0 1px rgba(34, 229, 155, 0.14);
 }
 :root[data-skin='schnapsrunner'] .mapbox {
-  align-self: start;
   background:
     radial-gradient(circle at 20% 20%, rgba(34, 229, 155, 0.06), transparent 45%),
     radial-gradient(circle at 85% 25%, rgba(176, 120, 255, 0.07), transparent 45%), var(--paper);
@@ -2158,7 +2268,6 @@ button.link {
   top: 3px;
   right: 4px;
   color: #f5c518;
-  text-shadow: 0 0 6px rgba(245, 197, 24, 0.7);
   z-index: 2;
 }
 .card.has-art .nm {
@@ -2277,16 +2386,16 @@ button.link {
 
 /* ---------- tutorial wizard, welcome card, focus mode & card point badges ---------- */
 .welcome-card {
-  background: color-mix(in srgb, var(--panel) 88%, var(--warn) 12%);
-  border: 2px solid var(--warn);
+  background: color-mix(in srgb, var(--panel) 92%, var(--warn) 8%);
+  border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 18px;
+  gap: 10px 18px;
 }
 .welcome-copy {
   display: grid;
@@ -2331,7 +2440,7 @@ button.link {
 .eyesbar-track i {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, #5da0ff, #f3d36b);
+  background: var(--you);
   border-radius: 999px;
   transition: width 0.35s ease;
 }
@@ -2361,11 +2470,8 @@ button.link {
   letter-spacing: 0.02em;
 }
 .tut-step {
-  background: rgba(255, 255, 255, 0.14);
-  color: #f8f5ea;
-  border-radius: 999px;
-  padding: 1px 8px;
-  font-size: 0.74rem;
+  color: rgba(248, 245, 234, 0.72);
+  font-size: 0.78rem;
 }
 .tut-body {
   font-size: 0.98rem;
@@ -2380,8 +2486,8 @@ button.link {
   gap: 3px;
 }
 .tutbox .nudge {
-  background: color-mix(in srgb, #f3d36b 22%, rgba(168, 38, 45, 0.45));
-  border-left: 3px solid #f3d36b;
+  background: color-mix(in srgb, #f3d36b 18%, rgba(168, 38, 45, 0.35));
+  border: 1px solid color-mix(in srgb, #f3d36b 45%, transparent);
   border-radius: 6px;
   padding: 6px 10px;
   font-size: 0.9rem;
@@ -2412,35 +2518,19 @@ button.link {
   z-index: 3;
 }
 .card.tut-hi {
-  box-shadow:
-    0 0 0 3px #f3d36b,
-    0 0 18px 4px rgba(243, 211, 107, 0.8);
+  box-shadow: 0 0 0 3px #f3d36b;
   transform: translateY(-4px);
 }
 .tut-glow {
-  border-radius: 12px;
-  box-shadow:
-    0 0 0 2px #f3d36b,
-    0 0 16px rgba(243, 211, 107, 0.55);
-  padding: 6px 10px;
+  border-radius: 10px;
+  outline: 2px solid #f3d36b;
+  outline-offset: 2px;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .card.tut-hi {
-    animation: tutpulse 1.5s ease-in-out infinite;
-  }
-  @keyframes tutpulse {
-    0%,
-    100% {
-      box-shadow:
-        0 0 0 3px #f3d36b,
-        0 0 12px 2px rgba(243, 211, 107, 0.65);
-    }
-    50% {
-      box-shadow:
-        0 0 0 4px #fff0a8,
-        0 0 22px 6px rgba(243, 211, 107, 0.95);
-    }
-  }
+.seat.n.tut-glow {
+  justify-self: center;
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 16px;
 }
 
 .tablegrid.focus-mode {
@@ -2448,8 +2538,16 @@ button.link {
 }
 .tablegrid.focus-mode .focus-panel {
   order: -1;
-  padding: 10px 14px;
+  padding: 8px 14px;
   gap: 4px;
+}
+.tablegrid.focus-mode .felt {
+  padding: 10px;
+  gap: 6px;
+}
+.tablegrid.focus-mode .center {
+  min-height: 155px;
+  margin-block: 6px;
 }
 body.tut-focus #ferdl,
 body.tut-focus #melee,
@@ -2469,29 +2567,37 @@ body.tut-focus details.panel {
   color: #22e59b;
 }
 :root[data-skin='schnapsrunner'] .eyesbar-track i {
-  background: linear-gradient(90deg, #38bdf8, #22e59b);
+  background: #22e59b;
 }
 :root[data-skin='schnapsrunner'] .card .pts {
   background: rgba(11, 17, 32, 0.92);
   color: #22e59b;
   border-color: rgba(34, 229, 155, 0.65);
 }
-:root[data-skin='schnapsrunner'] .card.tut-hi,
+:root[data-skin='schnapsrunner'] .card.tut-hi {
+  box-shadow: 0 0 0 3px #22e59b;
+}
 :root[data-skin='schnapsrunner'] .tut-glow {
-  box-shadow:
-    0 0 0 3px #22e59b,
-    0 0 18px 4px rgba(34, 229, 155, 0.7);
+  outline-color: #22e59b;
 }
 
 /* ---------- Daily Bummerl (Daily Challenge) ---------- */
 .daily-card {
-  background: color-mix(in srgb, var(--panel) 92%, var(--accent) 8%);
-  border: 2px solid color-mix(in srgb, var(--accent) 65%, var(--line));
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 12px 16px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
   display: grid;
   gap: 10px;
+}
+.daily-meta,
+.daily-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 0.88rem;
+  color: var(--muted);
 }
 .daily-head {
   display: flex;
@@ -2568,6 +2674,7 @@ body.tut-focus details.panel {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
+.pick-card,
 .daily-pick {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -2576,19 +2683,37 @@ body.tut-focus details.panel {
   text-align: left;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink);
   cursor: pointer;
   min-width: 0;
+  width: 100%;
+  transition:
+    border-color 0.12s ease,
+    background-color 0.12s ease;
 }
-.daily-pick:hover {
-  border-color: color-mix(in srgb, var(--accent) 70%, var(--line));
+.pick-card:hover:not(:disabled),
+.daily-pick:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  background: color-mix(in srgb, var(--panel) 94%, var(--ink) 6%);
 }
+.pick-card[aria-pressed='true'],
 .daily-pick[aria-pressed='true'] {
   border-color: var(--accent);
-  background: color-mix(in srgb, var(--panel) 84%, var(--accent) 16%);
+  background: color-mix(in srgb, var(--panel) 88%, var(--accent) 12%);
   box-shadow: 0 0 0 1px var(--accent);
+}
+.pick-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.pick-desc {
+  color: var(--ink);
+}
+.pick-sub {
+  margin-top: 2px;
 }
 @media (max-width: 680px) {
   .daily-picks {
@@ -2596,9 +2721,9 @@ body.tut-focus details.panel {
   }
 }
 :root[data-skin='schnapsrunner'] .daily-card {
-  background: color-mix(in srgb, var(--panel) 88%, #22e59b 12%);
-  border-color: rgba(34, 229, 155, 0.55);
+  border-color: var(--line);
 }
+:root[data-skin='schnapsrunner'] .pick-card[aria-pressed='true'],
 :root[data-skin='schnapsrunner'] .daily-pick[aria-pressed='true'] {
   border-color: #22e59b;
   box-shadow: 0 0 0 1px #22e59b;
@@ -3645,7 +3770,7 @@ body.tut-focus details.panel {
       </div>
       <hr>
       <div class="opt-group">
-        <button id="fb-open" class="opt-item opt-act" type="button" title="Fehler oder Idee melden">⚑ Feedback</button>
+        <button id="fb-open" class="opt-item opt-act" type="button" title="Fehler oder Idee melden">Feedback</button>
         <button id="reset" class="opt-item opt-act" type="button">Neue Reise</button>
       </div>
     </div>
@@ -3681,10 +3806,10 @@ body.tut-focus details.panel {
       <label><span id="fb-reason-lbl">Worum geht es?</span>
         <select id="fb-reason"></select>
       </label>
-      <label><span><span id="fb-comment-lbl">Was ist passiert?</span> <span class="muted" id="fb-optional">(optional)</span></span>
+      <label><span><span id="fb-comment-lbl">Was ist passiert?</span> <span class="muted" id="fb-optional" hidden></span></span>
         <textarea id="fb-comment" rows="4" maxlength="1000" placeholder="z. B. „Ferdl hat mein Ass gestochen, obwohl …“"></textarea>
       </label>
-      <label class="fb-check"><input type="checkbox" id="fb-state" checked> <span id="fb-state-lbl">Spielstand mitschicken (Karten aller Spieler, Stiche, Ort)</span></label>
+      <label class="fb-check"><input type="checkbox" id="fb-state" checked> <span id="fb-state-lbl">Spielstand mitschicken</span></label>
       <details class="small">
         <summary id="fb-sent-summary">Was wird gesendet?</summary>
         <p id="fb-sent-text">Grund, dein Text, auf Wunsch der Spielstand, die Spielversion, deine Einstellungen (Coach, Ferdl, Stichkampf), Browser und Bildschirmgröße sowie die letzten Fehlermeldungen des Spiels. Kein Name, keine E-Mail, keine Cookies. Ohne Netz wird die Meldung auf diesem Gerät gespeichert und später gesendet.</p>
@@ -3702,7 +3827,7 @@ body.tut-focus details.panel {
       <div class="row fb-actions"><button value="close" id="tr-close" autofocus>Schließen</button></div>
     </form>
   </dialog>
-  <footer class="small"><a id="ft-imprint" href="https://hablich.dev/impressum">Impressum</a> · <a id="ft-privacy" href="https://hablich.dev/datenschutz">Datenschutz</a> · <span class="build">Version 0f74dcbd64 · 21.12.2026, 13:05</span></footer>
+  <footer class="small"><span id="ft-copy">© 2026 Michael Hablich. Alle Rechte vorbehalten.</span><a id="ft-imprint" href="https://hablich.dev/impressum" target="_blank" rel="noopener noreferrer">Impressum</a><a id="ft-privacy" href="https://hablich.dev/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a><span class="build">Version bbdcdb3d03 · 27.12.2026, 09:36</span></footer>
 </div>
 <script>(() => {
   var __defProp = Object.defineProperty;
@@ -4326,8 +4451,10 @@ body.tut-focus details.panel {
     return [...new Set(first3.map((c) => c.s))].sort();
   }
   function setTrump(st, choice) {
-    if (typeof choice === "object") {
+    if (choice && typeof choice === "object") {
+      if (choice.auf !== 3 && choice.auf !== 4) throw new Error("Aufschlagen nur auf Karte 4 oder 5");
       const c = st.hands[st.fh][choice.auf];
+      if (!c) throw new Error("Aufschlagen nicht m\xF6glich");
       st.trump = st.bidTrump = c.s;
       st.upcard = c;
       st.log.push({ k: "trumpAuf", p: { seat: st.fh, s: c.s, r: c.r, sp: c.sp ? c.sp.key : null } });
@@ -4352,6 +4479,7 @@ body.tut-focus details.panel {
     return a.cur === "normal" || a.cur === "bettler" && a.holder === st.fh;
   };
   function mayBidKey(st, seat, key) {
+    if (typeof key !== "string" || !Object.hasOwn(C, key)) return false;
     const c = C[key];
     const fh = st.fh;
     if (c.who === "F" && seat !== fh) return false;
@@ -4430,6 +4558,7 @@ body.tut-focus details.panel {
     st.turn = st.kontraQ[0].seat;
   }
   function setContract(st, key, declarer) {
+    if (typeof key !== "string" || !Object.hasOwn(C, key)) throw new Error("Unbekannte Ansage: " + key);
     st.contract = { key, declarer };
     st.hands = st.hands.map(
       (h, s) => h.map((c2) => c2.sp && c2.sp.against && team(s) === team(declarer) ? { ...c2, sp: void 0, spIdle: c2.sp } : c2)
@@ -5459,7 +5588,7 @@ body.tut-focus details.panel {
         name: "Perchtenstube",
         at: "in der Perchtenstube",
         opp: ["Schiachpercht Lenz", "Sch\xF6nperchtin Hulda"],
-        text: "Hinter der Larve holt die Percht in Spielen mit Trumpf die Augen jedes Stichs, doppelt, wenn sie ihn auch sticht. Ohne Trumpf ist sie ein gew\xF6hnlicher Ober. Im Normalspiel hei\xDFt das: keine Augen in ihren Stich schmieren; hast du alle Stiche ohne Trumpf sicher, entgehst du ihr mit einem Gang.",
+        text: "Hinter der Larve holt die Percht in Spielen mit Trumpf die Augen jedes Stichs, doppelt, wenn sie ihn auch sticht. Ohne Trumpf ist sie ein gew\xF6hnlicher Ober.",
         ruleText: "Plauderer erlaubt.",
         lose: "Die Perchten tanzen um dich herum.",
         tip: "Im Normalspiel keine Augen in den Stich der Perchtenlarve schmieren; hast du alle Stiche ohne Trumpf sicher, entgehst du ihr mit einem Gang."
@@ -5995,11 +6124,11 @@ body.tut-focus details.panel {
         statsTip: "Schickt nach jeder Hand anonym Karten, Ansage und Ergebnis, damit wir die Simulationen mit echten Spielen vergleichen k\xF6nnen. Nichts \xFCber dich.",
         reset: "Neue Reise",
         resetArmed: "Wirklich neu starten?",
-        fbBtn: "\u2691 Feedback",
+        fbBtn: "Feedback",
         fbTip: "Fehler oder Idee melden",
         langLabel: "Sprache",
-        skinLabel: "Skin",
-        skins: { schnapsertal: "Tal", schnapsrunner: "Runner" }
+        skinLabel: "Design",
+        skins: { schnapsertal: "Schnapsertal", schnapsrunner: "Schnapsrunner" }
       },
       update: {
         text: "Eine neue Version von Schnapsertal ist da. Dein Spielstand bleibt erhalten.",
@@ -6018,7 +6147,7 @@ body.tut-focus details.panel {
           "<b>Coach:</b> Oben im Men\xFC einschalten. Er erkl\xE4rt, warum nur bestimmte Karten erlaubt sind, zeigt auf Wunsch, was Ferdl spielen w\xFCrde, rechnet beim Ansagen die Gewinnchancen aus und gibt nach jeder Hand bis zu drei Hinweise.",
           "<b>Ferdl:</b> Im Men\xFC stellst du den Spielstil deines Partners ein. <i>Treu</i> spielt ausgewogen, klopft ehrlich und folgt deinen Zeichen. <i>Stur</i> klopft nie, ignoriert deine Zeichen, \xFCbernimmt eher eigene Spiele und schmiert nur bei sicheren Stichen \u2013 h\xE4lt daf\xFCr im Gegenspiel eisern dagegen (h\xE4ufiger Kontra, Spritzer und Trotz-Re) und zieht \xF6fter Trumpf. <i>Schlitzohr</i> bietet mutiger, schl\xE4gt \xF6fter auf, schmiert frecher, folgt deinen Zeichen und blufft manchmal beim Klopfen. Ob jemand ein Zeichen bemerkt, h\xE4ngt von seiner Erfahrung ab: Die Stammtischler \xFCbersehen viel, der Graf fast nichts. Ferdl lernt mit jeder Partie dazu (von 50 % bis 95 %).",
           "<b>Spritzen:</b> Hat jemand Normalspiel angesagt, kann ein Gegner schon beim Ansagen spritzen. Das geht auch, wenn die Vorhand gleich Bettler ansagt: Dann muss sie stattdessen ein Normalspiel spielen. Das Normalspiel z\xE4hlt dann doppelt (2 bis 6 Punkte) und kann nicht mehr mit einem Bettler \xFCberboten werden, nur mit Schnapser oder h\xF6her. Das Team des Ansagers kann danach noch Re sagen.",
-          "<b>Kontra / Re:</b> verdoppeln jeweils. Subkontra ist im Prototyp weggelassen.",
+          "<b>Kontra / Re:</b> verdoppeln jeweils. Subkontra wird hier nicht gespielt.",
           "<b>Hausregeln:</b> Jeder Ort verbietet einzelne Ansagen oder schr\xE4nkt sie ein (zum Beispiel kein Bettler) oder \xE4ndert, was sie z\xE4hlen.",
           "<b>Spezialkarten:</b> Die Gegner spielen immer mit ihrer Spezialkarte. Sie ersetzt im Deck die normale Karte gleicher Farbe und H\xF6he und wird ganz normal ausgeteilt. Ihr Effekt wirkt nur, wenn ihr Besitzer sie spielt (bei Gegner-Karten einer der beiden Gegner, bei deinen erbeuteten Karten du oder Ferdl). Bei allen anderen ist sie eine gew\xF6hnliche Karte (grau markiert). Schl\xE4gst du sie, geh\xF6rt die Karte dir: Alle erbeuteten Karten werden ab dann in jeder Partie mitgemischt. Der Graf im Schloss spielt mit drei Spezialkarten.",
           "<b>Vereinfachungen:</b> automatisches Zudrehen bei 66 (kein falsches Zudrehen), Partien unterwegs k\xFCrzer als ein Bummerl (12 oder 15), nur im Schloss bis 24."
@@ -6028,19 +6157,20 @@ body.tut-focus details.panel {
         title: "Feedback",
         reasonLabel: "Worum geht es?",
         commentLabel: "Was ist passiert?",
-        optional: "(optional)",
+        optional: "",
         placeholder: "z. B. \u201EFerdl hat mein Ass gestochen, obwohl \u2026\u201C",
-        stateLabel: "Spielstand mitschicken (Karten aller Spieler, Stiche, Ort)",
+        stateLabel: "Spielstand mitschicken",
         whatSentSummary: "Was wird gesendet?",
         whatSentText: "Grund, dein Text, auf Wunsch der Spielstand, die Spielversion, deine Einstellungen (Coach, Ferdl, Stichkampf), Browser und Bildschirmgr\xF6\xDFe sowie die letzten Fehlermeldungen des Spiels. Kein Name, keine E-Mail, keine Cookies. Ohne Netz wird die Meldung auf diesem Ger\xE4t gespeichert und sp\xE4ter gesendet.",
         cancel: "Abbrechen",
-        send: "Senden"
+        send: "Feedback senden"
       },
       trDlg: {
         ariaLabel: "Stiche",
         close: "Schlie\xDFen"
       },
       footer: {
+        copyright: "\xA9 2026 Michael Hablich. Alle Rechte vorbehalten.",
         imprint: "Impressum",
         privacy: "Datenschutz"
       },
@@ -6078,7 +6208,8 @@ body.tut-focus details.panel {
         noRoute: (fromName) => `Von ${fromName} aus kein offener Weg dorthin.`,
         mapAria: (lvName) => `Karte: ${lvName}`,
         opponentsLabel: "Gegner:",
-        oppSpecialPrefix: "Ihre Spezialkarte: ",
+        oppSpecialPrefix: "",
+        oppSpecialsHeading: "Gegner-Spezialkarten",
         alreadyLooted: (spName) => `Ihre Spezialkarte ${spName} hast du schon erbeutet.`,
         yourSpecialsHeading: "Deine Spezialkarten",
         lootHint: (mate) => `Alle erbeuteten Karten werden in jeder Partie mitgemischt. Ihr Effekt wirkt, wenn du oder ${mate} sie spielt.`,
@@ -6097,7 +6228,9 @@ body.tut-focus details.panel {
         noLootHint: "Noch keine. Schl\xE4gst du einen Ort, erbeutest du die Spezialkarte der Gegner.",
         backpack: (speck) => `Im Rucksack: ${speck} (+2 zum Start der n\xE4chsten Partie).`,
         passageHint: (level) => `Schlag die Orte auf dem Weg zum Ziel. ${{ 1: "Ein gewonnener Bauernschnapser", 2: "Ein gewonnener Gang", 3: "Ein gewonnener Spritzer oder Kontraschnapser", 4: "Ein Sieg ganz ohne Pakt und ohne eigene Spezialkarten" }[level] || "Ein besonderes Spiel"} spricht sich herum.`,
-        diaryHeading: "Reisetagebuch"
+        diaryHeading: "Reisetagebuch",
+        showAllDiary: (n) => `Alle ${n} Eintr\xE4ge anzeigen`,
+        showLessDiary: "Weniger anzeigen"
       },
       table: {
         signalsTitle: "Zeichen",
@@ -6111,7 +6244,7 @@ body.tut-focus details.panel {
         pileAriaOpen: (label, n) => `${label}: ${stichCount(n)} ansehen`,
         trickPts: "Augen",
         ourTricksTitle: "Eure Stiche",
-        ourTricksMeta: (n, sum) => `${stichCount(n)}, ${sum} Augen ohne Meldungen. Die Stiche deines Teams darfst du jederzeit ansehen.`,
+        ourTricksMeta: (n, sum) => `${stichCount(n)}, ${sum} Augen ohne Meldungen.`,
         theirTricksTitle: "Stiche der Gegner",
         theirTricksMeta: (done) => done ? "Die Hand ist vorbei: alle Stiche liegen offen." : "Nur ihr erster Stich liegt offen, die anderen verdeckt.",
         hiddenTricks: (n) => `dazu ${n} verdeckt${n > 1 ? "e Stiche" : "er Stich"}`,
@@ -6129,7 +6262,7 @@ body.tut-focus details.panel {
         tagTurn: "am Zug",
         tagOpenHand: "Karten offen",
         tagPlaudern: "plaudern",
-        tagKnock: (suit) => `klopft \xB7 ${suit}`,
+        tagKnock: (suit) => `klopft: ${suit}`,
         knockTipBlank: "Hat die Farbe nicht mehr: nachspielen",
         knockTipStrong: "Stark in der Farbe: Partner muss sie nicht halten",
         callPass: "weiter",
@@ -6140,27 +6273,27 @@ body.tut-focus details.panel {
         turnedUp: "aufgeschlagen:",
         leadTag: (live, who2) => `${live ? "liegt vorne" : "sticht"}: ${who2}`,
         whoShortYou: "du",
-        liveSpBanner: (spName, seat, shortName, shortFx) => `\u2605 ${spName} von ${seat === 0 ? "dir" : shortName} wirkt: ${shortFx}`,
+        liveSpBanner: (spName, seat, shortName, shortFx) => `${spName} von ${seat === 0 ? "dir" : shortName} wirkt: ${shortFx}`,
         meldBanner: (seat, shortName, pts) => `${seat === 0 ? "Du meldest" : shortName + " meldet"} ${pts}er`,
         meldShows: "zeigt",
-        contractLine: (cName, declName, mult) => `${cName} von ${declName}${mult > 1 ? " \xB7 \xD7" + mult : ""}`,
+        contractLine: (cName, declName, mult) => `${cName} von ${declName}${mult > 1 ? " (\xD7" + mult + ")" : ""}`,
         bidLine: (cName, holderName) => `Gebot: ${cName} (${holderName})`,
         noBidYet: "noch keine Ansage (es wird angesagt)",
         meldSum: (pts) => `(davon ${pts} gemeldet)`,
-        lessonSummary: (cur, total, goal) => `Spiel ${cur} von ${total} \xB7 ${goal}`,
+        lessonSummary: (cur, total, goal) => `Spiel ${cur} von ${total}: ${goal}`,
         rememberLabel: "Merke:",
         lessonHeading: (nr, title) => `Lektion ${nr}: ${title}`,
-        practiceSuffix: " \xB7 \xDCbung",
-        dailySuffix: " \xB7 T\xE4gliches Bummerl",
-        dailyReplaySuffix: " \xB7 Nachspiel",
-        leavePractice: "Tisch verlassen",
-        leaveMatch: "Tisch verlassen (gilt als verloren)",
+        practiceSuffix: " (\xDCbung)",
+        dailySuffix: " (T\xE4gliches Bummerl)",
+        dailyReplaySuffix: " \u2013 Nachspiel",
+        leavePractice: "\xDCbung beenden",
+        leaveMatch: "Aufgeben",
         leavePracticeTip: "\xDCbung abbrechen, ohne Folgen",
         leaveMatchTip: "Z\xE4hlt als verlorene Partie",
         leaveDailyTip: "Z\xE4hlt als verlorener Tagesversuch",
         leavePracticeArmed: "Wirklich gehen?",
-        leaveMatchArmed: (lose) => `Wirklich aufgeben? ${lose || ""}`,
-        leaveDailyArmed: "Wirklich abbrechen? Dein heutiger Versuch gilt dann als verloren.",
+        leaveMatchArmed: () => "Wirklich aufgeben?",
+        leaveDailyArmed: "Wirklich aufgeben?",
         oppPrefix: "Gegner: ",
         ourPrefix: "Eure: ",
         scoreLesson: "Punkte zum \xDCben",
@@ -6184,7 +6317,9 @@ body.tut-focus details.panel {
         hrKnockAllowed: "Klopfen erlaubt",
         hrAria: "Hausregeln",
         hrHeading: (locName) => `Hausregeln ${locName}:`,
-        shortContract: (cName, decl, shortName, mult) => `${cName} \xB7 ${decl === 0 ? "du" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
+        rulesSummary: (n) => n ? `Regeln & ${n} Spezialkarten` : "Hausregeln",
+        logSummary: (n) => `Verlauf (${n})`,
+        shortContract: (cName, decl, shortName, mult) => `${cName}, ${decl === 0 ? "du" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
         shortBid: (cName) => `Gebot: ${cName}`,
         biddingInProgress: "Ansage l\xE4uft",
         trumpOpen: "Trumpf: noch offen",
@@ -6193,12 +6328,12 @@ body.tut-focus details.panel {
         skipLessonTip: "Lektion als geschafft abhaken",
         skipLessonNext: "Verstanden, n\xE4chste Lektion",
         skipLessonEnd: "Verstanden, Lernpfad beenden",
-        spChip: (spName, baseCard, shortFx, isOpp, mate) => `\u2605 ${spName} (${baseCard}): ${shortFx}, wirkt nur bei ${isOpp ? "Gegnern" : `dir und ${mate}`}`,
+        spChip: (spName, baseCard, shortFx, isOpp, mate) => `${spName} (${baseCard}): ${shortFx}, wirkt nur bei ${isOpp ? "Gegnern" : `dir und ${mate}`}`,
         spDormantNote: "Wirkung in diesem Stich nicht aktiv"
       },
       actions: {
         pointsAwarded: (ours, pts) => `${ours ? "Ihr bekommt" : "Die Gegner bekommen"} ${punkte(pts)}.`,
-        fbHand: "\u2691 Stimmt etwas nicht? Feedback zu dieser Hand",
+        fbHand: "Feedback zu dieser Hand",
         reviewHeader: "R\xFCckblick auf deine Hand:",
         reviewClean: "R\xFCckblick: Sauber gespielt, mir ist nichts aufgefallen.",
         lessonDone: "Lektion geschafft!",
@@ -6216,7 +6351,7 @@ body.tut-focus details.panel {
           kontra: (name, seat) => `${subj(name, seat, "\xFCberlegst Kontra", "\xFCberlegt Kontra")} \u2026`,
           play: (name, seat) => `${subj(name, seat, "spielst", "spielt")} \u2026`
         },
-        trumpPrompt: "Du bist Vorhand. Klick auf eine deiner drei Karten: Ihre Farbe wird Trumpf. Oder klick auf eine verdeckte Karte, um sie aufzuschlagen.",
+        trumpPrompt: "Vorhand: Karte f\xFCr Trumpf w\xE4hlen oder verdeckte Karte aufschlagen.",
         trumpCoach: [
           "Trumpf sticht jede andere Farbe. Nimm die Farbe, von der du die meisten oder die h\xF6chsten Karten hast (Ass, Zehner).",
           "Passt keine, schlag eine verdeckte Karte auf: Dann entscheidet der Zufall."
@@ -6240,11 +6375,13 @@ body.tut-focus details.panel {
         reAfterSpritz: "Die Gegner haben gespritzt. Re?",
         reAfterKontra: "Die Gegner geben Kontra. Re?",
         noBtn: "Nein",
+        noKontra: "Kein Kontra",
+        noRe: "Kein Re",
         coachKontra: (pct) => `Kontra verdoppelt die Punkte. Der Ansager schafft sein Spiel wohl zu etwa ${pct} %. Kontra lohnt sich, wenn das unter 30 % liegt.`,
         coachRe: (pct) => `Re verdoppelt noch einmal. Euer Spiel geht wohl zu etwa ${pct} % auf. Re lohnt sich ab etwa 80 %.`,
         knockMeanBlank: "Hei\xDFt: Diese Farbe hab ich nicht mehr, spielt sie nach.",
         knockMeanStrong: "Hei\xDFt: In dieser Farbe bin ich stark, du musst sie nicht halten.",
-        knockArmed: "Klopfen: jetzt die Karte w\xE4hlen (nochmal klicken = doch nicht)",
+        knockArmed: "Klopfen aktiv \u2013 Karte w\xE4hlen",
         knockIdle: "Klopfen auf die n\xE4chste Karte",
         yourTurnLead: "Du bist am Zug. Du spielst aus.",
         yourTurnFollow: (leaderLabel, isOurs) => `Du bist am Zug. Vorne liegt ${leaderLabel} (${isOurs ? "dein Team" : "Gegner"}).`,
@@ -6254,9 +6391,9 @@ body.tut-focus details.panel {
       },
       daily: {
         title: "T\xE4gliches Bummerl",
-        shortLabel: "Tages-Bummerl",
-        subtitle: (opp1, opp2) => `24er-Bummerl \xB7 Coach aus \xB7 gegen ${opp1} & ${opp2}`,
-        streak: (n, played, won) => `Serie: ${n} \xB7 Siege: ${won}/${played}`,
+        shortLabel: "T\xE4gliches Bummerl",
+        subtitle: (opp1, opp2) => `24er-Bummerl gegen ${opp1} & ${opp2} (Coach aus)`,
+        streak: (n, played, won) => `Serie ${n}, Siege ${won}/${played}`,
         statusOpen: "Heute offen",
         statusWon: (s0, s1, schneider) => `Gewonnen ${s0}:${s1}${schneider ? " (Schneider!)" : ""}`,
         statusLost: (s0, s1, abandoned) => abandoned ? `Aufgegeben (${s0}:${s1})` : `Verloren ${s0}:${s1}`,
@@ -6264,17 +6401,17 @@ body.tut-focus details.panel {
         draftToggleClose: "Zuklappen",
         replayBtn: "Nochmal spielen",
         copyBtn: "Ergebnis kopieren",
-        copiedBtn: "Kopiert \u2713",
+        copiedBtn: "Kopiert",
         draftHeading: "W\xE4hle 2 von 3 Spezialkarten f\xFCr dein Team",
         draftHint: (mate) => `Alle bekommen heute denselben Ort, dieselben Gegnerkarten und pro Hand dieselbe Kartenverteilung. Deine 2 gew\xE4hlten Karten wirken f\xFCr dich und ${mate}.`,
         draftCount: (n, max) => `Gew\xE4hlt: ${n} von ${max}`,
-        startBtn: "Tages-Bummerl starten",
+        startBtn: "T\xE4gliches Bummerl starten",
         tableReplayNote: "Nachspiel \u2013 dein offizielles Tagesergebnis bleibt unver\xE4ndert.",
         tableOfficialNote: "Offizieller Tagesversuch \u2013 dein Ergebnis wird gespeichert.",
-        tableResultWon: (s0, s1, schneider) => `Tages-Bummerl gewonnen (${s0}:${s1})${schneider ? " \xB7 Schneider!" : ""}`,
-        tableResultLost: (s0, s1) => `Tages-Bummerl verloren (${s0}:${s1}).`,
+        tableResultWon: (s0, s1, schneider) => `T\xE4gliches Bummerl gewonnen (${s0}:${s1})${schneider ? ", Schneider!" : ""}`,
+        tableResultLost: (s0, s1) => `T\xE4gliches Bummerl verloren (${s0}:${s1}).`,
         schneiderTag: "Schneider!",
-        shareTitle: (date) => `Schnapsertal \xB7 T\xE4gliches Bummerl ${date}`,
+        shareTitle: (date) => `Schnapsertal \u2013 T\xE4gliches Bummerl ${date}`,
         shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Schneider!)" : ""} in ${nHands} H\xE4nden`,
         shareAbandoned: (locName) => `${locName}: aufgegeben`,
         shareStreak: (n) => `Serie: ${n}`
@@ -6282,7 +6419,7 @@ body.tut-focus details.panel {
       tutorial: {
         welcomeTitle: "Neu bei Bauernschnapsen?",
         welcomeBody: "Ferdl zeigt dir die Regeln direkt am Tisch \u2013 Schritt f\xFCr Schritt in ein paar Minuten.",
-        welcomeStart: "Los geht\u2019s",
+        welcomeStart: "Lektion 1 starten",
         welcomeDismiss: "Ich kenn\u2019s schon",
         speaker: "Ferdl erkl\xE4rt",
         stepProgress: (cur, total) => `Schritt ${cur} von ${total}`,
@@ -6756,7 +6893,7 @@ body.tut-focus details.panel {
         name: "Perchta Parlour",
         at: "in the Perchta Parlour",
         opp: ["Ugly Percht Lenz", "Fair Perchta Hulda"],
-        text: "Behind the mask the Percht takes the card points of her trick in trump games, doubled if her team wins it too. Without trump she is an ordinary Queen. In the Normal Game that means: don\u2019t smear points into her trick; if you are sure of every trick without trump, a No-Trump Slam escapes her.",
+        text: "Behind the mask the Percht takes the card points of her trick in trump games, doubled if her team wins it too. Without trump she is an ordinary Queen.",
         ruleText: "Chatty Beggar allowed.",
         lose: "The Perchten dance around you.",
         tip: "In a Normal Game, keep points out of the Perchta Mask\u2019s trick; if you hold every trick without trump, a No-Trump Slam escapes it."
@@ -7287,11 +7424,11 @@ body.tut-focus details.panel {
         statsTip: "Sends anonymous cards, contract and outcome after each hand so we can compare simulations with real games. Nothing about you.",
         reset: "New Journey",
         resetArmed: "Really restart?",
-        fbBtn: "\u2691 Feedback",
+        fbBtn: "Feedback",
         fbTip: "Report a bug or idea",
         langLabel: "Language",
-        skinLabel: "Skin",
-        skins: { schnapsertal: "Valley", schnapsrunner: "Runner" }
+        skinLabel: "Theme",
+        skins: { schnapsertal: "Schnapsertal", schnapsrunner: "Schnapsrunner" }
       },
       update: {
         text: "A new version of Schnapsertal is available. Your save game will be kept.",
@@ -7310,7 +7447,7 @@ body.tut-focus details.panel {
           "<b>Coach:</b> Toggle in the menu. Explains legal moves, shows what Ferdl would play, estimates win chances during bidding, and gives up to three review tips after each hand.",
           "<b>Ferdl:</b> Set your partner\u2019s playstyle in the menu. <i>Loyal</i> plays balanced, knocks honestly and follows your signals. <i>Stubborn</i> never knocks, ignores signals, takes over bids more readily and only smears on locked tricks\u2014but pushes back hard on defense (more Doubles, Early Doubles and defiant Redoubles) and draws trump more often. <i>Rascal</i> bids bolder, turns up trump more often, smears cheekier, follows signals and occasionally bluffs. Noticing a signal depends on experience: tavern regulars miss many, the Count almost none. Ferdl improves with every match (50% up to 95%).",
           "<b>Early Double:</b> Against a standing Normal Game\u2014or a forehand opening straight with Beggar\u2014an opponent can call Early Double during bidding. Forehand then plays Normal Game doubled (2\u20136 points), which can no longer be overbid by Beggar (only 3-Trick 66 or higher). Forehand\u2019s team may still Redouble.",
-          "<b>Double / Redouble:</b> Each doubles the game points. Sub-redouble is omitted in this prototype.",
+          "<b>Double / Redouble:</b> Each doubles the game points. Sub-redouble is not used here.",
           "<b>House rules:</b> Each location bans or restricts specific contracts (e.g. no Beggar) or changes how many points they score.",
           "<b>Special cards:</b> Opponents always play with their special card(s). Each replaces the matching base card in the deck and is dealt normally. Its effect triggers only when played by its owner\u2019s team (either opponent for enemy cards; you or Ferdl for looted cards). In anyone else\u2019s hand it is an ordinary card (marked grey). Beat a location to loot its card and shuffle it into every future match. The Count plays with three special cards.",
           "<b>Simplifications:</b> Automatic closing at 66 (no false close), shorter matches along the road (10, 12, or 15 points), full 24-point match at The Castle and The Residence."
@@ -7320,19 +7457,20 @@ body.tut-focus details.panel {
         title: "Feedback",
         reasonLabel: "What is this about?",
         commentLabel: "What happened?",
-        optional: "(optional)",
+        optional: "",
         placeholder: "e.g. \u201CFerdl trumped my Ace even though \u2026\u201D",
-        stateLabel: "Include game state (all players\u2019 cards, tricks, location)",
+        stateLabel: "Include game state",
         whatSentSummary: "What gets sent?",
         whatSentText: "Reason, your message, optionally the game state, game version, settings (Coach, Ferdl, Clash FX, language), browser and screen size, and recent error logs. No name, no email, no cookies. If offline, the report is saved on this device and sent later.",
         cancel: "Cancel",
-        send: "Send"
+        send: "Send feedback"
       },
       trDlg: {
         ariaLabel: "Tricks",
         close: "Close"
       },
       footer: {
+        copyright: "\xA9 2026 Michael Hablich. All rights reserved.",
         imprint: "Imprint",
         privacy: "Privacy"
       },
@@ -7370,7 +7508,8 @@ body.tut-focus details.panel {
         noRoute: (fromName) => `No open route from ${fromName}.`,
         mapAria: (lvName) => `Map: ${lvName}`,
         opponentsLabel: "Opponents:",
-        oppSpecialPrefix: "Their special card: ",
+        oppSpecialPrefix: "",
+        oppSpecialsHeading: "Opponents\u2019 Special Cards",
         alreadyLooted: (spName) => `You already looted their special card ${spName}.`,
         yourSpecialsHeading: "Your Special Cards",
         lootHint: (mate) => `All looted cards are shuffled into every match. Their effect triggers when you or ${mate} play them.`,
@@ -7389,7 +7528,9 @@ body.tut-focus details.panel {
         noLootHint: "None yet. Beat a location to loot your opponents\u2019 special card.",
         backpack: (speck) => `In your pack: ${speck} (+2 head start in your next match).`,
         passageHint: (level) => `Beat locations along the way to the boss. ${{ 1: "Winning a Trump Slam", 2: "Winning a No-Trump Slam", 3: "Winning an Early Double or a Counter 3-Trick 66", 4: "A win without any pact and without your own special cards" }[level] || "A special game"} gets people talking.`,
-        diaryHeading: "Travel Diary"
+        diaryHeading: "Travel Diary",
+        showAllDiary: (n) => `Show all ${n} entries`,
+        showLessDiary: "Show less"
       },
       table: {
         signalsTitle: "Signals",
@@ -7403,7 +7544,7 @@ body.tut-focus details.panel {
         pileAriaOpen: (label, n) => `View ${label}: ${stichCount2(n)}`,
         trickPts: "pts",
         ourTricksTitle: "Your Tricks",
-        ourTricksMeta: (n, sum) => `${stichCount2(n)}, ${sum} card points without melds. You may view your team\u2019s tricks at any time.`,
+        ourTricksMeta: (n, sum) => `${stichCount2(n)}, ${sum} card points without melds.`,
         theirTricksTitle: "Opponents\u2019 Tricks",
         theirTricksMeta: (done) => done ? "Hand is over: all tricks are face up." : "Only their first trick is face up; the rest stay hidden.",
         hiddenTricks: (n) => `plus ${n} hidden trick${n === 1 ? "" : "s"}`,
@@ -7421,7 +7562,7 @@ body.tut-focus details.panel {
         tagTurn: "turn",
         tagOpenHand: "cards open",
         tagPlaudern: "open defense",
-        tagKnock: (suit) => `knocks \xB7 ${suit}`,
+        tagKnock: (suit) => `knocks: ${suit}`,
         knockTipBlank: "Void in this suit: keep leading it",
         knockTipStrong: "Strong in this suit: partner need not hold it",
         callPass: "pass",
@@ -7432,27 +7573,27 @@ body.tut-focus details.panel {
         turnedUp: "turned up:",
         leadTag: (live, who2) => `${live ? "winning" : "won"}: ${who2}`,
         whoShortYou: "you",
-        liveSpBanner: (spName, seat, shortName, shortFx) => `\u2605 ${seat === 0 ? "Your" : shortName + "\u2019s"} ${spName} active: ${shortFx}`,
+        liveSpBanner: (spName, seat, shortName, shortFx) => `${seat === 0 ? "Your" : shortName + "\u2019s"} ${spName} active: ${shortFx}`,
         meldBanner: (seat, shortName, pts) => `${seat === 0 ? "You meld" : shortName + " melds"} ${pts}`,
         meldShows: "shows",
-        contractLine: (cName, declName, mult) => `${cName} by ${declName}${mult > 1 ? " \xB7 \xD7" + mult : ""}`,
+        contractLine: (cName, declName, mult) => `${cName} by ${declName}${mult > 1 ? " (\xD7" + mult + ")" : ""}`,
         bidLine: (cName, holderName) => `Bid: ${cName} (${holderName})`,
         noBidYet: "no contract yet (bidding)",
         meldSum: (pts) => `(${pts} melded)`,
-        lessonSummary: (cur, total, goal) => `Hand ${cur} of ${total} \xB7 ${goal}`,
+        lessonSummary: (cur, total, goal) => `Hand ${cur} of ${total}: ${goal}`,
         rememberLabel: "Tip:",
         lessonHeading: (nr, title) => `Lesson ${nr}: ${title}`,
-        practiceSuffix: " \xB7 Practice",
-        dailySuffix: " \xB7 Daily Bummerl",
-        dailyReplaySuffix: " \xB7 Replay",
-        leavePractice: "Leave table",
-        leaveMatch: "Leave table (counts as loss)",
+        practiceSuffix: " (Practice)",
+        dailySuffix: " (Daily Bummerl)",
+        dailyReplaySuffix: " \u2013 Replay",
+        leavePractice: "End practice",
+        leaveMatch: "Forfeit",
         leavePracticeTip: "End practice without consequences",
         leaveMatchTip: "Counts as a lost match",
         leaveDailyTip: "Counts as a lost daily attempt",
         leavePracticeArmed: "Really leave?",
-        leaveMatchArmed: (lose) => `Really forfeit? ${lose || ""}`,
-        leaveDailyArmed: "Really forfeit? Today\u2019s official attempt will count as a loss.",
+        leaveMatchArmed: () => "Really forfeit?",
+        leaveDailyArmed: "Really forfeit?",
         oppPrefix: "Opponents: ",
         ourPrefix: "Yours: ",
         scoreLesson: "Practice points",
@@ -7476,7 +7617,9 @@ body.tut-focus details.panel {
         hrKnockAllowed: "Knocking allowed",
         hrAria: "House rules",
         hrHeading: (locName) => `House rules (${locName}):`,
-        shortContract: (cName, decl, shortName, mult) => `${cName} \xB7 ${decl === 0 ? "you" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
+        rulesSummary: (n) => n ? `Rules & ${n} special cards` : "House rules",
+        logSummary: (n) => `Log (${n})`,
+        shortContract: (cName, decl, shortName, mult) => `${cName}, ${decl === 0 ? "you" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
         shortBid: (cName) => `Bid: ${cName}`,
         biddingInProgress: "Bidding",
         trumpOpen: "Trump: undecided",
@@ -7485,12 +7628,12 @@ body.tut-focus details.panel {
         skipLessonTip: "Mark lesson as completed",
         skipLessonNext: "Got it, next lesson",
         skipLessonEnd: "Got it, finish tutorial",
-        spChip: (spName, baseCard, shortFx, isOpp, mate) => `\u2605 ${spName} (${baseCard}): ${shortFx}, active for ${isOpp ? "opponents" : `you & ${mate}`} only`,
+        spChip: (spName, baseCard, shortFx, isOpp, mate) => `${spName} (${baseCard}): ${shortFx}, active for ${isOpp ? "opponents" : `you & ${mate}`} only`,
         spDormantNote: "Effect inactive in this trick"
       },
       actions: {
         pointsAwarded: (ours, pts) => `${ours ? "You score" : "Opponents score"} ${punkte2(pts)}.`,
-        fbHand: "\u2691 Something off? Send feedback on this hand",
+        fbHand: "Feedback on this hand",
         reviewHeader: "Hand review:",
         reviewClean: "Review: Cleanly played\u2014nothing stood out.",
         lessonDone: "Lesson complete!",
@@ -7508,7 +7651,7 @@ body.tut-focus details.panel {
           kontra: (name, seat) => `${subj2(name, seat, "consider", "considers")} a Double \u2026`,
           play: (name, seat) => `${subj2(name, seat, "play", "plays")} \u2026`
         },
-        trumpPrompt: "You are forehand. Click one of your three cards to make its suit trump, or click a face-down card to turn it up.",
+        trumpPrompt: "Forehand: pick a card for trump or turn up a face-down card.",
         trumpCoach: [
           "Trump beats every other suit. Pick the suit where you have the most or highest cards (Ace, Ten).",
           "If none fit, turn up a face-down card and let chance decide."
@@ -7532,11 +7675,13 @@ body.tut-focus details.panel {
         reAfterSpritz: "Opponents called Early Double. Redouble?",
         reAfterKontra: "Opponents called Double. Redouble?",
         noBtn: "No",
+        noKontra: "No Double",
+        noRe: "No Redouble",
         coachKontra: (pct) => `Double multiplies the points by 2. The declarer\u2019s chance is roughly ${pct}%. Doubling pays off below ~30%.`,
         coachRe: (pct) => `Redouble doubles the stakes again. Your chance is roughly ${pct}%. Redoubling pays off above ~80%.`,
         knockMeanBlank: "Means: I\u2019m void in this suit, keep leading it.",
         knockMeanStrong: "Means: I\u2019m strong in this suit, you don\u2019t need to hold it.",
-        knockArmed: "Knocking: now pick a card (click again to cancel)",
+        knockArmed: "Knock armed \u2013 pick a card",
         knockIdle: "Knock on next card",
         yourTurnLead: "Your turn. You lead.",
         yourTurnFollow: (leaderLabel, isOurs) => `Your turn. Winning so far: ${leaderLabel} (${isOurs ? "your team" : "opponents"}).`,
@@ -7547,8 +7692,8 @@ body.tut-focus details.panel {
       daily: {
         title: "Daily Bummerl",
         shortLabel: "Daily Bummerl",
-        subtitle: (opp1, opp2) => `24-pt Bummerl \xB7 Coach off \xB7 vs. ${opp1} & ${opp2}`,
-        streak: (n, played, won) => `Streak: ${n} \xB7 Wins: ${won}/${played}`,
+        subtitle: (opp1, opp2) => `24-pt Bummerl vs. ${opp1} & ${opp2} (Coach off)`,
+        streak: (n, played, won) => `Streak ${n}, Wins ${won}/${played}`,
         statusOpen: "Open today",
         statusWon: (s0, s1, schneider) => `Won ${s0}:${s1}${schneider ? " (Schneider!)" : ""}`,
         statusLost: (s0, s1, abandoned) => abandoned ? `Forfeited (${s0}:${s1})` : `Lost ${s0}:${s1}`,
@@ -7556,17 +7701,17 @@ body.tut-focus details.panel {
         draftToggleClose: "Collapse",
         replayBtn: "Play again",
         copyBtn: "Copy result",
-        copiedBtn: "Copied \u2713",
+        copiedBtn: "Copied",
         draftHeading: "Pick 2 of 3 special cards for your team",
         draftHint: (mate) => `Everyone gets the same location, enemy specials, and identical card deals per hand today. Your 2 chosen cards work for you and ${mate}.`,
         draftCount: (n, max) => `Selected: ${n} of ${max}`,
         startBtn: "Start Daily Bummerl",
         tableReplayNote: "Replay\u2014your official daily result stays locked.",
         tableOfficialNote: "Official daily attempt\u2014your result will be saved.",
-        tableResultWon: (s0, s1, schneider) => `Daily Bummerl won (${s0}:${s1})${schneider ? " \xB7 Schneider!" : ""}`,
+        tableResultWon: (s0, s1, schneider) => `Daily Bummerl won (${s0}:${s1})${schneider ? ", Schneider!" : ""}`,
         tableResultLost: (s0, s1) => `Daily Bummerl lost (${s0}:${s1}).`,
         schneiderTag: "Schneider!",
-        shareTitle: (date) => `Schnapsertal \xB7 Daily Bummerl ${date}`,
+        shareTitle: (date) => `Schnapsertal \u2013 Daily Bummerl ${date}`,
         shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Schneider!)" : ""} in ${nHands} hands`,
         shareAbandoned: (locName) => `${locName}: forfeited`,
         shareStreak: (n) => `Streak: ${n}`
@@ -7574,7 +7719,7 @@ body.tut-focus details.panel {
       tutorial: {
         welcomeTitle: "New to Bauernschnapsen?",
         welcomeBody: "Ferdl teaches you the rules right at the table\u2014step by step in just a few minutes.",
-        welcomeStart: "Let\u2019s go",
+        welcomeStart: "Start lesson 1",
         welcomeDismiss: "I already know how",
         speaker: "Ferdl explains",
         stepProgress: (cur, total) => `Step ${cur} of ${total}`,
@@ -7598,7 +7743,7 @@ body.tut-focus details.panel {
           t2Prompt: "My <b>Ace of Acorns (11)</b> wins this trick for sure! Which Acorn card should you add to give our team the most points?",
           t2Nudge: "Almost! This trick is already ours. Playing the <b>Ten of Acorns (10)</b> gives us 10 points instead of 2\u2014try the Ten!",
           t2After: "Great smear! When your partner safely wins a trick, feed them big points. Only 12 points left to 66!",
-          t3Prompt: "Watch out: the opponent played the <b>Ace of Spades (11)</b> and you have no Spades! But <b>Hearts is trump</b>\u2014even your small <b>Queen of Hearts (3)</b> beats the Ace!",
+          t3Prompt: "Watch out: the opponent played the <b>Ace of Leaves (11)</b> and you have no Leaves! But <b>Hearts is trump</b>\u2014even your small <b>Queen of Hearts (3)</b> beats the Ace!",
           t3Nudge: "Tap your Queen of Hearts (3)\u2014trump beats the opponent\u2019s Ace!",
           t3After: "Done!",
           done: "<b>74 points\u2014you won!</b> You now know the basics: follow suit, beat higher, trump, and smearing. Now try a free hand on your own!"
@@ -8616,11 +8761,11 @@ body.tut-focus details.panel {
         statsTip: "Sendet nach jedem Run anonym Karten, Ansage und Ergebnis f\xFCr Balance-Vergleiche. Keine pers\xF6nlichen Daten.",
         reset: "Neuer Run",
         resetArmed: "Wirklich zur\xFCcksetzen?",
-        fbBtn: "\u2691 Feedback",
+        fbBtn: "Feedback",
         fbTip: "Fehler oder Idee melden",
         langLabel: "Sprache",
-        skinLabel: "Skin",
-        skins: { schnapsertal: "Tal", schnapsrunner: "Runner" }
+        skinLabel: "Design",
+        skins: { schnapsertal: "Schnapsertal", schnapsrunner: "Schnapsrunner" }
       },
       update: {
         text: "Eine neue Version von Schnapsrunner ist da. Dein Fortschritt bleibt erhalten.",
@@ -8649,19 +8794,20 @@ body.tut-focus details.panel {
         title: "Feedback",
         reasonLabel: "Worum geht es?",
         commentLabel: "Was ist passiert?",
-        optional: "(optional)",
+        optional: "",
         placeholder: "z. B. \u201ENix hat mein Alpha \xFCberboten, obwohl \u2026\u201C",
-        stateLabel: "Spielstand mitschicken (Karten aller Spieler, Zugriffe, Knoten)",
+        stateLabel: "Spielstand mitschicken",
         whatSentSummary: "Was wird gesendet?",
         whatSentText: "Grund, dein Text, auf Wunsch der Spielstand, die Spielversion, deine Einstellungen (Coach, Nix, Clash-FX), Browser und Bildschirmgr\xF6\xDFe sowie letzte Fehlerlogs. Kein Name, keine E-Mail, keine Cookies. Offline wird lokal gepuffert und sp\xE4ter gesendet.",
         cancel: "Abbrechen",
-        send: "Senden"
+        send: "Feedback senden"
       },
       trDlg: {
         ariaLabel: "Zugriffe",
         close: "Schlie\xDFen"
       },
       footer: {
+        copyright: "\xA9 2026 Michael Hablich. Alle Rechte vorbehalten.",
         imprint: "Impressum",
         privacy: "Datenschutz"
       },
@@ -8699,7 +8845,8 @@ body.tut-focus details.panel {
         noRoute: (fromName) => `Von ${fromName} aus keine offene Leitung dorthin.`,
         mapAria: (lvName) => `Netzkarte: ${lvName}`,
         opponentsLabel: "Gegenseite:",
-        oppSpecialPrefix: "Gegner-Modul: ",
+        oppSpecialPrefix: "",
+        oppSpecialsHeading: "Gegner-Module",
         alreadyLooted: (spName) => `Das Modul ${spName} ist bereits in deinem Speicher.`,
         yourSpecialsHeading: "Deine Module",
         lootHint: (mate) => `Alle erbeuteten Module werden in jeden Run gemischt. Ihr Effekt z\xFCndet, wenn du oder ${mate} sie spielt.`,
@@ -8718,7 +8865,9 @@ body.tut-focus details.panel {
         noLootHint: "Noch keine. Knackst du einen Knoten, erbeutest du das gegnerische Spezialmodul.",
         backpack: (speck) => `Im Cache: ${speck} (+2 Creds zum Start des n\xE4chsten Runs).`,
         passageHint: (level) => `Knack die Knoten auf dem Weg zum Sektor-Boss. ${{ 1: "Ein gewonnener Full-Breach", 2: "Ein gewonnener Blind-Run", 3: "Ein gewonnener Trace oder Counter-Zero-Day", 4: "Ein Sieg ganz ohne Deal und ohne eigene Module" }[level] || "Ein besonderer Run"} schaltet eine versteckte Leitung frei.`,
-        diaryHeading: "Netz-Log"
+        diaryHeading: "Netz-Log",
+        showAllDiary: (n) => `Alle ${n} Eintr\xE4ge anzeigen`,
+        showLessDiary: "Weniger anzeigen"
       },
       table: {
         signalsTitle: "Signale",
@@ -8732,7 +8881,7 @@ body.tut-focus details.panel {
         pileAriaOpen: (label, n) => `${label}: ${stichCount3(n)} pr\xFCfen`,
         trickPts: "Daten",
         ourTricksTitle: "Eure Zugriffe",
-        ourTricksMeta: (n, sum) => `${stichCount3(n)}, ${sum} Daten ohne Handshakes. Eure Zugriffe darfst du jederzeit pr\xFCfen.`,
+        ourTricksMeta: (n, sum) => `${stichCount3(n)}, ${sum} Daten ohne Handshakes.`,
         theirTricksTitle: "Zugriffe der Gegenseite",
         theirTricksMeta: (done) => done ? "Der Run ist vorbei: alle Zugriffe liegen offen." : "Nur ihr erster Zugriff liegt offen, die anderen verschl\xFCsselt.",
         hiddenTricks: (n) => `dazu ${n} verschl\xFCsselt${n > 1 ? "e Zugriffe" : "er Zugriff"}`,
@@ -8750,7 +8899,7 @@ body.tut-focus details.panel {
         tagTurn: "aktiv",
         tagOpenHand: "RAM offen",
         tagPlaudern: "Mesh-Sync",
-        tagKnock: (suit) => `Ping \xB7 ${suit}`,
+        tagKnock: (suit) => `Ping: ${suit}`,
         knockTipBlank: "Bus leer: nachspielen",
         knockTipStrong: "Stark auf dem Bus: Partner kann abwerfen",
         callPass: "weiter",
@@ -8761,27 +8910,27 @@ body.tut-focus details.panel {
         turnedUp: "gescannt:",
         leadTag: (live, who2) => `${live ? "f\xFChrt" : "gewinnt"}: ${who2}`,
         whoShortYou: "du",
-        liveSpBanner: (spName, seat, shortName, shortFx) => `\u2605 ${spName} (${seat === 0 ? "du" : shortName}) aktiv: ${shortFx}`,
+        liveSpBanner: (spName, seat, shortName, shortFx) => `${spName} (${seat === 0 ? "du" : shortName}) aktiv: ${shortFx}`,
         meldBanner: (seat, shortName, pts) => `${seat === 0 ? "Du koppelst" : shortName + " koppelt"} Handshake +${pts}`,
         meldShows: "zeigt",
-        contractLine: (cName, declName, mult) => `${cName} von ${declName}${mult > 1 ? " \xB7 \xD7" + mult : ""}`,
+        contractLine: (cName, declName, mult) => `${cName} von ${declName}${mult > 1 ? " (\xD7" + mult + ")" : ""}`,
         bidLine: (cName, holderName) => `Gebot: ${cName} (${holderName})`,
         noBidYet: "noch kein Protokoll (Bieten l\xE4uft)",
         meldSum: (pts) => `(davon ${pts} Handshake)`,
-        lessonSummary: (cur, total, goal) => `Run ${cur} von ${total} \xB7 ${goal}`,
+        lessonSummary: (cur, total, goal) => `Run ${cur} von ${total}: ${goal}`,
         rememberLabel: "Merke:",
         lessonHeading: (nr, title) => `Lektion ${nr}: ${title}`,
-        practiceSuffix: " \xB7 Training",
-        dailySuffix: " \xB7 Tages-Run",
-        dailyReplaySuffix: " \xB7 Wiederholung",
-        leavePractice: "Trennen",
-        leaveMatch: "Trennen (gilt als verloren)",
+        practiceSuffix: " (Training)",
+        dailySuffix: " (Tages-Run)",
+        dailyReplaySuffix: " \u2013 Wiederholung",
+        leavePractice: "Training beenden",
+        leaveMatch: "Abbrechen",
         leavePracticeTip: "Training ohne Folgen abbrechen",
         leaveMatchTip: "Z\xE4hlt als verlorener Knoten-Run",
         leaveDailyTip: "Z\xE4hlt als verlorener Tagesversuch",
         leavePracticeArmed: "Wirklich trennen?",
-        leaveMatchArmed: (lose) => `Wirklich abbrechen? ${lose || ""}`,
-        leaveDailyArmed: "Wirklich trennen? Dein heutiger Versuch gilt dann als gescheitert.",
+        leaveMatchArmed: () => "Wirklich abbrechen?",
+        leaveDailyArmed: "Wirklich aufgeben?",
         oppPrefix: "Gegner: ",
         ourPrefix: "Euer: ",
         scoreLesson: "Trainings-Creds",
@@ -8805,7 +8954,9 @@ body.tut-focus details.panel {
         hrKnockAllowed: "Pings erlaubt",
         hrAria: "Knotenregeln",
         hrHeading: (locName) => `Knoten ${locName}:`,
-        shortContract: (cName, decl, shortName, mult) => `${cName} \xB7 ${decl === 0 ? "du" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
+        rulesSummary: (n) => n ? `Knotenregeln & ${n} Module` : "Knotenregeln",
+        logSummary: (n) => `Verlauf (${n})`,
+        shortContract: (cName, decl, shortName, mult) => `${cName}, ${decl === 0 ? "du" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
         shortBid: (cName) => `Gebot: ${cName}`,
         biddingInProgress: "Bieten l\xE4uft",
         trumpOpen: "Override: offen",
@@ -8814,12 +8965,12 @@ body.tut-focus details.panel {
         skipLessonTip: "Lektion als erledigt abhaken",
         skipLessonNext: "Verstanden, n\xE4chste Lektion",
         skipLessonEnd: "Verstanden, Training beenden",
-        spChip: (spName, baseCard, shortFx, isOpp, mate) => `\u2605 ${spName} (${baseCard}): ${shortFx}, aktiv bei ${isOpp ? "Gegenseite" : `dir & ${mate}`}`,
+        spChip: (spName, baseCard, shortFx, isOpp, mate) => `${spName} (${baseCard}): ${shortFx}, aktiv bei ${isOpp ? "Gegenseite" : `dir & ${mate}`}`,
         spDormantNote: "Effekt in diesem Zugriff inaktiv"
       },
       actions: {
         pointsAwarded: (ours, pts) => `${ours ? "Ihr erhaltet" : "Die Gegenseite erh\xE4lt"} ${punkte3(pts)}.`,
-        fbHand: "\u2691 Bug gefunden? Feedback zu diesem Run",
+        fbHand: "Feedback zu diesem Run",
         reviewHeader: "Run-Analyse:",
         reviewClean: "Run-Analyse: Sauber gelaufen, kein Fehler erkannt.",
         lessonDone: "Lektion abgeschlossen!",
@@ -8837,7 +8988,7 @@ body.tut-focus details.panel {
           kontra: (name, seat) => `${subj3(name, seat, "pr\xFCfst ICE", "pr\xFCft ICE")} \u2026`,
           play: (name, seat) => `${subj3(name, seat, "spielst", "spielt")} \u2026`
         },
-        trumpPrompt: "Du bist Vorhand. Klick auf eine deiner drei Karten f\xFCr ihren Override-Bus \u2013 oder auf eine verdeckte Karte f\xFCr den Blind-Scan.",
+        trumpPrompt: "Vorhand: Karte f\xFCr Override w\xE4hlen oder verdeckte Karte f\xFCr Blind-Scan.",
         trumpCoach: [
           "Override schl\xE4gt jeden anderen Bus. W\xE4hle den Bus mit den meisten oder st\xE4rksten Karten (Alpha, Kernel).",
           "Passt keiner, starte den Blind-Scan \xFCber eine verdeckte Karte."
@@ -8861,11 +9012,13 @@ body.tut-focus details.panel {
         reAfterSpritz: "Die Gegenseite hat einen Trace gesetzt. Overclock?",
         reAfterKontra: "Die Gegenseite setzt ICE. Overclock?",
         noBtn: "Nein",
+        noKontra: "Kein ICE",
+        noRe: "Kein Overclock",
         coachKontra: (pct) => `ICE verdoppelt die Creds. Erfolgschance des Ansagers ca. ${pct} %. ICE lohnt sich unter 30 %.`,
         coachRe: (pct) => `Overclock verdoppelt erneut. Eure Erfolgschance liegt bei ca. ${pct} %. Lohnt sich ab ca. 80 %.`,
         knockMeanBlank: "Signal: Auf diesem Bus leer \u2013 bitte nachspielen.",
         knockMeanStrong: "Signal: Auf diesem Bus stark \u2013 Partner kann abwerfen.",
-        knockArmed: "Ping scharf: Karte w\xE4hlen (nochmal klicken = abbrechen)",
+        knockArmed: "Ping aktiv \u2013 Karte w\xE4hlen",
         knockIdle: "Ping auf n\xE4chste Karte",
         yourTurnLead: "Du bist am Zug. Du er\xF6ffnest.",
         yourTurnFollow: (leaderLabel, isOurs) => `Du bist am Zug. Es f\xFChrt ${leaderLabel} (${isOurs ? "euer Team" : "Gegenseite"}).`,
@@ -8876,8 +9029,8 @@ body.tut-focus details.panel {
       daily: {
         title: "Tages-Run",
         shortLabel: "Tages-Run",
-        subtitle: (opp1, opp2) => `24-Cred-Run \xB7 Coach aus \xB7 gegen ${opp1} & ${opp2}`,
-        streak: (n, played, won) => `Serie: ${n} \xB7 Siege: ${won}/${played}`,
+        subtitle: (opp1, opp2) => `24-Cred-Run gegen ${opp1} & ${opp2} (Coach aus)`,
+        streak: (n, played, won) => `Serie ${n}, Siege ${won}/${played}`,
         statusOpen: "Heute offen",
         statusWon: (s0, s1, schneider) => `Geknackt ${s0}:${s1}${schneider ? " (Shutout!)" : ""}`,
         statusLost: (s0, s1, abandoned) => abandoned ? `Abgebrochen (${s0}:${s1})` : `Gescheitert ${s0}:${s1}`,
@@ -8885,17 +9038,17 @@ body.tut-focus details.panel {
         draftToggleClose: "Zuklappen",
         replayBtn: "Nochmal laufen",
         copyBtn: "Ergebnis kopieren",
-        copiedBtn: "Kopiert \u2713",
+        copiedBtn: "Kopiert",
         draftHeading: "Lade 2 von 3 Spezialmodulen f\xFCr dein Team",
         draftHint: (mate) => `Alle erhalten heute denselben Knoten, dieselben Gegnermodule und pro Run identische Karten. Deine 2 gew\xE4hlten Module z\xFCnden bei dir und ${mate}.`,
         draftCount: (n, max) => `Gew\xE4hlt: ${n} von ${max}`,
         startBtn: "Tages-Run starten",
         tableReplayNote: "Wiederholung \u2013 dein offizielles Tagesergebnis bleibt fix.",
         tableOfficialNote: "Offizieller Tages-Run \u2013 dein Ergebnis wird gespeichert.",
-        tableResultWon: (s0, s1, schneider) => `Tages-Run geknackt (${s0}:${s1})${schneider ? " \xB7 Shutout!" : ""}`,
+        tableResultWon: (s0, s1, schneider) => `Tages-Run geknackt (${s0}:${s1})${schneider ? ", Shutout!" : ""}`,
         tableResultLost: (s0, s1) => `Tages-Run gescheitert (${s0}:${s1}).`,
         schneiderTag: "Shutout!",
-        shareTitle: (date) => `Schnapsrunner \xB7 Tages-Run ${date}`,
+        shareTitle: (date) => `Schnapsrunner \u2013 Tages-Run ${date}`,
         shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Shutout!)" : ""} in ${nHands} Runs`,
         shareAbandoned: (locName) => `${locName}: abgebrochen`,
         shareStreak: (n) => `Serie: ${n}`
@@ -9907,11 +10060,11 @@ body.tut-focus details.panel {
         statsTip: "Sends anonymous card, bid and result data after each run for balance tuning. Nothing personal.",
         reset: "New Run",
         resetArmed: "Reset everything?",
-        fbBtn: "\u2691 Feedback",
+        fbBtn: "Feedback",
         fbTip: "Report a bug or idea",
         langLabel: "Language",
-        skinLabel: "Skin",
-        skins: { schnapsertal: "Valley", schnapsrunner: "Runner" }
+        skinLabel: "Theme",
+        skins: { schnapsertal: "Schnapsertal", schnapsrunner: "Schnapsrunner" }
       },
       update: {
         text: "A new version of Schnapsrunner is ready. Your save game will be kept.",
@@ -9940,19 +10093,20 @@ body.tut-focus details.panel {
         title: "Feedback",
         reasonLabel: "What is this about?",
         commentLabel: "What happened?",
-        optional: "(optional)",
+        optional: "",
         placeholder: "e.g. \u201CNix over-breached my Alpha even though \u2026\u201D",
-        stateLabel: "Attach game state (all hands, breaches, node)",
+        stateLabel: "Include game state",
         whatSentSummary: "What is sent?",
         whatSentText: "Reason, your note, optionally the game state, build version, settings (Coach, Nix, Clash FX, language), browser and screen size plus recent error logs. No name, email or cookies. Queued locally when offline.",
         cancel: "Cancel",
-        send: "Send"
+        send: "Send feedback"
       },
       trDlg: {
         ariaLabel: "Breaches",
         close: "Close"
       },
       footer: {
+        copyright: "\xA9 2026 Michael Hablich. All rights reserved.",
         imprint: "Imprint",
         privacy: "Privacy"
       },
@@ -9990,7 +10144,8 @@ body.tut-focus details.panel {
         noRoute: (fromName) => `No open link there from ${fromName}.`,
         mapAria: (lvName) => `Grid map: ${lvName}`,
         opponentsLabel: "Opposition:",
-        oppSpecialPrefix: "Enemy module: ",
+        oppSpecialPrefix: "",
+        oppSpecialsHeading: "Enemy Modules",
         alreadyLooted: (spName) => `You already looted ${spName}.`,
         yourSpecialsHeading: "Your modules",
         lootHint: (mate) => `All looted modules are shuffled into every run. Their effect triggers when played by you or ${mate}.`,
@@ -10009,7 +10164,9 @@ body.tut-focus details.panel {
         noLootHint: "None yet. Crack a node to loot its special module.",
         backpack: (speck) => `In cache: ${speck} (+2 creds at the start of your next run).`,
         passageHint: (level) => `Crack nodes along the way to the sector boss. ${{ 1: "Winning a Full Breach", 2: "Winning a Blind Run", 3: "Winning a Trace or Counter Zero-Day", 4: "Winning clean without deals or own modules" }[level] || "A standout run"} reveals a hidden link.`,
-        diaryHeading: "Grid Log"
+        diaryHeading: "Grid Log",
+        showAllDiary: (n) => `Show all ${n} entries`,
+        showLessDiary: "Show less"
       },
       table: {
         signalsTitle: "Signals",
@@ -10023,7 +10180,7 @@ body.tut-focus details.panel {
         pileAriaOpen: (label, n) => `${label}: inspect ${stichCount4(n)}`,
         trickPts: "data",
         ourTricksTitle: "Your breaches",
-        ourTricksMeta: (n, sum) => `${stichCount4(n)}, ${sum} data before Handshakes. Inspect your team\u2019s breaches anytime.`,
+        ourTricksMeta: (n, sum) => `${stichCount4(n)}, ${sum} data before Handshakes.`,
         theirTricksTitle: "Opposition\u2019s breaches",
         theirTricksMeta: (done) => done ? "Run over: all breaches decrypted." : "Only their first breach is decrypted; the rest stay encrypted.",
         hiddenTricks: (n) => `plus ${n} encrypted breach${n > 1 ? "es" : ""}`,
@@ -10041,7 +10198,7 @@ body.tut-focus details.panel {
         tagTurn: "active",
         tagOpenHand: "RAM open",
         tagPlaudern: "Mesh-Sync",
-        tagKnock: (suit) => `Ping \xB7 ${suit}`,
+        tagKnock: (suit) => `Ping: ${suit}`,
         knockTipBlank: "Empty on this bus: lead it",
         knockTipStrong: "Strong on this bus: partner may drop it",
         callPass: "pass",
@@ -10052,27 +10209,27 @@ body.tut-focus details.panel {
         turnedUp: "scanned:",
         leadTag: (live, who2) => `${live ? "leading" : "wins"}: ${who2}`,
         whoShortYou: "you",
-        liveSpBanner: (spName, seat, shortName, shortFx) => `\u2605 ${seat === 0 ? "Your" : shortName + "\u2019s"} ${spName}: ${shortFx}`,
+        liveSpBanner: (spName, seat, shortName, shortFx) => `${seat === 0 ? "Your" : shortName + "\u2019s"} ${spName}: ${shortFx}`,
         meldBanner: (seat, shortName, pts) => `${seat === 0 ? "You sync" : shortName + " syncs"} Handshake +${pts}`,
         meldShows: "shows",
-        contractLine: (cName, declName, mult) => `${cName} by ${declName}${mult > 1 ? " \xB7 \xD7" + mult : ""}`,
+        contractLine: (cName, declName, mult) => `${cName} by ${declName}${mult > 1 ? " (\xD7" + mult + ")" : ""}`,
         bidLine: (cName, holderName) => `Bid: ${cName} (${holderName})`,
         noBidYet: "no protocol yet (bidding)",
         meldSum: (pts) => `(${pts} Handshake)`,
-        lessonSummary: (cur, total, goal) => `Run ${cur} of ${total} \xB7 ${goal}`,
+        lessonSummary: (cur, total, goal) => `Run ${cur} of ${total}: ${goal}`,
         rememberLabel: "Note:",
         lessonHeading: (nr, title) => `Lesson ${nr}: ${title}`,
-        practiceSuffix: " \xB7 practice",
-        dailySuffix: " \xB7 Daily Run",
-        dailyReplaySuffix: " \xB7 Replay",
-        leavePractice: "Disconnect",
-        leaveMatch: "Disconnect (counts as loss)",
+        practiceSuffix: " (Practice)",
+        dailySuffix: " (Daily Run)",
+        dailyReplaySuffix: " \u2013 Replay",
+        leavePractice: "End practice",
+        leaveMatch: "Abort run",
         leavePracticeTip: "Leave practice without penalty",
         leaveMatchTip: "Counts as a failed node run",
         leaveDailyTip: "Counts as a failed daily attempt",
         leavePracticeArmed: "Really disconnect?",
-        leaveMatchArmed: (lose) => `Really abort? ${lose || ""}`,
-        leaveDailyArmed: "Really disconnect? Today\u2019s official attempt will count as failed.",
+        leaveMatchArmed: () => "Really abort?",
+        leaveDailyArmed: "Really forfeit?",
         oppPrefix: "Enemy: ",
         ourPrefix: "Yours: ",
         scoreLesson: "Practice creds",
@@ -10096,7 +10253,9 @@ body.tut-focus details.panel {
         hrKnockAllowed: "Pings allowed",
         hrAria: "Node rules",
         hrHeading: (locName) => `Node ${locName}:`,
-        shortContract: (cName, decl, shortName, mult) => `${cName} \xB7 ${decl === 0 ? "you" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
+        rulesSummary: (n) => n ? `Node rules & ${n} modules` : "Node rules",
+        logSummary: (n) => `Log (${n})`,
+        shortContract: (cName, decl, shortName, mult) => `${cName}, ${decl === 0 ? "you" : shortName}${mult > 1 ? " \xD7" + mult : ""}`,
         shortBid: (cName) => `Bid: ${cName}`,
         biddingInProgress: "Bidding",
         trumpOpen: "Override: open",
@@ -10105,12 +10264,12 @@ body.tut-focus details.panel {
         skipLessonTip: "Mark lesson complete",
         skipLessonNext: "Got it, next lesson",
         skipLessonEnd: "Got it, finish training",
-        spChip: (spName, baseCard, shortFx, isOpp, mate) => `\u2605 ${spName} (${baseCard}): ${shortFx}, active for ${isOpp ? "opposition" : `you & ${mate}`}`,
+        spChip: (spName, baseCard, shortFx, isOpp, mate) => `${spName} (${baseCard}): ${shortFx}, active for ${isOpp ? "opposition" : `you & ${mate}`}`,
         spDormantNote: "Effect inactive in this breach"
       },
       actions: {
         pointsAwarded: (ours, pts) => `${ours ? "You score" : "Opposition scores"} ${punkte4(pts)}.`,
-        fbHand: "\u2691 Found a bug? Feedback on this run",
+        fbHand: "Feedback on this run",
         reviewHeader: "Run analysis:",
         reviewClean: "Run analysis: clean play, nothing flagged.",
         lessonDone: "Lesson complete!",
@@ -10128,7 +10287,7 @@ body.tut-focus details.panel {
           kontra: (name, seat) => `${subj4(name, seat, "check", "checks")} ICE \u2026`,
           play: (name, seat) => `${subj4(name, seat, "play", "plays")} \u2026`
         },
-        trumpPrompt: "You are forehand. Click one of your three cards to set its bus as Override\u2014or click a hidden card for a Blind Scan.",
+        trumpPrompt: "Forehand: pick a card for Override or flip a hidden card.",
         trumpCoach: [
           "Override beats every other bus. Pick the bus where you hold the most or strongest cards (Alpha, Kernel).",
           "If none fit, run a Blind Scan on a hidden card."
@@ -10152,11 +10311,13 @@ body.tut-focus details.panel {
         reAfterSpritz: "Opposition fired a Trace. Overclock?",
         reAfterKontra: "Opposition deployed ICE. Overclock?",
         noBtn: "No",
+        noKontra: "No ICE",
+        noRe: "No Overclock",
         coachKontra: (pct) => `ICE doubles the creds. Caller\u2019s odds look around ${pct}%. ICE pays off below 30%.`,
         coachRe: (pct) => `Overclock doubles again. Your odds look around ${pct}%. Worth it from roughly 80%+.`,
         knockMeanBlank: "Signal: empty on this bus\u2014lead it next.",
         knockMeanStrong: "Signal: strong on this bus\u2014partner may drop it.",
-        knockArmed: "Ping armed: pick a card (click again to cancel)",
+        knockArmed: "Ping armed \u2013 pick a card",
         knockIdle: "Ping next card",
         yourTurnLead: "Your turn. Lead any card.",
         yourTurnFollow: (leaderLabel, isOurs) => `Your turn. ${leaderLabel} leads (${isOurs ? "your team" : "opposition"}).`,
@@ -10167,8 +10328,8 @@ body.tut-focus details.panel {
       daily: {
         title: "Daily Run",
         shortLabel: "Daily Run",
-        subtitle: (opp1, opp2) => `24-cred run \xB7 Coach off \xB7 vs. ${opp1} & ${opp2}`,
-        streak: (n, played, won) => `Streak: ${n} \xB7 Wins: ${won}/${played}`,
+        subtitle: (opp1, opp2) => `24-cred run vs. ${opp1} & ${opp2} (Coach off)`,
+        streak: (n, played, won) => `Streak ${n}, Wins ${won}/${played}`,
         statusOpen: "Open today",
         statusWon: (s0, s1, schneider) => `Cracked ${s0}:${s1}${schneider ? " (Shutout!)" : ""}`,
         statusLost: (s0, s1, abandoned) => abandoned ? `Aborted (${s0}:${s1})` : `Failed ${s0}:${s1}`,
@@ -10176,17 +10337,17 @@ body.tut-focus details.panel {
         draftToggleClose: "Collapse",
         replayBtn: "Run again",
         copyBtn: "Copy result",
-        copiedBtn: "Copied \u2713",
+        copiedBtn: "Copied",
         draftHeading: "Load 2 of 3 special modules for your team",
         draftHint: (mate) => `Everyone gets the same node, enemy modules, and identical card deals per run today. Your 2 chosen modules trigger for you and ${mate}.`,
         draftCount: (n, max) => `Selected: ${n} of ${max}`,
         startBtn: "Start Daily Run",
         tableReplayNote: "Replay\u2014your official daily result stays locked.",
         tableOfficialNote: "Official daily attempt\u2014your result will be saved.",
-        tableResultWon: (s0, s1, schneider) => `Daily Run cracked (${s0}:${s1})${schneider ? " \xB7 Shutout!" : ""}`,
+        tableResultWon: (s0, s1, schneider) => `Daily Run cracked (${s0}:${s1})${schneider ? ", Shutout!" : ""}`,
         tableResultLost: (s0, s1) => `Daily Run failed (${s0}:${s1}).`,
         schneiderTag: "Shutout!",
-        shareTitle: (date) => `Schnapsrunner \xB7 Daily Run ${date}`,
+        shareTitle: (date) => `Schnapsrunner \u2013 Daily Run ${date}`,
         shareScore: (locName, s0, s1, schneider, nHands) => `${locName}: ${s0}:${s1}${schneider ? " (Shutout!)" : ""} in ${nHands} runs`,
         shareAbandoned: (locName) => `${locName}: aborted`,
         shareStreak: (n) => `Streak: ${n}`
@@ -10203,20 +10364,20 @@ body.tut-focus details.panel {
         eyesLabel: (us, target) => `Your data: ${us} / ${target}`,
         eyesOpp: (them) => `Opposition: ${them}`,
         calcLine: (parts, sum, ours, total) => `${parts} = <b>+${sum} data</b> (${ours ? `your team \u2192 ${total} / 66` : "for opposition"})`,
-        calcMeld: (meld, total) => `<b>+${meld} data</b> melded \u2192 ${total} / 66 (counts once you win an access!)`,
+        calcMeld: (meld, total) => `<b>+${meld} data</b> melded \u2192 ${total} / 66 (counts once you win a breach!)`,
         wait: "Watch what the others play \u2026",
         playGeneric: "Pick a card to play.",
-        trickGeneric: "Access complete!",
+        trickGeneric: "Breach complete!",
         stiche: {
           intro: "Hey! I\u2019m Nix across the terminal\u2014we\u2019re teamed up against the other two. Our goal: be first to secure <b>66 data</b>!",
           t0Prompt: "Volt was led. You must match the bus and beat the highest card\u2014your <b>Volt Alpha (11)</b> beats the Kernel (10)!",
-          t0Nudge: "Tap the Volt Alpha (11) to take the access.",
-          t0After: "Clean! Alpha is the strongest rank (11 data). Your team grabs the entire access!",
+          t0Nudge: "Tap the Volt Alpha (11) to take the breach.",
+          t0After: "Clean! Alpha is the strongest rank (11 data). Your team grabs the entire breach!",
           t1Prompt: "You won, so now you open! Lead your small <b>Volt Host (4)</b>\u2014save your Kernel (10) and your Override for later.",
           t1Nudge: "Better save that card\u2014open with your small Volt Host (4) first.",
           t1After: "Override hit! Pulse is Override and beats every other bus. No sweat\u2014you only lost 4 data.",
-          t2Prompt: "My <b>Chrome Alpha (11)</b> wins this access for sure! Which Chrome card should you add to load up the most data?",
-          t2Nudge: "Almost! This access is already ours. Adding the <b>Chrome Kernel (10)</b> scores 10 data instead of 2\u2014try the Kernel!",
+          t2Prompt: "My <b>Chrome Alpha (11)</b> wins this breach for sure! Which Chrome card should you add to load up the most data?",
+          t2Nudge: "Almost! This breach is already ours. Adding the <b>Chrome Kernel (10)</b> scores 10 data instead of 2\u2014try the Kernel!",
           t2After: "Great feed! When your partner safely wins, load them with high data. Only 12 data left to 66!",
           t3Prompt: "Heads up: opposition dropped <b>Code Alpha (11)</b> and you have no Code! But <b>Pulse is Override</b>\u2014even your small <b>Pulse Proxy (3)</b> beats the Alpha!",
           t3Nudge: "Tap your Pulse Proxy (3)\u2014Override beats the opposition\u2019s Alpha!",
@@ -10229,11 +10390,11 @@ body.tut-focus details.panel {
           trumpNudgeAuf: "Blind Scan is great when nothing fits\u2014but you already hold Pulse Alpha and Pulse Host! Tap Pulse.",
           t0Prompt: "Jackpot! The last two cards arrived and you hold <b>Pulse Host + Pulse Proxy</b>\u2014a <b>40-data pair</b>! Lead <b>Pulse Proxy</b> to meld 40 right away.",
           t0Nudge: "Meld your 40 first! Lead <b>Pulse Proxy</b> (or Pulse Host).",
-          t0After: "Strong! +40 data melded. Remember: a pair only counts once your team wins at least <b>one access</b>!",
-          t1Prompt: "Now grab one access! Your <b>Chrome Alpha (11)</b> beats the Chrome Kernel\u2014take it!",
-          t1Nudge: "Tap your Chrome Alpha (11) to win the access and the run!",
+          t0After: "Strong! +40 data melded. Remember: a pair only counts once your team wins at least <b>one breach</b>!",
+          t1Prompt: "Now grab one breach! Your <b>Chrome Alpha (11)</b> beats the Chrome Kernel\u2014take it!",
+          t1Nudge: "Tap your Chrome Alpha (11) to win the breach and the run!",
           t1After: "Done!",
-          done: "<b>68 data\u2014run won!</b> 40 melded plus 28 in the access. Now try picking Override and melding on your own!"
+          done: "<b>68 data\u2014run won!</b> 40 melded plus 28 in the breach. Now try picking Override and melding on your own!"
         }
       },
       coop: {
@@ -12754,20 +12915,24 @@ body.tut-focus details.panel {
   var NOTIFY_KEY = "schnapsertal-notify";
   var CODE_RE = /^[A-HJ-NP-Z2-9]{12}$/;
   var FATAL_CODES = /* @__PURE__ */ new Set(["version_mismatch", "room_full", "room_not_found", "invalid_token"]);
-  function parseCoopCode(search = "") {
-    try {
-      const raw = new URLSearchParams(search).get("coop");
-      if (!raw) return null;
-      const norm = raw.trim().toUpperCase();
-      return CODE_RE.test(norm) ? norm : null;
-    } catch {
-      return null;
-    }
+  function parseCoopCode(search = "", hash = "") {
+    const pick2 = (rawStr) => {
+      try {
+        const clean = String(rawStr || "").replace(/^[#?]/, "");
+        const raw = new URLSearchParams(clean).get("coop");
+        if (!raw) return null;
+        const norm = raw.trim().toUpperCase();
+        return CODE_RE.test(norm) ? norm : null;
+      } catch {
+        return null;
+      }
+    };
+    return pick2(hash) || pick2(search);
   }
   function coopInviteUrl(code, baseHref = "") {
     const u = new URL(baseHref || "https://hablich.dev/schnapsertal/");
-    u.search = `?coop=${encodeURIComponent(code)}`;
-    u.hash = "";
+    u.search = "";
+    u.hash = `coop=${encodeURIComponent(code)}`;
     return u.toString();
   }
   function wsUrlFor(baseUrl, code) {
@@ -13155,7 +13320,6 @@ body.tut-focus details.panel {
   var escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => HTML_ESC[c]);
   var SEATPOS = ["s", "w", "n", "e"];
   var seatPos = (seat, mySeat = 0) => SEATPOS[(seat - mySeat + 4) % 4];
-  var SUITSVG = theme("schnapsertal").suits;
   var SUIT_CSS_VAR = ["var(--herz)", "var(--schellen)", "var(--eichel)", "var(--laub)"];
   var pct100 = (x) => Math.round(x * 100) + "%";
   var who = (st, seat, loc, mySeat = 0) => shortSeat(st, seat, loc, void 0, mySeat);
@@ -13214,7 +13378,7 @@ body.tut-focus details.panel {
     const suitStyle = art ? ` style="--bus:${SUIT_CSS_VAR[c.s]}"` : "";
     const body = art ? `<img class="art" src="${escHtml(art.src)}" alt="">${art.kind === "rank" ? '<span class="tint"></span><span class="rim"></span>' : ""}<span class="cbadge"><span class="rk">${rk}</span>${suitSvg(c.s)}</span>` : `<span class="rk">${rk}</span>${suitSvg(c.s)}<span class="rk2">${rk}</span>`;
     return `<${tag} class="${cls.join(" ")}"${suitStyle} ${opts.play ? `data-cid="${c.id}" type="button"` : ""}${opts.why ? ` data-why="${escHtml(opts.why)}"` : ""}${idle ? ` data-idle="${escHtml(idle.stamp)}"` : ""} aria-label="${escHtml(tip2)}" title="${escHtml(tip2)}">
-    ${body}${spInfo || spIdleInfo ? `<span class="star">\u2605</span><span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.ptsBadge ? `<span class="pts" aria-hidden="true">${ptsOf(c)}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
+    ${body}${spInfo || spIdleInfo ? `<span class="nm">${(spInfo || spIdleInfo).name}${spInfo ? `<i>${spInfo.short}</i>` : ""}</span>` : ""}${opts.ptsBadge ? `<span class="pts" aria-hidden="true">${ptsOf(c)}</span>` : ""}${opts.m ? `<span class="m">${opts.m}!</span>` : ""}${opts.pair && !opts.m ? `<span class="pr">${D.pairTag}</span>` : ""}</${tag}>`;
   }
   function specHTML(key, ownerLabel, small, P = null) {
     const sp = specialText(key);
@@ -13367,6 +13531,8 @@ body.tut-focus details.panel {
       // daily challenge 2-of-3 draft panel expanded on the map
       dailyPicks: [],
       // selected special keys for the daily challenge
+      histExpanded: false,
+      // travel diary expanded beyond the latest 4 entries
       busy: false,
       // AI animation running
       showTrick: null,
@@ -13436,6 +13602,9 @@ body.tut-focus details.panel {
   }
   function toggleDailyOpen(ui2) {
     ui2.dailyOpen = !ui2.dailyOpen;
+  }
+  function toggleHistExpanded(ui2) {
+    ui2.histExpanded = !ui2.histExpanded;
   }
   function toggleDailyPick(ui2, key, setup) {
     if (!setup || !setup.offer.includes(key)) return false;
@@ -13546,7 +13715,7 @@ body.tut-focus details.panel {
   }
 
   // src/ui/tutorial.js
-  function welcomeHTML(W) {
+  function welcomeHTML(W, demotePrimary = false) {
     if (!shouldShowWelcome(W)) return "";
     const T = t().ui.tutorial;
     return `<section class="welcome-card" aria-label="${T.welcomeTitle}">
@@ -13555,7 +13724,7 @@ body.tut-focus details.panel {
       <p>${T.welcomeBody}</p>
     </div>
     <div class="row welcome-actions">
-      <button type="button" class="primary" id="welcomeStart">${T.welcomeStart}</button>
+      <button type="button"${demotePrimary ? "" : ' class="primary"'} id="welcomeStart">${T.welcomeStart}</button>
       <button type="button" id="welcomeDismiss">${T.welcomeDismiss}</button>
     </div>
   </section>`;
@@ -13619,7 +13788,7 @@ body.tut-focus details.panel {
     const T = t().ui.daily;
     const M = t().ui.map;
     const picks = (ui2.dailyPicks || []).filter((k) => setup.offer.includes(k));
-    const statusPill = !day ? `<span class="daily-status open">${T.statusOpen}</span>` : day.won ? `<span class="daily-status won">${T.statusWon(day.score[0], day.score[1], day.schneider)}</span>` : `<span class="daily-status lost">${T.statusLost(day.score[0], day.score[1], day.abandoned)}</span>`;
+    const statusPill = !day ? "" : day.won ? `<span class="daily-status won">${T.statusWon(day.score[0], day.score[1], day.schneider)}</span>` : `<span class="daily-status lost">${T.statusLost(day.score[0], day.score[1], day.abandoned)}</span>`;
     const grid = day && day.hands && day.hands.length ? `<div class="daily-grid" aria-hidden="true">${dailyEmojiGrid(day.hands)}</div>` : "";
     const draft = ui2.dailyOpen ? `<div class="daily-draft">
         <div class="small">${lt.text}</div>
@@ -13633,7 +13802,7 @@ body.tut-focus details.panel {
         <div class="daily-picks">${setup.offer.map((key) => {
       const sp = specialText(key);
       const picked = picks.includes(key);
-      return `<button type="button" class="daily-pick" data-daily-pick="${key}" aria-pressed="${picked}">
+      return `<button type="button" class="daily-pick pick-card" data-daily-pick="${key}" aria-pressed="${picked}">
               ${cardHTML(spCard(key), { small: true })}
               <span class="small"><b>${sp.name}</b><br>${sp.text}</span>
             </button>`;
@@ -13650,13 +13819,13 @@ body.tut-focus details.panel {
           <span class="daily-date">${dateKey}</span>
           ${statusPill}
         </div>
-        <div class="small"><b>${lt.name}</b> \xB7 ${T.subtitle(lt.opp[0], lt.opp[1])}</div>
-        <div class="small muted">${T.streak(streak, D.played || 0, D.won || 0)}</div>
+        <div class="daily-meta small"><span><b>${lt.name}</b></span><span>${T.subtitle(lt.opp[0], lt.opp[1])}</span></div>
+        ${(D.played || 0) > 0 ? `<div class="daily-stats small muted">${T.streak(streak, D.played || 0, D.won || 0)}</div>` : ""}
         ${grid}
       </div>
       <div class="row daily-actions">
         ${day ? `<button type="button" id="dailyCopy">${T.copyBtn}</button>
-               <button type="button" class="primary" id="dailyReplay" aria-expanded="${!!ui2.dailyOpen}">${ui2.dailyOpen ? T.draftToggleClose : T.replayBtn}</button>` : `<button type="button" class="primary" id="dailyToggle" aria-expanded="${!!ui2.dailyOpen}">${ui2.dailyOpen ? T.draftToggleClose : T.draftToggleOpen}</button>`}
+               <button type="button" id="dailyReplay" aria-expanded="${!!ui2.dailyOpen}">${ui2.dailyOpen ? T.draftToggleClose : T.replayBtn}</button>` : `<button type="button" id="dailyToggle" aria-expanded="${!!ui2.dailyOpen}">${ui2.dailyOpen ? T.draftToggleClose : T.draftToggleOpen}</button>`}
       </div>
     </div>
     ${draft}
@@ -13766,7 +13935,7 @@ body.tut-focus details.panel {
         <div class="small muted">${C2.subtitle}</div>
       </div>
       <div class="row daily-actions">
-        <button type="button" class="primary" id="coopToggle" aria-expanded="${!!ui2.coopOpen}">${ui2.coopOpen ? C2.closeBtn : C2.newBtn}</button>
+        <button type="button" id="coopToggle" aria-expanded="${!!ui2.coopOpen}">${ui2.coopOpen ? C2.closeBtn : C2.newBtn}</button>
       </div>
     </div>
     ${formHTML}
@@ -13902,21 +14071,23 @@ body.tut-focus details.panel {
 
   // src/ui/map.js
   var { LOCS: LOCS2, ROUTES: ROUTES2 } = world_exports;
-  function lessonHTML(W, activeLesson) {
+  function lessonHTML(W, activeLesson, allowPrimary) {
     const M = t().ui.map;
     const done = W.lessons || {};
     const list = lessonsFor(W.level);
     const nDone = list.filter((x) => done[x.id]).length;
     const L = activeLesson && lessonById(activeLesson);
     const LT = L && lessonText(L.id);
-    return `<h2 style="font-size:1.05rem">${M.lessonHeading}${nDone ? ` <small class="muted">${M.lessonProgress(nDone, list.length)}</small>` : ""}</h2>
+    return `<section class="panel-sec">
+    <h2 style="font-size:1.05rem">${M.lessonHeading}${nDone ? ` <small class="muted">${M.lessonProgress(nDone, list.length)}</small>` : ""}</h2>
     <div class="small muted">${nDone ? M.lessonRepeatHint : M.lessonNewHint}</div>
     <div class="lessons">${list.map(
-      (x, i) => `<button type="button" data-lesson="${x.id}" class="${done[x.id] ? "done" : ""}${x.id === activeLesson ? " sel" : ""}" aria-expanded="${x.id === activeLesson}">${i + 1}. ${lessonText(x.id).title}${done[x.id] ? " \u2713" : ""}</button>`
+      (x, i) => `<button type="button" data-lesson="${x.id}" class="${done[x.id] ? "done" : ""}${x.id === activeLesson ? " sel" : ""}" aria-expanded="${x.id === activeLesson}"><span>${i + 1}. ${lessonText(x.id).title}</span><span class="chev" aria-hidden="true"></span></button>`
     ).join("")}</div>
     ${L ? `<div class="lessonintro"><div><b>${M.lessonGoalLabel}</b> ${LT.goal} <span class="muted">${M.lessonHandsMeta(L.hands)}</span></div>
       <ul>${LT.intro.map((line) => `<li>${line}</li>`).join("")}</ul>
-      <div class="row"><button class="primary" id="startLesson" type="button">${M.startLesson}</button></div></div>` : ""}`;
+      <div class="row"><button${allowPrimary ? ' class="primary"' : ""} id="startLesson" type="button">${M.startLesson}</button></div></div>` : ""}
+  </section>`;
   }
   function pactHTML(W, loc, M) {
     const def = LEVELS[levelOf(loc)].pact;
@@ -13935,11 +14106,14 @@ body.tut-focus details.panel {
       ""
     )}<button type="button" data-pact="hoelle">${M.pactHoelleBtn(specialText(opt.hoelle).name)}</button></div></details>`;
   }
-  function bagButton(W, key, M) {
-    if (pawned(W).includes(key)) return `<div class="small muted">${M.bagPawned}</div>`;
+  function bagCardHTML(W, key, M) {
+    const sp = specialText(key);
+    if (pawned(W).includes(key)) {
+      return `<button type="button" class="pick-card" disabled aria-disabled="true">${cardHTML(spCard(key), { small: true })}<span class="small"><b>${sp.name}</b><br>${sp.text}<br><span class="muted">${M.bagPawned}</span></span></button>`;
+    }
     const inBag = partyLoot(W).includes(key);
     const full = !inBag && partyLoot(W).length >= bagSize(W);
-    return `<div class="row"><button type="button" data-bag="${key}" aria-pressed="${inBag}"${full ? " disabled" : ""}>${inBag ? M.bagOut : M.bagIn}</button>${inBag ? ` <span class="small">${M.bagPacked}</span>` : ""}</div>`;
+    return `<button type="button" class="pick-card" data-bag="${key}" aria-pressed="${inBag}"${full ? " disabled" : ""}>${cardHTML(spCard(key), { small: true })}<span class="small"><b>${sp.name}</b><br>${sp.text}</span></button>`;
   }
   function renderMap(ui2, ctl2) {
     const M = t().ui.map;
@@ -13971,6 +14145,15 @@ body.tut-focus details.panel {
     const lt = locText(k);
     const oppSpecial2 = (loc) => oppSpecial(W, loc);
     const oppSpecials2 = (loc) => oppSpecials(W, loc);
+    const done = W.lessons || {};
+    const levelLessons = lessonsFor(W.level);
+    const nDone = levelLessons.filter((x) => done[x.id]).length;
+    const welcomeShown = shouldShowWelcome(W);
+    const dailyOpen = !!ui2.dailyOpen;
+    const panelPrimary = !welcomeShown && !dailyOpen;
+    const activeLesson = selLesson === null && !nDone && !W.partien && levelLessons.length && !welcomeShown ? levelLessons[0].id : selLesson;
+    const hasOpenLesson = !!(l.home && lessonsShown(W) && activeLesson && lessonById(activeLesson));
+    const actionPrimary = panelPrimary && !hasOpenLesson;
     let action;
     const lv = levelText(W.level);
     const inCoop = !!ui2.coop;
@@ -13978,48 +14161,54 @@ body.tut-focus details.panel {
     const dis = coopNoPartner ? " disabled" : "";
     if (W.won && hasNextLevel(W))
       action = `<div class="banner"><h2>${lv.title}</h2><div>${M.nextLevelIntro(levelText(W.level + 1).into)}</div></div>
-      <div class="row carry">${carryOptions(W).map(
-        (key) => `<button class="primary" type="button" data-carry="${key}"${dis}>${M.carryBtn(specialText(key).name)}</button>`
-      ).join("")}</div>`;
+      <div class="carry">${carryOptions(W).map((key) => {
+        const sp = specialText(key);
+        return `<button type="button" class="pick-card" data-carry="${key}"${dis}>${cardHTML(spCard(key), { small: true })}<span class="small"><b>${sp.name}</b><br>${sp.text}</span></button>`;
+      }).join("")}</div>`;
     else if (W.won) action = `<div class="banner"><h2>${lv.title}</h2><div>${M.wonRestart(lv.won)}</div></div>`;
     else if (k === W.loc)
-      action = `<div class="row"><button class="primary" id="playHere" type="button"${dis}>${l.home ? M.playPractice : M.playRematch}</button></div>`;
+      action = `<div class="row"><button${actionPrimary ? ' class="primary"' : ""} id="playHere" type="button"${dis}>${l.home ? M.playPractice : M.playRematch}</button></div>`;
     else if (reach.includes(k)) {
       if (W.beaten[k])
-        action = `<div class="row"><button class="primary" id="travel" type="button"${dis}>${M.travelBtn}</button><span class="muted small">${M.alreadyBeaten}</span></div>`;
+        action = `<div class="row"><button${actionPrimary ? ' class="primary"' : ""} id="travel" type="button"${dis}>${M.travelBtn}</button><span class="muted small">${M.alreadyBeaten}</span></div>`;
       else
-        action = `${pactHTML(W, k, M)}<div class="row"><button class="primary" id="travel" type="button"${dis}>${M.challengeBtn}</button></div>
-      <div class="muted small">${M.challengeHint(!!oppSpecial2(k), lt.lose)}</div>`;
+        action = `${pactHTML(W, k, M)}<div class="row"><button${actionPrimary ? ' class="primary"' : ""} id="travel" type="button"${dis} title="${M.challengeHint(!!oppSpecial2(k), lt.lose)}">${M.challengeBtn}</button></div>`;
     } else action = `<div class="muted">${M.noRoute(locText(W.loc).name)}</div>`;
-    const done = W.lessons || {};
-    const levelLessons = lessonsFor(W.level);
-    const nDone = levelLessons.filter((x) => done[x.id]).length;
-    const activeLesson = selLesson === null && !nDone && !W.partien && levelLessons.length ? levelLessons[0].id : selLesson;
-    const lessons = !inCoop && l.home && lessonsShown(W) ? lessonHTML(W, activeLesson) : "";
+    const lessons = !inCoop && l.home && lessonsShown(W) ? lessonHTML(W, activeLesson, panelPrimary) : "";
     const bag = bagSize(W);
     const pSeat = (ui2.mySeat || 0) === 2 ? 0 : 2;
     const mate = inCoop && ui2.coop.players && ui2.coop.players[pSeat] ? escHtml(ui2.coop.players[pSeat].name) : partnerName();
     const dateKey = todayKey();
-    const topBlocks = inCoop ? `${coopBannerHTML(ui2)}${coopProposalHTML(ui2)}` : `${welcomeHTML(W)}${ui2.coopJoin ? coopJoinCardHTML(ui2) : `${dailyCardHTML(ui2, dateKey)}${coopEntryCardHTML(ui2, !!ctl2.coopEnabled)}`}`;
+    const oppSp = oppSpecials2(k);
+    const oppSpHTML = oppSp.length ? `<section class="panel-sec"><h2 style="font-size:1.05rem">${M.oppSpecialsHeading}</h2>${oppSp.map((x) => specHTML(x, M.oppSpecialPrefix)).join("")}</section>` : "";
+    const lootHTML = W.loot.length || W.speck ? `<section class="panel-sec"><h2 style="font-size:1.05rem">${bag ? M.bagHeading(partyLoot(W).length, bag) : M.yourSpecialsHeading}</h2>
+        ${W.loot.length ? `${W.loot.map((key) => bag ? bagCardHTML(W, key, M) : specHTML(key, "", true)).join("")}
+          <div class="small muted">${bag ? M.bagHint(bag, mate) : M.lootHint(mate)}</div>` : ""}
+        ${W.speck ? `<div class="small">${M.backpack(speckName(W))}</div>` : ""}</section>` : "";
+    const histAll = W.hist.slice().reverse();
+    const histCap = 4;
+    const histShown = ui2.histExpanded ? histAll : histAll.slice(0, histCap);
+    const histHTML = W.hist.length ? `<section class="panel-sec"><h2 style="font-size:1.05rem">${M.diaryHeading}</h2>
+        <div class="hist">${histShown.map((h) => `<div class="${h.c === "good" || h.c === "bad" ? h.c : ""}">${escHtml(formatHist(h))}</div>`).join("")}</div>
+        ${histAll.length > histCap ? `<button type="button" class="hist-toggle" id="histToggle">${ui2.histExpanded ? M.showLessDiary : M.showAllDiary(histAll.length)}</button>` : ""}</section>` : "";
+    const topBlocks = inCoop ? `${coopBannerHTML(ui2)}${coopProposalHTML(ui2)}` : `${welcomeHTML(W, dailyOpen)}${ui2.coopJoin ? coopJoinCardHTML(ui2) : `${dailyCardHTML(ui2, dateKey)}${coopEntryCardHTML(ui2, !!ctl2.coopEnabled)}`}`;
     $("view").innerHTML = `${topBlocks}<div class="mapgrid">
     <div class="mapbox"><svg viewBox="0 0 620 400" role="img" aria-label="${M.mapAria(lv.name)}">${terrain}${routes}${locs}</svg></div>
     <div class="panel">
-      <h2>${lt.name}</h2>
-      <div>${lt.text}</div>
+      <section class="panel-sec">
+        <h2>${lt.name}</h2>
+        <div>${lt.text}</div>
+        ${!l.home ? `<div class="small">${M.opponentsLabel} <b>${lt.opp.join(" & ")}</b></div>` : ""}
+        ${l.home ? "" : ruleHTML(l, k)}
+        ${tipHTML(k)}
+        ${l.special && !oppSpecial2(k) ? `<div class="small muted">${M.alreadyLooted(specialText(l.special).name)}</div>` : ""}
+        ${action}
+      </section>
       ${lessons}
-      ${!l.home ? `<div class="small">${M.opponentsLabel} <b>${lt.opp.join(" & ")}</b></div>` : ""}
-      ${l.home ? "" : ruleHTML(l, k)}
-      ${tipHTML(k)}
-      ${oppSpecials2(k).map((x) => specHTML(x, M.oppSpecialPrefix)).join("")}
-      ${l.special && !oppSpecial2(k) ? `<div class="small muted">${M.alreadyLooted(specialText(l.special).name)}</div>` : ""}
-      ${action}
-      <h2 style="font-size:1.05rem">${bag ? M.bagHeading(partyLoot(W).length, bag) : M.yourSpecialsHeading}</h2>
-      ${W.loot.length ? `${W.loot.map((key) => specHTML(key, "", true) + (bag ? bagButton(W, key, M) : "")).join("")}
-        <div class="small muted">${bag ? M.bagHint(bag, mate) : M.lootHint(mate)}</div>` : `<div class="small muted">${M.noLootHint}</div>`}
-      ${W.speck ? `<div class="small">${M.backpack(speckName(W))}</div>` : ""}
+      ${oppSpHTML}
+      ${lootHTML}
+      ${histHTML}
       <div class="small muted">${M.passageHint(W.level)}</div>
-      <h2 style="font-size:1.05rem">${M.diaryHeading}</h2>
-      <div class="hist">${W.hist.map((h) => `<div class="${h.c === "good" || h.c === "bad" ? h.c : ""}">${escHtml(formatHist(h))}</div>`).join("")}</div>
     </div></div>`;
     document.querySelectorAll(".loc").forEach((g) => {
       const pick2 = () => {
@@ -14060,6 +14249,12 @@ body.tut-focus details.panel {
     if (ds) ds.onclick = () => ctl2.startDaily(dateKey);
     const dc = $("dailyCopy");
     if (dc) dc.onclick = () => ctl2.copyDaily(dateKey, dc);
+    const ht = $("histToggle");
+    if (ht)
+      ht.onclick = () => {
+        toggleHistExpanded(ui2);
+        ctl2.render();
+      };
     const ct = $("coopToggle");
     if (ct) ct.onclick = () => ctl2.toggleCoop();
     const cb = $("coopCreateBtn");
@@ -14083,7 +14278,7 @@ body.tut-focus details.panel {
 
   // src/ui/table.js
   var { LOCS: LOCS3 } = world_exports;
-  function sigHTML(st, loc, mySeat = 0) {
+  function sigHTML(st, loc, mySeat = 0, expTip = "") {
     const T = t().ui.table;
     const sig = st.signals || [];
     if (!sig.length) return "";
@@ -14101,12 +14296,13 @@ body.tut-focus details.panel {
       const body = x.kind === "klopf" ? x.mean === "blank" ? T.sigKnockBlank(w, rs, s) : T.sigKnockStrong(w, rs, s) : T.sigDiscard(w, rs, s);
       return `<div class="${team(x.seat) === myTeam ? "us" : "them"}">${body}</div>`;
     });
-    return `<div class="signals small"><b>${T.signalsTitle}</b>${rows.join("")}</div>`;
+    return `<div class="signals small"><b${expTip ? ` title="${expTip}"` : ""}>${T.signalsTitle}</b>${rows.join("")}</div>`;
   }
   function pilesHTML(st, side, mySeat = 0) {
     const T = t().ui.table;
     const v = visibleTricks(st, mySeat);
     const n = side === "us" ? v.ours.length : v.theirs.length + v.hidden;
+    if (n === 0) return "";
     const open = side === "us" ? n > 0 : v.theirs.length > 0;
     const label = side === "us" ? T.pileUsLabel : T.pileThemLabel;
     const backs = Array.from({ length: Math.min(n, 4) }, () => "<i></i>").join("");
@@ -14116,7 +14312,7 @@ body.tut-focus details.panel {
   function trickRow(P, d, big, mySeat = 0) {
     const T = t().ui.table;
     const st = P.hand;
-    const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => escHtml(formatFx(x, st, P.loc, void 0, mySeat))).join(" \xB7 ")}</div>` : "";
+    const fx = d.fx && d.fx.length ? `<div class="fx">${d.fx.map((x) => escHtml(formatFx(x, st, P.loc, void 0, mySeat))).join("; ")}</div>` : "";
     const stolen = pointsMatter(st) && d.to !== team(d.winner) ? ` <span class="stolen">${escHtml(T.fxStolenTo(relTeam(d.to, mySeat)))}</span>` : "";
     return `<div class="trow"><span class="no">${d.n + 1}.</span><span class="cards">${(d.cards || []).map((tr) => cardHTML(tr.card, { small: !big }, P)).join("")}</span><span class="who">${escHtml(who(st, d.winner, P.loc, mySeat))}<br><b>${d.pts}</b> ${T.trickPts}${stolen}</span>${fx}</div>`;
   }
@@ -14243,8 +14439,8 @@ body.tut-focus details.panel {
       const partnerOpen = openDef && seat === partnerSeat && team(decl) !== myTeam;
       const oppOpen = openDef && team(seat) !== myTeam && team(decl) === myTeam;
       const tags = [];
-      if (seat === st.dealer) tags.push(`<span class="tag">${T.tagDealer}</span>`);
-      if (seat === st.fh) tags.push(`<span class="tag">${T.tagForehand}</span>`);
+      if (seat === st.dealer) tags.push(`<span class="role">${T.tagDealer}</span>`);
+      if (seat === st.fh) tags.push(`<span class="role">${T.tagForehand}</span>`);
       if (a.seat === seat && st.phase !== "done") tags.push(`<span class="tag turn">${T.tagTurn}</span>`);
       if (partnerOpen) tags.push(`<span class="tag turn">${T.tagOpenHand}</span>`);
       else if (oppOpen) tags.push(`<span class="tag">${T.tagPlaudern}</span>`);
@@ -14304,7 +14500,7 @@ body.tut-focus details.panel {
       const liveText = liveSp.map((tr) => {
         const sp = specialText(tr.card.sp.key);
         return escHtml(T.liveSpBanner(sp.name, relSeat(tr.seat, mySeat), who(st, tr.seat, P.loc, mySeat), sp.short));
-      }).join(" \xB7 ");
+      }).join("; ");
       fxBanner = `<div class="fxbanner">${liveText}</div>`;
     }
     const meldBanner = meld ? `<div class="meldbanner"><b>${escHtml(T.meldBanner(relSeat(meld.seat, mySeat), who(st, meld.seat, P.loc, mySeat), meld.pts))}</b><span>${T.meldShows}</span>${cardHTML({ s: meld.suit, r: meld.led === 2 ? 3 : 2 }, { small: true })}</div>` : "";
@@ -14339,30 +14535,39 @@ body.tut-focus details.panel {
     const leaveLabel = P.practice || isDaily && !dailyOfficial ? T.leavePractice : T.leaveMatch;
     const leaveTip = isDaily ? dailyOfficial ? T.leaveDailyTip : T.leavePracticeTip : P.practice ? T.leavePracticeTip : T.leaveMatchTip;
     const leaveArmed = isDaily ? dailyOfficial ? T.leaveDailyArmed : T.leavePracticeArmed : P.practice ? T.leavePracticeArmed : T.leaveMatchArmed(lt.lose);
+    const skipBtn = lesson ? `<button type="button" id="skipLesson" class="skiplesson" title="${T.skipLessonTip}">${nextLesson(P.lesson) ? T.skipLessonNext : T.skipLessonEnd}</button>` : "";
+    const ourSp = P.specials.filter((x) => x.team === myTeam);
+    const oppSp = P.specials.filter((x) => x.team !== myTeam);
+    const spGroup = (list, heading) => list.length ? `<div class="small muted"><b>${heading.replace(/:\s*$/, "")}</b></div>${list.map((x) => specHTML(x.key, "", true, P)).join("")}` : "";
+    const specialsSection = P.specials.length ? `<section class="panel-sec">${spGroup(oppSp, T.oppPrefix)}${spGroup(ourSp, T.ourPrefix)}</section>` : "";
+    const sigExpTip = P.rules.klopfen && !P.coop ? `${T.signalExp(mate, pct100(partieFerdlExp(W, P)), pct100(l.exp))} (${T.signalExpTip})` : "";
+    const sigBlock = sigHTML(st, P.loc, mySeat, sigExpTip);
+    const tricksBlock = tricksHTML(P, mySeat);
+    const logBlock = st.log.length ? `<details class="log-details"><summary>${T.logSummary(st.log.length)}</summary><div class="log" id="log">${st.log.map((x) => `<div>${escHtml(formatLog(x, st, P.loc, void 0, mySeat))}</div>`).join("")}</div></details>` : "";
+    const staticRef = `${lessonBox}${l.home ? "" : ruleHTML(l, P.loc, P.rules)}${lesson || isDaily || !coachOn(P) ? "" : tipHTML(P.loc)}`;
     const side = focusMode ? `<div class="panel focus-panel">
     <div class="ptitle"><h2>${T.lessonHeading(lessonsFor(lessonLevel(lesson)).indexOf(lesson) + 1, LT.title)}</h2>
-    <button type="button" id="leave" class="leave" title="${T.leavePracticeTip}">${T.leavePractice}</button></div>
+    <div class="row">${skipBtn}<button type="button" id="leave" class="leave" title="${T.leavePracticeTip}">${T.leavePractice}</button></div></div>
     <div class="small muted">${T.lessonSummary(Math.min(P.played + 1, lesson.hands), lesson.hands, LT.goal)}</div>
   </div>` : `<div class="panel">
-    <div class="ptitle"><h2>${panelTitle}</h2>
-    <button type="button" id="leave" class="leave" title="${leaveTip}">${leaveLabel}</button></div>
-    ${lessonBox}
-    ${l.home ? "" : ruleHTML(l, P.loc, P.rules)}
-    ${lesson || isDaily || !coachOn(P) ? "" : tipHTML(P.loc)}
-    ${P.specials.map((x) => specHTML(x.key, x.team === myTeam ? T.ourPrefix : T.oppPrefix, true, P)).join("")}
-    <div class="score">
-      <span class="h">${lesson ? T.scoreLesson : T.scoreTo(P.target)}</span><span class="h">${T.scorePoints}</span><span class="h">${T.scoreCardPts}</span>
-      <span style="color:var(--you)">${T.usTeam(mate)}</span><b>${P.score[myTeam]}</b><span>${eyes(myTeam)}</span>
-      <span style="color:var(--them)">${escHtml(who(st, (mySeat + 1) % 4, P.loc, mySeat))} & ${escHtml(who(st, (mySeat + 3) % 4, P.loc, mySeat))}</span><b>${P.score[oppTeam]}</b><span>${eyes(oppTeam)}</span>
-    </div>
-    ${hide ? `<details class="count small"><summary>${T.countQuestion}</summary>${T.countReveal(st.teamPts[myTeam], st.teamPts[oppTeam])}</details>` : ""}
-    ${lesson ? "" : `<div class="bar"><i style="width:${pct(myTeam)}%;background:var(--you)"></i></div>
-    <div class="bar"><i style="width:${pct(oppTeam)}%;background:var(--them)"></i></div>`}
-    <div class="small">${T.gameLabel} <b>${contract}</b></div>
-    ${P.rules.klopfen && !P.coop ? `<div class="small muted" title="${T.signalExpTip}">${T.signalExp(mate, pct100(partieFerdlExp(W, P)), pct100(l.exp))}</div>` : ""}
-    ${sigHTML(st, P.loc, mySeat)}
-    ${tricksHTML(P, mySeat)}
-    <div class="log" id="log">${st.log.map((x) => `<div>${escHtml(formatLog(x, st, P.loc, void 0, mySeat))}</div>`).join("")}</div>
+    <section class="panel-sec">
+      <div class="ptitle"><h2>${panelTitle}</h2>
+      <div class="row">${skipBtn}<button type="button" id="leave" class="leave" title="${leaveTip}">${leaveLabel}</button></div></div>
+    </section>
+    <section class="panel-sec">
+      <div class="score">
+        <span class="h">${lesson ? T.scoreLesson : T.scoreTo(P.target)}</span><span class="h">${T.scorePoints}</span><span class="h">${T.scoreCardPts}</span>
+        <span style="color:var(--you)">${T.usTeam(mate)}</span><b>${P.score[myTeam]}</b><span>${eyes(myTeam)}</span>
+        <span style="color:var(--them)">${escHtml(who(st, (mySeat + 1) % 4, P.loc, mySeat))} & ${escHtml(who(st, (mySeat + 3) % 4, P.loc, mySeat))}</span><b>${P.score[oppTeam]}</b><span>${eyes(oppTeam)}</span>
+      </div>
+      ${hide ? `<details class="count small"><summary>${T.countQuestion}</summary>${T.countReveal(st.teamPts[myTeam], st.teamPts[oppTeam])}</details>` : ""}
+      ${lesson ? "" : `<div class="bar"><i style="width:${pct(myTeam)}%;background:var(--you)"></i></div>
+      <div class="bar"><i style="width:${pct(oppTeam)}%;background:var(--them)"></i></div>`}
+      <div class="small">${T.gameLabel} <b>${contract}</b></div>
+    </section>
+    ${sigBlock || tricksBlock || logBlock ? `<section class="panel-sec">${sigBlock}${tricksBlock}${logBlock}</section>` : ""}
+    ${staticRef ? `<section class="panel-sec">${staticRef}</section>` : ""}
+    ${specialsSection}
   </div>`;
     const hr = [];
     if (!l.home) {
@@ -14380,15 +14585,15 @@ body.tut-focus details.panel {
     const trumpBar = `<div class="trumpbar" id="trumpbar" aria-live="polite">
       <div class="trumpbadge${trumpKnown && st.trump != null ? "" : " none"}">${!trumpKnown ? T.trumpOpen : st.trump == null ? T.noTrump : `${T.trumpLabel} ${suitSvg(st.trump)} <b>${suitName(st.trump)}</b>`}</div>
       ${focusMode ? "" : `<div class="gamebadge${st.contract ? "" : " none"}">${shortContract}</div>`}</div>`;
-    $("view").innerHTML = `${ui2.coop ? coopBannerHTML(ui2) + coopProposalHTML(ui2) : ""}<div class="tablegrid${focusMode ? " focus-mode" : ""}"><div class="felt">${trumpBar}
-    <div class="houserules" aria-label="${T.hrAria}" style="flex-direction:column;align-items:center">
-      ${focusMode ? eyesBarHTML(P, tutStep.highlightZone === "bar") : `<div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${hr.length ? `<span><b>${T.hrHeading(lt.name)}</b></span>${hr.map((x) => `<span>${x}</span>`).join("")}` : ""}</div>`}
-      ${lesson ? `<button type="button" id="skipLesson" class="skiplesson" title="${T.skipLessonTip}">${nextLesson(P.lesson) ? T.skipLessonNext : T.skipLessonEnd}</button>` : ""}
-      ${P.specials.length ? `<div class="spchips">${P.specials.map((x) => {
+    const feltRules = focusMode ? `<div class="tut-strip">${eyesBarHTML(P, tutStep.highlightZone === "bar")}</div>` : hr.length || P.specials.length ? `<details class="felt-rules" aria-label="${T.hrAria}"><summary>${T.rulesSummary(P.specials.length)}</summary>
+          ${hr.length ? `<div class="felt-hr">${hr.map((x) => `<span class="hr-chip">${x}</span>`).join("")}</div>` : ""}
+          ${P.specials.length ? `<div class="spchips">${P.specials.map((x) => {
       const sp = specialText(x.key);
       const def = SPECIALS[x.key];
       return `<span class="${x.team !== myTeam ? "them" : ""}" title="${sp.text}">${T.spChip(sp.name, cardName({ s: def.s, r: def.r }), sp.short, x.team !== myTeam, mate)}</span>`;
-    }).join("")}</div>` : ""}</div>
+    }).join("")}</div>` : ""}</details>` : "";
+    $("view").innerHTML = `${ui2.coop ? coopBannerHTML(ui2) + coopProposalHTML(ui2) : ""}<div class="tablegrid${focusMode ? " focus-mode" : ""}"><div class="felt">${trumpBar}
+    ${feltRules}
     ${seatBox(partnerSeat)}${seatBox((mySeat + 1) % 4)}${center}${seatBox((mySeat + 3) % 4)}${seatBox(mySeat)}
     <div class="actions" id="actions"></div></div>${side}</div>`;
     const lg = $("log");
@@ -14527,12 +14732,15 @@ body.tut-focus details.panel {
         }, 700);
         return;
       }
+      const passAvail = canPass(st, mySeat);
       el.innerHTML = `<div class="msg">${st.auction.cur ? A.curBid(contractName(st.auction.cur), escHtml(seatLabel(st, st.auction.holder, P.loc, void 0, mySeat))) : A.openBid}</div>
-      <div class="row" style="justify-content:center">${opts.map((k) => `<button type="button" data-bid="${k}"${k === "spritzer" ? ` title="${st.auction.cur === "bettler" ? A.spritzerTipBettler : A.spritzerTipNormal}"` : ""}>${contractName(k)} \xB7 ${k === "spritzer" ? "2\u20136" : value(st, k)}</button>`).join("")}
+      <div class="row" style="justify-content:center">${opts.map(
+        (k) => `<button type="button" class="bid-btn${!passAvail && k === "normal" ? " primary" : ""}" data-bid="${k}"${k === "spritzer" ? ` title="${st.auction.cur === "bettler" ? A.spritzerTipBettler : A.spritzerTipNormal}"` : ""}><span class="bid-name">${contractName(k)}</span><span class="bid-pts">${k === "spritzer" ? "2\u20136" : value(st, k)}</span></button>`
+      ).join("")}
       ${(P.lesson ? [] : blockedBids(st, mySeat)).map(
         (b) => b.why === "noNormal" ? `<button type="button" class="blocked" disabled title="${A.blockedNoNormalTip}">${contractName(b.key)}<small>${A.blockedNoNormalSub}</small></button>` : `<button type="button" class="blocked" disabled title="${A.blockedHouseRuleTip}">${contractName(b.key)}<small>${b.why === "ace" ? A.blockedAceSub : A.blockedBannedSub(locText(P.loc).at)}</small></button>`
       ).join("")}
-      ${canPass(st, mySeat) ? `<button class="primary" type="button" data-bid="">${A.passBtn}</button>` : ""}</div>`;
+      ${passAvail ? `<button class="primary" type="button" data-bid="">${A.passBtn}</button>` : ""}</div>`;
       el.querySelectorAll("[data-bid]").forEach(
         (b) => b.onclick = () => {
           ui2.coachBidCache = null;
@@ -14542,7 +14750,7 @@ body.tut-focus details.panel {
       if (coach) {
         const key = st.log.length + ":" + st.auction.cur;
         if (!ui2.coachBidCache || ui2.coachBidCache.key !== key) {
-          el.insertAdjacentHTML("beforeend", coachBox([A.coachCalcBids]));
+          el.insertAdjacentHTML("beforeend", `<div style="min-height:6rem">${coachBox([A.coachCalcBids])}</div>`);
           setTimeout(() => {
             if (!ui2.P || ui2.P.hand !== st || st.phase !== "bid") return;
             ui2.coachBidCache = { key, data: coach_exports.bids(st, mySeat) };
@@ -14553,14 +14761,14 @@ body.tut-focus details.panel {
         const data = ui2.coachBidCache.data.slice().sort((a2, b) => b.p - a2.p);
         const shown = data.filter((x) => x.p >= 0.3 || x.key === "normal"), rest = data.filter((x) => !shown.includes(x));
         const rows = shown.map((x) => A.coachBidRow(contractName(x.key), Math.round(x.p * 100), contractGoal(x.key))).join("") + (rest.length ? A.coachBidLow(rest.map((x) => contractName(x.key)).join(", ")) : "");
-        el.insertAdjacentHTML("beforeend", coachBox([A.coachBidRule], rows));
+        el.insertAdjacentHTML("beforeend", `<div style="min-height:6rem">${coachBox([A.coachBidRule], rows)}</div>`);
       }
       return;
     }
     if (a.phase === "kontra") {
       const kind = st.kontraQ[0].kind;
       el.innerHTML = `<div class="msg">${kind === "kontra" ? A.kontraAsk(escHtml(seatLabel(st, decl(), P.loc, void 0, mySeat)), contractName(st.contract.key)) : st.auction && st.auction.spritz ? A.reAfterSpritz : A.reAfterKontra}</div>
-      <div class="row"><button type="button" id="ky">${kontraLabel(kind)} (\xD72)</button><button class="primary" type="button" id="kn">${A.noBtn}</button></div>`;
+      <div class="row"><button type="button" id="ky">${kontraLabel(kind)} (\xD72)</button><button class="primary" type="button" id="kn">${kind === "kontra" ? A.noKontra : A.noRe}</button></div>`;
       $("ky").onclick = () => ctl2.kontra(true);
       if (coach) {
         const p = estimate(st, mySeat, st.contract.key, decl(), 24, true);
@@ -14575,7 +14783,7 @@ body.tut-focus details.panel {
     if (a.phase === "play") {
       const cw = currentWinner(st);
       const kmean = C[st.contract.key].goal === "none" ? A.knockMeanBlank : A.knockMeanStrong;
-      const kb = canKnock(st, mySeat) ? `<div class="row" style="justify-content:center"><button type="button" id="knock" class="${ui2.knockArmed ? "armed" : ""}" aria-pressed="${ui2.knockArmed}" title="${kmean}">${ui2.knockArmed ? A.knockArmed : A.knockIdle}</button></div><div class="small" style="text-align:center;opacity:.8">${ui2.knockArmed ? kmean : ""}</div>` : "";
+      const kb = canKnock(st, mySeat) ? `<div class="row" style="justify-content:center"><button type="button" id="knock" class="${ui2.knockArmed ? "armed" : ""}" aria-pressed="${ui2.knockArmed}" title="${kmean}">${ui2.knockArmed ? A.knockArmed : A.knockIdle}</button></div>` : "";
       const turnMsg = cw ? A.yourTurnFollow(
         cw.seat === partnerSeat ? A.partnerLeader(escHtml(partnerLabel(st, P.loc, void 0, mySeat))) : escHtml(seatLabel(st, cw.seat, P.loc, void 0, mySeat)),
         team(cw.seat) === myTeam
@@ -18726,8 +18934,8 @@ body.tut-focus details.panel {
   }
 
   // src/ui/app.js
-  var BUILD = true ? "0f74dcbd64" : "dev";
-  var ENGINE = true ? "1ddd173f2f" : "dev";
+  var BUILD = true ? "bbdcdb3d03" : "dev";
+  var ENGINE = true ? "98eb2d7e07" : "dev";
   var fbUrl = globalThis.SCHNAPSERTAL_FEEDBACK_URL ?? FEEDBACK_URL;
   var coopUrl = globalThis.SCHNAPSERTAL_COOP_URL ?? COOP_URL;
   var turnstileSiteKey = globalThis.SCHNAPSERTAL_TURNSTILE_SITE_KEY ?? TURNSTILE_SITE_KEY;
@@ -18776,8 +18984,8 @@ body.tut-focus details.panel {
   function setUrlCoop(code) {
     try {
       const u = new URL(location.href);
-      if (code) u.searchParams.set("coop", code);
-      else u.searchParams.delete("coop");
+      u.searchParams.delete("coop");
+      u.hash = code ? `coop=${encodeURIComponent(code)}` : "";
       history.replaceState(null, "", u.toString());
     } catch {
     }
@@ -19344,7 +19552,7 @@ body.tut-focus details.panel {
       else talk(ui.P, ui.W);
     }
     const locName = locText(ui.P ? ui.P.loc : ui.W.loc).name;
-    $("where").textContent = ui.coop ? `${t().ui.coop.shortLabel} \xB7 ${locName}` : ui.P && ui.P.daily ? `${t().ui.daily.shortLabel} \xB7 ${locName}` : locName;
+    $("where").textContent = ui.coop ? `${t().ui.coop.shortLabel}: ${locName}` : ui.P && ui.P.daily ? `${t().ui.daily.shortLabel}: ${locName}` : locName;
     if (ui.P) {
       renderTable(ui, ctl);
       renderActions(ui, ctl);
@@ -19541,7 +19749,7 @@ body.tut-focus details.panel {
     $("fb-title").textContent = U.fbDlg.title;
     $("fb-reason-lbl").textContent = U.fbDlg.reasonLabel;
     $("fb-comment-lbl").textContent = U.fbDlg.commentLabel;
-    $("fb-optional").textContent = U.fbDlg.optional;
+    if ($("fb-optional")) $("fb-optional").textContent = "";
     $("fb-comment").placeholder = U.fbDlg.placeholder;
     $("fb-state-lbl").textContent = U.fbDlg.stateLabel;
     $("fb-sent-summary").textContent = U.fbDlg.whatSentSummary;
@@ -19550,6 +19758,7 @@ body.tut-focus details.panel {
     $("fb-send").textContent = U.fbDlg.send;
     $("tr-dlg").setAttribute("aria-label", U.trDlg.ariaLabel);
     $("tr-close").textContent = U.trDlg.close;
+    if ($("ft-copy")) $("ft-copy").textContent = U.footer.copyright;
     $("ft-imprint").textContent = U.footer.imprint;
     $("ft-privacy").textContent = U.footer.privacy;
     statsButton();
@@ -19580,8 +19789,9 @@ body.tut-focus details.panel {
   document.addEventListener("visibilitychange", () => coopNotifier.sync(ui));
   ui.P = ui.D.active || loadPartie();
   applyStaticI18n();
-  var urlCoopCode = coopUrl ? parseCoopCode(location.search) : null;
+  var urlCoopCode = coopUrl ? parseCoopCode(location.search, location.hash) : null;
   if (urlCoopCode) {
+    setUrlCoop(urlCoopCode);
     activeGame = "schnapsertal";
     applyStaticI18n();
     const savedRoom = ui.coopStore && ui.coopStore.rooms && ui.coopStore.rooms[urlCoopCode];
