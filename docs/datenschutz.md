@@ -18,6 +18,21 @@ Diese Website wird über GitHub Pages und Cloudflare Pages gehostet. Dabei könn
 
 ## Cookies und Analysetools
 
+### Cloudflare Web Analytics
+
+Diese Website (einschließlich der eingebundenen Web-Apps und Unterseiten, z. B. `/schnapsertal/`) nutzt **Cloudflare Web Analytics**, einen datenschutzfreundlichen, cookie-freien Webanalysedienst der Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA.
+
+Cloudflare bindet hierfür ein leichtgewichtiges Skript (`static.cloudflareinsights.com`) ein, das aggregierte Nutzungs- und Leistungsdaten an `cloudflareinsights.com` übermittelt:
+- Aufgerufene Seiten und Verweisquellen (Referrer)
+- Technische Leistungsdaten (Ladezeiten / Core Web Vitals)
+- Allgemeine Geräte-, Browser- und Betriebssystemkategorie sowie Land (abgeleitet ohne dauerhafte Speicherung der IP-Adresse)
+
+Cloudflare Web Analytics setzt **keine Cookies**, greift nicht auf den lokalen Speicher (`localStorage`) zu und erstellt keine individuellen Nutzerprofile oder geräteübergreifendes Tracking. Die Messung erfolgt unabhängig von einer Einwilligung zu Google Analytics.
+
+**Zweck und Rechtsgrundlage:** Technische Leistungsüberwachung sowie anonyme Reichweitenmessung zur Verbesserung der Website; berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Zur Datenübertragung in die USA stützt sich Cloudflare auf Standardvertragsklauseln und das EU-US Data Privacy Framework.
+
+Weitere Informationen: [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) und [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/)
+
 ### Google Analytics
 
 Diese Website nutzt Google Analytics 4 (GA4), einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland.
