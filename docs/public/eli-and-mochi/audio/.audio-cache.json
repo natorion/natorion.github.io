@@ -1341,7 +1341,7 @@
       "url": "/audio/vo/ep2_dock_cliff_look.mp3"
     },
     "ep2_town_fountain_look_1": {
-      "hash": "38c77f4debb7f5fb",
+      "hash": "bf14ea0949a89ed3",
       "url": "/audio/vo/ep2_town_fountain_look_1.mp3"
     },
     "ep2_town_fountain_look_2": {
@@ -1351,10 +1351,6 @@
     "ep2_town_fountain_use": {
       "hash": "e16c7226fd288aa8",
       "url": "/audio/vo/ep2_town_fountain_use.mp3"
-    },
-    "ep2_town_star_look": {
-      "hash": "5e3e555b95ae6f02",
-      "url": "/audio/vo/ep2_town_star_look.mp3"
     },
     "ep2_town_morse_look_1": {
       "hash": "c97c0542857b59fc",
@@ -1755,6 +1751,58 @@
     "ep2_boat_arrival": {
       "hash": "98664582d6f42f13",
       "url": "/audio/vo/ep2_boat_arrival.mp3"
+    },
+    "ep2_town_haupt_look": {
+      "hash": "8875e112652d6048",
+      "url": "/audio/vo/ep2_town_haupt_look.mp3"
+    },
+    "ep2_haupt_abbey_look_1": {
+      "hash": "484f619fcc58bfc2",
+      "url": "/audio/vo/ep2_haupt_abbey_look_1.mp3"
+    },
+    "ep2_haupt_abbey_look_2": {
+      "hash": "201ccff2d88c4e54",
+      "url": "/audio/vo/ep2_haupt_abbey_look_2.mp3"
+    },
+    "ep2_haupt_abbey_use": {
+      "hash": "00f7aa5d4ff02cf4",
+      "url": "/audio/vo/ep2_haupt_abbey_use.mp3"
+    },
+    "ep2_haupt_houses_look": {
+      "hash": "e6278fe47a849a39",
+      "url": "/audio/vo/ep2_haupt_houses_look.mp3"
+    },
+    "ep2_haupt_houses_take": {
+      "hash": "c8aa7d13d314bfe1",
+      "url": "/audio/vo/ep2_haupt_houses_take.mp3"
+    },
+    "ep2_haupt_cafe_look": {
+      "hash": "6b7d1b6498887ac6",
+      "url": "/audio/vo/ep2_haupt_cafe_look.mp3"
+    },
+    "ep2_haupt_cafe_use": {
+      "hash": "001f7f7d82a30ee0",
+      "url": "/audio/vo/ep2_haupt_cafe_use.mp3"
+    },
+    "ep2_haupt_oldtown_look": {
+      "hash": "861450b1f6afccc3",
+      "url": "/audio/vo/ep2_haupt_oldtown_look.mp3"
+    },
+    "ep2_haupt_court_look": {
+      "hash": "468a93d832396c59",
+      "url": "/audio/vo/ep2_haupt_court_look.mp3"
+    },
+    "ep2_court_haupt_look": {
+      "hash": "097eabe369c7eded",
+      "url": "/audio/vo/ep2_court_haupt_look.mp3"
+    },
+    "ep2_town_alley_look": {
+      "hash": "8c2cc05f52e68fb2",
+      "url": "/audio/vo/ep2_town_alley_look.mp3"
+    },
+    "ep2_franz_hi_stamp_first": {
+      "hash": "4c46f71534033697",
+      "url": "/audio/vo/ep2_franz_hi_stamp_first.mp3"
     }
   },
   "vocab": {
@@ -5033,6 +5081,70 @@
     "yum": {
       "hash": "f9144bd5429c1d63",
       "url": "/audio/vocab/yum.mp3"
+    },
+    "balconies": {
+      "hash": "1300582c0eecd759",
+      "url": "/audio/vocab/balconies.mp3"
+    },
+    "cafe": {
+      "hash": "15789ecdbedb6d90",
+      "url": "/audio/vocab/cafe.mp3"
+    },
+    "cafes": {
+      "hash": "8ae1e51adc53ca63",
+      "url": "/audio/vocab/cafes.mp3"
+    },
+    "cake": {
+      "hash": "f15e22a4fa7ef875",
+      "url": "/audio/vocab/cake.mp3"
+    },
+    "cobbled": {
+      "hash": "14be58af37273465",
+      "url": "/audio/vocab/cobbled.mp3"
+    },
+    "coffee": {
+      "hash": "196e837c0800e392",
+      "url": "/audio/vocab/coffee.mp3"
+    },
+    "eagerly": {
+      "hash": "d4b6709b21f36951",
+      "url": "/audio/vocab/eagerly.mp3"
+    },
+    "hands": {
+      "hash": "e444fb9658f3f507",
+      "url": "/audio/vocab/hands.mp3"
+    },
+    "hang": {
+      "hash": "e30026e8cae77ded",
+      "url": "/audio/vocab/hang.mp3"
+    },
+    "koloman": {
+      "hash": "9c177c794f769313",
+      "url": "/audio/vocab/koloman.mp3"
+    },
+    "looks": {
+      "hash": "c39592a0c57846c5",
+      "url": "/audio/vocab/looks.mp3"
+    },
+    "opens": {
+      "hash": "48899c7199e78970",
+      "url": "/audio/vocab/opens.mp3"
+    },
+    "pink": {
+      "hash": "442b78dc58a61fb9",
+      "url": "/audio/vocab/pink.mp3"
+    },
+    "sidewalk": {
+      "hash": "eeb821062dd3612b",
+      "url": "/audio/vocab/sidewalk.mp3"
+    },
+    "tables": {
+      "hash": "697a8f850292f29b",
+      "url": "/audio/vocab/tables.mp3"
+    },
+    "cozy": {
+      "hash": "1c22c95368d40892",
+      "url": "/audio/vocab/cozy.mp3"
     }
   },
   "music": {
@@ -5940,7 +6052,7 @@
         "url": "/audio/vo/fr/ep2_epi_04.mp3"
       },
       "ep2_epi_05": {
-        "hash": "ad90917aefcb4c58",
+        "hash": "946a7491c0300977",
         "url": "/audio/vo/fr/ep2_epi_05.mp3"
       },
       "ep2_item_map_0": {
@@ -6128,7 +6240,7 @@
         "url": "/audio/vo/fr/ep2_lindner_bees_reply.mp3"
       },
       "ep2_c_lindner_bye": {
-        "hash": "b065cf0d4e9f7490",
+        "hash": "b052b38a1c1444b4",
         "url": "/audio/vo/fr/ep2_c_lindner_bye.mp3"
       },
       "ep2_anton_hi_vault_open": {
@@ -6168,7 +6280,7 @@
         "url": "/audio/vo/fr/ep2_anton_throat_reply.mp3"
       },
       "ep2_c_anton_lock": {
-        "hash": "4915b6a33fd4374a",
+        "hash": "72bf56e88a94510e",
         "url": "/audio/vo/fr/ep2_c_anton_lock.mp3"
       },
       "ep2_anton_lock_reply": {
@@ -6176,7 +6288,7 @@
         "url": "/audio/vo/fr/ep2_anton_lock_reply.mp3"
       },
       "ep2_c_anton_bye": {
-        "hash": "5ebd88059d6bde4b",
+        "hash": "0760f8883d2417ee",
         "url": "/audio/vo/fr/ep2_c_anton_bye.mp3"
       },
       "ep2_hunt_hi_repeat": {
@@ -6408,7 +6520,7 @@
         "url": "/audio/vo/fr/ep2_dock_cliff_look.mp3"
       },
       "ep2_town_fountain_look_1": {
-        "hash": "3f2ca7472dcd23b2",
+        "hash": "99a83a46488f83c0",
         "url": "/audio/vo/fr/ep2_town_fountain_look_1.mp3"
       },
       "ep2_town_fountain_look_2": {
@@ -6418,10 +6530,6 @@
       "ep2_town_fountain_use": {
         "hash": "8d27cec73d9f440e",
         "url": "/audio/vo/fr/ep2_town_fountain_use.mp3"
-      },
-      "ep2_town_star_look": {
-        "hash": "87ded92fd5b27476",
-        "url": "/audio/vo/fr/ep2_town_star_look.mp3"
       },
       "ep2_town_morse_look_1": {
         "hash": "448017bf1cfb5e52",
@@ -6768,7 +6876,7 @@
         "url": "/audio/vo/fr/ep2_vlt_chest_use_open.mp3"
       },
       "ep2_vlt_chest_use_closed": {
-        "hash": "583357f197b4d883",
+        "hash": "acc56c540401ab7a",
         "url": "/audio/vo/fr/ep2_vlt_chest_use_closed.mp3"
       },
       "ep2_vlt_chest_take_open": {
@@ -6822,6 +6930,58 @@
       "ep2_boat_arrival": {
         "hash": "1bf7644ee7c0ae53",
         "url": "/audio/vo/fr/ep2_boat_arrival.mp3"
+      },
+      "ep2_haupt_abbey_look_1": {
+        "hash": "45f9b6671645f19d",
+        "url": "/audio/vo/fr/ep2_haupt_abbey_look_1.mp3"
+      },
+      "ep2_town_haupt_look": {
+        "hash": "27e544591724a908",
+        "url": "/audio/vo/fr/ep2_town_haupt_look.mp3"
+      },
+      "ep2_haupt_abbey_look_2": {
+        "hash": "e53c669cf97ea259",
+        "url": "/audio/vo/fr/ep2_haupt_abbey_look_2.mp3"
+      },
+      "ep2_haupt_abbey_use": {
+        "hash": "aed256727ef00e58",
+        "url": "/audio/vo/fr/ep2_haupt_abbey_use.mp3"
+      },
+      "ep2_haupt_houses_look": {
+        "hash": "4c63f44fcfe324e1",
+        "url": "/audio/vo/fr/ep2_haupt_houses_look.mp3"
+      },
+      "ep2_haupt_houses_take": {
+        "hash": "33c992e8957c6f22",
+        "url": "/audio/vo/fr/ep2_haupt_houses_take.mp3"
+      },
+      "ep2_haupt_cafe_look": {
+        "hash": "ee472e93e9149d21",
+        "url": "/audio/vo/fr/ep2_haupt_cafe_look.mp3"
+      },
+      "ep2_haupt_cafe_use": {
+        "hash": "7203cd7653a64987",
+        "url": "/audio/vo/fr/ep2_haupt_cafe_use.mp3"
+      },
+      "ep2_haupt_oldtown_look": {
+        "hash": "a16541ad1c78f70f",
+        "url": "/audio/vo/fr/ep2_haupt_oldtown_look.mp3"
+      },
+      "ep2_haupt_court_look": {
+        "hash": "b16fe45d16cdfc94",
+        "url": "/audio/vo/fr/ep2_haupt_court_look.mp3"
+      },
+      "ep2_court_haupt_look": {
+        "hash": "5a387ac60236807b",
+        "url": "/audio/vo/fr/ep2_court_haupt_look.mp3"
+      },
+      "ep2_town_alley_look": {
+        "hash": "562a4007daf4cc79",
+        "url": "/audio/vo/fr/ep2_town_alley_look.mp3"
+      },
+      "ep2_franz_hi_stamp_first": {
+        "hash": "dcf339f9210bc14b",
+        "url": "/audio/vo/fr/ep2_franz_hi_stamp_first.mp3"
       }
     }
   },
@@ -10534,6 +10694,98 @@
       "vraie": {
         "hash": "752acf47147b26ce",
         "url": "/audio/vocab/fr/vraie.mp3"
+      },
+      "abricots": {
+        "hash": "6ee217b341dc2d39",
+        "url": "/audio/vocab/fr/abricots.mp3"
+      },
+      "balcon": {
+        "hash": "aca12d73153f2a3a",
+        "url": "/audio/vocab/fr/balcon.mp3"
+      },
+      "balcons": {
+        "hash": "c1b9d700e503e742",
+        "url": "/audio/vocab/fr/balcons.mp3"
+      },
+      "café": {
+        "hash": "314db4ab3b95a295",
+        "url": "/audio/vocab/fr/cafe-3308.mp3"
+      },
+      "cafés": {
+        "hash": "7553b0089ed18639",
+        "url": "/audio/vocab/fr/cafes-65c3.mp3"
+      },
+      "décorent": {
+        "hash": "a95573a81a0cc29e",
+        "url": "/audio/vocab/fr/decorent-e307.mp3"
+      },
+      "ensoleillées": {
+        "hash": "6744cd2e4c1c0cc4",
+        "url": "/audio/vocab/fr/ensoleillees-a06e.mp3"
+      },
+      "envie": {
+        "hash": "25369b43e108bf36",
+        "url": "/audio/vocab/fr/envie.mp3"
+      },
+      "fenêtre": {
+        "hash": "d6382ad4f676ab22",
+        "url": "/audio/vocab/fr/fenetre-f066.mp3"
+      },
+      "frais": {
+        "hash": "de44efa120c3dce4",
+        "url": "/audio/vocab/fr/frais.mp3"
+      },
+      "gâteau": {
+        "hash": "662a02cefe9f6483",
+        "url": "/audio/vocab/fr/gateau-e29c.mp3"
+      },
+      "grand-place": {
+        "hash": "82b263f64321fb88",
+        "url": "/audio/vocab/fr/grand-place.mp3"
+      },
+      "jolies": {
+        "hash": "1f27893efe91004f",
+        "url": "/audio/vocab/fr/jolies.mp3"
+      },
+      "koloman": {
+        "hash": "77e474a7e965e80d",
+        "url": "/audio/vocab/fr/koloman.mp3"
+      },
+      "pavée": {
+        "hash": "fbbe7b1fb9688cde",
+        "url": "/audio/vocab/fr/pavee-f9bc.mp3"
+      },
+      "roses": {
+        "hash": "8da7b8cacc8d8c2f",
+        "url": "/audio/vocab/fr/roses.mp3"
+      },
+      "rouges": {
+        "hash": "33a7e8710fed05fc",
+        "url": "/audio/vocab/fr/rouges.mp3"
+      },
+      "sauter": {
+        "hash": "1edad2aca61d0a49",
+        "url": "/audio/vocab/fr/sauter.mp3"
+      },
+      "sentent": {
+        "hash": "1a077425f707f92b",
+        "url": "/audio/vocab/fr/sentent.mp3"
+      },
+      "tables": {
+        "hash": "0b91362f0e053ffa",
+        "url": "/audio/vocab/fr/tables.mp3"
+      },
+      "ruelle": {
+        "hash": "5b7d92f1914b0248",
+        "url": "/audio/vocab/fr/ruelle.mp3"
+      },
+      "trou": {
+        "hash": "589b561832e58c3a",
+        "url": "/audio/vocab/fr/trou.mp3"
+      },
+      "passez": {
+        "hash": "254940d8adb15285",
+        "url": "/audio/vocab/fr/passez.mp3"
       }
     }
   }
