@@ -1803,6 +1803,34 @@
     "ep2_franz_hi_stamp_first": {
       "hash": "4c46f71534033697",
       "url": "/audio/vo/ep2_franz_hi_stamp_first.mp3"
+    },
+    "ep2_item_prism_noframe": {
+      "hash": "32424100490379da",
+      "url": "/audio/vo/ep2_item_prism_noframe.mp3"
+    },
+    "ep2_item_prism_with_frame": {
+      "hash": "a097374bdb279f1e",
+      "url": "/audio/vo/ep2_item_prism_with_frame.mp3"
+    },
+    "ep2_hint_frame_1": {
+      "hash": "34b69345774a6fc7",
+      "url": "/audio/vo/ep2_hint_frame_1.mp3"
+    },
+    "ep2_hint_frame_2": {
+      "hash": "f156464b701e51e9",
+      "url": "/audio/vo/ep2_hint_frame_2.mp3"
+    },
+    "ep2_hint_frame_3": {
+      "hash": "3414fbbccede5dea",
+      "url": "/audio/vo/ep2_hint_frame_3.mp3"
+    },
+    "ep2_ter_prism_take_noframe": {
+      "hash": "faeb79b7f3af6cf1",
+      "url": "/audio/vo/ep2_ter_prism_take_noframe.mp3"
+    },
+    "ep2_vlt_prism_need_frame": {
+      "hash": "72d08c8294a203b4",
+      "url": "/audio/vo/ep2_vlt_prism_need_frame.mp3"
     }
   },
   "vocab": {
@@ -5145,6 +5173,10 @@
     "cozy": {
       "hash": "1c22c95368d40892",
       "url": "/audio/vocab/cozy.mp3"
+    },
+    "benches": {
+      "hash": "cb516626457cb044",
+      "url": "/audio/vocab/benches.mp3"
     }
   },
   "music": {
@@ -6982,6 +7014,34 @@
       "ep2_franz_hi_stamp_first": {
         "hash": "dcf339f9210bc14b",
         "url": "/audio/vo/fr/ep2_franz_hi_stamp_first.mp3"
+      },
+      "ep2_item_prism_with_frame": {
+        "hash": "f9726d990eef76ab",
+        "url": "/audio/vo/fr/ep2_item_prism_with_frame.mp3"
+      },
+      "ep2_item_prism_noframe": {
+        "hash": "a579ccce9c37197c",
+        "url": "/audio/vo/fr/ep2_item_prism_noframe.mp3"
+      },
+      "ep2_hint_frame_1": {
+        "hash": "bb12ba50bb235749",
+        "url": "/audio/vo/fr/ep2_hint_frame_1.mp3"
+      },
+      "ep2_hint_frame_2": {
+        "hash": "26de226f4c253406",
+        "url": "/audio/vo/fr/ep2_hint_frame_2.mp3"
+      },
+      "ep2_hint_frame_3": {
+        "hash": "566dd78103525510",
+        "url": "/audio/vo/fr/ep2_hint_frame_3.mp3"
+      },
+      "ep2_vlt_prism_need_frame": {
+        "hash": "0eae85c0b80127dd",
+        "url": "/audio/vo/fr/ep2_vlt_prism_need_frame.mp3"
+      },
+      "ep2_ter_prism_take_noframe": {
+        "hash": "a43db5ec4c08964e",
+        "url": "/audio/vo/fr/ep2_ter_prism_take_noframe.mp3"
       }
     }
   },
@@ -10786,6 +10846,10 @@
       "passez": {
         "hash": "254940d8adb15285",
         "url": "/audio/vocab/fr/passez.mp3"
+      },
+      "bancs": {
+        "hash": "f983e97d2154e418",
+        "url": "/audio/vocab/fr/bancs.mp3"
       }
     }
   }
